@@ -812,6 +812,20 @@
       "date_basis_url": "index.html#PHX-WEB-007",
       "retrieved_on": "2026-11-19"
     },
+    "PHX-N24-LEASE": {
+      "agency": "city-phoenix",
+      "programs": [
+        "general"
+      ],
+      "document_type": "status-report",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "November 24, 2026 General Information Packet, PDF page 6. Reporting date does not establish contract execution or completed move-ins.",
+      "date_basis_url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+      "retrieved_on": "2026-11-28"
+    },
     "PHX-N19-07-01": {
       "agency": "city-phoenix",
       "programs": [
