@@ -1,0 +1,52 @@
+{
+  "base": "e98cfb39700043e17631396b40c5acbb97abf6dd",
+  "tree": "4cebe914b12bd938de144138ea173666c4c6324f",
+  "items": {
+    "WEB-CPP": {
+      "page": "research-updates.html#housing-plans-2026-11-05-0839",
+      "texts": [
+        "Tucson Housing and Community Development lists a public listening session on a potential Community Preference Policy for Wednesday, December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St."
+      ],
+      "links": [
+        {
+          "label": "City listening-session notice",
+          "href": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY"
+        }
+      ],
+      "archive": "research-updates-archive-5.html"
+    },
+    "WEB-HAMC": {
+      "page": "phoenix/housing-help.html#hamc-waitlist-notice",
+      "texts": [
+        "HAMC also posted a revised Housing Choice Voucher administrative plan effective December 1, 2026. In a separate notice, HAMC says changes under the Housing Opportunity Through Modernization Act (HOTMA) apply to annual recertifications and interim certifications effective January 1, 2027.",
+        "8 a.m. MST on December 1, 2026"
+      ],
+      "links": [
+        {
+          "label": "December 1 administrative-plan notice",
+          "href": "https://maricopahousing.org/2026/11/25/public-notice-approved-admin-changes-effective-12-1-2026/"
+        },
+        {
+          "label": "January 1 HOTMA notice",
+          "href": "https://maricopahousing.org/2026/11/25/public-notice-administrative-plan-compliance-with-hotma-effective-january-1-2027/"
+        }
+      ]
+    },
+    "WEB-MASTER-LEASE": {
+      "page": "phoenix/index.html#PHX-WEB-031",
+      "texts": [
+        "November 24, 2026 update. Phoenix reported that it had identified the first 16 master-leasing units, compared with 15 in its October 29 report. The City said A New Leaf was entering into leases with the property owner and that the provider contract was still being finalized. Signed leases, payments and completed move-ins remain unverified."
+      ],
+      "links": [
+        {
+          "label": "November 24 City packet, PDF page 6",
+          "href": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6"
+        }
+      ],
+      "record": "phoenix/records.html#PHX-WEB-031",
+      "category": "updates",
+      "key": "phoenix:PHX-WEB-031",
+      "packet_sha256": "32da9ade4fb0a3cd43facc8be822e6cf661f55f4188fe4f62f99c06e50256b4c"
+    }
+  }
+}

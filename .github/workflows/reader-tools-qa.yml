@@ -21,6 +21,33 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Pin approved content and extract focused tests from the exact PR merge
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'e98cfb39700043e17631396b40c5acbb97abf6dd' && hashFiles('.github/reader-qa/expectations-nov28.json') != ''
+        env:
+          HAP_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          approved_content=f0d013dab08f3b724f16fb6ae5646c2abecd8c6d
+          approved_base=e98cfb39700043e17631396b40c5acbb97abf6dd
+          approved_tree=4cebe914b12bd938de144138ea173666c4c6324f
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = "$approved_base $HAP_PR_HEAD"
+          test "$(git show -s --format=%P "$HAP_PR_HEAD")" = "$approved_content"
+          test "$(git show -s --format=%P "$approved_content")" = "$approved_base"
+          test "$(git rev-parse "$approved_content^{tree}")" = "$approved_tree"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$HAP_PR_HEAD^{tree}")"
+          expected_paths="$(printf '%s\n' \
+            .github/reader-qa/assertions.mjs \
+            .github/reader-qa/expectations-nov28.json \
+            .github/reader-qa/run.mjs \
+            .github/workflows/reader-tools-qa.yml)"
+          test "$(git diff --name-only "$approved_content" HEAD)" = "$expected_paths"
+          mkdir -p "$RUNNER_TEMP/hap-focused-harness"
+          git archive HEAD .github/reader-qa | tar -x -C "$RUNNER_TEMP/hap-focused-harness"
+          git checkout --detach "$approved_content"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$approved_tree"
+          test -z "$(git status --porcelain)"
+          echo "HAP_FOCUSED_READER_QA=1" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -58,6 +85,23 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install chromium
+      - name: Verify the three changed reader paths and rendered PDFs
+        if: env.HAP_FOCUSED_READER_QA == '1'
+        env:
+          HAP_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test ! -e _site/.github/reader-qa
+          harness="$RUNNER_TEMP/hap-focused-harness/.github/reader-qa"
+          node "$harness/run.mjs" "$harness/expectations-nov28.json" \
+            "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/_site" "$RUNNER_TEMP/hap-focused-reader-qa"
+      - name: Keep focused PDF evidence and revision receipt
+        if: always() && env.HAP_FOCUSED_READER_QA == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hap-focused-reader-qa
+          path: ${{ runner.temp }}/hap-focused-reader-qa/
+          if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs
       - run: node scripts/test-portable-print.mjs
