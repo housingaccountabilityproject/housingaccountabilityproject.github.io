@@ -16,13 +16,19 @@ const insertBatchASources=(ids)=>{
   assert(at>=0,'Independent Phoenix source insertion anchor survives');
   return [...ids.slice(0,at+1),...batchA.addedSourceIds,...ids.slice(at+1)];
 };
-const approvedIds={
+const addLeaseSource=ids=>{
+  const at=ids.indexOf('source-PHX-N19-03-02');
+  assert(at>=0,'Approved master lease source insertion anchor survives');
+  return [...ids.slice(0,at+1),'source-PHX-N24-LEASE',...ids.slice(at+1)];
+};
+const historicalIds={
   all:[...batchA.addedRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)],
   funding:approvedLists.phoenixFunding.expectedIds,
   source:insertBatchASources(approvedLists.phoenixSources.expectedIds),
   question:approvedLists.phoenixQuestions.expectedIds,
 };
-assert.deepEqual(approvedIds.all,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
+assert.deepEqual(historicalIds.all,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
+const approvedIds={...historicalIds,all:addLeaseSource(historicalIds.all),source:addLeaseSource(historicalIds.source)};
 const views = [['all','All entries'], ['funding','Funding'], ['source','Sources'], ['question','Questions']].map(([view,name])=>[view,name,approvedIds[view].length]);
 for(const [view,ids] of Object.entries(approvedIds))assert.equal(new Set(ids).size,ids.length,view+' independent IDs are unique');
 const facets = {'source-agency':'sourceAgency','source-program':'sourcePrograms','source-format':'sourceFormat','source-year':'sourceYears'};

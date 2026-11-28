@@ -33,9 +33,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git show -s --format=%P HEAD)" = "$approved_base $HAP_PR_HEAD"
           previous_qa=66dbcd6432c2b9651e1aa00465ac17e49feddd1b
-          test "$(git show -s --format=%P "$HAP_PR_HEAD")" = "$previous_qa"
+          previous_repair=959958cc83415de5ae849ae3c509d2e6dddb5489
+          test "$(git show -s --format=%P "$HAP_PR_HEAD")" = "$previous_repair"
+          test "$(git show -s --format=%P "$previous_repair")" = "$previous_qa"
           test "$(git show -s --format=%P "$previous_qa")" = "$approved_content"
-          test "$(git diff --name-only "$previous_qa" "$HAP_PR_HEAD")" = "$(printf '%s\n' .github/workflows/reader-tools-qa.yml scripts/test-phoenix-index.mjs)"
+          test "$(git diff --name-only "$previous_repair" "$HAP_PR_HEAD")" = "$(printf '%s\n' .github/workflows/reader-tools-qa.yml scripts/test-list-browser.mjs scripts/test-phoenix-filters.mjs)"
+          test "$(git show "$HAP_PR_HEAD:scripts/test-list-browser.mjs" | sha256sum | cut -d' ' -f1)" = "e19f7891644e9e4823eaa01b915d0c671e225a7719d8009aa33cbc47cb45964c"
+          test "$(git show "$HAP_PR_HEAD:scripts/test-phoenix-filters.mjs" | sha256sum | cut -d' ' -f1)" = "131cbea17158ff3a92611e28f6acf1bf1a1ec6eeedc1a933b943f793246cb071"
           test "$(git show "$HAP_PR_HEAD:scripts/test-phoenix-index.mjs" | sha256sum | cut -d' ' -f1)" = "8faca82714d88d7e7a05436e009538619b1d6b02a527f7a6c7ac6261f5354f82"
           test "$(git show -s --format=%P "$approved_content")" = "$approved_base"
           test "$(git rev-parse "$approved_content^{tree}")" = "$approved_tree"
@@ -45,10 +49,13 @@ jobs:
             .github/reader-qa/expectations-nov28.json \
             .github/reader-qa/run.mjs \
             .github/workflows/reader-tools-qa.yml \
+            scripts/test-list-browser.mjs \
+            scripts/test-phoenix-filters.mjs \
             scripts/test-phoenix-index.mjs)"
           test "$(git diff --name-only "$approved_content" HEAD)" = "$expected_paths"
           mkdir -p "$RUNNER_TEMP/hap-focused-harness"
           git archive HEAD .github/reader-qa | tar -x -C "$RUNNER_TEMP/hap-focused-harness"
+          git show "HEAD:scripts/test-list-browser.mjs" > "$RUNNER_TEMP/hap-focused-harness/test-list-browser.mjs"
           git checkout --detach "$approved_content"
           test "$(git rev-parse 'HEAD^{tree}')" = "$approved_tree"
           test -z "$(git status --porcelain)"
@@ -83,7 +90,10 @@ jobs:
           pages_output="$RUNNER_TEMP/hap-pages-output"
           test -d _site
           test ! -e "$pages_output"
-          mv -- _site "$pages_output"
+          test ! -L _site
+          stat -c 'Pages output permissions: %A owner=%u group=%g' _site
+          sudo -n mv -T -- _site "$pages_output"
+          test ! -e _site
           test -z "$(git status --porcelain)"
           echo "HAP_PAGES_OUTPUT=$pages_output" >> "$GITHUB_ENV"
       - name: Audit complete PR and production output for retired private references
@@ -135,7 +145,13 @@ jobs:
           name: embedded-review-print-verified
           path: /tmp/hap-review-print-verified/
           if-no-files-found: error
-      - run: node scripts/test-list-browser.mjs
+      - name: Run list browser and print regressions
+        run: |
+          if [[ "${HAP_FOCUSED_READER_QA:-}" == 1 ]]; then
+            HAP_LIST_TEST_ROOT="$GITHUB_WORKSPACE" node "$RUNNER_TEMP/hap-focused-harness/test-list-browser.mjs"
+          else
+            node scripts/test-list-browser.mjs
+          fi
       - run: node scripts/test-search-options.mjs
       - run: node scripts/test-category-search.mjs
       - run: node scripts/test-regional-editions.mjs
