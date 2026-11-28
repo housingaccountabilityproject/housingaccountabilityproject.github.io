@@ -1,16 +1,18 @@
-import {execPDF} from './pdf-tools.mjs';
+import {createRequire} from 'node:module';
+import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
-import {chromium} from 'playwright';
-const root=fileURLToPath(new URL('../',import.meta.url));
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=process.env.HAP_LIST_TEST_ROOT || fileURLToPath(new URL('../',import.meta.url));
+const {chromium}=createRequire(join(root,'package.json'))('playwright');
+const {execPDF}=await import(pathToFileURL(join(root,'scripts/pdf-tools.mjs')));
 const base=process.env.LIST_TEST_BASE_URL||'http://127.0.0.1:8776';
 const output=process.env.LIST_TEST_OUTPUT||'/tmp/hap-list-browser';mkdirSync(output,{recursive:true});
 const server=process.env.LIST_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8776','--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});
-const fixture=JSON.parse(readFileSync(new URL('./fixtures/six-entry-baseline.json',import.meta.url)));
-const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
-const batchA=JSON.parse(readFileSync(new URL('./fixtures/phoenix-batch-a-nov20.json',import.meta.url)));
+const fixture=JSON.parse(readFileSync(join(root,'scripts/fixtures/six-entry-baseline.json')));
+const approvedLists=JSON.parse(readFileSync(join(root,'scripts/fixtures/_nov19-approved-lists.json')));
+const batchA=JSON.parse(readFileSync(join(root,'scripts/fixtures/phoenix-batch-a-nov20.json')));
 const priorPhoenixUpdates=approvedLists.phoenixUpdates.expectedIds;
 const addedPhoenixUpdate='phoenix:PHX-WEB-037'; // The 71,128 explainer (038) belongs to Sources.
 assert(batchA.addedRecordIds.includes(addedPhoenixUpdate.split(':')[1]),'Survey is an approved Batch A record');
@@ -20,14 +22,18 @@ assert.deepEqual(expectedPhoenixUpdates.filter(id=>!approvedLists.phoenixUpdates
 const priorPhoenixRecordIds=fixture.registers['phoenix/records.html'][0].map(r=>r.id);
 const phoenixSourceInsertion=priorPhoenixRecordIds.indexOf(batchA.sourceInsertionAfter);
 assert(phoenixSourceInsertion>=0,'Independent Phoenix source insertion anchor survives');
-const expectedPhoenixRecordIds=[
+const batchAPhoenixRecordIds=[
  ...batchA.addedRecordIds,
  ...priorPhoenixRecordIds.slice(0,phoenixSourceInsertion+1),
  ...batchA.addedSourceIds,
  ...priorPhoenixRecordIds.slice(phoenixSourceInsertion+1),
 ];
+assert.deepEqual(batchAPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
+const leaseInsertion=batchAPhoenixRecordIds.indexOf('source-PHX-N19-03-02');
+assert(leaseInsertion>=0,'Approved master lease source insertion anchor survives');
+const expectedPhoenixRecordIds=[...batchAPhoenixRecordIds.slice(0,leaseInsertion+1),
+ 'source-PHX-N24-LEASE',...batchAPhoenixRecordIds.slice(leaseInsertion+1)];
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
-assert.deepEqual(expectedPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
 const specs=[
  ['evidence.html','#sources tbody tr','sources',0],['evidence.html','#questions tbody tr','questions',1],
  ['questions-records.html','[data-catalog-entry]','catalog',0],['funding-explorer.html','[data-catalog-entry]','catalog',0],['housing-projects.html','[data-catalog-entry]','catalog',0],
@@ -150,7 +156,7 @@ try{
  assert(completeText.split('\f').filter(p=>p.trim()).every(p=>p.trim().length>25));
  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert.equal(await page.locator('#sources tbody tr:visible').count(),6);
  // Category search keeps existing complete reports and adds optional page scope.
- const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url))).records;
+ const data=JSON.parse(readFileSync(join(root,'data/category-search.json'))).records;
  for(const path of ['search.html','phoenix/search.html']){
   await page.goto(base+'/'+path);const region=path.startsWith('phoenix/')?'phoenix':'tucson';
   for(const category of ['sources','questions','funding','updates']){

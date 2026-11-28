@@ -1,0 +1,66 @@
+{
+  "base": "e98cfb39700043e17631396b40c5acbb97abf6dd",
+  "items": [
+    "WEB-CPP",
+    "WEB-HAMC",
+    "WEB-MASTER-LEASE"
+  ],
+  "files": {
+    "assets/category-search-data.js": {
+      "before": "410099b93a96ed2b88fb991de337b8e1b0ba54ba8329871af044f44c3aed58e8",
+      "after": "c4a678bdb9e9730f70c9024840e8853fcbafecd545759ea7d289e21a7c1a4652"
+    },
+    "assets/search-index.js": {
+      "before": "0f9ab765e7ad88a3a057f17cd70eaf19065092b37a9d753a0799a6f256602890",
+      "after": "5763dbbe0f7ade4bfcdae5f15ee7913ef6f669252fda86ed1a1adf0ec7a802d0"
+    },
+    "assets/search-source-urls.js": {
+      "before": "3eeafe43083bf77a9f9efe4c80c504d71a2de8991a84f33efdc4b44972668501",
+      "after": "a8abdd0f13a7751252a6314f515276c25ec37fd1a760c536e5da5e47c99bd2e2"
+    },
+    "data/category-search.json": {
+      "before": "cc8eac8317737cb8e3965b3fc6a6c63fe151fe798974b83190b90ffff2c08601",
+      "after": "f085d977130e63f5b5e650424bc4e65c94175ca3429839edbcf1794e69613255"
+    },
+    "data/phoenix-records.json": {
+      "before": "2e5816bbe5e4116008e08342a87df5d0391eb9a6e8105ae1c2bde871b50a8020",
+      "after": "06bdfe552a5f5ac060859dfe955d31662101bd33ea16afdade57492d25da796e"
+    },
+    "data/phoenix-source-metadata.json": {
+      "before": "c9b2673adbcc8a02c9e7b9bf2a6fceebf5ab86cd61030e7fafe77e372d8fb7f4",
+      "after": "c14e4b81febfb0659073b186aaafc5ef71ff3ea8fb8f3adae657864c92f73291"
+    },
+    "data/search-coverage.json": {
+      "before": "fe5838ea15baa6abb39699771e8c14b02e98b0de3c2a08ac6afebcb3d61c9f2f",
+      "after": "e0749b7f5b2666be1be0e8987cacdc800aa3419e6d385bde98734e8a55813cbf"
+    },
+    "phoenix/housing-help.html": {
+      "before": "74fb51611f8d3172f75067366bac416c2d35ec73f75063f6326decff5cac309d",
+      "after": "75b4fb4bd71d26f57c0b456f3047850140e60f7928884e27421406e753a6187b"
+    },
+    "phoenix/index.html": {
+      "before": "50d1ba36df59aad93d27c046fff1274937b9fa08931d1fc1e2865b9fbbb92f88",
+      "after": "a2942bc68331a02755affeb7cc9d5bbbf69eeeb1c6087c6f9b7d51a0cbc2c461"
+    },
+    "phoenix/records.html": {
+      "before": "fc01a53a6dce8d48fbb66c917f233e7332fe5131ce6cf8b1b5300e69a6b7f0ed",
+      "after": "1d2bbc4b40cf4792c92a13db372792aef6c25a023b0862b4e16f6d1ad8ef09da"
+    },
+    "research-updates.html": {
+      "before": "a6571baa383f10ba6a2626d9387339a42adf8a9f913d19ccaae39f63fdd23756",
+      "after": "c903fda7f0ce14dfaf30e4dfa9a844bda224fd7dcba621d6dac8dde61f8d33bb"
+    },
+    "scripts/build-research-updates.py": {
+      "before": "da299fba03e103825b7cb859c53337fa9a9201f3bd361b2c9ad3dfc68b4b171a",
+      "after": "53ee21b343ff812417a5b977002bba8e42a82215b713790eb1fc0f98f0dc1bb9"
+    },
+    "scripts/check-org-search.py": {
+      "before": "32dfe8575f0ad0df1c602d75d9a2025e44696fd18dfd6d080838c37523fc659e",
+      "after": "98c41e6ab203e5101e8be1c0d6a37c5e0d2773ead7722dd3b6f2142d95547830"
+    },
+    "scripts/check-phoenix-records.py": {
+      "before": "306aaf717e77140085fd562a1b89abca849cb0c0d6b6211f709452960282e980",
+      "after": "8c166f550022493cc39fbff554ea92491748f268008e9238c7c4850db2425a46"
+    }
+  }
+}

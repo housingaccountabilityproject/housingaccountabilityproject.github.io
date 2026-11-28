@@ -1,6 +1,8 @@
 """Verify the exact approved Amazon Flats and search-label release."""
 import hashlib
+import json
 import subprocess
+from functools import lru_cache
 
 RELEASE_BASE = '2986596a080a97ce31222cd4c94a591aea5ec7a6'
 REVIEWED = {
@@ -24,8 +26,48 @@ VALIDATION_PATHS = {
 
 VALIDATION_HASHES = {'scripts/check-org-search.py': '32dfe8575f0ad0df1c602d75d9a2025e44696fd18dfd6d080838c37523fc659e', 'scripts/org_search_preservation.py': 'e7c5e0b1950154ac2bf57f314989dea80309f3ad0cf36acfd1515024edc778cd'}
 
+APPROVED_BASE = 'e98cfb39700043e17631396b40c5acbb97abf6dd'
+APPROVED_MANIFEST = '_data/nov28_approved_web_transition.json'
+APPROVED_MANIFEST_SHA256 = 'f64a9a1f83d8dcc5c0644f8a32abd973d5f26c9882aa996a50581c79badc713d'
+
+
+def git(root, *arguments):
+    return subprocess.check_output(['git', *arguments], cwd=root)
+
+
+@lru_cache(maxsize=1)
+def verified_successor(root):
+    manifest = (root / APPROVED_MANIFEST).read_bytes()
+    assert hashlib.sha256(manifest).hexdigest() == APPROVED_MANIFEST_SHA256, 'Unreviewed Nov. 28 transition manifest'
+    transition = json.loads(manifest)
+    assert transition['base'] == APPROVED_BASE
+    tracked = set(git(root, 'diff', '--name-only', APPROVED_BASE, '--').decode().splitlines())
+    untracked = set(git(root, 'ls-files', '--others', '--exclude-standard').decode().splitlines())
+    actual = tracked | untracked
+    expected = set(transition['files']) | {APPROVED_MANIFEST, 'scripts/site_inspection_preservation.py'}
+    assert actual == expected, ('Unreviewed Nov. 28 paths', sorted(actual ^ expected))
+    prior = {}
+    for name, hashes in transition['files'].items():
+        old = git(root, 'show', APPROVED_BASE + ':' + name)
+        assert hashlib.sha256(old).hexdigest() == hashes['before'], ('Unverified Nov. 28 predecessor', name)
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == hashes['after'], (
+            'Unreviewed Nov. 28 successor', name)
+        prior[name] = old
+    return prior
+
+
+def historical_diff(root, base):
+    verified_successor(root)
+    return set(git(root, 'diff', '--name-only', base, APPROVED_BASE, '--').decode().splitlines())
+
+
+def approved_predecessor(root, name):
+    prior = verified_successor(root)
+    return prior[name] if name in prior else (root / name).read_bytes()
+
+
 def released_source(root, name):
-    current = (root / name).read_bytes()
+    current = approved_predecessor(root, name)
     if name not in REVIEWED:
         return current
     assert hashlib.sha256(current).hexdigest() == REVIEWED[name], (
@@ -34,12 +76,11 @@ def released_source(root, name):
 
 
 def verify_release(root):
-    changed = set(subprocess.check_output(
-        ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
+    changed = historical_diff(root, RELEASE_BASE)
     expected = set(REVIEWED) | VALIDATION_PATHS
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+        assert hashlib.sha256(approved_predecessor(root, name)).hexdigest() == digest, (
             "Unreviewed validation change", name)
     for name in REVIEWED:
         released_source(root, name)

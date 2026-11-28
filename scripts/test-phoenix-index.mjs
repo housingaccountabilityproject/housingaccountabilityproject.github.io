@@ -15,14 +15,17 @@ const insertAfter = (values, after, additions) => {
   result.splice(position + 1, 0, ...additions);
   return result;
 };
-const expectedSourceIds = insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds);
+const approvedLeaseSource = 'source-PHX-N24-LEASE';
+const addLeaseSource = ids => insertAfter(ids, 'source-PHX-N19-03-02', [approvedLeaseSource]);
+const expectedSourceIds = addLeaseSource(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds));
 const expectedFundingIds = approvedLists.phoenixFunding.expectedIds;
-const expectedAllIds = [...batchA.addedRecordIds, ...insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)];
+const expectedAllIds = addLeaseSource([...batchA.addedRecordIds, ...insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)]);
 assert.equal(new Set(expectedSourceIds).size, expectedSourceIds.length, 'Independent approved source IDs are unique');
 assert.deepEqual(new Set(expectedSourceIds), new Set([
   ...approvedLists.phoenixSources.baselineIds,
   ...approvedLists.phoenixSources.additions.map(source => source.id),
   ...batchA.addedSourceIds,
+  approvedLeaseSource,
 ]), 'Expected sources contain exactly the protected-main references and approved additions');
 const base = process.env.PHOENIX_TEST_BASE_URL || 'http://127.0.0.1:8765';
 const server = process.env.PHOENIX_TEST_BASE_URL ? null : spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});

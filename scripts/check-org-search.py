@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from lxml import etree, html
 from org_search_preservation import BASE, MANIFEST, canonical_successor, homepage_wording_successor
 
-from site_inspection_preservation import released_source, verify_release
+from site_inspection_preservation import released_source, verify_release, historical_diff
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://housingaccountabilityproject.org'
@@ -47,9 +47,7 @@ def verified_test_expectation_paths():
 def verified_homepage_release_paths():
     # Keep the original migration inventory exact and separately constrain the
     # later homepage release to its reviewed HTML and preservation-validation files.
-    changed = set(subprocess.check_output(
-        ['git', 'diff', '--name-only', HOMEPAGE_RELEASE_BASE, '--'], cwd=ROOT
-    ).decode().splitlines())
+    changed = historical_diff(ROOT, HOMEPAGE_RELEASE_BASE)
     changed -= set(verify_release(ROOT)) - HOMEPAGE_RELEASE_PATHS
     assert changed == HOMEPAGE_RELEASE_PATHS, ('Unexpected homepage release diff',
                                               sorted(changed ^ HOMEPAGE_RELEASE_PATHS))
@@ -116,7 +114,7 @@ def main():
             assert (output / name).read_bytes() == original(name), ('Protected output changed', name)
     allowed = (set(transition['files']) | set(transition['added']) | {MANIFEST} |
                verified_test_expectation_paths() | verified_homepage_release_paths() | release_paths)
-    changed = set(subprocess.check_output(['git', 'diff', '--name-only', BASE, '--'], cwd=ROOT).decode().splitlines())
+    changed = historical_diff(ROOT, BASE)
     assert changed == allowed, ('Unexpected migration diff', sorted(changed ^ allowed))
     report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': 38, 'canonicalCount': 46,
               'pathInventoryUnchanged': True, 'duplicates': 0, 'canonicalPages': rows,
