@@ -25,7 +25,8 @@ function assertData(dir){
  assert.equal(category.records.length,fixture.category_count);
  assert.deepEqual(category.records.find(x=>x.key===fixture.category_record.key),fixture.category_record);
  const sources=load('assets/search-source-urls.js','HAP_SEARCH_SOURCES',dir);
- for(const c of fixture.context_changes)assert.deepEqual(sources[c.url],c.after,'Exact context bucket '+c.url);
+ assert.equal(fixture.context_changes.length,8);
+ for(const c of fixture.context_changes){assert.equal(typeof c.url,'string');assert(Array.isArray(c.after));assert.deepEqual(sources[c.url],c.after,'Exact context bucket '+c.url);}
 }
 for(const [name,digest] of Object.entries(fixture.content_sha256))assert.equal(sha(readFileSync(join(root,name))),digest,name);
 const parsed=JSON.parse(execFileSync(python,['-c',`

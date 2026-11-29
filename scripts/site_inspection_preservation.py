@@ -77,7 +77,7 @@ def q016_transition(root):
 def released_source(root, name):
     transition = q016_transition(root)
     current = (root / name).read_bytes()
-    if transition and name in Q016_FILES:
+    if transition and (name in Q016_FILES or name == '.github/workflows/reader-tools-qa.yml'):
         current = subprocess.check_output(['git', 'show', Q016_BASE + ':' + name], cwd=root)
     if name not in REVIEWED:
         return current
