@@ -1136,7 +1136,7 @@
       "title": "Tucson House 14th-floor temporary certificate",
       "period": "other",
       "topic": "projects",
-      "source_context": "City register checked November 19, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 10, 2026 expiration.",
+      "source_context": "City parcel register checked November 29, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 24, 2026 expiration. The November 19 check recorded December 10, 2026.",
       "limitations": "The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status.",
       "urls": [
         "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/"
@@ -1167,6 +1167,11 @@
           "observed_on": "2026-11-19",
           "status": "Issued",
           "source": "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/"
+        },
+        {
+          "observed_on": "2026-11-29",
+          "status": "Issued",
+          "source": "https://pro.tucsonaz.gov/parcel_search/115180220"
         }
       ],
       "verification_checks": [
@@ -1181,6 +1186,12 @@
           "checked_at": "2026-11-19",
           "outcome": "City register lists TC-CFO-1126-00224 as Issued for floor 14, expiring December 10, 2026.",
           "scope": "Floor-specific certificate only; no move-in or whole-building completion established. See F-012 for the full dated finding."
+        },
+        {
+          "checked_at": "2026-11-29",
+          "outcome": "City parcel register lists December 24, 2026 as the expiration for TC-CFO-1126-00224. The November 19 check recorded December 10, 2026.",
+          "scope": "Floor-14 register entry only. This comparison records the listed expiration and does not verify a revised signed certificate or a new inspection result.",
+          "url": "https://pro.tucsonaz.gov/parcel_search/115180220"
         }
       ],
       "historical_notes": [
