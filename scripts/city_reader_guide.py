@@ -142,6 +142,8 @@ def project_summaries(output, path, all_data):
         if not cards:
             continue
         card = cards[0]
+        if 'data-catalog-profile' in card.attrib:
+            continue
         heading = card.xpath('./h2|./h3')[0]
         title = html.tostring(heading,encoding='unicode',with_tail=False)
         if card.xpath('./details[contains(@class,"city-project-details")]'):
