@@ -34,6 +34,7 @@
     }
   },
   "validation_bindings": {
-    "scripts/site_inspection_preservation.py": "a831bcd57b4434a02275579cbdf0b957909496462345dc125d915b179964ff39"
+    "scripts/site_inspection_preservation.py": "a831bcd57b4434a02275579cbdf0b957909496462345dc125d915b179964ff39",
+    ".github/workflows/phoenix-records-qa.yml": "15e2c93a45ec528262b217f27c35a7bf32fff583b911d0dd397dbefdee2597a4"
   }
 }
