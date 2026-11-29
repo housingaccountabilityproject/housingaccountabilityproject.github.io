@@ -24,8 +24,61 @@ VALIDATION_PATHS = {
 
 VALIDATION_HASHES = {'scripts/check-org-search.py': '32dfe8575f0ad0df1c602d75d9a2025e44696fd18dfd6d080838c37523fc659e', 'scripts/org_search_preservation.py': 'e7c5e0b1950154ac2bf57f314989dea80309f3ad0cf36acfd1515024edc778cd'}
 
+# Additive Q-016 transition. Historical release pins and entry checks remain intact.
+Q016_BASE = 'e98cfb39700043e17631396b40c5acbb97abf6dd'
+Q016_CONTENT = '8c274c5d221e100e2c4eaba80ccb1786cae9a7d2'
+Q016_TREE = '41fc775af7d9631b5888c9dfdbd77b85b0cee4a1'
+Q016_MANIFEST = '_data/fqv_q016_transition.json'
+Q016_FILES = frozenset(('evidence.html', 'questions-records.html',
+    'data/category-search.json', 'data/search-coverage.json',
+    'assets/category-search-data.js', 'assets/search-index.js', 'assets/search-source-urls.js'))
+Q016_PROFILES = (
+    frozenset(('scripts/site_inspection_preservation.py',)),
+    frozenset(('scripts/site_inspection_preservation.py', '.github/workflows/phoenix-records-qa.yml')),
+    frozenset(('scripts/site_inspection_preservation.py', '.github/workflows/phoenix-records-qa.yml',
+        '.github/workflows/reader-tools-qa.yml', '.github/reader-qa/q016.mjs',
+        '.github/reader-qa/expectations-q016.json')),
+)
+
+def q016_transition(root):
+    import json
+    path = root / Q016_MANIFEST
+    if not path.exists():
+        return None
+    manifest = json.loads(path.read_text())
+    assert set(manifest) == {'schema', 'base', 'content', 'tree', 'files', 'validation_bindings'}
+    assert (manifest['schema'], manifest['base'], manifest['content'], manifest['tree']) == (
+        1, Q016_BASE, Q016_CONTENT, Q016_TREE), 'Wrong Q-016 transition identity'
+    assert subprocess.check_output(['git', 'rev-parse', Q016_CONTENT + '^{tree}'], cwd=root,
+        text=True).strip() == Q016_TREE
+    assert set(manifest['files']) == Q016_FILES, 'Wrong Q-016 content scope'
+    for name, pins in manifest['files'].items():
+        assert set(pins) == {'before', 'after'}
+        for key, revision in (('before', Q016_BASE), ('after', Q016_CONTENT)):
+            expected = subprocess.check_output(['git', 'show', revision + ':' + name], cwd=root)
+            assert hashlib.sha256(expected).hexdigest() == pins[key], ('Wrong immutable source pin', name)
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == pins['after'], (
+            'Unreviewed Q-016 content change', name)
+    bindings = manifest['validation_bindings']
+    assert frozenset(bindings) in Q016_PROFILES, 'Unreviewed validation profile'
+    for name, digest in bindings.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+            'Unreviewed Q-016 validation bytes', name)
+    changed = set(subprocess.check_output(['git', 'diff', '--name-only', RELEASE_BASE, '--'],
+        cwd=root, text=True).splitlines())
+    expected = set(REVIEWED) | VALIDATION_PATHS | Q016_FILES | {Q016_MANIFEST} | set(bindings)
+    assert changed == expected, ('Unexpected Q-016 transition paths', sorted(changed ^ expected))
+    untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard'],
+        cwd=root, text=True).splitlines()
+    assert not untracked, ('Unreviewed untracked files', untracked)
+    return expected
+
+
 def released_source(root, name):
+    transition = q016_transition(root)
     current = (root / name).read_bytes()
+    if transition and name in Q016_FILES:
+        current = subprocess.check_output(['git', 'show', Q016_BASE + ':' + name], cwd=root)
     if name not in REVIEWED:
         return current
     assert hashlib.sha256(current).hexdigest() == REVIEWED[name], (
@@ -36,7 +89,7 @@ def released_source(root, name):
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
-    expected = set(REVIEWED) | VALIDATION_PATHS
+    expected = q016_transition(root) or (set(REVIEWED) | VALIDATION_PATHS)
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
