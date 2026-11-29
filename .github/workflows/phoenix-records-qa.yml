@@ -6,6 +6,7 @@ on:
       - '_config.yml'
       - 'phoenix/**'
       - 'data/phoenix-*.json'
+      - 'data/category-search.json'
       - 'data/funding-browser-periods.json'
       - 'assets/funding-periods*'
       - 'scripts/*funding*'

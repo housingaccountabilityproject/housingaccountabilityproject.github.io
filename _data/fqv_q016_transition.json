@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "base": "e98cfb39700043e17631396b40c5acbb97abf6dd",
+  "content": "8c274c5d221e100e2c4eaba80ccb1786cae9a7d2",
+  "tree": "41fc775af7d9631b5888c9dfdbd77b85b0cee4a1",
+  "files": {
+    "assets/category-search-data.js": {
+      "before": "410099b93a96ed2b88fb991de337b8e1b0ba54ba8329871af044f44c3aed58e8",
+      "after": "ca9c80302000785bf2356e47f761e53ded4d20e9a9f3afe8620017cc08c4c52c"
+    },
+    "assets/search-index.js": {
+      "before": "0f9ab765e7ad88a3a057f17cd70eaf19065092b37a9d753a0799a6f256602890",
+      "after": "252b451a48f102c9e7d50430bd4866e18d8b618408771e5f8bade3b171ebb51a"
+    },
+    "assets/search-source-urls.js": {
+      "before": "3eeafe43083bf77a9f9efe4c80c504d71a2de8991a84f33efdc4b44972668501",
+      "after": "bc9f77569ad1d99b8d8602b0744ac95ce0663176583c9e7242de5ac3d544caa6"
+    },
+    "data/category-search.json": {
+      "before": "cc8eac8317737cb8e3965b3fc6a6c63fe151fe798974b83190b90ffff2c08601",
+      "after": "797d4b21324a2d8402ea429313f452c96ac489e7eb9d1471bef00732f9b0e195"
+    },
+    "data/search-coverage.json": {
+      "before": "fe5838ea15baa6abb39699771e8c14b02e98b0de3c2a08ac6afebcb3d61c9f2f",
+      "after": "461592a90aeb86a0314fdc1d51ee85896effdc4f65daff3617fe834cb6b696c3"
+    },
+    "evidence.html": {
+      "before": "e7c103eb4e4acceed2ff8351ba85337aa54559b42d147f0355b6e2926e512f26",
+      "after": "3dc0ef48a58988868b2a7936e335b400598aff3e592fcc6d0c7e1dc0dc1a59c8"
+    },
+    "questions-records.html": {
+      "before": "ffa6292d22146ca87c8358c74d033624375bbec30c07f51b3bdb595de836e135",
+      "after": "79a0298345ea76468a7cb9969543f93045a7f15548522585d9f898b66ca246bb"
+    }
+  },
+  "validation_bindings": {
+    "scripts/site_inspection_preservation.py": "fb7f952004f91ddf8423260266908c3477348097a26028747808c83ab1e4e57a",
+    ".github/workflows/phoenix-records-qa.yml": "15e2c93a45ec528262b217f27c35a7bf32fff583b911d0dd397dbefdee2597a4",
+    ".github/workflows/reader-tools-qa.yml": "df1718999225d6e4bfefc36a22a36b31af1db1783bd607a55b85ccf51f3edb1c",
+    ".github/reader-qa/q016.mjs": "bdd5bf492ad42edb4421eca7e818d97e5642aea22f367164f74b326920ec4412",
+    ".github/reader-qa/expectations-q016.json": "6ac4629c0d112e6d7f9af67ccdcb7d36ddcfe52fd9947f6ce876e6ecc21d7ddc"
+  }
+}

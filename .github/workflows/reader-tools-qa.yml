@@ -11,6 +11,7 @@ on:
       - 'scripts/**'
       - 'requirements-dev.txt'
       - '.github/workflows/reader-tools-qa.yml'
+      - '.github/reader-qa/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,19 +46,36 @@ jobs:
           destination: ./_site
           future: false
           build_revision: ${{ github.sha }}
+      - name: Preserve complete build outside the tracked checkout
+        run: |
+          target="$RUNNER_TEMP/hap-q016-pages-output"
+          test -d _site
+          test ! -L _site
+          test ! -e "$target"
+          sudo -n mv -T -- _site "$target"
+          test ! -e _site
+          test -d "$target"
       - name: Audit complete PR and production output for retired private references
-        run: python scripts/check-regional-release-output.py --retired-ref c95db77ae5325e723aaff097ab636d416b2a28e6 --output _site --report /tmp/hap-release-audit/production-privacy.json
+        run: python scripts/check-regional-release-output.py --retired-ref c95db77ae5325e723aaff097ab636d416b2a28e6 --output "$RUNNER_TEMP/hap-q016-pages-output" --report /tmp/hap-release-audit/production-privacy.json
       - uses: actions/upload-artifact@v4
         with:
           name: production-equivalent-audit
           path: |
             /tmp/hap-release-audit/
-            _site/
+            ${{ runner.temp }}/hap-q016-pages-output/
           if-no-files-found: error
       - name: Install browser runner
         run: |
-          npm install --no-save playwright
+          npm install --no-save --package-lock=false playwright
           npx playwright install chromium
+      - name: Verify standalone Q016 against the same production build
+        run: node .github/reader-qa/q016.mjs --content-root "$GITHUB_WORKSPACE" --built-root "$RUNNER_TEMP/hap-q016-pages-output" --output "$RUNNER_TEMP/hap-q016-qa"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q016-production-browser-pdf
+          path: ${{ runner.temp }}/hap-q016-qa/
+          if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs
       - run: node scripts/test-portable-print.mjs
