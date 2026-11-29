@@ -51,7 +51,15 @@ for(const r of data.filter(r=>r.url.split('#')[0]==='index.html')){
  assert(found.some(x=>x.querySelector('a').href===expected),expected);
 }
 assert(data.some(r=>r.url==='privacy.html#search-privacy-choices'&&r.text.includes('typed terms starts off')));
-assert(data.length===382);assert(data.every(r=>!r.url.startsWith('phoenix/')));
+const projectFixture=JSON.parse(fs.readFileSync(path.join(root,'.github/reader-qa/project-cards-r5.json')));
+const addedURLs=Object.keys(projectFixture['housing-projects.html'].cards).map(id=>'housing-projects.html#'+id);
+const addedURLSet=new Set(addedURLs);
+assert.deepEqual(Array.from(data.filter(row=>addedURLSet.has(row.url)),row=>row.url),addedURLs);
+const priorRecords=data.filter(row=>!addedURLSet.has(row.url));
+assert.equal(priorRecords.length,382);
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(priorRecords)).digest('hex'),'026265d7e91be5f73fc9fa4a4424e56e4312be7c62069191382ace598a282a01');
+assert.equal(data.length,398);
+assert(data.every(r=>!r.url.startsWith('phoenix/')));
 for(const [term,url] of [
  ['"Desert Cove"','research-updates.html#desert-cove-approvals-2026-11-19'],
  ['"Marana"','housing-help.html#resource-marana-school-support'],
