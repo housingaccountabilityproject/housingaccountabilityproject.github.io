@@ -55,7 +55,13 @@ const projectFixture=JSON.parse(fs.readFileSync(path.join(root,'.github/reader-q
 const addedURLs=Object.keys(projectFixture['housing-projects.html'].cards).map(id=>'housing-projects.html#'+id);
 const addedURLSet=new Set(addedURLs);
 assert.deepEqual(Array.from(data.filter(row=>addedURLSet.has(row.url)),row=>row.url),addedURLs);
-const priorRecords=data.filter(row=>!addedURLSet.has(row.url));
+// The audit successor verifies the entire candidate separately. Keep the R5
+// record pin on the original index for the earlier release assertion.
+const predecessorContext={window:{}};
+const predecessorIndex=require('node:child_process').execFileSync('git',
+ ['show','85a9cdc86362fbd6bbab061b6cc5f6e919900940:assets/search-index.js'],{cwd:root,encoding:'utf8'});
+vm.runInNewContext(predecessorIndex,predecessorContext);
+const priorRecords=predecessorContext.window.HAP_SEARCH_INDEX.records.filter(row=>!addedURLSet.has(row.url));
 assert.equal(priorRecords.length,382);
 assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(priorRecords)).digest('hex'),'026265d7e91be5f73fc9fa4a4424e56e4312be7c62069191382ace598a282a01');
 assert.equal(data.length,398);

@@ -16135,7 +16135,7 @@
       ],
       "label": "Tucson / Pima County · other",
       "summary": [
-        "City register checked November 19, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 10, 2026 expiration."
+        "City parcel register checked November 29, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 24, 2026 expiration. The November 19 check recorded December 10, 2026."
       ],
       "caveats": [
         "The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status."
@@ -16188,7 +16188,7 @@
         "title": "Tucson House 14th-floor temporary certificate",
         "period": "other",
         "topic": "projects",
-        "source_context": "City register checked November 19, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 10, 2026 expiration.",
+        "source_context": "City parcel register checked November 29, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 24, 2026 expiration. The November 19 check recorded December 10, 2026.",
         "limitations": "The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status.",
         "urls": [
           "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/"
@@ -16219,6 +16219,11 @@
             "observed_on": "2026-11-19",
             "status": "Issued",
             "source": "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/"
+          },
+          {
+            "observed_on": "2026-11-29",
+            "status": "Issued",
+            "source": "https://pro.tucsonaz.gov/parcel_search/115180220"
           }
         ],
         "verification_checks": [
@@ -16233,6 +16238,12 @@
             "checked_at": "2026-11-19",
             "outcome": "City register lists TC-CFO-1126-00224 as Issued for floor 14, expiring December 10, 2026.",
             "scope": "Floor-specific certificate only; no move-in or whole-building completion established. See F-012 for the full dated finding."
+          },
+          {
+            "checked_at": "2026-11-29",
+            "outcome": "City parcel register lists December 24, 2026 as the expiration for TC-CFO-1126-00224. The November 19 check recorded December 10, 2026.",
+            "scope": "Floor-14 register entry only. This comparison records the listed expiration and does not verify a revised signed certificate or a new inspection result.",
+            "url": "https://pro.tucsonaz.gov/parcel_search/115180220"
           }
         ],
         "historical_notes": [
@@ -16241,7 +16252,7 @@
         ],
         "current_review": true
       },
-      "searchText": "tucson:evidence.html#src-111 SRC-111 src-111 tucson sources Tucson House 14th-floor temporary certificate Source reference Other / not tagged Not separately tagged 2026 Tucson / Pima County · other City register checked November 19, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 10, 2026 expiration. The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status. TC-CFO-1126-00224; application November 6; checked November 7, 2026. Selected source content reviewed November 7, 2026; access and date limits stated. Original source for the approved additional November 7 review. Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified. Submitted – Online, not issued in the reviewed register. Status can change. The November 7 observation was Submitted – Online. The November 10 check showed Fees Paid. Neither observation establishes when the status changed, certificate issuance, occupancy or move-in. Period other Website ID SRC-111 Workbook IDs (separate namespace) SRC-112 https://housingaccountabilityproject.github.io/evidence.html#src-111 https://housingaccountabilityproject.github.io/findings.html#f-012 Original source https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ Website / workbook source ID crosswalk https://housingaccountabilityproject.github.io/evidence.html#source-id-crosswalk Earlier dated finding context https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07 SRC-111 Permit application date The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy. Other source records Date-focused check on November 10, 2026. The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy. This does not verify every underlying financial or housing claim. https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ Permit Details > Apply Date; Status is Submitted - Online Apply Date: 11/06/2026 2026-11-10T17:39:51-07:00 America/Phoenix checked Permit details: Fees Paid status and November 6 application date https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ 2026-11-19 City register lists TC-CFO-1126-00224 as Issued for floor 14, expiring December 10, 2026. Floor-specific certificate only; no move-in or whole-building completion established. See F-012 for the full dated finding.",
+      "searchText": "tucson:evidence.html#src-111 SRC-111 src-111 tucson sources Tucson House 14th-floor temporary certificate Source reference Other / not tagged Not separately tagged 2026 Tucson / Pima County · other City parcel register checked November 29, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 24, 2026 expiration. The November 19 check recorded December 10, 2026. The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status. TC-CFO-1126-00224; application November 6; checked November 7, 2026. Selected source content reviewed November 7, 2026; access and date limits stated. Original source for the approved additional November 7 review. Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified. Submitted – Online, not issued in the reviewed register. Status can change. The November 7 observation was Submitted – Online. The November 10 check showed Fees Paid. Neither observation establishes when the status changed, certificate issuance, occupancy or move-in. Period other Website ID SRC-111 Workbook IDs (separate namespace) SRC-112 https://housingaccountabilityproject.github.io/evidence.html#src-111 https://housingaccountabilityproject.github.io/findings.html#f-012 Original source https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ Website / workbook source ID crosswalk https://housingaccountabilityproject.github.io/evidence.html#source-id-crosswalk Earlier dated finding context https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07 SRC-111 Permit application date The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy. Other source records Date-focused check on November 10, 2026. The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy. This does not verify every underlying financial or housing claim. https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ Permit Details > Apply Date; Status is Submitted - Online Apply Date: 11/06/2026 2026-11-10T17:39:51-07:00 America/Phoenix checked Permit details: Fees Paid status and November 6 application date https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/ 2026-11-19 City register lists TC-CFO-1126-00224 as Issued for floor 14, expiring December 10, 2026. Floor-specific certificate only; no move-in or whole-building completion established. See F-012 for the full dated finding. 2026-11-29 City parcel register lists December 24, 2026 as the expiration for TC-CFO-1126-00224. The November 19 check recorded December 10, 2026. Floor-14 register entry only. This comparison records the listed expiration and does not verify a revised signed certificate or a new inspection result. https://pro.tucsonaz.gov/parcel_search/115180220",
       "yearBasis": "Permit application date",
       "yearNote": "The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy.",
       "sourceType": "Other source records",
@@ -16265,6 +16276,12 @@
           "checked_at": "2026-11-19",
           "outcome": "City register lists TC-CFO-1126-00224 as Issued for floor 14, expiring December 10, 2026.",
           "scope": "Floor-specific certificate only; no move-in or whole-building completion established. See F-012 for the full dated finding."
+        },
+        {
+          "checked_at": "2026-11-29",
+          "outcome": "City parcel register lists December 24, 2026 as the expiration for TC-CFO-1126-00224. The November 19 check recorded December 10, 2026.",
+          "scope": "Floor-14 register entry only. This comparison records the listed expiration and does not verify a revised signed certificate or a new inspection result.",
+          "url": "https://pro.tucsonaz.gov/parcel_search/115180220"
         }
       ]
     },

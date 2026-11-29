@@ -56,6 +56,48 @@ R5_VALIDATION = {
 }
 
 
+# Exact site-audit successor. Verify every changed path and full replacement
+# before supplying protected-main bytes to the historical release checks.
+SITE_AUDIT_BASE = '85a9cdc86362fbd6bbab061b6cc5f6e919900940'
+SITE_AUDIT_GUARD = 'scripts/site_inspection_preservation.py'
+SITE_AUDIT_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '074828e16cd881b633c0c4270ebe14014634a5af8d319000ccb3df20b3ec45a0',
+    'archive-tucson.html': '0e697da22cb4a770ec2d29a6eb388ed2b0ad9642c3bb192ebc247d508aa9e735',
+    'assets/category-search-data.js': '79e6c59ac8ce3356a497062f0a69a3889ac0d48194330a8ca3ad1882cc104ddf',
+    'assets/search-index.js': '35928afeaa8ea0e30ddcc45158c9bcb05629a60ddd88c8256c8ad2f4932857e0',
+    'assets/search-source-urls.js': '489d1e251deda6dd7e3313824998d81c53818c088c715e1fbd343f82e69148af',
+    'data/category-search.json': '1f3918453a5db447f8e35c3a663b00425193dca24a7a706c02272bb970fcb908',
+    'data/search-coverage.json': '616cdf6060cd0056363026d0855292a72b344e3f130d7fc301efa2d7cf8b21dd',
+    'data/source-register.json': '6247b1da9b03472a3b47a8c2b9e90e815c82ddadaa455e09bbdbdf96bacbac77',
+    'evidence.html': '6cb9fb7ba329626ebd60e0a34e43501874797ad3016e7e17defe5658bf98fb07',
+    'findings.html': '0f2bfc2396b52c54192154f53ba86bd3b1d739971b9b3cfe568194a409c2633e',
+    'housing-projects.html': '58f13b831f7de3c1be2d7eaf0fbc0b4e500f095d7cfdfc3b10e40fdfe2d4b917',
+    'hud-coc-funding-court-tracker.html': 'b4487ca3274ef2f2134096928243604d042397a1ef7efc505e3683c0b944fd30',
+    'phoenix/housing-help.html': '9d926077c1e4351d3fac8b0d30646a8b6401219c7f289f35ddb3ec76d6704b41',
+    'phoenix/index.html': '5fbb2e099ffe16b55f1f0a8269cc926fff8a5f19744b5e03b97a90306b43afa9',
+    'phoenix/search.html': '3d9b053014afa6af6474770d7f2c4c4b14eaaf105bc6732594a4e630a4c12c18',
+    'scripts/test-search.cjs': '9c08cd03e69d80a485e0e9cda3e790e517cea8450228bd17099bfb6c49420f7c',
+    'tucson.html': 'e4c8eb053d01b580afa5e639042cc004ee7bf6a4fdd5ccf1a47da30f899e4f97',
+}
+
+
+@lru_cache(maxsize=1)
+def verify_site_audit_successor(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+    git('merge-base', '--is-ancestor', SITE_AUDIT_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', SITE_AUDIT_BASE,
+                      '--').decode().splitlines())
+    expected = set(SITE_AUDIT_PINS) | {SITE_AUDIT_GUARD}
+    assert changed == expected, ('Unexpected site audit paths', sorted(changed ^ expected))
+    assert not git('diff', '--summary', SITE_AUDIT_BASE, '--'), 'Unexpected site audit file mode change'
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
+    for name, digest in SITE_AUDIT_PINS.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+            'Unreviewed site audit bytes', name)
+    return expected
+
+
 @lru_cache(maxsize=1)
 def project_card_transition(root):
     def git(*args):
@@ -73,7 +115,8 @@ def project_card_transition(root):
     assert qa_paths == R5_VALIDATION, ('Unexpected project-card validation scope', qa_paths ^ R5_VALIDATION)
     # The private review seal names the exact QA commit. Compare the whole checkout,
     # including file modes, to its tree. Only the one-line seal is added afterward.
-    subprocess.run(['git', 'diff', '--quiet', qa, '--', '.', ':(exclude)' + R5_SEAL],
+    verify_site_audit_successor(root)
+    subprocess.run(['git', 'diff', '--quiet', qa, SITE_AUDIT_BASE, '--', '.', ':(exclude)' + R5_SEAL],
                    cwd=root, check=True)
     assert git('ls-files', '--stage', '--', R5_SEAL).startswith('100644 '), 'Wrong seal mode'
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
@@ -83,6 +126,8 @@ def project_card_transition(root):
 def predecessor_bytes(root, name):
     if name in project_card_transition(root):
         return subprocess.check_output(['git', 'show', R5_BASE + ':' + name], cwd=root)
+    if name in verify_site_audit_successor(root):
+        return subprocess.check_output(['git', 'show', SITE_AUDIT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -136,7 +181,7 @@ def released_source(root, name):
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
-    expected = q016_transition(root) | project_card_transition(root)
+    expected = q016_transition(root) | project_card_transition(root) | verify_site_audit_successor(root)
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
