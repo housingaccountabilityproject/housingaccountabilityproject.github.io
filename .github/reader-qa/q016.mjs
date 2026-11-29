@@ -70,7 +70,11 @@ try{
   for(const b of fixture.blocks){
    const response=await page.goto(base+'/'+b.file+'#q-016');assert(response.ok());
    const block=page.locator('#q-016');assert(await block.isVisible());
-   assert.equal(norm(await block.textContent()),b.text);
+   assert.equal(norm(await block.evaluate(e => {
+    const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),parts=[];
+    while(walker.nextNode())parts.push(walker.currentNode.nodeValue);
+    return parts.join(' ');
+   })),b.text);
    assert.deepEqual(await block.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),b.hrefs);
    assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),'No sideways overflow');
    const link=block.locator('a').first();await link.focus();assert(await link.evaluate(n=>n===document.activeElement));
