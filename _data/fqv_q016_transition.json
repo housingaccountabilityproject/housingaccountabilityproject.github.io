@@ -35,6 +35,9 @@
   },
   "validation_bindings": {
     "scripts/site_inspection_preservation.py": "a831bcd57b4434a02275579cbdf0b957909496462345dc125d915b179964ff39",
-    ".github/workflows/phoenix-records-qa.yml": "15e2c93a45ec528262b217f27c35a7bf32fff583b911d0dd397dbefdee2597a4"
+    ".github/workflows/phoenix-records-qa.yml": "15e2c93a45ec528262b217f27c35a7bf32fff583b911d0dd397dbefdee2597a4",
+    ".github/workflows/reader-tools-qa.yml": "df1718999225d6e4bfefc36a22a36b31af1db1783bd607a55b85ccf51f3edb1c",
+    ".github/reader-qa/q016.mjs": "6812a621cdbd6328ee4bea32ef9397d9d13086dc0251c814692702a8ebec1290",
+    ".github/reader-qa/expectations-q016.json": "d96c99b2a26eda508be212a28298eacc72ce2226a1f1c25f0b9f8eb4c9333a29"
   }
 }
