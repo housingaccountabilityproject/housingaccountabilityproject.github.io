@@ -61,6 +61,7 @@ R5_VALIDATION = {
 SITE_AUDIT_BASE = '85a9cdc86362fbd6bbab061b6cc5f6e919900940'
 SITE_AUDIT_GUARD = 'scripts/site_inspection_preservation.py'
 SITE_AUDIT_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '074828e16cd881b633c0c4270ebe14014634a5af8d319000ccb3df20b3ec45a0',
     'archive-tucson.html': '0e697da22cb4a770ec2d29a6eb388ed2b0ad9642c3bb192ebc247d508aa9e735',
     'assets/category-search-data.js': '79e6c59ac8ce3356a497062f0a69a3889ac0d48194330a8ca3ad1882cc104ddf',
     'assets/search-index.js': '35928afeaa8ea0e30ddcc45158c9bcb05629a60ddd88c8256c8ad2f4932857e0',
