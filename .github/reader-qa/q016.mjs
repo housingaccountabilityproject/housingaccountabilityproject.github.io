@@ -205,6 +205,18 @@ async function checkPrint(page, block, evidence) {
   return !text.startsWith('Record ID: ') && text!=='Full record in context';
  });
  assert.deepEqual(reviewed.map(parts=>norm(parts.filter(p=>typeof p==='string').join(' '))),block.paragraphs);
+ const pdfParagraphs = reviewed.slice();
+ if (block.file === 'questions-records.html') {
+  // Only the period and updated-date paragraphs inherit .card .meta in print.
+  const metadataSlots = [0, 5];
+  const sourceText = parts => parts.filter(part => typeof part === 'string').join('');
+  assert.deepEqual(await record.locator(':scope > p.meta').allTextContents(),
+   metadataSlots.map(index => sourceText(reviewed[index])), 'Tracker metadata paragraphs');
+  for (const index of metadataSlots) {
+   pdfParagraphs[index] = reviewed[index].map(part => typeof part === 'string'
+    ? part.toUpperCase() : {href:part.href.toUpperCase()}); // Printed URL label only.
+  }
+ }
  evidence.preview = {label, scope:scopeText, ids, primary:fixture.primary_urls};
  await page.getByRole('button',{name:'Print / Save PDF',exact:true}).click();
  const path = join(output,block.file + '-production.pdf');
@@ -212,7 +224,7 @@ async function checkPrint(page, block, evidence) {
  const audit = JSON.parse(execFileSync(python,[join(root,'scripts/read-test-pdf.py'),'audit',path],{encoding:'utf8',maxBuffer:24*1024*1024}));
  writeFileSync(path+'.audit.json',JSON.stringify(audit));
  evidence.pdf = {file:block.file+'-production.pdf', pages:audit.pages.length, sha256:sha(readFileSync(path))};
- verifyPdfText(audit, label, reviewed);
+ verifyPdfText(audit, label, pdfParagraphs);
  // Restrict annotations to the part of each sheet occupied by this record. Keep
  // every sheet containing Q-016 for visual inspection, even if a link is wrong.
  const section = JSON.parse(execFileSync(python,['-c',`
