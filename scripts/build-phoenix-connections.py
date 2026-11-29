@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 from phoenix_navigation import navigation
 from city_layout import apply as city_layout
+from city_reader_guide import project_facts
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_ORIGIN = json.loads((ROOT / '_data/canonical_origin.json').read_text())['origin']
@@ -15,6 +16,21 @@ def record_links(ids, records):
         f'<li><a href="records.html#{escape(rid)}">{escape(records[rid]["title"])}</a>'
         f'<span>{escape(rid)}</span></li>' for rid in ids
     ) + '</ul>'
+
+
+def catalog_card(project, earlier):
+    profile = project['catalog']
+    key = 'project-' + escape(project['id'])
+    paragraphs = ''.join(f'<p>{escape(text)}</p>' for text in profile['details'])
+    links = ''.join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>'
+                    for label, url in profile['sources'])
+    return (f'<article class="project-directory-card" id="{key}" data-connection-entry="" '
+            f'data-group="{escape(project["kind"])}" data-project-stages="{escape(profile["stages"])}" data-catalog-profile="">'
+            f'<a href="#{key}" class="city-project-permalink">Direct link</a><h2>{escape(project["name"])}</h2>'
+            f'{project_facts(profile)}<p class="city-project-caution">{escape(profile["caution"])}</p>'
+            f'<a href="{escape(profile["sources"][0][1], quote=True)}" class="record-reading city-text-link">Read the source →</a>'
+            f'<details class="city-project-details"><summary>Dates, funding &amp; sources</summary>'
+            f'{paragraphs}<ul class="connection-links">{links}</ul>{earlier}</details></article>')
 
 
 def shell(filename, title, intro, body):
@@ -89,6 +105,9 @@ def build():
     for project in data['projects']:
         assert all(rid in records for rid in [*project['record_ids'], *project['question_ids']])
         assert all(o['record_id'] in project['record_ids'] for o in project['observations'])
+        if 'catalog' in project and not project['record_ids'] and not project['question_ids']:
+            cards.append(catalog_card(project, ''))
+            continue
         kind = 'Development' if project['kind'] == 'development' else 'Neighborhood planning area'
         observations = ''.join(
             f'<li><h3>{escape(o["label"])}</h3><p>{escape(o["text"])}</p>'
@@ -101,6 +120,13 @@ def build():
             questions = f'<details><summary>Related published questions</summary>{questions}</details>'
         else:
             questions = '<p class="project-coverage">The publication has no separate project-specific question entry for this development or area. The <a href="questions.html">broader Phoenix questions</a> remain open.</p>'
+        if 'catalog' in project:
+            earlier = (f'<details class="city-project-details"><summary>Earlier CAPER and connected evidence (Pueblo Apartments)</summary>'
+                       f'<p>{escape(project["description"])}</p><ul class="project-observations">{observations}</ul>'
+                       f'<div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project["limits"])}</p></div>'
+                       f'<details><summary>Connected evidence ({len(project["record_ids"])})</summary>{linked}</details>{questions}</details>')
+            cards.append(catalog_card(project, earlier))
+            continue
         search = json.dumps(project, ensure_ascii=False) + ' ' + ' '.join(records[rid]['title'] for rid in project['record_ids'])
         cards.append(f'''<article class="project-directory-card" id="project-{escape(project['id'])}" data-connection-entry data-group="{escape(project['kind'])}" data-search="{escape(search, quote=True)}">
 <div class="directory-heading"><span>{kind}</span><a href="#project-{escape(project['id'])}">Direct link</a></div><h2>{escape(project['name'])}</h2><p>{escape(project['description'])}</p>
@@ -113,7 +139,7 @@ def build():
     note += '''<section class="connections-note" id="city-home-contract-completions" aria-labelledby="city-home-contract-completions-title"><div class="wrap">
 <h2 id="city-home-contract-completions-title">Two Phoenix housing projects: What the City certified</h2>
 <p>Phoenix certified that Phoenix Scholar House, a 56-home development, met the terms of its City HOME development loan agreement as of October 26, 2026. The certificate was recorded November 6, 2026. <a href="https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=Gki72MrYkHRZQ5ofb0Qw9knNVDoaYq60m0rWk52DQhQ%3D">City certificate of completion, p. 1 (20260641371)</a>.</p>
-<p>The City separately certified contractual completion for La Esperanza Terrace as of January 12, 2026. The certificate covers 96 homes and was recorded January 29, 2026. <a href="https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=n3t8IFi4DcAQsaHFlzG7Do73KflUroVAHoBo4qAasZg%3D">City certificate of completion, p. 1 (20260052973)</a>.</p>
+<p>The City separately certified contractual completion for La Esperanza Terrace as of January 12, 2026. The certificate covers 96 homes and was recorded January 29, 2026. <a href="https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=n3t8IFi4DcAQsaHFlzG7Do73KflUroVAHoBo4qAasZg%3D">City certificate of completion, p. 1 (20260052973)</a> <a href="#project-la-esperanza-terrace">Read the La Esperanza Terrace project card</a>.</p>
 <p>These certificates document completion under the respective City agreements. They do not establish final payments, HUD financial closeout, current occupancy or apartment availability.</p>
 </div></section>'''
     note += (ROOT / '_data/goodyear_action_plan_feature.html').read_text()

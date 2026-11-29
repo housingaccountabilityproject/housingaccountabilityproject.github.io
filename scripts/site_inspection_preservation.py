@@ -1,6 +1,8 @@
 """Verify the exact approved Amazon Flats and search-label release."""
 import hashlib
 import subprocess
+from functools import lru_cache
+import re
 
 RELEASE_BASE = '2986596a080a97ce31222cd4c94a591aea5ec7a6'
 REVIEWED = {
@@ -40,6 +42,51 @@ Q016_PROFILES = (
         '.github/reader-qa/expectations-q016.json')),
 )
 
+R5_BASE = 'ff21cdb3aaa48574be90f2ed40c1ed2569bd6cb8'
+R5_CONTENT = '7daae0fde8319e95ad01a5cc17938820c33c9587'
+R5_TREE = 'c851b2605539e5046a0c9da3924cf3a374540a0e'
+R5_SEAL = '_data/project_cards_r5_validation.txt'
+R5_VALIDATION = {
+    '.github/reader-qa/project-cards-r5.json', '.github/reader-qa/project-cards-r5.mjs',
+    '.github/reader-qa/project-cards-pdf.py', '.github/reader-qa/project-cards-q016.py',
+    '.github/workflows/reader-tools-qa.yml', 'scripts/check-phoenix-records.py',
+    'scripts/test-phoenix-index.mjs', 'scripts/test-approved-site-design.mjs',
+    'scripts/test-list-browser.mjs', 'scripts/test-search.cjs', 'scripts/test-city-reader-journeys.mjs',
+    'scripts/site_inspection_preservation.py',
+}
+
+
+@lru_cache(maxsize=1)
+def project_card_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+
+    seal_path = root / R5_SEAL
+    assert seal_path.is_file() and not seal_path.is_symlink() and not seal_path.stat().st_mode & 0o111
+    seal = seal_path.read_bytes()
+    assert re.fullmatch(rb'[0-9a-f]{40}\n', seal), 'Invalid project-card validation seal'
+    qa = seal.decode().strip()
+    assert git('rev-parse', R5_CONTENT + '^') == R5_BASE
+    assert git('rev-parse', R5_CONTENT + '^{tree}') == R5_TREE
+    assert git('rev-list', '--parents', '-n1', qa).split() == [qa, R5_CONTENT]
+    qa_paths = set(git('diff', '--name-only', R5_CONTENT, qa).splitlines())
+    assert qa_paths == R5_VALIDATION, ('Unexpected project-card validation scope', qa_paths ^ R5_VALIDATION)
+    # The private review seal names the exact QA commit. Compare the whole checkout,
+    # including file modes, to its tree. Only the one-line seal is added afterward.
+    subprocess.run(['git', 'diff', '--quiet', qa, '--', '.', ':(exclude)' + R5_SEAL],
+                   cwd=root, check=True)
+    assert git('ls-files', '--stage', '--', R5_SEAL).startswith('100644 '), 'Wrong seal mode'
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
+    return set(git('diff', '--name-only', R5_BASE, qa).splitlines()) | {R5_SEAL}
+
+
+def predecessor_bytes(root, name):
+    if name in project_card_transition(root):
+        return subprocess.check_output(['git', 'show', R5_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
+@lru_cache(maxsize=1)
 def q016_transition(root):
     import json
     path = root / Q016_MANIFEST
@@ -57,14 +104,14 @@ def q016_transition(root):
         for key, revision in (('before', Q016_BASE), ('after', Q016_CONTENT)):
             expected = subprocess.check_output(['git', 'show', revision + ':' + name], cwd=root)
             assert hashlib.sha256(expected).hexdigest() == pins[key], ('Wrong immutable source pin', name)
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == pins['after'], (
+        assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == pins['after'], (
             'Unreviewed Q-016 content change', name)
     bindings = manifest['validation_bindings']
     assert frozenset(bindings) in Q016_PROFILES, 'Unreviewed validation profile'
     for name, digest in bindings.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+        assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
             'Unreviewed Q-016 validation bytes', name)
-    changed = set(subprocess.check_output(['git', 'diff', '--name-only', RELEASE_BASE, '--'],
+    changed = set(subprocess.check_output(['git', 'diff', '--name-only', RELEASE_BASE, R5_BASE, '--'],
         cwd=root, text=True).splitlines())
     expected = set(REVIEWED) | VALIDATION_PATHS | Q016_FILES | {Q016_MANIFEST} | set(bindings)
     assert changed == expected, ('Unexpected Q-016 transition paths', sorted(changed ^ expected))
@@ -76,7 +123,7 @@ def q016_transition(root):
 
 def released_source(root, name):
     transition = q016_transition(root)
-    current = (root / name).read_bytes()
+    current = predecessor_bytes(root, name)
     if transition and (name in Q016_FILES or name == '.github/workflows/reader-tools-qa.yml'):
         current = subprocess.check_output(['git', 'show', Q016_BASE + ':' + name], cwd=root)
     if name not in REVIEWED:
@@ -89,10 +136,10 @@ def released_source(root, name):
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
-    expected = q016_transition(root) or (set(REVIEWED) | VALIDATION_PATHS)
+    expected = q016_transition(root) | project_card_transition(root)
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+        assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
             "Unreviewed validation change", name)
     for name in REVIEWED:
         released_source(root, name)

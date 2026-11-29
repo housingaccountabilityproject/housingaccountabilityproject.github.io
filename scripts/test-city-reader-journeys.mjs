@@ -212,7 +212,7 @@ try {
   await plain.locator('.city-evidence-library>summary').click();
   assert(await plain.locator('#PHX-WEB-009').isVisible(),'full findings are available without JavaScript');
   await plain.goto(base+'/housing-projects.html');
-  assert.equal(await plain.locator('[data-catalog-entry]:visible').count(),5);
+  assert.equal(await plain.locator('[data-catalog-entry]:visible').count(),21);
   await plain.locator('#project-pub-001 .city-project-details>summary').click();
   assert(await plain.locator('#project-pub-001 .limit').isVisible());
   await noScript.close();

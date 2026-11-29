@@ -46,7 +46,7 @@ try{
   const page=await pageFor();
   await page.goto(base+'/phoenix/projects.html');
   await page.locator('#city-project-stage').selectOption('planned');
-  assert.equal(await page.locator('[data-connection-entry]:visible').count(),2);
+  assert.equal(await page.locator('[data-connection-entry]:visible').count(),4);
   await page.getByRole('searchbox').fill('Moreland');
   assert.equal(await page.locator('[data-connection-entry]:visible').count(),1);
   await page.getByRole('button',{name:'Preview print results',exact:true}).click();
@@ -58,7 +58,7 @@ try{
   assert.equal(await page.locator('#city-project-stage').inputValue(),'');
   await page.goto(base+'/housing-projects.html');
   await page.locator('#city-project-stage').selectOption('inventory');
-  assert.equal(await page.locator('[data-catalog-entry]:visible').count(),2);
+  assert.equal(await page.locator('[data-catalog-entry]:visible').count(),6);
   await page.locator('#catalog-search').fill('Tucson House');
   assert.equal(await page.locator('[data-catalog-entry]:visible').count(),1);
   await page.evaluate(()=>location.hash='project-pub-001');

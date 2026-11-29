@@ -55,7 +55,8 @@ jobs:
           sudo -n mv -T -- _site "$target"
           test ! -e _site
           test -d "$target"
-      - name: Audit complete PR and production output for retired private references
+      - id: project_build
+        name: Audit complete PR and production output for retired private references
         run: python scripts/check-regional-release-output.py --retired-ref c95db77ae5325e723aaff097ab636d416b2a28e6 --output "$RUNNER_TEMP/hap-q016-pages-output" --report /tmp/hap-release-audit/production-privacy.json
       - uses: actions/upload-artifact@v4
         with:
@@ -64,17 +65,27 @@ jobs:
             /tmp/hap-release-audit/
             ${{ runner.temp }}/hap-q016-pages-output/
           if-no-files-found: error
-      - name: Install browser runner
+      - id: browser_setup
+        name: Install browser runner
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install chromium
       - name: Verify standalone Q016 against the same production build
-        run: node .github/reader-qa/q016.mjs --content-root "$GITHUB_WORKSPACE" --built-root "$RUNNER_TEMP/hap-q016-pages-output" --output "$RUNNER_TEMP/hap-q016-qa"
+        run: python .github/reader-qa/project-cards-q016.py --content-root "$GITHUB_WORKSPACE" --built-root "$RUNNER_TEMP/hap-q016-pages-output" --output "$RUNNER_TEMP/hap-q016-qa"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: q016-production-browser-pdf
           path: ${{ runner.temp }}/hap-q016-qa/
+          if-no-files-found: error
+      - name: Verify both project catalogs and rendered PDFs on the audited build
+        if: ${{ !cancelled() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success' }}
+        run: node .github/reader-qa/project-cards-r5.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-project-cards-r5"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: project-cards-r5-reader-evidence
+          path: ${{ runner.temp }}/hap-project-cards-r5/
           if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs

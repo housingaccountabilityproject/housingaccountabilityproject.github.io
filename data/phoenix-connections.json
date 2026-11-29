@@ -46,7 +46,7 @@
     },
     {
       "id": "pueblo",
-      "name": "Pueblo Apartments",
+      "name": "Ascent on Broadway (formerly Pueblo Apartments)",
       "kind": "development",
       "description": "One of five developments in the published draft CAPER completion subtotal.",
       "observations": [
@@ -61,7 +61,45 @@
         "PHX-WEB-002"
       ],
       "question_ids": [],
-      "detail_url": "index.html#PHX-WEB-002"
+      "detail_url": "index.html#PHX-WEB-002",
+      "catalog": {
+        "place": "South Phoenix · 316 W. Broadway Road, near Central Avenue",
+        "stage": "County reported opening November 10, 2025; also reported complete in the City draft FY2025–26 CAPER",
+        "homes": "161 affordable rentals: 10 studios, 26 one-bedroom, 86 two-bedroom and 39 three-bedroom apartments. County opening report lists 40%, 50% and 60% AMI tiers.",
+        "funding": "County approved $1.6 million in federal American Rescue Plan Act (ARPA) funds. City Council authorized a HOME loan of up to $1 million. County reported a $34.3 million total project cost; these are not additive spending figures.",
+        "caution": "Ascent on Broadway and Pueblo Apartments are one development, not two. The County reported 140 apartments occupied at the opening announcement; that is not a current occupancy or vacancy count.",
+        "details": [
+          "The state housing department’s compliance-monitoring invoice listing records the former Pueblo Apartments name. The City Council identifies a 161-unit project at 316 W. Broadway Road; the County reports the same unit count and location at the Ascent opening. Both names describe one project.",
+          "The County’s 2025 ARPA inventory assigns eight of the 161 apartments to ARPA. Phoenix IDA lists $24.2 million of July 2023 financing closed under the Pueblo name; its closing figure is not public spending. The County also identifies 4% housing tax credits among the financing sources."
+        ],
+        "sources": [
+          [
+            "Arizona Department of Housing · compliance-monitoring invoice listing both names",
+            "https://housing.az.gov/ascent-broadway-fka-pueblo-apartments"
+          ],
+          [
+            "Maricopa County · November 10, 2025 opening",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3511"
+          ],
+          [
+            "Phoenix IDA · July 2023 closing under Pueblo name",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Phoenix City Council · April 20, 2022, item 44",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20minutes.pdf"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH07",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "HAP · published City CAPER context",
+            "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-002"
+          ]
+        ],
+        "stages": "reported"
+      }
     },
     {
       "id": "garfield-ii",
@@ -270,6 +308,345 @@
         "question-overview-03"
       ],
       "detail_url": "index.html#PHX-WEB-030"
+    },
+    {
+      "id": "helen-drake-village",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.phoenix.gov/newsroom/housing-news/city-of-phoenix-celebrates-groundbreaking-of-new-senior-affordab.html",
+      "name": "Helen Drake Village",
+      "catalog": {
+        "place": "Phoenix · 7606 N. 27th Ave., next to the Helen Drake Senior Center",
+        "stage": "Under construction in Phoenix’s October 27, 2026 update; the April groundbreaking release projected 2027 completion",
+        "homes": "Phoenix announced 80 planned apartments (74 one-bedroom and six two-bedroom) for adults 55 and older at 30%–60% of area median income (AMI). The state’s 2025 tax credit reservation lists 79 credit units; the records reviewed do not explain the one-unit difference.",
+        "funding": "Phoenix Council records describe up to $3 million in City HOME loan authority and up to $20 million in conduit notes. Phoenix IDA reports $15 million in financing closed in December 2025, not an extra $15 million on top of the $20 million ceiling or evidence of project spending.",
+        "caution": "A groundbreaking and projected completion date are not evidence of a completed project, occupancy or availability.",
+        "details": [
+          "Phoenix reported that The Richman Group is co-developing the community. The design places housing next to the existing senior center and includes a community center, wellness studio, sports courts and garden.",
+          "The state tax credit reservation lists $1 million requested; a reservation-list request is not a final credit claim or disbursement. No executed voucher count or final HOME draws were verified."
+        ],
+        "sources": [
+          [
+            "Phoenix construction-start report · April 10, 2026",
+            "https://www.phoenix.gov/newsroom/housing-news/city-of-phoenix-celebrates-groundbreaking-of-new-senior-affordab.html"
+          ],
+          [
+            "Phoenix Council minutes · June 18, 2025, HOME funding item",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/6-18-25%20Formal%20Minutes-FINAL.pdf"
+          ],
+          [
+            "Phoenix Council agenda · November 5, 2025, item 28",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/11-5-25%20Formal%20Agenda-FINAL.pdf"
+          ],
+          [
+            "Phoenix · October 27, 2026 construction photo",
+            "https://www.phoenix.gov/newsroom/housing-news/phoenix-city-council-expands-affordable-housing-by-approving-hou.html"
+          ],
+          [
+            "Phoenix IDA · December 2025 financing close",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Arizona housing department · 2025 state tax credit reservation",
+            "https://housing.az.gov/sites/default/files/2024-08/August%202025%20STC%20Reservation%20List.pdf"
+          ]
+        ],
+        "stages": "planned work"
+      }
+    },
+    {
+      "id": "alta-vista-ranch",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3613",
+      "name": "Alta Vista Ranch",
+      "catalog": {
+        "place": "South Phoenix · Alta Vista Road and 13th Place",
+        "stage": "Completion reported by Maricopa County · March 10, 2026",
+        "homes": "25 affordable homeownership homes built with Habitat for Humanity of Central Arizona. County identifies buyer households at or below 80% of AMI.",
+        "funding": "Maricopa County approved $2.56 million in federal ARPA in May 2022; the County reported an approximately $8.9 million overall cost, with donations, sponsors and other community support also contributing.",
+        "caution": "These are homeownership homes, not rental apartments. The completion announcement does not show current homes for sale, openings in the program or final public disbursements.",
+        "details": [
+          "The County describes the 4.52-acre property and Habitat’s homeownership model, including an affordable no-interest mortgage and 400 hours of volunteer participation for the eligible households served by this project.",
+          "Habitat’s April 10, 2026 account describes 25 completed homes and 25 families. Neither partner announcement gives a title-transfer schedule. Do not add the public funding approval to the reported total cost."
+        ],
+        "sources": [
+          [
+            "Maricopa County · completion and funding report",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3613"
+          ],
+          [
+            "Habitat for Humanity Central Arizona · April 10, 2026 completion account",
+            "https://habitatcaz.org/alta-vista-ranch/"
+          ]
+        ],
+        "stages": "reported"
+      }
+    },
+    {
+      "id": "the-cascalote",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3491",
+      "name": "The Cascalote",
+      "catalog": {
+        "place": "Glendale · 4910 W. Glenn Drive",
+        "stage": "Mercy Housing flyer announced opening August 15, 2025; County reported ribbon cutting October 23, 2025; operator reported full lease-up in March 2026",
+        "homes": "148 affordable apartments for adults 62 and older. The County reports 30%–60% AMI; Arizona Department of Housing identifies 17 apartments set aside for seniors transitioning out of homelessness or living with a disability, with veteran priority.",
+        "funding": "Maricopa County approved $9.5 million in federal ARPA for acquisition, predevelopment and construction in April 2022. The County recovery plan identifies 29 ARPA-funded apartments within the 148.",
+        "caution": "The 17 designated homes and 29 ARPA-funded apartments are subsets of 148 and may overlap. The operator’s March 2026 lease-up statement does not establish current availability.",
+        "details": [
+          "Mercy Housing Mountain Plains developed and operates The Cascalote. The County reports studio, one-bedroom and two-bedroom layouts and onsite resident support services.",
+          "Mercy Housing’s March 2026 report says the property was fully leased at that time. That is a dated operating statement, not a continuously updated waitlist or vacancy report. No project-level paid-out or final closeout total is presented here."
+        ],
+        "sources": [
+          [
+            "Maricopa County · grand opening and funding",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3491"
+          ],
+          [
+            "Mercy Housing · March 2026 lease-up report",
+            "https://www.mercyhousing.org/2026/03/the-cascalote-starts-to-bloom/"
+          ],
+          [
+            "Arizona Department of Housing · Fall 2025, Cascalote designation",
+            "https://housing.az.gov/sites/default/files/2026-01/Fall%202025%20Edition.pdf"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH10",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Mercy Housing · August 2025 opening flyer hosted by Glendale",
+            "https://www.glendaleaz.gov/files/assets/city/v/2/community-services/documents/final-approved-cascalote-now-open-flier.pdf"
+          ]
+        ],
+        "stages": "reported"
+      }
+    },
+    {
+      "id": "centerline-on-glendale",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219",
+      "name": "Centerline on Glendale",
+      "catalog": {
+        "place": "Glendale · west of downtown",
+        "stage": "Grand opening reported by Maricopa County · March 7, 2025",
+        "homes": "368 affordable rental apartments in two phases. County 2025 ARPA inventory lists 186 in phase I and 182 in phase II; of those, 13 and 12, respectively, are attributed to ARPA.",
+        "funding": "County reported $6 million in federal ARPA across the two phases, $3 million per phase. The developer also identifies state and federal housing tax credits and other financing partners.",
+        "caution": "The 25 ARPA-funded apartments are part of the 368, not additional homes. Published announcements do not establish today’s vacancies, unit-by-unit rent limits or final spending.",
+        "details": [
+          "Gorman & Company and local partners developed the communities. The County’s opening material connects Centerline with the Local First Arizona Glendale Community Kitchen. The kitchen is a separate service, not additional housing.",
+          "The County’s ARPA inventory describes its assisted phase units at or below 60% of area median income; the later opening announcement describes a broader property range up to 80%. Do not use either summary as current unit-level eligibility or quote current rents without the governing schedules."
+        ],
+        "sources": [
+          [
+            "Maricopa County · grand opening, March 7, 2025",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219"
+          ],
+          [
+            "County 2025 ARPA report · projects 22HDARPH08 and 22HDARPH09",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Gorman & Company · opening and financing partners",
+            "https://www.gormanusa.com/centerline-on-glendale-opens-marks-turning-point-in-arizonas-housing-landscape/"
+          ]
+        ],
+        "stages": "reported"
+      }
+    },
+    {
+      "id": "solana-villas",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215",
+      "name": "Solana Villas",
+      "catalog": {
+        "place": "Buckeye · 25201 W. MC 85, near Miller Road",
+        "stage": "County project inventory reports September 2024 completion; County announced grand opening March 3, 2025",
+        "homes": "200 affordable one- to three-bedroom rentals. The County reports an affordability period of 20 years for households at or below 60% of area median income (AMI).",
+        "funding": "Maricopa County approved $2 million in federal ARPA. Its recovery plan attributes six of the 200 apartments to that funding and identifies Roers Buckeye Downtown Limited Partnership.",
+        "caution": "The six ARPA-funded units are part of the 200. A completion milestone and ribbon-cutting date are different and do not show present vacancies or final spending.",
+        "details": [
+          "The County’s inventory identifies project 22HDARPH06 and reports September 2024 completion. The later news release records the opening celebration. Do not present March 2025 as a second addition of the same apartments.",
+          "The property operator lists one-, two- and three-bedroom floor plans with income restrictions. This record does not make an eligibility determination or track live leasing."
+        ],
+        "sources": [
+          [
+            "Maricopa County · March 2025 opening and funding",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215"
+          ],
+          [
+            "County 2025 ARPA report · Solana Villas inventory",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Property operator · floor plans and income restrictions",
+            "https://www.solana-villas.com/floorplans/"
+          ],
+          [
+            "Solana Villas operator · property address",
+            "https://www.solana-villas.com/contact/"
+          ]
+        ],
+        "stages": "reported"
+      }
+    },
+    {
+      "id": "suncrest-vista",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3516",
+      "name": "Suncrest Vista at Canyon Trails",
+      "catalog": {
+        "place": "Goodyear · 16985 W. Van Buren Street",
+        "stage": "County reported the November 2025 ribbon cutting. Goodyear’s April 2026 public-comment draft lists the property as completed for occupancy.",
+        "homes": "Goodyear’s draft inventory counts 261 senior apartments (76 one-bedroom, 153 two-bedroom and 32 three-bedroom), consistent with the County inventory and Arizona IDA. Ten ARPA-assisted homes are at or below 50% AMI.",
+        "funding": "The County approved $2 million in ARPA through Goodyear for the 10 assisted apartments. Arizona IDA approved up to $60.3 million in conduit bond financing for Suncrest Vista only. Neither amount is a verified final spending total.",
+        "caution": "Suncrest Vista is the senior community, not the adjacent 396-home Estrella Springs family development. The opening release does not establish current vacancies or final spending.",
+        "details": [
+          "Goodyear identifies the site at 16985 W. Van Buren Street. The governing County–City exhibit specifies 30 years of project affordability and 20 years applicable to the ARPA-assisted units. The 50% AMI threshold is tied to those ten units, not a rent schedule for the entire property.",
+          "The County’s opening report says at least one household member must be 55 or older, with other members at least 40. Arizona IDA separately approved $96 million in bonds for neighboring Estrella Springs, which is not included in Suncrest Vista’s financing.",
+          "Table A in the April 2026 public-comment draft of Goodyear’s 2026–2029 Consolidated Plan lists 261 senior apartments as completed for occupancy. A fall 2025 state newsletter says 262. The records do not explain the one-unit difference."
+        ],
+        "sources": [
+          [
+            "Maricopa County · November 2025 opening and ARPA terms",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3516"
+          ],
+          [
+            "Goodyear · July 2024 developer agreement exhibit",
+            "https://public.destinyhosted.com/goodydocs/2024/CC/20240708_1746/1983_Suncrest_Vista_-_Developer_Agreement_with_Note_-_redlined_6.25.24.pdf"
+          ],
+          [
+            "Arizona IDA · separate developments and counts",
+            "https://arizonaida.com/suncrest-vista-and-estralla-spring-at-canyon-trails-grand-opening/"
+          ],
+          [
+            "Goodyear · County–City ARPA agreement exhibit",
+            "https://public.destinyhosted.com/goodydocs/2023/CC/20231211_1486/1659_City_of_Goodyear_IGA_10.25.2023_%281%29.pdf"
+          ],
+          [
+            "Arizona IDA · separate bond authorizations",
+            "https://arizonaida.com/financing-for-new-affordable-housing-developments-approved-in-goodyear-arizona/"
+          ],
+          [
+            "Arizona housing department · fall 2025 newsletter (different count)",
+            "https://housing.az.gov/sites/default/files/2026-01/Fall%202025%20Edition.pdf"
+          ],
+          [
+            "Goodyear · April 27 Council packet, public-comment draft, Table A, plan p. 33 (PDF p. 188)",
+            "https://public.destinyhosted.com/goodydocs/2026/CC/20260427_2192/AGENDApacket_04-27-26_0639_2192.pdf#page=188"
+          ]
+        ],
+        "stages": "reported"
+      }
+    },
+    {
+      "id": "cross-winds-three-star-pointe",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3147",
+      "name": "Cross Winds at Three Star Pointe",
+      "catalog": {
+        "place": "Surprise · West Valley",
+        "stage": "Groundbreaking reported December 10, 2024; operator still describes the site as in development. No opening verified.",
+        "homes": "45 planned spaces. The County lists 32 affordable rentals at or below 60% AMI and 13 short-term, non-congregate shelter units. The nonprofit developer separately described 21 units as short-term family bridge housing.",
+        "funding": "County reported $16,723,321 combined HOME-ARP and ARPA against a $28,473,321 estimated project cost. That combined figure is not verified payments or final cost.",
+        "caution": "The 13 shelter units and 21 bridge-housing designation are not extra units. The operating mix and any long-term-rental count still need reconciliation. Actual opening, applications and vacancies remain unverified.",
+        "details": [
+          "Native American Connections lists the development as a townhome community and names Maricopa County, the City of Surprise and West Valley partners. The County describes the shelter component as short-term program agreements of six to 12 months with supportive services.",
+          "The December 2024 releases projected late-2026 completion. The operator still lists Cross Winds as in development and does not give a dated opening or move-in notice. Native American Connections separately announced a $500,000 LISC Housing is Healthcare grant award in November 2024 in support of Cross Winds; the award is not verified spending and should not be added to the total estimated project cost.",
+          "The County’s 2025 recovery inventory lists a $10,583,125 ARPA award tied to 21 of the 45 units. That is a component of the combined public-funding account, not another amount to add. An ARPA-funded designation is not the same as the developer’s bridge-housing designation; the reviewed records do not establish their overlap."
+        ],
+        "sources": [
+          [
+            "Maricopa County · project, unit split and funding",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3147"
+          ],
+          [
+            "Native American Connections · project in development",
+            "https://www.nativeconnections.org/housing/new-communities-in-development/cross-winds-three-star-pointe/"
+          ],
+          [
+            "Native American Connections · December 5, 2024 bridge-and-shelter designations",
+            "https://www.nativeconnections.org/news-events/native-american-connections-breaks-ground-affordable-housing-complex-city-of-surprise/"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH36",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Native American Connections · November 2024 LISC award announcement",
+            "https://www.nativeconnections.org/news-events/lisc-housing-is-heathcare-grant-2024/"
+          ]
+        ],
+        "stages": "planned work"
+      }
+    },
+    {
+      "id": "la-esperanza-terrace",
+      "kind": "development",
+      "observations": [],
+      "record_ids": [],
+      "question_ids": [],
+      "detail_url": "https://www.phoenix.gov/newsroom/housing-news/innovative-partnership-brings-96-new-affordable-family-housing-u.html",
+      "name": "La Esperanza Terrace",
+      "catalog": {
+        "place": "West Phoenix · 3101 W. McDowell Road",
+        "stage": "Grand opening reported April 29, 2025; City HOME agreement completion certified as of January 12, 2026",
+        "homes": "96 affordable rentals: 32 each of one-, two- and three-bedroom apartments. City housing news identifies households at or below 60% AMI; the County ARPA inventory attributes six of those apartments to its award.",
+        "funding": "Phoenix reports $1 million City HOME funds, $4 million through the State Housing Trust Fund and $6 million from Maricopa County. County reports a $36 million overall project cost. The listed sources are contributions, not additional costs.",
+        "caution": "The certificate establishes completion under City HOME contract 159098-0. It does not certify obligations to others, final payments, HUD financial closeout, current occupancy or vacancies.",
+        "details": [
+          "UMOM New Day Centers developed the apartments on a former Isaac School District preschool site. Phoenix and the County announced the ribbon cutting in April 2025. The City later certified that UMOM Housing 9, LLC satisfactorily completed the project as of January 12, 2026 under the HOME contract; the certificate was recorded January 29.",
+          "Maricopa County traces its $6 million contribution to federal ARPA. The recovery-plan inventory refers to the earlier Bret Tarver Terrace name under project 22HDARPH11; the six ARPA-supported apartments are within the 96.",
+          "Phoenix IDA records an August 2023 financing close of $18.4 million under the former Bret Tarver Terrace name. Financing closed is separate from City HOME contract completion and actual financial closeout."
+        ],
+        "sources": [
+          [
+            "Phoenix · opening and financing sources",
+            "https://www.phoenix.gov/newsroom/housing-news/innovative-partnership-brings-96-new-affordable-family-housing-u.html"
+          ],
+          [
+            "Maricopa County · grand opening, project cost and unit mix",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3292"
+          ],
+          [
+            "City certificate · recorded copy 20260052973, p. 1",
+            "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=n3t8IFi4DcAQsaHFlzG7Do73KflUroVAHoBo4qAasZg%3D"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH11",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Phoenix IDA · August 2023 financing close and former name",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Related: existing City contract-completion note",
+            "#city-home-contract-completions"
+          ]
+        ],
+        "stages": "reported"
+      }
     }
   ],
   "question_connections": [

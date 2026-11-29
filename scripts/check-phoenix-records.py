@@ -120,13 +120,13 @@ assert len(ids) == len(set(ids))
 connections = json.loads((ROOT / 'data/phoenix-connections.json').read_text())
 projects = connections['projects']
 questions = connections['question_connections']
-assert len({p['id'] for p in projects}) == len(projects) == 11
-assert sum(p['kind'] == 'development' for p in projects) == 10
+assert len({p['id'] for p in projects}) == len(projects) == 19
+assert sum(p['kind'] == 'development' for p in projects) == 18
 assert sum(p['kind'] == 'planning-area' for p in projects) == 1
 overview = html.parse(str(ROOT / 'phoenix/index.html'))
 assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['120 evidence browser entries']
 assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 67 source IDs · 10 questions · 3 evidence needs.']
-assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['10 developments + 1 planning area']
+assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['18 developments + 1 planning area']
 assert {p['id'] for p in projects if 'PHX-WEB-002' in p['record_ids']} == {'bell', 'pueblo', 'garfield-ii', 'falcon-park', 'harmony'}
 record_map = {r['id']: r for r in records}
 assert len({q['question_id'] for q in questions}) == len(questions) == 13
@@ -190,5 +190,5 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-connections.py
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-project-pages.py')], check=True)
 assert before == [hashlib.sha256(p.read_bytes()).digest() for p in outputs], 'Index is stale or nondeterministic'
 print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 67 linked source IDs; unique IDs, local destinations and deterministic generation.')
-print('PASS: 10 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
+print('PASS: 18 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
 print('PASS: 2 dated comparisons preserve published statements, limitations, date meanings and source relationships.')

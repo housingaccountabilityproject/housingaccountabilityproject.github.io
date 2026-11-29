@@ -17,6 +17,7 @@ assert(batchA.addedRecordIds.includes(addedPhoenixUpdate.split(':')[1]),'Survey 
 const expectedPhoenixUpdates=[...priorPhoenixUpdates,addedPhoenixUpdate];
 assert.equal(new Set(expectedPhoenixUpdates).size,expectedPhoenixUpdates.length,'Independent approved Phoenix Update IDs are unique');
 assert.deepEqual(expectedPhoenixUpdates.filter(id=>!approvedLists.phoenixUpdates.sharedIds.includes(id)),[...approvedLists.phoenixUpdates.preSharedIds,addedPhoenixUpdate],'Approved shared stories preserve the existing Phoenix Update order');
+const projectCatalogs=JSON.parse(readFileSync(new URL('../.github/reader-qa/project-cards-r5.json',import.meta.url)));
 const priorPhoenixRecordIds=fixture.registers['phoenix/records.html'][0].map(r=>r.id);
 const phoenixSourceInsertion=priorPhoenixRecordIds.indexOf(batchA.sourceInsertionAfter);
 assert(phoenixSourceInsertion>=0,'Independent Phoenix source insertion anchor survives');
@@ -58,7 +59,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  for(const [path,selector,prefix,index] of specs){
-  await page.goto(base+'/'+path);const expected=path==='phoenix/records.html'?expectedPhoenixRecordIds:fixture.registers[path][index].map(r=>r.id),seen=[];
+  await page.goto(base+'/'+path);const expected=path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id)),seen=[];
   do{
    const ids=await page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>n.id));assert(ids.length<=6);seen.push(...ids);
    if(await page.locator('#'+prefix+'-next').isDisabled())break;

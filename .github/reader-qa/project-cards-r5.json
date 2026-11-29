@@ -1,0 +1,1686 @@
+{
+  "housing-projects.html": {
+    "order": [
+      "project-pub-001",
+      "project-pub-002",
+      "project-pub-003",
+      "project-pub-004",
+      "project-pub-005",
+      "sugar-hill-on-stone",
+      "west-point-apartments-ii",
+      "belvedere-terrace",
+      "desert-dove-apartments",
+      "lariat-village",
+      "shasta-apartments",
+      "limberlost-family-flats",
+      "rincon-manor-phase-i",
+      "drexel-commons",
+      "el-rincon",
+      "the-safford",
+      "rio-mercado",
+      "talavera-apartments",
+      "rio-azul-phase-i",
+      "rio-azul-phase-ii",
+      "emery-park-place"
+    ],
+    "filters": {
+      "project-pub-001": [
+        "construction",
+        "planned work"
+      ],
+      "project-pub-002": [
+        "preservation",
+        "inventory"
+      ],
+      "project-pub-003": [
+        "opened",
+        "reported"
+      ],
+      "project-pub-004": [
+        "completed",
+        "reported"
+      ],
+      "project-pub-005": [
+        "renovation",
+        "work inventory"
+      ],
+      "sugar-hill-on-stone": [
+        "construction",
+        "planned work"
+      ],
+      "west-point-apartments-ii": [
+        "opened",
+        "reported inventory"
+      ],
+      "belvedere-terrace": [
+        "opened",
+        "reported inventory"
+      ],
+      "desert-dove-apartments": [
+        "opened",
+        "reported inventory"
+      ],
+      "lariat-village": [
+        "construction",
+        "planned work"
+      ],
+      "shasta-apartments": [
+        "construction",
+        "planning planned"
+      ],
+      "limberlost-family-flats": [
+        "construction",
+        "planning planned"
+      ],
+      "rincon-manor-phase-i": [
+        "construction",
+        "planned work"
+      ],
+      "drexel-commons": [
+        "construction",
+        "planning planned"
+      ],
+      "el-rincon": [
+        "construction",
+        "planning planned"
+      ],
+      "the-safford": [
+        "opened",
+        "reported inventory"
+      ],
+      "rio-mercado": [
+        "opened",
+        "reported inventory"
+      ],
+      "talavera-apartments": [
+        "preservation",
+        "reported inventory"
+      ],
+      "rio-azul-phase-i": [
+        "opened",
+        "reported inventory"
+      ],
+      "rio-azul-phase-ii": [
+        "opened",
+        "reported inventory"
+      ],
+      "emery-park-place": [
+        "opened",
+        "reported inventory"
+      ]
+    },
+    "cards": {
+      "sugar-hill-on-stone": {
+        "title": "Sugar Hill on Stone",
+        "group": "construction",
+        "stages": "planned work",
+        "fields": [
+          "Place",
+          "1910 N. Stone Ave. · Tucson, Ward 3",
+          "Stage & date",
+          "Leasing information posted · City issued a temporary certificate for furniture and stocking on November 20, 2026",
+          "Homes",
+          "66 income-restricted apartments with 108 bedrooms: 27 one-bedroom, 36 two-bedroom and 3 three-bedroom homes. The November City presentation identifies 37 homes with planned project-based vouchers and 29 outside that voucher group. The state tax-credit reservation lists all 66 as tax-credit units.",
+          "Funding record",
+          "The November presentation lists a $26.4 million development budget, not actual spending. The City reported more than $21 million in tax-credit equity and announced a $500,000 Housing is Healthcare Fund grant."
+        ],
+        "paragraphs": [
+          "The project is part of Tucson’s Choice Neighborhoods strategy. The City identified the 37 voucher homes for households relocating from Tucson House. That is a designation, not a verified placement count. Leasing information does not establish vacancies, completed move-ins or active voucher assistance.",
+          "El Pueblo Housing Development and Gorman & Company are developing the property. The City reported a June 2025 construction start. The earlier groundbreaking announcement projected October 2026 completion; the developer’s project page instead lists November or December 2026. Both are forecasts, not a confirmed completion. The November 6 City newsletter and the developer’s page direct readers to the property interest list.",
+          "The City’s November presentation describes a 50-year affordability period, a 50% area median income limit for the 29 homes outside the voucher group, and a 0–50% range for the 37 voucher homes. Those are project terms, not a current rent quote or individual eligibility decision.",
+          "The City’s address register lists occupancy record TC-CFO-1126-00229 as Issued, with a November 18 application date. Under building permit TC-COM-1024-02027, the City issued a Level 1 temporary certificate on November 20 for furniture and stocking only, with no public access. It lists December 20, 2026 as its expiration. The separate November 25 occupancy application, TC-CFO-1126-00236, showed Fees Due in both the individual record and the address register on November 29.",
+          "Arizona’s 2024 competitive reservation (TC-1087-24) lists $2.5 million in tax credits and a $24.68 million project-cost estimate at that stage. The November 2026 City presentation lists a $26.4 million development budget. The reservation amount is a tax-credit measure, not investor equity or a cash payment; the two dated budgets are not additive.",
+          "The Housing is Healthcare Fund’s January 2026 award notice lists the $500,000 award to El Pueblo and a $26,386,071 development-cost figure, consistent with the City’s later rounded $26.4 million budget. It confirms the grant announcement, not payment. Do not count the January fund notice and February City announcement as two grants.",
+          "Still unverified: A later certificate authorizing residential occupancy, aggregate move-ins and Tucson House placements, vacancies, and when any voucher assistance began."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#sugar-hill-on-stone"
+          ],
+          [
+            "See the developer’s leasing and interest-list information →",
+            "https://www.elpueblohousing.org/home/sugar-hill"
+          ],
+          [
+            "November City presentation · slides 17–18",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf"
+          ],
+          [
+            "City voucher proposal and unit mix",
+            "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/3d50f83"
+          ],
+          [
+            "City grant announcement",
+            "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Sugar-Hill-on-Stone-Affordable-Housing-Receives-500000-Grant"
+          ],
+          [
+            "City permit and occupancy register",
+            "https://pro.tucsonaz.gov/address_search/1910/N/STONE/AV"
+          ],
+          [
+            "City groundbreaking announcement and relocation designation",
+            "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Breaks-Ground-for-66-Affordable-Housing-Apartments-in-Historic-Sugar-Hill-Neighborhood"
+          ],
+          [
+            "November 6 Ward 3 interest-list notice",
+            "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/4318035"
+          ],
+          [
+            "Issued occupancy record",
+            "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00229/"
+          ],
+          [
+            "City temporary certificate · November 20, 2026",
+            "https://tucsonaz.hylandcloud.com/221appnet2/docpop/docpop.aspx?clienttype=html&docid=6817616"
+          ],
+          [
+            "City building permit · certificate document listing",
+            "https://pro.tucsonaz.gov/permitdetails/TC-COM-1024-02027/"
+          ],
+          [
+            "November 25 occupancy application",
+            "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00236/"
+          ],
+          [
+            "Arizona tax-credit reservation · TC-1087-24",
+            "https://housing.az.gov/sites/default/files/2024-08/2024_LIHTC-Reservation-List.pdf"
+          ],
+          [
+            "Housing is Healthcare Fund · January 2026 awards",
+            "https://edenvillagearizona.org/wp-content/uploads/sites/11/2026/01/Housing-is-Healthcare-Press-Release-2026-01-21.pdf"
+          ],
+          [
+            "Related: Tucson House renovation",
+            "https://housingaccountabilityproject.org/housing-projects.html#project-pub-005"
+          ]
+        ],
+        "other": [
+          "Still unverified:"
+        ]
+      },
+      "west-point-apartments-ii": {
+        "title": "West Point Apartments II",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "20 E. Ochoa St. · Downtown Tucson",
+          "Stage & date",
+          "County reports completion in 2026",
+          "Homes",
+          "85 one-bedroom apartments for older adults, per the City permit description.",
+          "Funding record",
+          "$1 million in Pima County gap funding for La Frontera Partners, Inc.; this is not the total development cost."
+        ],
+        "paragraphs": [
+          "A construction or occupancy record is not a count of move-ins or available units.",
+          "The City register lists the seven-story building permit TC-COM-0923-02239 and occupancy record TC-CFO-0426-00071 as Complete. The April 15, 2026 date is the application date on the register, not proof of a certificate issue date.",
+          "The County’s no-cost Amendment No. 1 to contract PO2400010219 extends the term to December 31, 2026. That date is a contract deadline, not the date the apartments opened.",
+          "This is West Point II at Ochoa Street, not the original West Point Apartments. A financing partner reported resident use in August 2026; that account does not establish project-wide occupancy."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#west-point-apartments-ii"
+          ],
+          [
+            "Read the source →",
+            "https://pro.tucsonaz.gov/address_search/20/E/OCHOA/ST"
+          ],
+          [
+            "City permit and occupancy register",
+            "https://pro.tucsonaz.gov/address_search/20/E/OCHOA/ST"
+          ],
+          [
+            "County no-cost amendment · File 19889",
+            "https://pima.legistar.com/LegislationDetail.aspx?GUID=ED4C688E-051A-4A37-8389-687E26E7E203&ID=7931214&Options=&Search="
+          ],
+          [
+            "Arizona Community Foundation · August 2026",
+            "https://www.azfoundation.org/news-events/news/impact-in-action-housing-la-frontera/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "belvedere-terrace": {
+        "title": "Belvedere Terrace",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "4431 E. 22nd St. · Tucson",
+          "Stage & date",
+          "Contractor reports construction completion in May 2026",
+          "Homes",
+          "72 affordable one- and two-bedroom senior apartments. The County’s August 2024 announcement identifies 22 of the 72 for people experiencing homelessness.",
+          "Funding record",
+          "$1 million in County gap funding, approved August 19, 2024. The County reported about $27.86 million in total project costs at that stage, not actual expenditures."
+        ],
+        "paragraphs": [
+          "The 22 designated units are a subset of the 72, not additional units or verified placements.",
+          "The County identified Belvedere Terrace, LP and Newport SW LLC as the project partners. Its approval notice identified Primavera Foundation as the supportive-service partner for the designated apartments.",
+          "The City lists occupancy record TC-CFO-0226-00041 as Complete for a three-story, 72-unit tax-credit building for seniors. The public register’s application and expiration fields do not establish the final certificate terms.",
+          "General contractor Tofel Dent reports May 2026 construction completion. The published funding and construction records do not show current vacancies, lease-up totals, or service enrollment."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#belvedere-terrace"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/supervisors-approve-funding-for-low-income-housing"
+          ],
+          [
+            "County gap-funding approval and project description",
+            "https://www.pima.gov/content/news/supervisors-approve-funding-for-low-income-housing"
+          ],
+          [
+            "City parcel and occupancy register",
+            "https://pro.tucsonaz.gov/parcel_search/126191910"
+          ],
+          [
+            "City occupancy record · TC-CFO-0226-00041",
+            "https://pro.tucsonaz.gov/permitdetails/TC-CFO-0226-00041/"
+          ],
+          [
+            "General contractor · scope and May 2026 completion",
+            "https://tofeldent.com/portfolio-item/belvedere-terrace/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "desert-dove-apartments": {
+        "title": "Desert Dove Apartments",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "6175 S. Midvale Park Road · Tucson",
+          "Stage & date",
+          "Contractor reports construction completion in February 2026",
+          "Homes",
+          "County funding inventory: 63 apartments. City building records and the developer: 64 units across four two-story buildings.",
+          "Funding record",
+          "$1 million in County gap financing, structured as a loan; a separate $300,000 Housing is Healthcare Fund grant was announced January 21, 2026. The grant release reports $25,769,092 as total development cost, not audited spending."
+        ],
+        "paragraphs": [
+          "The sources do not explain the one-unit difference. Do not treat either count as the number of homes currently available.",
+          "The 2023 state tax-credit reservation listed 63 total: 62 tax-credit apartments and one employee unit. The County still lists 63 in its project inventory, but its December 17, 2024 agreement memo describes a 64-unit project, consistent with City building records and the developer. No final unit schedule was verified.",
+          "City occupancy record TC-CFO-0126-00024 is marked Complete for Building B, which its broader project description lists within the 64-unit development. That record is not a site-wide certificate.",
+          "This is the Midvale Park rental project, not the separately named Desert Cove shelter.",
+          "The County Board approved the loan and covenant January 7, 2025. The County described a balloon payment after 30 years of affordability and a possible 10-year extension in exchange for forgiveness. The contractor reports February 2026 construction completion; the Fund’s earlier January estimate is not an actual completion date."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#desert-dove-apartments"
+          ],
+          [
+            "Read the source →",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=6171F6B5-B321-4D8B-935D-94FDD5A3924E&ID=1235754&Search="
+          ],
+          [
+            "County January 7, 2025 board record",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=6171F6B5-B321-4D8B-935D-94FDD5A3924E&ID=1235754&Search="
+          ],
+          [
+            "City address and permit register",
+            "https://pro.tucsonaz.gov/address_search/6175/S/MIDVALE%20PARK/RD"
+          ],
+          [
+            "City development permit TD-DEV-0124-00025",
+            "https://pro.tucsonaz.gov/permitdetails/TD-DEV-0124-00025/"
+          ],
+          [
+            "State 2023 revised tax-credit reservation · TC-1030-23",
+            "https://housing.az.gov/sites/default/files/documents/files/2023-9%25ReservationList-Rev.pdf"
+          ],
+          [
+            "GHK Properties · development specifications and opening recap",
+            "https://ghkarizona.com/desert-dove-apartments/"
+          ],
+          [
+            "County August 2024 preconstruction report · 64 units",
+            "https://www.pima.gov/content/news/supervisors-approve-funding-for-low-income-housing"
+          ],
+          [
+            "City Building B occupancy record",
+            "https://pro.tucsonaz.gov/permitdetails/TC-CFO-0126-00024/"
+          ],
+          [
+            "County December 17, 2024 agreement memo · scope and loan terms",
+            "https://content.civicplus.com/api/assets/a64c2ae0-0dff-4158-81b5-9eeb07e63ffd"
+          ],
+          [
+            "County January 7, 2025 meeting summary · action taken",
+            "https://pima.legistar.com/View.ashx?GUID=6171F6B5-B321-4D8B-935D-94FDD5A3924E&ID=1235754&M=M"
+          ],
+          [
+            "General contractor · February 2026 completion",
+            "https://tofeldent.com/portfolio-item/desert-dove-apartments/"
+          ],
+          [
+            "Housing is Healthcare Fund · January 21, 2026 grant announcement, page 2",
+            "https://edenvillagearizona.org/wp-content/uploads/sites/11/2026/01/Housing-is-Healthcare-Press-Release-2026-01-21.pdf#page=2"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "lariat-village": {
+        "title": "Lariat Village",
+        "group": "construction",
+        "stages": "planned work",
+        "fields": [
+          "Place",
+          "860 E. Irvington Road · Tucson",
+          "Stage & date",
+          "Groundbreaking in April 2026; contractor lists active",
+          "Homes",
+          "120 new income-restricted rental apartments. The Arizona Department of Housing reported 26 project-based vouchers within that scope.",
+          "Funding record",
+          "$673,000 in County gap funding; Tucson IDA reported issuing $27.5 million in tax-exempt multifamily revenue bonds. A bond issuance is not an expenditure."
+        ],
+        "paragraphs": [
+          "Groundbreaking, financing and voucher commitments do not verify completion, lease-up or activated rental assistance.",
+          "Pima County approved the gap-funding contract with Lariat Village Propco, L.P. on September 16, 2025. Impact Residential Development is the developer listed in the County inventory.",
+          "The Arizona Department of Housing reported the April 10, 2026 groundbreaking and the 20-year assistance term. General contractor Tofel Dent lists the project as active.",
+          "The City pre-application lists both 860 E. Irvington Road and 4940 S. Park Ave. for the 120-unit scope. It mentions a possible later phase, which is not counted here. The County’s 2027 year field is not a confirmed opening date."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#lariat-village"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/pima-county-approves-contracts-for-three-affordable-housing-projects"
+          ],
+          [
+            "County September 2025 contract announcement",
+            "https://www.pima.gov/content/news/pima-county-approves-contracts-for-three-affordable-housing-projects"
+          ],
+          [
+            "Arizona Department of Housing · April 2026 groundbreaking",
+            "https://www.linkedin.com/posts/arizona-department-of-housing_congratulations-to-impact-residential-development-activity-7449508269556936705-An6W"
+          ],
+          [
+            "Tucson Industrial Development Authority · groundbreaking",
+            "https://www.tucsonida.org/post/groundbreaking-for-lariat-village-tucson-ida-financed-project"
+          ],
+          [
+            "City 120-unit pre-application scope and both addresses",
+            "https://pro.tucsonaz.gov/plandetails/TP-PRE-0824-00186/"
+          ],
+          [
+            "General contractor · active project roster",
+            "https://tofeldent.com/completed/active/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "shasta-apartments": {
+        "title": "Shasta Apartments",
+        "group": "construction",
+        "stages": "planning planned",
+        "fields": [
+          "Place",
+          "855 W. Prince Road · Tucson",
+          "Stage & date",
+          "County gap award approved February 17, 2026",
+          "Homes",
+          "100 planned studio apartments for low-income adults age 62 and older, per the City’s environmental notice.",
+          "Funding record",
+          "$1 million in County gap funding and a separately listed $2.5 million state tax-credit reservation. The City also proposed a federal HOME release; neither a credit reservation nor a release request is a disbursement."
+        ],
+        "paragraphs": [
+          "The count is project scope, not completed homes; the records cited do not establish an opening date or vacancies.",
+          "The State’s 2025 tax-credit reservation, City environmental record and County project inventory agree on 855 W. Prince Road and 100 planned units. The City identifies parcel 106-08-002G; a February 2026 County staff memo instead says 835 W. Prince Road.",
+          "The City includes Shasta in its June 2026 Affordable Housing Fast Track program. Participation does not, by itself, establish completion, occupancy or how many units are ready."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#shasta-apartments"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County February 17, 2026 awards",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "City environmental and proposed funding notice",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/programs-policies-and-procedures/2025-11-12-shasta-apartments-fonsi-rrof.pdf"
+          ],
+          [
+            "City Fast Track update · June 2026",
+            "https://www.tucsonaz.gov/Departments/Planning-Development-Services/PDSD-News/Affordable-Housing-Fast-Track-Program-Gains-Momentum"
+          ],
+          [
+            "City environmental review record · project scope and parcel",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/programs-policies-and-procedures/2025-11-12-shasta-apartments-err.pdf"
+          ],
+          [
+            "County February 2026 progress memo",
+            "https://pima.legistar.com/View.ashx?GUID=F9933EC1-D015-4B6E-9FAC-95CCC4CC2D98&ID=15187844&M=F"
+          ],
+          [
+            "Arizona 2025 competitive tax-credit reservations",
+            "https://housing.az.gov/sites/default/files/2025-06/2025%209%25%20LIHTC%20Reservation%20List.pdf"
+          ],
+          [
+            "City June 6, 2025 financing announcement",
+            "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/3e3e6f4"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "limberlost-family-flats": {
+        "title": "Limberlost Family Flats",
+        "group": "construction",
+        "stages": "planning planned",
+        "fields": [
+          "Place",
+          "103 W. Limberlost Drive in 2026 state application · Tucson",
+          "Stage & date",
+          "County gap award approved February 17, 2026",
+          "Homes",
+          "80 planned tax-credit units in the state application, 85 in the February developer presentation and 95 in the County award. Final unit count is not verified.",
+          "Funding record",
+          "$500,000 in approved County gap funding. The 2026 state application lists $2.5 million in tax credits requested and an estimated $28.07 million project cost. Neither is a verified award or expenditure."
+        ],
+        "paragraphs": [
+          "The state application and County staff memo agree on 103 W. Limberlost, but the County project inventory lists 15 E. Limberlost, a different parcel. An approved building plan or recorded agreement is needed to confirm the final site and unit count.",
+          "The state application identifies Mercy Housing Mountain Plains and project TC-1146-26, with all 80 proposed units designated as tax-credit units. The October 2025 zoning verification at the west address is not a building permit.",
+          "The developer’s February 5 proposal described 85 one-, two- and three-bedroom rentals, targeting 30–60% of area median income. It anticipated reserving up to 15% for City voucher households; the reservation was not verified in a final agreement.",
+          "The County award and project inventory both give 95 units. The records checked do not establish a state credit award, closing, construction start or opening."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#limberlost-family-flats"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County February 17, 2026 awards",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County February 2026 progress memo",
+            "https://pima.legistar.com/View.ashx?GUID=F9933EC1-D015-4B6E-9FAC-95CCC4CC2D98&ID=15187844&M=F"
+          ],
+          [
+            "Mercy Housing’s February 2026 City presentation",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/2026/3.-mercy-housing_tucson-housing-commission-_home-ppt-pres-2.5.26-1-1.pdf"
+          ],
+          [
+            "City zoning verification at 103 W. Limberlost",
+            "https://pro.tucsonaz.gov/permitdetails/TZ-CMP-1025-00180/"
+          ],
+          [
+            "City parcel record at 15 E. Limberlost",
+            "https://pro.tucsonaz.gov/address_search/15/E/LIMBERLOST/DR"
+          ],
+          [
+            "Arizona 2026 competitive application list · TC-1146-26",
+            "https://housing.az.gov/sites/default/files/2026-04/2026%209%25%20LIHTC%20Application%20List.pdf"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "rincon-manor-phase-i": {
+        "title": "Rincon Manor Phase I",
+        "group": "construction",
+        "stages": "planned work",
+        "fields": [
+          "Place",
+          "6675 S. 12th Ave. · Tucson (City occupancy record)",
+          "Stage & date",
+          "City issued the final building certificate of occupancy on October 2, 2026",
+          "Homes",
+          "84 affordable senior apartments. The County describes 63 one-bedroom and 21 two-bedroom apartments, for households at or below 60% of area median income.",
+          "Funding record",
+          "$1 million County gap-funding agreement approved May 6, 2025 for Spire Development’s project. City records also describe a tax-credit development."
+        ],
+        "paragraphs": [
+          "The final certificate covers the apartment building at 6675 S. 12th Ave. Resident move-ins, a grand opening and current vacancies remain unverified.",
+          "The City’s December 2024 environmental notice describes a three-story complex for households with residents age 55 or older. The County’s approval states a minimum 30-year affordability period.",
+          "The County inventory uses 6639 S. 12th Ave.; the matched 84-unit City occupancy and building records use 6675 S. 12th Ave. The occupancy record lists three passed inspections on October 1, 2026, including temporary-occupancy items. Under building permit TC-COM-1224-02387, the City issued a Level 4 temporary certificate for full business operations on September 25, with an October 25 expiration. It issued the final certificate for the apartment building on October 2, 2026.",
+          "The County’s February 2026 memo reported construction about halfway complete. The County’s 2026 year field and the later City inspections do not constitute a documented grand opening or lease-up."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#rincon-manor-phase-i"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/board-of-supervisors-approve-funding-for-rincon-manor-project"
+          ],
+          [
+            "County May 6, 2025 gap agreement",
+            "https://www.pima.gov/content/news/board-of-supervisors-approve-funding-for-rincon-manor-project"
+          ],
+          [
+            "County February 2026 progress memo",
+            "https://pima.legistar.com/View.ashx?GUID=F9933EC1-D015-4B6E-9FAC-95CCC4CC2D98&ID=15187844&M=F"
+          ],
+          [
+            "City December 6, 2024 environmental notice",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/2024-12-6-12th-fonsi-rrof-noi-eng-span.pdf"
+          ],
+          [
+            "City permit search",
+            "https://pro.tucsonaz.gov/address_search/6675/S/12TH/AV"
+          ],
+          [
+            "City occupancy details · TC-CFO-0926-00172",
+            "https://pro.tucsonaz.gov/permitdetails/TC-CFO-0926-00172/"
+          ],
+          [
+            "City commercial building permit and document listing",
+            "https://pro.tucsonaz.gov/permitdetails/TC-COM-1224-02387/"
+          ],
+          [
+            "City final certificate of occupancy · October 2, 2026",
+            "https://tucsonaz.hylandcloud.com/221appnet2/docpop/docpop.aspx?clienttype=html&docid=6790769"
+          ],
+          [
+            "City temporary certificate of occupancy · September 25, 2026",
+            "https://tucsonaz.hylandcloud.com/221appnet2/docpop/docpop.aspx?clienttype=html&docid=6786550"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "drexel-commons": {
+        "title": "Drexel Commons",
+        "group": "construction",
+        "stages": "planning planned",
+        "fields": [
+          "Place",
+          "Southeast corner of E. Drexel Road and S. Bonney Avenue · Unincorporated Pima County",
+          "Stage & date",
+          "County award February 2026; tax credits reported June 2026",
+          "Homes",
+          "72 planned affordable rental apartments by Spire Development, Inc.",
+          "Funding record",
+          "$500,000 in County gap funding plus a separately reported $2.5 million Low-Income Housing Tax Credit allocation; these are different financing measures."
+        ],
+        "paragraphs": [
+          "An award and land agreement document financing steps, not a construction start, completion or vacancies.",
+          "The County’s March 24 meeting record identifies a ground lease option and affordable housing restrictive covenant, CT2600000018, for approximately 2.08 acres on the southeast corner.",
+          "The Arizona Department of Housing application lists project TC-1136-26. A subsequent County June 16 announcement reports the credit award; the application itself is not award evidence.",
+          "The County describes this as its first affordable development in a designated Community Revitalization Area. No completion date or occupancy milestone is established by the cited funding records."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#drexel-commons"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County February 17, 2026 awards",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County June 16, 2026 financing update",
+            "https://www.pima.gov/content/news/pima-county-gap-funding-helps-advance-nearly-200-affordable-housing-units"
+          ],
+          [
+            "County March 24, 2026 land-agreement record",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=38E62B9A-893C-4E91-9C44-EC3F87DA518E&ID=1330095&Options=info%7C&Search="
+          ],
+          [
+            "State 2026 tax credit application list",
+            "https://housing.az.gov/sites/default/files/2026-04/2026%209%25%20LIHTC%20Application%20List.pdf"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "el-rincon": {
+        "title": "El Rincón",
+        "group": "construction",
+        "stages": "planning planned",
+        "fields": [
+          "Place",
+          "560 W. Davis St. and 450 N. Main Ave. · Tucson",
+          "Stage & date",
+          "In planning; state tax credit award announced June 5, 2026",
+          "Homes",
+          "67 planned rental homes across two City-owned sites: 50 on Davis Street and 17 on Main Avenue.",
+          "Funding record",
+          "$500,000 County gap funding and a separate $2.5 million Low-Income Housing Tax Credit award; neither is a report of actual spending."
+        ],
+        "paragraphs": [
+          "The two locations are parts of one project. Count 67 once and do not equate the award with construction or vacancies.",
+          "El Pueblo Housing Development is developing the two infill locations in Barrio Anita and El Presidio. The County’s February award refers to the project as Main and Davis.",
+          "The City reported the state award June 10, 2026. The developer labels both sites in planning, and the City’s October 2026 newsletter records community engagement.",
+          "The developer expects a 2027 construction start. Its November 2026 City presentation describes 23 homes at 40% AMI, 23 at 50% AMI and 21 at 60% AMI, with a proposed 50-year affordability term. These are planning figures, not a start notice, rent quote or signed restriction."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#el-rincon"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "County February 17, 2026 awards",
+            "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects"
+          ],
+          [
+            "City June 2026 tax-credit announcement",
+            "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/El-Rinc%C3%B3n-Awarded-2.5-Million-in-Low-Income-Housing-Tax-Credits"
+          ],
+          [
+            "El Pueblo project page · two-site count",
+            "https://www.elpueblohousing.org/home/el-rincon"
+          ],
+          [
+            "October 2026 City housing newsletter",
+            "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/42a9889"
+          ],
+          [
+            "November 2026 City-hosted developer presentation",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "the-safford": {
+        "title": "The Safford",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "8740 N. Silverbell Road · Town of Marana",
+          "Stage & date",
+          "County reports completion in 2025",
+          "Homes",
+          "200 income-restricted rentals; the operator lists two-, three- and four-bedroom homes.",
+          "Funding record",
+          "$1 million County gap-financing loan; Dominium identifies Low-Income Housing Tax Credits as another financing source. The loan is not the development budget."
+        ],
+        "paragraphs": [
+          "Leasing information does not verify a vacancy, rent for a specific unit or applicant eligibility.",
+          "The County approved a gap-financing loan for Marana Leased Housing Associates, LLLP; Dominium is the developer and leasing-information source.",
+          "The County approved the loan on April 1, 2025, describing a 30-year affordability commitment, a 30-year loan at 2%, and a target of households at or below 60% of area median income. The operator notes income and student-status restrictions.",
+          "Use the operator’s property information for current floor plans or application rules; the project completion count is not current supply."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#the-safford"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/supervisors-advance-affordable-housing-with-funding-and-zoning-approvals"
+          ],
+          [
+            "County loan approval",
+            "https://www.pima.gov/content/news/supervisors-advance-affordable-housing-with-funding-and-zoning-approvals"
+          ],
+          [
+            "Dominium development announcement",
+            "https://www.dominiumapartments.com/newsroom/dominium-acquires-land-for-the-safford-plans-the-develop-200-new-affordable-apartments-homes-in-marana-arizona.html"
+          ],
+          [
+            "Dominium property and leasing information",
+            "https://www.dominiumapartments.com/find-apartment/properties/arizona/marana/the-safford.html"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "rio-mercado": {
+        "title": "Rio Mercado",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "5761 S. Park Ave. · Tucson",
+          "Stage & date",
+          "County reports completion in 2024",
+          "Homes",
+          "107 newly developed affordable rental apartments, per the County project inventory.",
+          "Funding record",
+          "$2.125 million in County gap funding approved for Southwest Nonprofit Housing Corporation. The City’s earlier notice separately proposed a $3.05 million federal HOME request."
+        ],
+        "paragraphs": [
+          "The City request is a proposal-stage figure. Do not add it to the County award as verified expenditure or infer vacancy from completion.",
+          "The City’s 2020 environmental notice describes construction of 107 rental homes. The County’s later Board action identifies the same 107 new units and developer.",
+          "The Board acted on June 20, 2023. The County inventory reports a 2024 completion; it does not report aggregate tenants placed, current availability or the complete paid financing stack."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#rio-mercado"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects"
+          ],
+          [
+            "County June 2023 approval",
+            "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects"
+          ],
+          [
+            "City environmental and proposed HOME notice",
+            "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/rio_mercado_rrof_ad_2-18-20.pdf"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "talavera-apartments": {
+        "title": "Talavera Apartments",
+        "group": "preservation",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "1355 W. Roger Road · Tucson",
+          "Stage & date",
+          "Rehabilitation completed in 2024; County reports August 20 grand opening",
+          "Homes",
+          "96 existing affordable apartments preserved, not 96 newly built homes. Family Housing Resources lists one- and two-bedroom floor plans.",
+          "Funding record",
+          "$500,000 County rehabilitation and preservation gap funding approved in June 2023. This amount is not the total rehab cost."
+        ],
+        "paragraphs": [
+          "The number preserved does not establish rent, open units, or the number of households newly housed.",
+          "Talavera was one of the County’s first two gap-funding proposals. The County’s August 2024 announcement reports the project completed and the August 20 grand opening.",
+          "Family Housing Resources is the project operator. Its property page offers current leasing information separately from the County’s historical rehabilitation milestone."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#talavera-apartments"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects"
+          ],
+          [
+            "County June 2023 award",
+            "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects"
+          ],
+          [
+            "County August 2024 completion and opening",
+            "https://www.pima.gov/content/news/supervisors-approve-funding-for-low-income-housing"
+          ],
+          [
+            "Family Housing Resources · property page",
+            "https://fhrtucson.org/service/rental-properties/talavera/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "rio-azul-phase-i": {
+        "title": "Rio Azul Apartments · Phase I",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "E. Minorka Road west of S. Park Ave. · Tucson; City 19-unit site at 839 E. Minorka Road",
+          "Stage & date",
+          "County reports completion in 2025",
+          "Homes",
+          "13 new affordable rental apartments in the original Rio Azul project.",
+          "Funding record",
+          "$1 million County General Fund gap-funding and restrictive-covenant agreement, PO2400003678."
+        ],
+        "paragraphs": [
+          "Phase I and Phase II are separate funding and unit records. Their counts are not a current leasing inventory.",
+          "Pima County names Southwest Nonprofit Housing Corporation and Rio Azul Apartments, L.L.C. on the September 17, 2024 board record. The County’s approved inventory gives 13 units and marks completion in 2025.",
+          "The original 13-unit proposal described one-bedroom homes on East Minorka Road west of South Park Avenue. The City’s completed development package describes 19 units at 839 E. Minorka Road, consistent with the combined 13 and six County scopes; the original-phase unit addresses were not separately verified.",
+          "The approval and completion records do not establish a lease-up total, waitlist or current vacancies."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#rio-azul-phase-i"
+          ],
+          [
+            "Read the source →",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=65BC5DA7-22E0-49BB-8AD1-C17DB6C6D732&ID=1124579&Options=&Search="
+          ],
+          [
+            "County September 17, 2024 board record",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=65BC5DA7-22E0-49BB-8AD1-C17DB6C6D732&ID=1124579&Options=&Search="
+          ],
+          [
+            "County gap-funding proposal table",
+            "https://content.civicplus.com/api/assets/1eac11ce-ae1b-4816-afcc-0ce9bf32343e"
+          ],
+          [
+            "City 19-unit development package · TD-DEV-1223-00497",
+            "https://pro.tucsonaz.gov/permitdetails/TD-DEV-1223-00497/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "rio-azul-phase-ii": {
+        "title": "Rio Azul Apartments · Phase II",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "839 E. Minorka Road · Tucson",
+          "Stage & date",
+          "County reports completion in 2025",
+          "Homes",
+          "Six new affordable rental apartments in Phase II, distinct from the 13 apartments in the original project.",
+          "Funding record",
+          "$600,000 County General Fund gap-funding and restrictive-covenant agreement approved July 15, 2025, PO2500016432."
+        ],
+        "paragraphs": [
+          "The six units are not a count of current vacancies or new placements.",
+          "The July 2025 County contract notice names Rio Azul Partners, LLC for the six apartments and places the project near East Drexel Road and South Park Avenue. The County inventory separately lists this phase and the original project.",
+          "The County’s February 2026 memo reports construction complete and lists 5418 S. Park Ave. The approval and County inventory identify 839 E. Minorka Road, where the City’s development package describes a 19-unit site. The City documents checked do not assign individual units to either funding phase."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#rio-azul-phase-ii"
+          ],
+          [
+            "Read the source →",
+            "https://www.pima.gov/content/news/board-approves-two-contracts-for-affordable-housing"
+          ],
+          [
+            "County July 2025 approval and address",
+            "https://www.pima.gov/content/news/board-approves-two-contracts-for-affordable-housing"
+          ],
+          [
+            "County July 15, 2025 board record",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=F01C763B-BAD7-4A2E-8943-4A7742709911&ID=1235768"
+          ],
+          [
+            "County February 2026 progress memo",
+            "https://pima.legistar.com/View.ashx?GUID=F9933EC1-D015-4B6E-9FAC-95CCC4CC2D98&ID=15187844&M=F"
+          ],
+          [
+            "City 19-unit development package · TD-DEV-1223-00497",
+            "https://pro.tucsonaz.gov/permitdetails/TD-DEV-1223-00497/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      },
+      "emery-park-place": {
+        "title": "Emery Park Place",
+        "group": "opened",
+        "stages": "reported inventory",
+        "fields": [
+          "Place",
+          "120 E. Drexel Road · Tucson",
+          "Stage & date",
+          "County reports completion in 2025",
+          "Homes",
+          "Eight newly developed affordable rentals; Family Housing Resources and Southern Arizona Land Trust are the listed partners.",
+          "Funding record",
+          "$750,000 in the County’s October 15, 2024 General Fund agreement and restrictive covenant, PO2400004774."
+        ],
+        "paragraphs": [
+          "The agreement is not a statement of payment, rent, actual occupancy or vacancies.",
+          "The County’s current inventory gives 120 E. Drexel Road as the project address. Its progress memo describes the project across four East Drexel addresses, and the January 2025 City Ward 5 newsletter then reported construction underway.",
+          "The County reports completion in 2025. Southern Arizona Land Trust’s March 2025 announcement lists April 1 as the grand-opening date; this is a scheduled event, not independent proof it took place or that residents moved in then."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/housing-projects.html#emery-park-place"
+          ],
+          [
+            "Read the source →",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=9485167B-1D30-403F-B5F6-35434AB083C7&ID=1124581&Options=&Search="
+          ],
+          [
+            "County October 15, 2024 board record",
+            "https://pima.legistar.com/MeetingDetail.aspx?GUID=9485167B-1D30-403F-B5F6-35434AB083C7&ID=1124581&Options=&Search="
+          ],
+          [
+            "City Ward 5 January 2025 newsletter",
+            "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/3ceae08"
+          ],
+          [
+            "County February 2026 progress memo",
+            "https://pima.legistar.com/View.ashx?GUID=F9933EC1-D015-4B6E-9FAC-95CCC4CC2D98&ID=15187844&M=F"
+          ],
+          [
+            "Southern Arizona Land Trust · grand-opening announcement",
+            "https://www.saltproperty.com/2025/03/17/emery-park-place-grand-opening-march-26th/"
+          ],
+          [
+            "County approved-project inventory",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+          ]
+        ],
+        "other": []
+      }
+    }
+  },
+  "phoenix/projects.html": {
+    "order": [
+      "project-bell",
+      "project-pueblo",
+      "project-garfield-ii",
+      "project-falcon-park",
+      "project-harmony",
+      "project-moreland",
+      "project-girasol",
+      "project-marcos-grant-park",
+      "project-phoenix-manor",
+      "project-la-victoria-commons",
+      "project-salvation-army-shelter",
+      "project-helen-drake-village",
+      "project-alta-vista-ranch",
+      "project-the-cascalote",
+      "project-centerline-on-glendale",
+      "project-solana-villas",
+      "project-suncrest-vista",
+      "project-cross-winds-three-star-pointe",
+      "project-la-esperanza-terrace"
+    ],
+    "filters": {
+      "project-bell": [
+        "development",
+        "reported"
+      ],
+      "project-pueblo": [
+        "development",
+        "reported"
+      ],
+      "project-garfield-ii": [
+        "development",
+        "reported"
+      ],
+      "project-falcon-park": [
+        "development",
+        "reported"
+      ],
+      "project-harmony": [
+        "development",
+        "reported inventory"
+      ],
+      "project-moreland": [
+        "development",
+        "planned"
+      ],
+      "project-girasol": [
+        "development",
+        "planned work"
+      ],
+      "project-marcos-grant-park": [
+        "planning-area",
+        "planning"
+      ],
+      "project-phoenix-manor": [
+        "development",
+        ""
+      ],
+      "project-la-victoria-commons": [
+        "development",
+        ""
+      ],
+      "project-salvation-army-shelter": [
+        "development",
+        ""
+      ],
+      "project-helen-drake-village": [
+        "development",
+        "planned work"
+      ],
+      "project-alta-vista-ranch": [
+        "development",
+        "reported"
+      ],
+      "project-the-cascalote": [
+        "development",
+        "reported"
+      ],
+      "project-centerline-on-glendale": [
+        "development",
+        "reported"
+      ],
+      "project-solana-villas": [
+        "development",
+        "reported"
+      ],
+      "project-suncrest-vista": [
+        "development",
+        "reported"
+      ],
+      "project-cross-winds-three-star-pointe": [
+        "development",
+        "planned work"
+      ],
+      "project-la-esperanza-terrace": [
+        "development",
+        "reported"
+      ]
+    },
+    "cards": {
+      "project-pueblo": {
+        "title": "Ascent on Broadway (formerly Pueblo Apartments)",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "South Phoenix · 316 W. Broadway Road, near Central Avenue",
+          "Stage & date",
+          "County reported opening November 10, 2025; also reported complete in the City draft FY2025–26 CAPER",
+          "Homes",
+          "161 affordable rentals: 10 studios, 26 one-bedroom, 86 two-bedroom and 39 three-bedroom apartments. County opening report lists 40%, 50% and 60% AMI tiers.",
+          "Funding record",
+          "County approved $1.6 million in federal American Rescue Plan Act (ARPA) funds. City Council authorized a HOME loan of up to $1 million. County reported a $34.3 million total project cost; these are not additive spending figures."
+        ],
+        "paragraphs": [
+          "Ascent on Broadway and Pueblo Apartments are one development, not two. The County reported 140 apartments occupied at the opening announcement; that is not a current occupancy or vacancy count.",
+          "The state housing department’s compliance-monitoring invoice listing records the former Pueblo Apartments name. The City Council identifies a 161-unit project at 316 W. Broadway Road; the County reports the same unit count and location at the Ascent opening. Both names describe one project.",
+          "The County’s 2025 ARPA inventory assigns eight of the 161 apartments to ARPA. Phoenix IDA lists $24.2 million of July 2023 financing closed under the Pueblo name; its closing figure is not public spending. The County also identifies 4% housing tax credits among the financing sources.",
+          "One of five developments in the published draft CAPER completion subtotal.",
+          "161 apartments in the draft FY2025–26 CAPER.",
+          "The grouped performance-report finding is not a separate project audit, current occupancy record or verified financing stack.",
+          "The publication has no separate project-specific question entry for this development or area. The broader Phoenix questions remain open."
+        ],
+        "summaries": [
+          "Dates, funding & sources",
+          "Earlier CAPER and connected evidence (Pueblo Apartments)",
+          "Connected evidence (1)"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-pueblo"
+          ],
+          [
+            "Read the source →",
+            "https://housing.az.gov/ascent-broadway-fka-pueblo-apartments"
+          ],
+          [
+            "Arizona Department of Housing · compliance-monitoring invoice listing both names",
+            "https://housing.az.gov/ascent-broadway-fka-pueblo-apartments"
+          ],
+          [
+            "Maricopa County · November 10, 2025 opening",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3511"
+          ],
+          [
+            "Phoenix IDA · July 2023 closing under Pueblo name",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Phoenix City Council · April 20, 2022, item 44",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20minutes.pdf"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH07",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "HAP · published City CAPER context",
+            "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-002"
+          ],
+          [
+            "Read the record · PHX-WEB-002",
+            "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-002"
+          ],
+          [
+            "Five reported completed developments",
+            "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-002"
+          ],
+          [
+            "broader Phoenix questions",
+            "https://housingaccountabilityproject.org/phoenix/questions.html"
+          ]
+        ],
+        "other": [
+          "Reported completed",
+          "Keep in mind",
+          "PHX-WEB-002"
+        ]
+      },
+      "project-helen-drake-village": {
+        "title": "Helen Drake Village",
+        "group": "development",
+        "stages": "planned work",
+        "fields": [
+          "Place",
+          "Phoenix · 7606 N. 27th Ave., next to the Helen Drake Senior Center",
+          "Stage & date",
+          "Under construction in Phoenix’s October 27, 2026 update; the April groundbreaking release projected 2027 completion",
+          "Homes",
+          "Phoenix announced 80 planned apartments (74 one-bedroom and six two-bedroom) for adults 55 and older at 30%–60% of area median income (AMI). The state’s 2025 tax credit reservation lists 79 credit units; the records reviewed do not explain the one-unit difference.",
+          "Funding record",
+          "Phoenix Council records describe up to $3 million in City HOME loan authority and up to $20 million in conduit notes. Phoenix IDA reports $15 million in financing closed in December 2025, not an extra $15 million on top of the $20 million ceiling or evidence of project spending."
+        ],
+        "paragraphs": [
+          "A groundbreaking and projected completion date are not evidence of a completed project, occupancy or availability.",
+          "Phoenix reported that The Richman Group is co-developing the community. The design places housing next to the existing senior center and includes a community center, wellness studio, sports courts and garden.",
+          "The state tax credit reservation lists $1 million requested; a reservation-list request is not a final credit claim or disbursement. No executed voucher count or final HOME draws were verified."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-helen-drake-village"
+          ],
+          [
+            "Read the source →",
+            "https://www.phoenix.gov/newsroom/housing-news/city-of-phoenix-celebrates-groundbreaking-of-new-senior-affordab.html"
+          ],
+          [
+            "Phoenix construction-start report · April 10, 2026",
+            "https://www.phoenix.gov/newsroom/housing-news/city-of-phoenix-celebrates-groundbreaking-of-new-senior-affordab.html"
+          ],
+          [
+            "Phoenix Council minutes · June 18, 2025, HOME funding item",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/6-18-25%20Formal%20Minutes-FINAL.pdf"
+          ],
+          [
+            "Phoenix Council agenda · November 5, 2025, item 28",
+            "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/11-5-25%20Formal%20Agenda-FINAL.pdf"
+          ],
+          [
+            "Phoenix · October 27, 2026 construction photo",
+            "https://www.phoenix.gov/newsroom/housing-news/phoenix-city-council-expands-affordable-housing-by-approving-hou.html"
+          ],
+          [
+            "Phoenix IDA · December 2025 financing close",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Arizona housing department · 2025 state tax credit reservation",
+            "https://housing.az.gov/sites/default/files/2024-08/August%202025%20STC%20Reservation%20List.pdf"
+          ]
+        ],
+        "other": []
+      },
+      "project-alta-vista-ranch": {
+        "title": "Alta Vista Ranch",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "South Phoenix · Alta Vista Road and 13th Place",
+          "Stage & date",
+          "Completion reported by Maricopa County · March 10, 2026",
+          "Homes",
+          "25 affordable homeownership homes built with Habitat for Humanity of Central Arizona. County identifies buyer households at or below 80% of AMI.",
+          "Funding record",
+          "Maricopa County approved $2.56 million in federal ARPA in May 2022; the County reported an approximately $8.9 million overall cost, with donations, sponsors and other community support also contributing."
+        ],
+        "paragraphs": [
+          "These are homeownership homes, not rental apartments. The completion announcement does not show current homes for sale, openings in the program or final public disbursements.",
+          "The County describes the 4.52-acre property and Habitat’s homeownership model, including an affordable no-interest mortgage and 400 hours of volunteer participation for the eligible households served by this project.",
+          "Habitat’s April 10, 2026 account describes 25 completed homes and 25 families. Neither partner announcement gives a title-transfer schedule. Do not add the public funding approval to the reported total cost."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-alta-vista-ranch"
+          ],
+          [
+            "Read the source →",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3613"
+          ],
+          [
+            "Maricopa County · completion and funding report",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3613"
+          ],
+          [
+            "Habitat for Humanity Central Arizona · April 10, 2026 completion account",
+            "https://habitatcaz.org/alta-vista-ranch/"
+          ]
+        ],
+        "other": []
+      },
+      "project-the-cascalote": {
+        "title": "The Cascalote",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "Glendale · 4910 W. Glenn Drive",
+          "Stage & date",
+          "Mercy Housing flyer announced opening August 15, 2025; County reported ribbon cutting October 23, 2025; operator reported full lease-up in March 2026",
+          "Homes",
+          "148 affordable apartments for adults 62 and older. The County reports 30%–60% AMI; Arizona Department of Housing identifies 17 apartments set aside for seniors transitioning out of homelessness or living with a disability, with veteran priority.",
+          "Funding record",
+          "Maricopa County approved $9.5 million in federal ARPA for acquisition, predevelopment and construction in April 2022. The County recovery plan identifies 29 ARPA-funded apartments within the 148."
+        ],
+        "paragraphs": [
+          "The 17 designated homes and 29 ARPA-funded apartments are subsets of 148 and may overlap. The operator’s March 2026 lease-up statement does not establish current availability.",
+          "Mercy Housing Mountain Plains developed and operates The Cascalote. The County reports studio, one-bedroom and two-bedroom layouts and onsite resident support services.",
+          "Mercy Housing’s March 2026 report says the property was fully leased at that time. That is a dated operating statement, not a continuously updated waitlist or vacancy report. No project-level paid-out or final closeout total is presented here."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-the-cascalote"
+          ],
+          [
+            "Read the source →",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3491"
+          ],
+          [
+            "Maricopa County · grand opening and funding",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3491"
+          ],
+          [
+            "Mercy Housing · March 2026 lease-up report",
+            "https://www.mercyhousing.org/2026/03/the-cascalote-starts-to-bloom/"
+          ],
+          [
+            "Arizona Department of Housing · Fall 2025, Cascalote designation",
+            "https://housing.az.gov/sites/default/files/2026-01/Fall%202025%20Edition.pdf"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH10",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Mercy Housing · August 2025 opening flyer hosted by Glendale",
+            "https://www.glendaleaz.gov/files/assets/city/v/2/community-services/documents/final-approved-cascalote-now-open-flier.pdf"
+          ]
+        ],
+        "other": []
+      },
+      "project-centerline-on-glendale": {
+        "title": "Centerline on Glendale",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "Glendale · west of downtown",
+          "Stage & date",
+          "Grand opening reported by Maricopa County · March 7, 2025",
+          "Homes",
+          "368 affordable rental apartments in two phases. County 2025 ARPA inventory lists 186 in phase I and 182 in phase II; of those, 13 and 12, respectively, are attributed to ARPA.",
+          "Funding record",
+          "County reported $6 million in federal ARPA across the two phases, $3 million per phase. The developer also identifies state and federal housing tax credits and other financing partners."
+        ],
+        "paragraphs": [
+          "The 25 ARPA-funded apartments are part of the 368, not additional homes. Published announcements do not establish today’s vacancies, unit-by-unit rent limits or final spending.",
+          "Gorman & Company and local partners developed the communities. The County’s opening material connects Centerline with the Local First Arizona Glendale Community Kitchen. The kitchen is a separate service, not additional housing.",
+          "The County’s ARPA inventory describes its assisted phase units at or below 60% of area median income; the later opening announcement describes a broader property range up to 80%. Do not use either summary as current unit-level eligibility or quote current rents without the governing schedules."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-centerline-on-glendale"
+          ],
+          [
+            "Read the source →",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219"
+          ],
+          [
+            "Maricopa County · grand opening, March 7, 2025",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219"
+          ],
+          [
+            "County 2025 ARPA report · projects 22HDARPH08 and 22HDARPH09",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Gorman & Company · opening and financing partners",
+            "https://www.gormanusa.com/centerline-on-glendale-opens-marks-turning-point-in-arizonas-housing-landscape/"
+          ]
+        ],
+        "other": []
+      },
+      "project-solana-villas": {
+        "title": "Solana Villas",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "Buckeye · 25201 W. MC 85, near Miller Road",
+          "Stage & date",
+          "County project inventory reports September 2024 completion; County announced grand opening March 3, 2025",
+          "Homes",
+          "200 affordable one- to three-bedroom rentals. The County reports an affordability period of 20 years for households at or below 60% of area median income (AMI).",
+          "Funding record",
+          "Maricopa County approved $2 million in federal ARPA. Its recovery plan attributes six of the 200 apartments to that funding and identifies Roers Buckeye Downtown Limited Partnership."
+        ],
+        "paragraphs": [
+          "The six ARPA-funded units are part of the 200. A completion milestone and ribbon-cutting date are different and do not show present vacancies or final spending.",
+          "The County’s inventory identifies project 22HDARPH06 and reports September 2024 completion. The later news release records the opening celebration. Do not present March 2025 as a second addition of the same apartments.",
+          "The property operator lists one-, two- and three-bedroom floor plans with income restrictions. This record does not make an eligibility determination or track live leasing."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-solana-villas"
+          ],
+          [
+            "Read the source →",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215"
+          ],
+          [
+            "Maricopa County · March 2025 opening and funding",
+            "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215"
+          ],
+          [
+            "County 2025 ARPA report · Solana Villas inventory",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Property operator · floor plans and income restrictions",
+            "https://www.solana-villas.com/floorplans/"
+          ],
+          [
+            "Solana Villas operator · property address",
+            "https://www.solana-villas.com/contact/"
+          ]
+        ],
+        "other": []
+      },
+      "project-suncrest-vista": {
+        "title": "Suncrest Vista at Canyon Trails",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "Goodyear · 16985 W. Van Buren Street",
+          "Stage & date",
+          "County reported the November 2025 ribbon cutting. Goodyear’s April 2026 public-comment draft lists the property as completed for occupancy.",
+          "Homes",
+          "Goodyear’s draft inventory counts 261 senior apartments (76 one-bedroom, 153 two-bedroom and 32 three-bedroom), consistent with the County inventory and Arizona IDA. Ten ARPA-assisted homes are at or below 50% AMI.",
+          "Funding record",
+          "The County approved $2 million in ARPA through Goodyear for the 10 assisted apartments. Arizona IDA approved up to $60.3 million in conduit bond financing for Suncrest Vista only. Neither amount is a verified final spending total."
+        ],
+        "paragraphs": [
+          "Suncrest Vista is the senior community, not the adjacent 396-home Estrella Springs family development. The opening release does not establish current vacancies or final spending.",
+          "Goodyear identifies the site at 16985 W. Van Buren Street. The governing County–City exhibit specifies 30 years of project affordability and 20 years applicable to the ARPA-assisted units. The 50% AMI threshold is tied to those ten units, not a rent schedule for the entire property.",
+          "The County’s opening report says at least one household member must be 55 or older, with other members at least 40. Arizona IDA separately approved $96 million in bonds for neighboring Estrella Springs, which is not included in Suncrest Vista’s financing.",
+          "Table A in the April 2026 public-comment draft of Goodyear’s 2026–2029 Consolidated Plan lists 261 senior apartments as completed for occupancy. A fall 2025 state newsletter says 262. The records do not explain the one-unit difference."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-suncrest-vista"
+          ],
+          [
+            "Read the source →",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3516"
+          ],
+          [
+            "Maricopa County · November 2025 opening and ARPA terms",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3516"
+          ],
+          [
+            "Goodyear · July 2024 developer agreement exhibit",
+            "https://public.destinyhosted.com/goodydocs/2024/CC/20240708_1746/1983_Suncrest_Vista_-_Developer_Agreement_with_Note_-_redlined_6.25.24.pdf"
+          ],
+          [
+            "Arizona IDA · separate developments and counts",
+            "https://arizonaida.com/suncrest-vista-and-estralla-spring-at-canyon-trails-grand-opening/"
+          ],
+          [
+            "Goodyear · County–City ARPA agreement exhibit",
+            "https://public.destinyhosted.com/goodydocs/2023/CC/20231211_1486/1659_City_of_Goodyear_IGA_10.25.2023_%281%29.pdf"
+          ],
+          [
+            "Arizona IDA · separate bond authorizations",
+            "https://arizonaida.com/financing-for-new-affordable-housing-developments-approved-in-goodyear-arizona/"
+          ],
+          [
+            "Arizona housing department · fall 2025 newsletter (different count)",
+            "https://housing.az.gov/sites/default/files/2026-01/Fall%202025%20Edition.pdf"
+          ],
+          [
+            "Goodyear · April 27 Council packet, public-comment draft, Table A, plan p. 33 (PDF p. 188)",
+            "https://public.destinyhosted.com/goodydocs/2026/CC/20260427_2192/AGENDApacket_04-27-26_0639_2192.pdf#page=188"
+          ]
+        ],
+        "other": []
+      },
+      "project-cross-winds-three-star-pointe": {
+        "title": "Cross Winds at Three Star Pointe",
+        "group": "development",
+        "stages": "planned work",
+        "fields": [
+          "Place",
+          "Surprise · West Valley",
+          "Stage & date",
+          "Groundbreaking reported December 10, 2024; operator still describes the site as in development. No opening verified.",
+          "Homes",
+          "45 planned spaces. The County lists 32 affordable rentals at or below 60% AMI and 13 short-term, non-congregate shelter units. The nonprofit developer separately described 21 units as short-term family bridge housing.",
+          "Funding record",
+          "County reported $16,723,321 combined HOME-ARP and ARPA against a $28,473,321 estimated project cost. That combined figure is not verified payments or final cost."
+        ],
+        "paragraphs": [
+          "The 13 shelter units and 21 bridge-housing designation are not extra units. The operating mix and any long-term-rental count still need reconciliation. Actual opening, applications and vacancies remain unverified.",
+          "Native American Connections lists the development as a townhome community and names Maricopa County, the City of Surprise and West Valley partners. The County describes the shelter component as short-term program agreements of six to 12 months with supportive services.",
+          "The December 2024 releases projected late-2026 completion. The operator still lists Cross Winds as in development and does not give a dated opening or move-in notice. Native American Connections separately announced a $500,000 LISC Housing is Healthcare grant award in November 2024 in support of Cross Winds; the award is not verified spending and should not be added to the total estimated project cost.",
+          "The County’s 2025 recovery inventory lists a $10,583,125 ARPA award tied to 21 of the 45 units. That is a component of the combined public-funding account, not another amount to add. An ARPA-funded designation is not the same as the developer’s bridge-housing designation; the reviewed records do not establish their overlap."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-cross-winds-three-star-pointe"
+          ],
+          [
+            "Read the source →",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3147"
+          ],
+          [
+            "Maricopa County · project, unit split and funding",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3147"
+          ],
+          [
+            "Native American Connections · project in development",
+            "https://www.nativeconnections.org/housing/new-communities-in-development/cross-winds-three-star-pointe/"
+          ],
+          [
+            "Native American Connections · December 5, 2024 bridge-and-shelter designations",
+            "https://www.nativeconnections.org/news-events/native-american-connections-breaks-ground-affordable-housing-complex-city-of-surprise/"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH36",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Native American Connections · November 2024 LISC award announcement",
+            "https://www.nativeconnections.org/news-events/lisc-housing-is-heathcare-grant-2024/"
+          ]
+        ],
+        "other": []
+      },
+      "project-la-esperanza-terrace": {
+        "title": "La Esperanza Terrace",
+        "group": "development",
+        "stages": "reported",
+        "fields": [
+          "Place",
+          "West Phoenix · 3101 W. McDowell Road",
+          "Stage & date",
+          "Grand opening reported April 29, 2025; City HOME agreement completion certified as of January 12, 2026",
+          "Homes",
+          "96 affordable rentals: 32 each of one-, two- and three-bedroom apartments. City housing news identifies households at or below 60% AMI; the County ARPA inventory attributes six of those apartments to its award.",
+          "Funding record",
+          "Phoenix reports $1 million City HOME funds, $4 million through the State Housing Trust Fund and $6 million from Maricopa County. County reports a $36 million overall project cost. The listed sources are contributions, not additional costs."
+        ],
+        "paragraphs": [
+          "The certificate establishes completion under City HOME contract 159098-0. It does not certify obligations to others, final payments, HUD financial closeout, current occupancy or vacancies.",
+          "UMOM New Day Centers developed the apartments on a former Isaac School District preschool site. Phoenix and the County announced the ribbon cutting in April 2025. The City later certified that UMOM Housing 9, LLC satisfactorily completed the project as of January 12, 2026 under the HOME contract; the certificate was recorded January 29.",
+          "Maricopa County traces its $6 million contribution to federal ARPA. The recovery-plan inventory refers to the earlier Bret Tarver Terrace name under project 22HDARPH11; the six ARPA-supported apartments are within the 96.",
+          "Phoenix IDA records an August 2023 financing close of $18.4 million under the former Bret Tarver Terrace name. Financing closed is separate from City HOME contract completion and actual financial closeout."
+        ],
+        "summaries": [
+          "Dates, funding & sources"
+        ],
+        "links": [
+          [
+            "Direct link",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#project-la-esperanza-terrace"
+          ],
+          [
+            "Read the source →",
+            "https://www.phoenix.gov/newsroom/housing-news/innovative-partnership-brings-96-new-affordable-family-housing-u.html"
+          ],
+          [
+            "Phoenix · opening and financing sources",
+            "https://www.phoenix.gov/newsroom/housing-news/innovative-partnership-brings-96-new-affordable-family-housing-u.html"
+          ],
+          [
+            "Maricopa County · grand opening, project cost and unit mix",
+            "https://www.maricopa.gov/m/newsflash/home/detail/3292"
+          ],
+          [
+            "City certificate · recorded copy 20260052973, p. 1",
+            "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=n3t8IFi4DcAQsaHFlzG7Do73KflUroVAHoBo4qAasZg%3D"
+          ],
+          [
+            "County 2025 ARPA report · project 22HDARPH11",
+            "https://home.treasury.gov/system/files/136/Maricopa-County-Arizona-2025-Recovery-Plan-SLT-1046.pdf"
+          ],
+          [
+            "Phoenix IDA · August 2023 financing close and former name",
+            "https://phoenixida.com/bond-financing-process/bond-transactions/"
+          ],
+          [
+            "Related: existing City contract-completion note",
+            "https://housingaccountabilityproject.org/phoenix/projects.html#city-home-contract-completions"
+          ]
+        ],
+        "other": []
+      }
+    }
+  }
+}

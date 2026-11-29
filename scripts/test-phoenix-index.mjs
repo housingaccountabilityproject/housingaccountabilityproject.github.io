@@ -183,10 +183,10 @@ try {
     await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
     await page.goto(base + '/phoenix/projects.html');
     const projects = page.locator('[data-connection-entry]:visible');
-    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^11 of /);
+    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^19 of /);
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `directory overflow ${width}`);
     await page.locator('#connection-filter').selectOption('development', {force:true});
-    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^10 of /);
+    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^18 of /);
     await page.getByRole('searchbox').fill('Moreland');
     assert.equal(await projects.count(), 1);
     assert.equal(await projects.first().getAttribute('id'), 'project-moreland');
@@ -210,7 +210,7 @@ try {
     assert.equal(await projects.count(), 1);
     assert.equal(await projects.first().getAttribute('id'), 'project-marcos-grant-park');
     await page.getByRole('button', {name: 'Clear filters'}).click();
-    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^11 of /);
+    assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^19 of /);
 
     await openNavigation(page);
     await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Questions'}).click();
@@ -308,7 +308,7 @@ try {
   await noJS.locator('#source-PHX-CFP-011 summary').first().click();
   assert(await noJS.locator('#source-PHX-CFP-011 .record-sources a').first().isVisible());
   assert(await noJS.locator('#source-PHX-CFP-011 .source-metadata').isVisible());
-  for (const [path, count] of [['projects.html', 11], ['questions.html', 13], ['comparisons.html', 2]]) {
+  for (const [path, count] of [['projects.html', 19], ['questions.html', 13], ['comparisons.html', 2]]) {
     await noJS.goto(base + '/phoenix/' + path);
     assert.equal(await noJS.locator('[data-connection-entry]:visible').count(), count);
     assert(await noJS.locator('.connection-filters').isHidden());
