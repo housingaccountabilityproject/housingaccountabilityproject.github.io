@@ -41,6 +41,7 @@ on:
       - 'assets/site-search.js'
       - 'assets/reader-tools.css'
       - 'search.html'
+      - 'contact.html'
       - 'research-updates.html'
       - 'scripts/*phoenix*'
       - 'scripts/test-search-print.mjs'
