@@ -43,9 +43,10 @@ try {
     await page.getByRole('button', { name: 'Preview print results', exact: true }).click();
     const preview = page.locator('#search-print-output');
     assert(await preview.isVisible());
-    const link = preview.getByRole('link', { name: spec.title, exact: true });
+    // The preview adds the URL as CSS-generated text to the link's accessible name.
+    const link = preview.locator(`a[href=${JSON.stringify(destination)}]`);
     assert.equal(await link.count(), 1);
-    assert.equal(await link.getAttribute('href'), destination);
+    assert.equal(await link.textContent(), spec.title);
     const previewCard = link.locator('xpath=ancestor::article[1]');
     assert.equal(await previewCard.locator('.result-caution').count(), Number(spec.historical));
     assert(normalize(await previewCard.textContent()).includes(spec.text));

@@ -120,9 +120,9 @@ SESSION_SEARCH_PINS = {
     '.github/workflows/reader-tools-qa.yml': '6ef2ad69eb048c4bbb43eb66b793c7d063cf0ea5db9355f434ceb0df6ed4321e',
     '.github/reader-qa/project-cards-q016.py': '5bcd1a5fb56255eccb8467ee1196429ffb579d4afe9c0e865472c08116673efe',
     '.github/reader-qa/tucson-session.json': '8434a2a6cb41d5e3d640db34170262736db086da644da45d89f393bca233a378',
-    '.github/reader-qa/tucson-session.mjs': '639904b06193172f8224f02c592d720a5c505c234f29b4e7823a3ef5ae9c9ce6',
+    '.github/reader-qa/tucson-session.mjs': 'ae714a3501e7dfec5517dafe5e23b0dd582955750b5e4d8808e4dcdea440ff45',
 }
-SESSION_SEARCH_GUARD_DIGEST = '971d9cd0700a982696fa0d5a497f7bf647485461747137044a0723212211c91f'
+SESSION_SEARCH_GUARD_DIGEST = '0403d1d72b19f1bff99fd03b282f529890a77092581d8130ca8b4fc84f532c17'
 
 
 @lru_cache(maxsize=1)
