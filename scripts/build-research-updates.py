@@ -123,6 +123,10 @@ def verify_inventory(root=ROOT):
     approved_insert = '<p data-feed-exclude="true">Tucson Housing and Community Development lists a public listening session on a potential Community Preference Policy for Wednesday, December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
     assert current.count(approved_insert) == 1, 'Expected exactly one approved listening-session insertion'
     historical = current.replace(approved_insert, '', 1)
+    corrections_link = '<a href="mailto:info@housingaccountabilityproject.org">info@housingaccountabilityproject.org</a>'
+    assert historical.count(corrections_link) == 1, 'Expected the reviewed corrections address exactly once'
+    historical = historical.replace(corrections_link,
+        '<a href="mailto:hap.research.info@gmail.com">hap.research.info@gmail.com</a>', 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
