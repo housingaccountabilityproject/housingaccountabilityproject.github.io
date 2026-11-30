@@ -98,17 +98,47 @@ HAMC_PAGE_DIGEST = 'a0de146c710819a069e67105960be5ec02a3cf5d243f209590acb5ed0218
 HAMC_GUARD_DIGEST = '364471abbd0731257a20ae899857a64c280ad93d73b19f1f2837ccabd1b27f3c'
 
 
+CORRECTIONS_BASE = '2f5d4ce5055c1e6fdc0f63984013611da2995286'
+CORRECTIONS_PINS = {
+    'research-updates.html': '9f1eee2be0f2977092f8333ac2f3002b7924ae1199c5fc17faa7cf12a0a254d3',
+    'assets/search-index.js': '1057d1189c1c12496a12dc722f71c0e1412a50bd1010841a9faa723e92df3060',
+    'scripts/build-research-updates.py': '6c22820acf705bd1e400b9eb7e54206adbad3f76f76f1a7228a2ab03fa925992',
+    '.github/reader-qa/project-cards-q016.py': '36fdfe8a021f066140458c4337000bf28d7e0b19ab40a70e968a3963dcedafa1',
+}
+CORRECTIONS_GUARD_DIGEST = '301cfa3448df1cb310615f5fe06bcb41e797f00908e07a70fde88e9efa957e2c'
+
+
+@lru_cache(maxsize=1)
+def corrections_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', CORRECTIONS_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', CORRECTIONS_BASE, '--').decode().splitlines())
+    assert changed == CORRECTIONS_PINS.keys() | {CONTACT_GUARD}, ('Unexpected corrections paths', changed)
+    assert not git('diff', '--summary', CORRECTIONS_BASE, '--'), 'Unexpected corrections file mode change'
+    for name, digest in CORRECTIONS_PINS.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed corrections bytes', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"CORRECTIONS_GUARD_DIGEST = '{CORRECTIONS_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"CORRECTIONS_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == CORRECTIONS_GUARD_DIGEST, 'Unreviewed corrections guard'
+    return changed
+
+
 @lru_cache(maxsize=1)
 def hamc_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', HAMC_BASE, 'HEAD')
-    changed = set(git('diff', '--no-renames', '--name-only', HAMC_BASE, '--').decode().splitlines())
+    corrections_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', HAMC_BASE, CORRECTIONS_BASE, '--').decode().splitlines())
     assert changed == {HAMC_PAGE, CONTACT_GUARD}, ('Unexpected HAMC paths', changed)
-    assert not git('diff', '--summary', HAMC_BASE, '--'), 'Unexpected HAMC file mode change'
+    assert not git('diff', '--summary', HAMC_BASE, CORRECTIONS_BASE, '--'), 'Unexpected HAMC file mode change'
     assert hashlib.sha256((root / HAMC_PAGE).read_bytes()).hexdigest() == HAMC_PAGE_DIGEST, 'Unreviewed HAMC page'
-    guard = (root / CONTACT_GUARD).read_bytes()
+    guard = git('show', CORRECTIONS_BASE + ':' + CONTACT_GUARD)
     literal = f"HAMC_GUARD_DIGEST = '{HAMC_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"HAMC_GUARD_DIGEST = '<reviewed>'")
@@ -127,7 +157,7 @@ def contact_transition(root):
     assert changed == CONTACT_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Contact paths', changed)
     assert not git('diff', '--summary', CONTACT_BASE, HAMC_BASE, '--'), 'Unexpected Contact file mode change'
     for name, digest in CONTACT_PINS.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Contact bytes', name)
+        assert hashlib.sha256(git('show', HAMC_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed Contact bytes', name)
     guard = git('show', HAMC_BASE + ':' + CONTACT_GUARD)
     literal = f"CONTACT_GUARD_DIGEST = '{CONTACT_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
@@ -296,6 +326,8 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', BOND_BASE + ':' + name], cwd=root)
     if name in contact_transition(root):
         return subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
+    if name in corrections_transition(root):
+        return subprocess.check_output(['git', 'show', CORRECTIONS_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -352,7 +384,7 @@ def verify_release(root):
     expected = (q016_transition(root) | project_card_transition(root) |
                 verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
-                contact_transition(root) | hamc_transition(root))
+                contact_transition(root) | hamc_transition(root) | corrections_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
