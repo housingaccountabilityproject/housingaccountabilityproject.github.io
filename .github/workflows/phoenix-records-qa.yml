@@ -28,6 +28,7 @@ on:
       - 'assets/editorial/**'
       - 'scripts/*regional-editions*'
       - 'docs/reviews/regional-front-pages*'
+      - 'index.html'
       - 'phoenix.html'
       - 'tucson.html'
       - 'watch-*.html'

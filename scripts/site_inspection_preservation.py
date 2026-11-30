@@ -60,6 +60,18 @@ R5_VALIDATION = {
 # before supplying protected-main bytes to the historical release checks.
 SITE_AUDIT_BASE = '85a9cdc86362fbd6bbab061b6cc5f6e919900940'
 SITE_AUDIT_GUARD = 'scripts/site_inspection_preservation.py'
+HOMEPAGE_ANALYTICS_BASE = '7e06cb2c9513552c7613b7094f4730dcc535dd72'
+HOMEPAGE_ANALYTICS_CHANGES = {
+    'index.html': (
+        b'</body>',
+        b'<script data-goatcounter="https://housingaccountabilityproject.goatcounter.com/count" '
+        b'async src="https://gc.zgo.at/count.js"></script></body>',
+    ),
+    '.github/workflows/phoenix-records-qa.yml': (
+        b"      - 'phoenix.html'\n",
+        b"      - 'index.html'\n      - 'phoenix.html'\n",
+    ),
+}
 SITE_AUDIT_PINS = {
     '.github/reader-qa/project-cards-q016.py': '074828e16cd881b633c0c4270ebe14014634a5af8d319000ccb3df20b3ec45a0',
     'archive-tucson.html': '0e697da22cb4a770ec2d29a6eb388ed2b0ad9642c3bb192ebc247d508aa9e735',
@@ -89,6 +101,12 @@ def verify_site_audit_successor(root):
     changed = set(git('diff', '--no-renames', '--name-only', SITE_AUDIT_BASE,
                       '--').decode().splitlines())
     expected = set(SITE_AUDIT_PINS) | {SITE_AUDIT_GUARD}
+    for name, (before, after) in HOMEPAGE_ANALYTICS_CHANGES.items():
+        baseline = git('show', HOMEPAGE_ANALYTICS_BASE + ':' + name)
+        assert baseline.count(before) == 1, ('Ambiguous homepage analytics baseline', name)
+        assert (root / name).read_bytes() == baseline.replace(before, after, 1), (
+            'Unreviewed homepage analytics bytes', name)
+    changed -= HOMEPAGE_ANALYTICS_CHANGES.keys()
     assert changed == expected, ('Unexpected site audit paths', sorted(changed ^ expected))
     assert not git('diff', '--summary', SITE_AUDIT_BASE, '--'), 'Unexpected site audit file mode change'
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
@@ -126,6 +144,8 @@ def project_card_transition(root):
 def predecessor_bytes(root, name):
     if name in project_card_transition(root):
         return subprocess.check_output(['git', 'show', R5_BASE + ':' + name], cwd=root)
+    if name in HOMEPAGE_ANALYTICS_CHANGES:
+        return subprocess.check_output(['git', 'show', HOMEPAGE_ANALYTICS_BASE + ':' + name], cwd=root)
     if name in verify_site_audit_successor(root):
         return subprocess.check_output(['git', 'show', SITE_AUDIT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
@@ -181,7 +201,8 @@ def released_source(root, name):
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
-    expected = q016_transition(root) | project_card_transition(root) | verify_site_audit_successor(root)
+    expected = (q016_transition(root) | project_card_transition(root) |
+                verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys())
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
