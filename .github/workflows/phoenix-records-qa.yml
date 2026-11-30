@@ -4,6 +4,7 @@ on:
     paths:
       - 'CNAME'
       - '_config.yml'
+      - 'assets/search-index.js'
       - 'phoenix/**'
       - 'data/phoenix-*.json'
       - 'data/category-search.json'
