@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "checked_at": "2026-11-09T20:13:53-07:00",
-  "website_source_count": 67,
-  "workbook_registry_scope": "Earlier mappings retain the November 8 Evidence Registry review. Website SRC-125 was separately matched to the current workbook Evidence Registry SRC-175 on November 9, 2026. Document references only, not private workbook content.",
+  "website_source_count": 69,
+  "workbook_registry_scope": "Earlier mappings retain the November 8 Evidence Registry review. Website SRC-125 was separately matched to the current workbook Evidence Registry SRC-175 on November 9, 2026. Document references only, not private workbook content. On November 29, 2026, website SRC-126 and SRC-127 were matched to workbook SRC-262 and SRC-263 respectively.",
   "limits": "Source-location crosswalk, not a fresh source-content audit. Unverified mappings remain explicitly unassigned. Website aliases are retained and do not create extra source rows.",
   "rows": [
     {
@@ -1312,6 +1312,48 @@
       "mapping_status": "registered locator match",
       "same_number_collision": true,
       "basis": "Registered public URL and document-title match checked November 9, 2026 against workbook SRC-175. Locator: Consent Agenda Item J, NOV04-26-315, Resolution 24206, separate motion/vote paragraph. Website and workbook IDs remain separate namespaces. Same-number collision: workbook SRC-125 is the City FY2025 Annual Comprehensive Financial Report, not this Council action report."
+    },
+    {
+      "website_source_id": "SRC-126",
+      "website_title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+      "website_page": "evidence.html#src-126",
+      "website_urls": [
+        "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+      ],
+      "workbook_source_ids": [
+        "SRC-262"
+      ],
+      "workbook_documents": [
+        {
+          "source_id": "SRC-262",
+          "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+        }
+      ],
+      "mapping_status": "registered locator match",
+      "same_number_collision": true,
+      "basis": "SRC-262 matches the original document title, URL and locator. File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. Website and workbook IDs use separate sequences."
+    },
+    {
+      "website_source_id": "SRC-127",
+      "website_title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+      "website_page": "evidence.html#src-127",
+      "website_urls": [
+        "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+      ],
+      "workbook_source_ids": [
+        "SRC-263"
+      ],
+      "workbook_documents": [
+        {
+          "source_id": "SRC-263",
+          "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+          "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+        }
+      ],
+      "mapping_status": "registered locator match",
+      "same_number_collision": true,
+      "basis": "SRC-263 matches the original document title, URL and locator. PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. Website and workbook IDs use separate sequences."
     }
   ]
 }
