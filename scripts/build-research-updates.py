@@ -120,9 +120,12 @@ def verify_inventory(root=ROOT):
     saved = inventory['original_html']
     assert hashlib.sha256(saved.encode()).hexdigest() == inventory['sha256']
     current = original((root / PAGE).read_text())
-    doc = html.fromstring(current)
+    approved_insert = '<p data-feed-exclude="true">Tucson Housing and Community Development lists a public listening session on a potential Community Preference Policy for Wednesday, December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
+    assert current.count(approved_insert) == 1, 'Expected exactly one approved listening-session insertion'
+    historical = current.replace(approved_insert, '', 1)
+    doc = html.fromstring(historical)
     for entry in inventory['entries']:
-        assert current.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
+        assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
         assert hashlib.sha256(entry['exact_html'].encode()).hexdigest() == entry['sha256']
         node = doc.xpath('//*[@id=$id]', id=entry['id'])
         assert len(node) == 1, entry['id']

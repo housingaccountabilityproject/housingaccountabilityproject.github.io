@@ -93,6 +93,34 @@ SITE_AUDIT_PINS = {
 }
 
 
+TUCSON_LISTENING_BASE = 'eef1988ae1fa847fb607b67985699de3d8d05a9c'
+TUCSON_LISTENING_PINS = {
+    'assets/search-source-urls.js': 'd2062edf15fec48e785d717b0b1e9d244d185c30ec09249b397a221038083397',
+    '.github/workflows/phoenix-records-qa.yml': '35eae065ca96d2c6160dc0eb171251a585bb5a9ebcb536f2144866cfd71f6679',
+    'assets/search-index.js': '946b241de22e0e6b5dac973bed65c35445e4326a8cb09435e3efbfac498027f8',
+    'data/search-coverage.json': 'eaede3b6aa7ad3353e98a8280f3d008d037c5699b8b0f4790a18aab6f3b8a310',
+    'research-updates.html': 'c903fda7f0ce14dfaf30e4dfa9a844bda224fd7dcba621d6dac8dde61f8d33bb',
+    'scripts/build-research-updates.py': '53ee21b343ff812417a5b977002bba8e42a82215b713790eb1fc0f98f0dc1bb9',
+}
+
+
+@lru_cache(maxsize=1)
+def verify_tucson_listening_successor(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', TUCSON_LISTENING_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', TUCSON_LISTENING_BASE,
+                      '--').decode().splitlines())
+    expected = TUCSON_LISTENING_PINS.keys() | {SITE_AUDIT_GUARD}
+    assert changed == expected, ('Unexpected Tucson notice paths', sorted(changed ^ expected))
+    assert not git('diff', '--summary', TUCSON_LISTENING_BASE, '--'), 'Unexpected Tucson notice mode change'
+    for name, digest in TUCSON_LISTENING_PINS.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+            'Unreviewed Tucson notice bytes', name)
+    return {name: git('show', TUCSON_LISTENING_BASE + ':' + name) for name in TUCSON_LISTENING_PINS}
+
+
 @lru_cache(maxsize=1)
 def verify_site_audit_successor(root):
     def git(*args):
@@ -100,18 +128,20 @@ def verify_site_audit_successor(root):
     git('merge-base', '--is-ancestor', SITE_AUDIT_BASE, 'HEAD')
     changed = set(git('diff', '--no-renames', '--name-only', SITE_AUDIT_BASE,
                       '--').decode().splitlines())
+    tucson_prior = verify_tucson_listening_successor(root)
+    changed -= tucson_prior.keys() - SITE_AUDIT_PINS.keys() - HOMEPAGE_ANALYTICS_CHANGES.keys()
     expected = set(SITE_AUDIT_PINS) | {SITE_AUDIT_GUARD}
     for name, (before, after) in HOMEPAGE_ANALYTICS_CHANGES.items():
         baseline = git('show', HOMEPAGE_ANALYTICS_BASE + ':' + name)
         assert baseline.count(before) == 1, ('Ambiguous homepage analytics baseline', name)
-        assert (root / name).read_bytes() == baseline.replace(before, after, 1), (
+        assert tucson_prior.get(name, (root / name).read_bytes()) == baseline.replace(before, after, 1), (
             'Unreviewed homepage analytics bytes', name)
     changed -= HOMEPAGE_ANALYTICS_CHANGES.keys()
     assert changed == expected, ('Unexpected site audit paths', sorted(changed ^ expected))
     assert not git('diff', '--summary', SITE_AUDIT_BASE, '--'), 'Unexpected site audit file mode change'
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
     for name, digest in SITE_AUDIT_PINS.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+        assert hashlib.sha256(tucson_prior.get(name, (root / name).read_bytes())).hexdigest() == digest, (
             'Unreviewed site audit bytes', name)
     return expected
 
@@ -148,7 +178,7 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', HOMEPAGE_ANALYTICS_BASE + ':' + name], cwd=root)
     if name in verify_site_audit_successor(root):
         return subprocess.check_output(['git', 'show', SITE_AUDIT_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return verify_tucson_listening_successor(root).get(name, (root / name).read_bytes())
 
 
 @lru_cache(maxsize=1)
@@ -202,7 +232,8 @@ def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
     expected = (q016_transition(root) | project_card_transition(root) |
-                verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys())
+                verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
+                verify_tucson_listening_successor(root).keys())
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
