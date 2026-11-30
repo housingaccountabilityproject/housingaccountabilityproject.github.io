@@ -59,7 +59,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  for(const [path,selector,prefix,index] of specs){
-  await page.goto(base+'/'+path);const expected=path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id)),seen=[];
+  await page.goto(base+'/'+path);const expected=path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id).concat(path==='evidence.html' && index===0 ? ['src-126','src-127'] : [])),seen=[];
   do{
    const ids=await page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>n.id));assert(ids.length<=6);seen.push(...ids);
    if(await page.locator('#'+prefix+'-next').isDisabled())break;
@@ -142,7 +142,7 @@ try{
  await page.goto(base+'/evidence.html');await page.locator('#search').fill('CDBG');
  await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});await page.locator('#print-all').click();
  assert(await page.locator('body').evaluate(n=>n.classList.contains('printing-complete-index')));
- assert.equal(await page.locator('#sources tbody tr:visible').count(),67);assert.equal(await page.locator('#questions tbody tr:visible').count(),20);
+ assert.equal(await page.locator('#sources tbody tr:visible').count(),69);assert.equal(await page.locator('#questions tbody tr:visible').count(),20);
  assert.equal(await page.locator('#search').inputValue(),'');assert.equal(await page.locator('#search-print-output').count(),0);
  assert.equal(await page.locator('#source-id-crosswalk details:not([open])').count(),0);
  const complete=output+'/tucson-complete-index.pdf';await page.pdf({path:complete,format:'Letter',tagged:true});

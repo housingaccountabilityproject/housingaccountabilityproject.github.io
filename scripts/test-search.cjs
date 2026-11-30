@@ -64,7 +64,12 @@ vm.runInNewContext(predecessorIndex,predecessorContext);
 const priorRecords=predecessorContext.window.HAP_SEARCH_INDEX.records.filter(row=>!addedURLSet.has(row.url));
 assert.equal(priorRecords.length,382);
 assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(priorRecords)).digest('hex'),'026265d7e91be5f73fc9fa4a4424e56e4312be7c62069191382ace598a282a01');
-assert.equal(data.length,398);
+const pimaUrls = [
+  'evidence.html#src-126', 'evidence.html#src-127',
+  'research-updates.html#pima-mortgage-revenue-bonds-2026-11-24',
+];
+assert.equal(data.length,401);
+for (const url of pimaUrls) assert.equal(data.filter(record => record.url === url).length,1);
 assert(data.every(r=>!r.url.startsWith('phoenix/')));
 for(const [term,url] of [
  ['"Desert Cove"','research-updates.html#desert-cove-approvals-2026-11-19'],

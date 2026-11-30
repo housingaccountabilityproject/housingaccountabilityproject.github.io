@@ -62,7 +62,7 @@ assert any('Q-020' in x['text'] for x in index['records'])
 assert any('SRC-094' in x['text'] for x in index['records'])
 assert any('1,284,589.71' in x['text'] for x in index['records'])
 register=json.loads((ROOT/'data/source-register.json').read_text());rows=pages['evidence.html'].xpath('//tr[contains(concat(" ", normalize-space(@class), " "), " source-row ")]')
-assert len(rows)==67==len(register['sources'])
+assert len(rows)==69==len(register['sources'])
 assert len(register['tracker_to_source'])==15
 for n,src in register['tracker_to_source'].items():
  assert pages['research-updates.html'].xpath('//*[@id=$id]//a[@href=$url]',id='tracker-source-'+n,url='evidence.html#'+src.lower()),(n,src)
@@ -111,4 +111,4 @@ old={p:(ROOT/p).read_bytes() for p in ['feed.xml','assets/search-index.js','data
 subprocess.run(['python','scripts/build-reader-data.py'],cwd=ROOT,check=True)
 subprocess.run(['python','scripts/build-search-source-urls.py'],cwd=ROOT,check=True)
 assert all((ROOT/p).read_bytes()==b for p,b in old.items())
-print(f'PASS: {len(pages)} pages; local links, unique IDs, landmarks, analytics/discovery; {len(index["records"])} search sections; 67 sources; 15 mappings; {len(entries)} timestamp-verified feed entries; deterministic generation.')
+print(f'PASS: {len(pages)} pages; local links, unique IDs, landmarks, analytics/discovery; {len(index["records"])} search sections; 69 sources; 15 mappings; {len(entries)} timestamp-verified feed entries; deterministic generation.')

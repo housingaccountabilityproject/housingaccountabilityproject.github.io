@@ -40,7 +40,7 @@ def verified_test_expectation_paths():
     for name, (before, after) in TEST_EXPECTATION_EDITS.items():
         prior = subprocess.check_output(['git', 'show', TEST_EXPECTATION_BASE + ':' + name], cwd=ROOT)
         assert prior.count(before) == 1, ('Ambiguous saved test expectation', name)
-        assert (ROOT / name).read_bytes() == prior.replace(before, after, 1), ('Unexpected test expectation edit', name)
+        assert released_source(ROOT, name) == prior.replace(before, after, 1), ('Unexpected test expectation edit', name)
     return set(TEST_EXPECTATION_EDITS)
 
 

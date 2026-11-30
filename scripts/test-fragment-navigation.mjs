@@ -28,13 +28,13 @@ function state(frame){return frame.evaluate(()=>({
 }));}
 async function recovered(frame,notice=false){
  await frame.waitForFunction(()=>!document.getElementById('src-125').hidden&&document.activeElement.id==='src-125'&&document.getElementById('sources-page').textContent==='Page 12 of 12');
- const s=await state(frame);assert.equal(s.topic,'');assert.equal(s.query,'');assert.match(s.source,/^67 of 67 .*Showing 67–67$/);assert.equal(s.sourcePage,'Page 12 of 12');
+ const s=await state(frame);assert.equal(s.topic,'');assert.equal(s.query,'');assert.match(s.source,/^69 of 69 .*Showing 67–69$/);assert.equal(s.sourcePage,'Page 12 of 12');
  assert(s.live.every(x=>x.role==='status'&&x.live==='polite'));assert(!s.terms);
  if(notice)assert.match(s.notice,/filters were cleared.*src-125/i);
  assert.equal(s.noticeAtomic,'true');
  return s;
 }
-async function home(frame){await frame.locator('#topic').selectOption('home');const s=await state(frame);assert.match(s.source,/^12 of 67 .*Showing 1–6$/);assert(!s.visible);return s;}
+async function home(frame){await frame.locator('#topic').selectOption('home');const s=await state(frame);assert.match(s.source,/^12 of 69 .*Showing 1–6$/);assert(!s.visible);return s;}
 async function openWrapper(page,path,hash=''){
  await page.goto(pathToFileURL(path).href+hash);const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame());await frame.waitForSelector('#topic');return frame;
 }
@@ -50,7 +50,7 @@ async function noticeAX(page){
 }
 try{
  for(let i=0;i<40;i++){try{assert((await fetch(base+'/evidence.html')).ok);break;}catch(e){if(i===39)throw e;await new Promise(r=>setTimeout(r,100));}}
- browser=await chromium.launch({headless:true,...(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{})});
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{})});
  const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',route=>{const url=route.request().url();return url.startsWith('file:')||url.startsWith(base+'/')?route.continue():route.abort();});
  // Standalone file and HTTP: same-document hash, fresh load, reload, repeated
@@ -67,7 +67,7 @@ try{
   const origin=await page.evaluate(()=>performance.timeOrigin);await page.goto(url+'#src-125');assert.equal(await page.evaluate(()=>performance.timeOrigin),origin,'A real same-document fragment change');
   results.cases.push({surface:'standalone-'+scheme,action:'HOME then hash change',state:await recovered(page,true)});
   const populatedAX=await noticeAX(page);assert(!populatedAX.ignored&&populatedAX.role==='status');
-  await page.goBack();await page.waitForFunction(()=>document.getElementById('topic').value==='home');assert.match((await state(page)).source,/^12 of 67 /);
+  await page.goBack();await page.waitForFunction(()=>document.getElementById('topic').value==='home');assert.match((await state(page)).source,/^12 of 69 /);
   await page.goForward();results.cases.push({surface:'standalone-'+scheme,action:'Forward restores linked record',state:await recovered(page)});
   await page.reload();results.cases.push({surface:'standalone-'+scheme,action:'refresh with fragment',state:await recovered(page)});
   await page.goto('about:blank');await page.goto(url+'#src-125');results.cases.push({surface:'standalone-'+scheme,action:'fresh fragment load',state:await recovered(page)});
@@ -77,7 +77,7 @@ try{
   await page.locator('#repeat-fragment-test').click();results.cases.push({surface:'standalone-'+scheme,action:'repeat same-fragment link',state:await recovered(page,true)});
   await page.goto(url);await page.reload();await page.locator('#questions-next').click();await page.goto(url+'#src-125');const independent=await recovered(page);assert.equal(independent.questionPage,'Page 2 of 4');
   results.cases.push({surface:'standalone-'+scheme,action:'question page retained',state:independent});
-  await page.locator('#search').fill('no-record-17373');assert.match((await state(page)).source,/^0 of 67 /);
+  await page.locator('#search').fill('no-record-17373');assert.match((await state(page)).source,/^0 of 69 /);
   await page.goto(url+'#src-124');await page.waitForFunction(()=>!document.getElementById('src-124').hidden);assert.equal(await page.locator('#search').inputValue(),'');
   assert(!new URL(page.url()).search,'Ordinary terms/filter state are not put in the URL');
  }
