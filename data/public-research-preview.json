@@ -7,7 +7,7 @@
   "counts": {
     "published_finding_entries": 12,
     "public_question_entries": 20,
-    "public_source_entries": 67
+    "public_source_entries": 69
   },
   "records": [
     {
@@ -145,7 +145,7 @@
     }
   ],
   "updated_at": "2026-11-09T16:11:38-07:00",
-  "counts_scope": "Current indexed registers contain 12 findings, 20 numbered questions and 67 source rows. Aliases are not counted twice; rows may share documents.",
+  "counts_scope": "Current indexed registers contain 12 findings, 20 numbered questions and 69 source rows. Aliases are not counted twice; rows may share documents.",
   "correction_history": [
     {
       "date": "2026-11-06",

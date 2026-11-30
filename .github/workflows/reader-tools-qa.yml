@@ -87,6 +87,14 @@ jobs:
           name: project-cards-r5-reader-evidence
           path: ${{ runner.temp }}/hap-project-cards-r5/
           if-no-files-found: error
+      - name: Verify File 21039 article, printed citation and both Tucson Sources mappings on the audited build
+        run: node .github/reader-qa/pima-bond.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-pima-bond"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pima-bond-article-evidence
+          path: ${{ runner.temp }}/hap-pima-bond/
+          if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs
       - run: node scripts/test-portable-print.mjs

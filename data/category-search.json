@@ -30049,11 +30049,213 @@
       "raw": {},
       "documentDate": "2026-11-24",
       "searchText": "tucson:research-updates.html#pchip-qa-2026-11-24 pchip-qa-2026-11-24 pchip-qa-2026-11-24 tucson updates P-CHIP applicants: November 24 guidance and deadline Applicant guidance Organizational grant applications City of Tucson Housing and Community Development General Fund CDBG Public Services ESG 2026 Official guidance posting and application deadline 2026 identifies the City guidance and deadline. FY2028 names the planned grant cycle; neither establishes an award or payment. Official applicant guidance · November 24, 2026 Organizations applying for Tucson’s FY 2028 P-CHIP funding can read the City’s November 24 Q&A to check fiscal-sponsor documents, project funding and required application fields. The City lists December 10, 2026, at 11:59 p.m. MST as the application deadline for General Fund, CDBG public services and ESG proposals. Read the guidance before completing and submitting your proposal through the City’s Neighborly portal. This is a grant competition for eligible organizations. Residents seeking housing or financial help use separate assistance programs. Official guidance November 24, 2026 Sources checked November 25, 2026 Application deadline December 10, 2026, 11:59 p.m. MST https://housingaccountabilityproject.github.io/research-updates.html#pchip-qa-2026-11-24 https://housingaccountabilityproject.github.io/research-updates.html#pchip-qa-2026-11-24 City November 24 applicant Q&A, PDF pp. 1–3, questions 36–42 https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_nov_24_26-1.pdf City call for projects, deadline and application portal https://p-chip.tucsonaz.gov/pages/call-for-projects P-CHIP PCHIP 2026-11-24"
+    },
+    {
+      "key": "tucson:evidence.html#src-126",
+      "id": "SRC-126",
+      "anchor": "src-126",
+      "scope": "tucson",
+      "category": "sources",
+      "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+      "kind": "County action record",
+      "topics": [
+        "Bonds / financing"
+      ],
+      "agency": "Pima County Board of Supervisors",
+      "programs": [],
+      "years": [
+        "2026"
+      ],
+      "label": "County action record",
+      "summary": [
+        "The Board authorized up to $26 million in Series 2026A single-family mortgage revenue bonds."
+      ],
+      "caveats": [
+        "The authorization does not establish bond issuance, spending or household lending."
+      ],
+      "notes": [
+        "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71."
+      ],
+      "metadata": [
+        [
+          "Website ID",
+          "SRC-126"
+        ],
+        [
+          "Workbook ID (separate namespace)",
+          "SRC-262"
+        ]
+      ],
+      "url": "https://housingaccountabilityproject.org/evidence.html#src-126",
+      "contextUrl": "https://housingaccountabilityproject.org/research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+      "originals": [
+        {
+          "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+        }
+      ],
+      "links": [
+        {
+          "title": "Website / workbook source ID crosswalk",
+          "url": "https://housingaccountabilityproject.org/evidence.html#source-id-crosswalk"
+        }
+      ],
+      "sourceIds": [
+        "SRC-126"
+      ],
+      "aliases": [
+        "SRC-262"
+      ],
+      "raw": {
+        "public_id": "SRC-126",
+        "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+        "period": "other",
+        "topic": "bonds",
+        "source_context": "The Board authorized up to $26 million in Series 2026A single-family mortgage revenue bonds.",
+        "limitations": "The authorization does not establish bond issuance, spending or household lending.",
+        "urls": [
+          "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+        ],
+        "citation_url": "research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+        "aliases": [],
+        "page_url": "evidence.html#src-126",
+        "mapping_basis": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71.",
+        "review_attribution": "Selected source content checked November 29, 2026.",
+        "namespace": "website",
+        "workbook_source_ids": [
+          "SRC-262"
+        ],
+        "crosswalk_url": "evidence.html#source-id-crosswalk",
+        "workbook_mapping_basis": "SRC-262 matches the original document title, URL and locator. File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. Website and workbook IDs use separate sequences.",
+        "document_date": {
+          "date": "2026-11-24",
+          "role": "Board action",
+          "locator": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71.",
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+        }
+      },
+      "yearBasis": "Board action",
+      "yearNote": "November 24, 2026 · Board action",
+      "sourceType": "Council / authority records",
+      "yearEvidence": [
+        {
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138",
+          "locator": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71."
+        }
+      ],
+      "documentDate": {
+        "date": "2026-11-24",
+        "role": "Board action",
+        "locator": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71.",
+        "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+      },
+      "searchText": "tucson:evidence.html#src-126 SRC-126 src-126 tucson sources Pima County Board of Supervisors, File 21039, Resolution 2026-71 County action record Bonds / financing Pima County Board of Supervisors 2026 County action record The Board authorized up to $26 million in Series 2026A single-family mortgage revenue bonds. The authorization does not establish bond issuance, spending or household lending. File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. Website ID SRC-126 Workbook ID (separate namespace) SRC-262 https://housingaccountabilityproject.org/evidence.html#src-126 https://housingaccountabilityproject.org/research-updates.html#pima-mortgage-revenue-bonds-2026-11-24 Pima County Board of Supervisors, File 21039, Resolution 2026-71 https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138 Website / workbook source ID crosswalk https://housingaccountabilityproject.org/evidence.html#source-id-crosswalk SRC-126 SRC-262 Board action November 24, 2026 · Board action Council / authority records https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138 File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. 2026-11-24 Board action File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+    },
+    {
+      "key": "tucson:evidence.html#src-127",
+      "id": "SRC-127",
+      "anchor": "src-127",
+      "scope": "tucson",
+      "category": "sources",
+      "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+      "kind": "Preliminary official statement",
+      "topics": [
+        "Bonds / financing"
+      ],
+      "agency": "Pima County Industrial Development Authority",
+      "programs": [],
+      "years": [
+        "2026"
+      ],
+      "label": "Preliminary official statement",
+      "summary": [
+        "The preliminary official statement lists $25 million in Series 2026A principal, subject to change."
+      ],
+      "caveats": [
+        "The statement gives expected delivery on or about December 15, 2026. Actual delivery, issuance, spending and household lending remain unverified."
+      ],
+      "notes": [
+        "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote."
+      ],
+      "metadata": [
+        [
+          "Website ID",
+          "SRC-127"
+        ],
+        [
+          "Workbook ID (separate namespace)",
+          "SRC-263"
+        ]
+      ],
+      "url": "https://housingaccountabilityproject.org/evidence.html#src-127",
+      "contextUrl": "https://housingaccountabilityproject.org/research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+      "originals": [
+        {
+          "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+          "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+        }
+      ],
+      "links": [
+        {
+          "title": "Website / workbook source ID crosswalk",
+          "url": "https://housingaccountabilityproject.org/evidence.html#source-id-crosswalk"
+        }
+      ],
+      "sourceIds": [
+        "SRC-127"
+      ],
+      "aliases": [
+        "SRC-263"
+      ],
+      "raw": {
+        "public_id": "SRC-127",
+        "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+        "period": "other",
+        "topic": "bonds",
+        "source_context": "The preliminary official statement lists $25 million in Series 2026A principal, subject to change.",
+        "limitations": "The statement gives expected delivery on or about December 15, 2026. Actual delivery, issuance, spending and household lending remain unverified.",
+        "urls": [
+          "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+        ],
+        "citation_url": "research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+        "aliases": [],
+        "page_url": "evidence.html#src-127",
+        "mapping_basis": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote.",
+        "review_attribution": "Selected source content checked November 29, 2026.",
+        "namespace": "website",
+        "workbook_source_ids": [
+          "SRC-263"
+        ],
+        "crosswalk_url": "evidence.html#source-id-crosswalk",
+        "workbook_mapping_basis": "SRC-263 matches the original document title, URL and locator. PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. Website and workbook IDs use separate sequences.",
+        "document_date": {
+          "date": "2026-11-25",
+          "role": "Preliminary statement date",
+          "locator": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote.",
+          "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+        }
+      },
+      "yearBasis": "Preliminary statement date",
+      "yearNote": "November 25, 2026 · Preliminary statement date",
+      "sourceType": "Reports",
+      "yearEvidence": [
+        {
+          "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf",
+          "locator": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote."
+        }
+      ],
+      "documentDate": {
+        "date": "2026-11-25",
+        "role": "Preliminary statement date",
+        "locator": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote.",
+        "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+      },
+      "searchText": "tucson:evidence.html#src-127 SRC-127 src-127 tucson sources Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026 Preliminary official statement Bonds / financing Pima County Industrial Development Authority 2026 Preliminary official statement The preliminary official statement lists $25 million in Series 2026A principal, subject to change. The statement gives expected delivery on or about December 15, 2026. Actual delivery, issuance, spending and household lending remain unverified. PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. Website ID SRC-127 Workbook ID (separate namespace) SRC-263 https://housingaccountabilityproject.org/evidence.html#src-127 https://housingaccountabilityproject.org/research-updates.html#pima-mortgage-revenue-bonds-2026-11-24 Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026 https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf Website / workbook source ID crosswalk https://housingaccountabilityproject.org/evidence.html#source-id-crosswalk SRC-127 SRC-263 Preliminary statement date November 25, 2026 · Preliminary statement date Reports https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. 2026-11-25 Preliminary statement date PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
     }
   ],
   "coverage": {
     "phoenix": "104 public entries. 18 funding entries, 60 source and evidence entries, 13 questions and 13 updates. Selected records are not complete program or year coverage.",
-    "tucson": "134 public entries. 12 funding entries, 68 source and evidence entries, 23 questions and 31 updates. Selected records are not complete program or year coverage."
+    "tucson": "136 public entries. 12 funding entries, 70 source and evidence entries, 23 questions and 31 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
     "phoenix": [

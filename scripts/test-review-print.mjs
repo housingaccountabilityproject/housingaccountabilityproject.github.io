@@ -14,7 +14,7 @@ const privateDir=mkdtempSync(join(tmpdir(),'hap-review-print-private-'));
 const verified=process.env.REVIEW_PRINT_OUTPUT||'/tmp/hap-review-print-verified';mkdirSync(verified,{recursive:true});
 const sourceIds=['src-029','src-036','src-040','src-034','src-064','src-065'];
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/six-entry-baseline.json',import.meta.url)));
-const evidenceIds=fixture.registers['evidence.html'][0].map(r=>r.id);
+const evidenceIds=fixture.registers['evidence.html'][0].map(r=>r.id).concat(['src-126','src-127']);
 const results={candidate:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),native_dialog:false,chromevox:false,control:[],pdfs:[]};
 const fixed=join(privateDir,'current.html'),legacy=join(privateDir,'legacy-control.html');
 for(const [path,flags] of [[fixed,[]],[legacy,['--legacy-print']]])execFileSync('python3',['scripts/build-review-preview.py','--lists','--output',path,...flags],{cwd:root});

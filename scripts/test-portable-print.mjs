@@ -47,7 +47,7 @@ try{
   await page.locator('#search').fill('CDBG');
   await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});
   await page.locator('#print-all').click();await page.emulateMedia({media:'print'});
-  assert.equal(await page.locator('#sources tbody tr:visible').count(),67);assert.equal(await page.locator('#questions tbody tr:visible').count(),20);
+  assert.equal(await page.locator('#sources tbody tr:visible').count(),69);assert.equal(await page.locator('#questions tbody tr:visible').count(),20);
   assert.deepEqual(await page.locator('#sources tbody tr,#questions tbody tr').evaluateAll(readRows),rows);
   assert(!await page.locator('#sources-count').isVisible());assert(!await page.locator('#questions-count').isVisible());
   assert.equal(await page.locator('main details:not([open])').count(),0);

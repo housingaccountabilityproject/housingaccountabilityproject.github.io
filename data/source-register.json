@@ -1558,6 +1558,62 @@
           "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1962&type=minutes&doctype=2"
         }
       ]
+    },
+    {
+      "public_id": "SRC-126",
+      "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+      "period": "other",
+      "topic": "bonds",
+      "source_context": "The Board authorized up to $26 million in Series 2026A single-family mortgage revenue bonds.",
+      "limitations": "The authorization does not establish bond issuance, spending or household lending.",
+      "urls": [
+        "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+      ],
+      "citation_url": "research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+      "aliases": [],
+      "page_url": "evidence.html#src-126",
+      "mapping_basis": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71.",
+      "review_attribution": "Selected source content checked November 29, 2026.",
+      "namespace": "website",
+      "workbook_source_ids": [
+        "SRC-262"
+      ],
+      "crosswalk_url": "evidence.html#source-id-crosswalk",
+      "workbook_mapping_basis": "SRC-262 matches the original document title, URL and locator. File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71. Website and workbook IDs use separate sequences.",
+      "document_date": {
+        "date": "2026-11-24",
+        "role": "Board action",
+        "locator": "File 21039, File Details: Approved; final action November 24, 2026; Resolution 2026-71.",
+        "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138"
+      }
+    },
+    {
+      "public_id": "SRC-127",
+      "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+      "period": "other",
+      "topic": "bonds",
+      "source_context": "The preliminary official statement lists $25 million in Series 2026A principal, subject to change.",
+      "limitations": "The statement gives expected delivery on or about December 15, 2026. Actual delivery, issuance, spending and household lending remain unverified.",
+      "urls": [
+        "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+      ],
+      "citation_url": "research-updates.html#pima-mortgage-revenue-bonds-2026-11-24",
+      "aliases": [],
+      "page_url": "evidence.html#src-127",
+      "mapping_basis": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote.",
+      "review_attribution": "Selected source content checked November 29, 2026.",
+      "namespace": "website",
+      "workbook_source_ids": [
+        "SRC-263"
+      ],
+      "crosswalk_url": "evidence.html#source-id-crosswalk",
+      "workbook_mapping_basis": "SRC-263 matches the original document title, URL and locator. PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. Website and workbook IDs use separate sequences.",
+      "document_date": {
+        "date": "2026-11-25",
+        "role": "Preliminary statement date",
+        "locator": "PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote.",
+        "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+      }
     }
   ],
   "unmapped_links": [
@@ -1566,7 +1622,7 @@
       "reason": "General navigation directory; individual CAPER and annual-report documents retain their own IDs. No new document ID assigned."
     }
   ],
-  "source_id_policy": "Website source IDs are a separate namespace. SRC-074 through SRC-117 and SRC-125 refer to different documents from same-numbered workbook IDs. Existing website IDs, links and aliases are preserved; use the document-level crosswalk, not an ID-only join.",
+  "source_id_policy": "Website source IDs are a separate namespace. SRC-074 through SRC-117 and SRC-125 refer to different documents from same-numbered workbook IDs. Existing website IDs, links and aliases are preserved; use the document-level crosswalk, not an ID-only join. Website SRC-126 and SRC-127 also differ from the same-numbered workbook records.",
   "crosswalk_url": "data/source-id-crosswalk.json",
   "inventory_checked_at": "2026-11-09T16:11:38-07:00",
   "source_dates_through_meaning": "Legacy compilation cutoff recorded for the original register. Later additions and per-source checks are listed separately; this is not the latest document, publication or verification date.",

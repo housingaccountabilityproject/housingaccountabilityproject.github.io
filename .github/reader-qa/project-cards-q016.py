@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from site_inspection_preservation import (
     SITE_AUDIT_BASE, SITE_AUDIT_PINS, TUCSON_LISTENING_PINS,
-    verify_site_audit_successor, verify_tucson_listening_successor,
+    bond_transition, verify_site_audit_successor, verify_tucson_listening_successor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -42,5 +42,15 @@ with tempfile.TemporaryDirectory() as temporary:
     parcel_url = 'https://pro.tucsonaz.gov/parcel_search/115180220'
     assert parcel_url not in evidence_context['after']
     evidence_context['after'] = sorted([*evidence_context['after'], parcel_url])
+    bond_transition(ROOT)
+    fixture['search_count'] += 3
+    fixture['category_count'] += 2
+    fixture['content_sha256'].update({'assets/search-index.js': 'dfe25431dd00ec67edb4ce03aacf3084468ca0b205347a404fab67e4604e998c', 'assets/search-source-urls.js': '194150fe9cd504434ef1952715a60ef39f8beddd285753054a6f61e78e3ff6b7', 'data/search-coverage.json': 'c00e12cf5a7a993ecc90b8f4642c598b995beb611d6e74ddcc572a7108cf3f98', 'evidence.html': '976e558a0d00b33e4553aea8c08968454aa6319f6083fbce48cb9be156e578d5', 'data/category-search.json': 'ee284db6d126cb09ab7bee563a986c95d7c621ae7d7db5f81da37a13e82d75f6', 'assets/category-search-data.js': 'fbdfddf2ae9feb7fd9771f1a47e722dfc21c9ef95471dea0e54ed4fdf49d5d96'})
+    citations = [
+        'https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138',
+        'https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf',
+    ]
+    assert set(citations).isdisjoint(evidence_context['after'])
+    evidence_context['after'] = sorted(evidence_context['after'] + citations)
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
