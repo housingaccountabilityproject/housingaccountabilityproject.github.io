@@ -108,18 +108,55 @@ CORRECTIONS_PINS = {
 CORRECTIONS_GUARD_DIGEST = '301cfa3448df1cb310615f5fe06bcb41e797f00908e07a70fde88e9efa957e2c'
 
 
+SESSION_SEARCH_BASE = '56e6c114091121c1c7a26b31fa662015a56acb31'
+SESSION_SEARCH_PINS = {
+    'scripts/test-search.cjs': '694956aac7b50fbcf6b538b0b7c2b1950b2b7506561c3aab5adb0159494a4f03',
+    'assets/search-index.js': '2e2dca770c74067b99a24b8771b5f759da1ca666476872a1938977e005747557',
+    'data/search-coverage.json': '2dedef293d63648a48a211f134edf20bb5aaac0d65a995ebc84970c0b32b8cc0',
+    'scripts/build-reader-data.py': '20178bcf6548a08bf340ad533da69e58dc32c24088e6795989a18217738a8214',
+    '.github/workflows/reader-tools-qa.yml': '6ef2ad69eb048c4bbb43eb66b793c7d063cf0ea5db9355f434ceb0df6ed4321e',
+    '.github/reader-qa/project-cards-q016.py': '5bcd1a5fb56255eccb8467ee1196429ffb579d4afe9c0e865472c08116673efe',
+    '.github/reader-qa/tucson-session.json': '8434a2a6cb41d5e3d640db34170262736db086da644da45d89f393bca233a378',
+    '.github/reader-qa/tucson-session.mjs': '639904b06193172f8224f02c592d720a5c505c234f29b4e7823a3ef5ae9c9ce6',
+}
+SESSION_SEARCH_GUARD_DIGEST = 'ba07b295805042e6a6a770b0df176322e72210c58f0c775bc11939edb5b7e0b0'
+
+
+@lru_cache(maxsize=1)
+def session_search_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', SESSION_SEARCH_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', SESSION_SEARCH_BASE, '--').decode().splitlines())
+    assert changed == SESSION_SEARCH_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Tucson search paths', changed)
+    summary = set(git('diff', '--summary', SESSION_SEARCH_BASE, '--').decode().splitlines())
+    assert summary == {' create mode 100644 .github/reader-qa/tucson-session.json',
+                       ' create mode 100644 .github/reader-qa/tucson-session.mjs'}, (
+        'Unexpected Tucson search file mode change', summary)
+    for name, digest in SESSION_SEARCH_PINS.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Tucson search bytes', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"SESSION_SEARCH_GUARD_DIGEST = '{SESSION_SEARCH_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"SESSION_SEARCH_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == SESSION_SEARCH_GUARD_DIGEST, 'Unreviewed Tucson search guard'
+    return changed
+
+
 @lru_cache(maxsize=1)
 def corrections_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', CORRECTIONS_BASE, 'HEAD')
-    changed = set(git('diff', '--no-renames', '--name-only', CORRECTIONS_BASE, '--').decode().splitlines())
+    session_search_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', CORRECTIONS_BASE, SESSION_SEARCH_BASE, '--').decode().splitlines())
     assert changed == CORRECTIONS_PINS.keys() | {CONTACT_GUARD}, ('Unexpected corrections paths', changed)
-    assert not git('diff', '--summary', CORRECTIONS_BASE, '--'), 'Unexpected corrections file mode change'
+    assert not git('diff', '--summary', CORRECTIONS_BASE, SESSION_SEARCH_BASE, '--'), 'Unexpected corrections file mode change'
     for name, digest in CORRECTIONS_PINS.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed corrections bytes', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(git('show', SESSION_SEARCH_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed corrections bytes', name)
+    guard = git('show', SESSION_SEARCH_BASE + ':' + CONTACT_GUARD)
     literal = f"CORRECTIONS_GUARD_DIGEST = '{CORRECTIONS_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"CORRECTIONS_GUARD_DIGEST = '<reviewed>'")
@@ -185,7 +222,9 @@ def bond_transition(root):
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
         assert git('ls-files', '--stage', '--', name).startswith('100644 '), name
         data = (subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
-                if name in contact_paths else path.read_bytes())
+                if name in contact_paths else
+                subprocess.check_output(['git', 'show', SESSION_SEARCH_BASE + ':' + name], cwd=root)
+                if name in session_search_transition(root) else path.read_bytes())
         if name == 'scripts/site_inspection_preservation.py':
             literal = ("BOND_VALIDATION_DIGEST = '" + BOND_VALIDATION_DIGEST + "'").encode()
             assert data.count(literal) == 1
@@ -384,7 +423,8 @@ def verify_release(root):
     expected = (q016_transition(root) | project_card_transition(root) |
                 verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
-                contact_transition(root) | hamc_transition(root) | corrections_transition(root))
+                contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
+                session_search_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

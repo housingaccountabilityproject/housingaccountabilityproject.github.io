@@ -68,7 +68,17 @@ const pimaUrls = [
   'evidence.html#src-126', 'evidence.html#src-127',
   'research-updates.html#pima-mortgage-revenue-bonds-2026-11-24',
 ];
-assert.equal(data.length,401);
+const session = JSON.parse(fs.readFileSync(path.join(root,'.github/reader-qa/tucson-session.json')));
+const sessionURL = new URL(session.destination).pathname.slice(1) + new URL(session.destination).hash;
+assert.equal(data.length, 401 + 1);
+for (const spec of [session.notice, session.control]) {
+  const rows = data.filter(row => row.url === sessionURL && row.historical === spec.historical);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].title, spec.title);
+  const links = query(spec.query).map(card => card.querySelector('a'));
+  assert.equal(links.filter(link => link.href === sessionURL && link.textContent === spec.title).length, 1);
+  if (!spec.historical) assert.equal(links.length, 1);
+}
 for (const url of pimaUrls) assert.equal(data.filter(record => record.url === url).length,1);
 assert(data.every(r=>!r.url.startsWith('phoenix/')));
 for(const [term,url] of [

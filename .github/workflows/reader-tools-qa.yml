@@ -70,6 +70,14 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install chromium
+      - name: Verify Tucson listening-session search and PDF on the audited build
+        run: node .github/reader-qa/tucson-session.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-tucson-session"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
+        with:
+          name: tucson-session-search-pdf
+          path: ${{ runner.temp }}/hap-tucson-session/
+          if-no-files-found: error
       - name: Verify standalone Q016 against the same production build
         run: python .github/reader-qa/project-cards-q016.py --content-root "$GITHUB_WORKSPACE" --built-root "$RUNNER_TEMP/hap-q016-pages-output" --output "$RUNNER_TEMP/hap-q016-qa"
       - uses: actions/upload-artifact@v4
