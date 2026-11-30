@@ -75,9 +75,10 @@ BOND_VALIDATION = (
     'scripts/test-list-browser.mjs',
     'scripts/test-portable-print.mjs',
     'scripts/test-research-updates.mjs',
+    'scripts/test-review-print.mjs',
     'scripts/test-search.cjs',
 )
-BOND_VALIDATION_DIGEST = 'c17196e0d435dea4d8e516e0697acdce4d62ef38fd572a53041dd8c8125ea1d4'
+BOND_VALIDATION_DIGEST = '69de96d2c00af4a6ee376c11f7dacb84882a8ff8eaf61ad490f81bce05a0cd97'
 
 
 @lru_cache(maxsize=1)
