@@ -110,6 +110,8 @@ CORRECTIONS_GUARD_DIGEST = '301cfa3448df1cb310615f5fe06bcb41e797f00908e07a70fde8
 
 SESSION_SEARCH_BASE = '56e6c114091121c1c7a26b31fa662015a56acb31'
 SESSION_SEARCH_PINS = {
+    '.github/workflows/phoenix-records-qa.yml': '01fc338bdf1e4add55d03ad881ee866332acbc8a818cf6ba7d1e11d5a6140cfb',
+    '.github/workflows/research-center-qa.yml': '9ac06861f9e5cc58d835e914dcf8a5533a90e9d8a242ffed1b70d7647a6480c9',
     'scripts/test-search.cjs': '694956aac7b50fbcf6b538b0b7c2b1950b2b7506561c3aab5adb0159494a4f03',
     'assets/search-index.js': '2e2dca770c74067b99a24b8771b5f759da1ca666476872a1938977e005747557',
     'data/search-coverage.json': '2dedef293d63648a48a211f134edf20bb5aaac0d65a995ebc84970c0b32b8cc0',
@@ -119,7 +121,7 @@ SESSION_SEARCH_PINS = {
     '.github/reader-qa/tucson-session.json': '8434a2a6cb41d5e3d640db34170262736db086da644da45d89f393bca233a378',
     '.github/reader-qa/tucson-session.mjs': '639904b06193172f8224f02c592d720a5c505c234f29b4e7823a3ef5ae9c9ce6',
 }
-SESSION_SEARCH_GUARD_DIGEST = 'ba07b295805042e6a6a770b0df176322e72210c58f0c775bc11939edb5b7e0b0'
+SESSION_SEARCH_GUARD_DIGEST = 'a0202993db15c76b0cab73b7c7fc2ceae65b1f8b6c71a3822a0f19262a8e3090'
 
 
 @lru_cache(maxsize=1)

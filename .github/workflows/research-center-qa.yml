@@ -4,6 +4,7 @@ on:
     paths:
       - 'CNAME'
       - '_config.yml'
+      - 'assets/search-index.js'
       - '**.html'
       - 'assets/research-center*'
       - 'scripts/site-smoke-test.mjs'
