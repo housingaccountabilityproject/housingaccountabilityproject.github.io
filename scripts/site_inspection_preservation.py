@@ -95,6 +95,7 @@ SITE_AUDIT_PINS = {
 
 TUCSON_LISTENING_BASE = 'eef1988ae1fa847fb607b67985699de3d8d05a9c'
 TUCSON_LISTENING_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '49df768e641a694a39fa538a3ba53c44103f2675a26481c581c8a17da85ea5f2',
     'assets/search-source-urls.js': 'd2062edf15fec48e785d717b0b1e9d244d185c30ec09249b397a221038083397',
     '.github/workflows/phoenix-records-qa.yml': '35eae065ca96d2c6160dc0eb171251a585bb5a9ebcb536f2144866cfd71f6679',
     'assets/search-index.js': '946b241de22e0e6b5dac973bed65c35445e4326a8cb09435e3efbfac498027f8',
