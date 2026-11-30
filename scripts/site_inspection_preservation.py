@@ -92,18 +92,43 @@ CONTACT_PINS = {
 CONTACT_GUARD_DIGEST = 'd434a0f5f7fa29ef4725bf624434df9aea6d93dd1b90e886224fa65744f45d33'
 
 
+HAMC_BASE = '3e1bfae616399a1786f9c8c946b5f266d9c3e369'
+HAMC_PAGE = 'phoenix/housing-help.html'
+HAMC_PAGE_DIGEST = 'a0de146c710819a069e67105960be5ec02a3cf5d243f209590acb5ed02186007'
+HAMC_GUARD_DIGEST = '364471abbd0731257a20ae899857a64c280ad93d73b19f1f2837ccabd1b27f3c'
+
+
+@lru_cache(maxsize=1)
+def hamc_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', HAMC_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', HAMC_BASE, '--').decode().splitlines())
+    assert changed == {HAMC_PAGE, CONTACT_GUARD}, ('Unexpected HAMC paths', changed)
+    assert not git('diff', '--summary', HAMC_BASE, '--'), 'Unexpected HAMC file mode change'
+    assert hashlib.sha256((root / HAMC_PAGE).read_bytes()).hexdigest() == HAMC_PAGE_DIGEST, 'Unreviewed HAMC page'
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"HAMC_GUARD_DIGEST = '{HAMC_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"HAMC_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == HAMC_GUARD_DIGEST, 'Unreviewed HAMC guard'
+    return changed
+
+
 @lru_cache(maxsize=1)
 def contact_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', CONTACT_BASE, 'HEAD')
-    changed = set(git('diff', '--no-renames', '--name-only', CONTACT_BASE, '--').decode().splitlines())
+    hamc_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', CONTACT_BASE, HAMC_BASE, '--').decode().splitlines())
     assert changed == CONTACT_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Contact paths', changed)
-    assert not git('diff', '--summary', CONTACT_BASE, '--'), 'Unexpected Contact file mode change'
+    assert not git('diff', '--summary', CONTACT_BASE, HAMC_BASE, '--'), 'Unexpected Contact file mode change'
     for name, digest in CONTACT_PINS.items():
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Contact bytes', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+    guard = git('show', HAMC_BASE + ':' + CONTACT_GUARD)
     literal = f"CONTACT_GUARD_DIGEST = '{CONTACT_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"CONTACT_GUARD_DIGEST = '<reviewed>'")
@@ -327,7 +352,7 @@ def verify_release(root):
     expected = (q016_transition(root) | project_card_transition(root) |
                 verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
-                contact_transition(root))
+                contact_transition(root) | hamc_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
