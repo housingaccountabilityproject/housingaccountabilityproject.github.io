@@ -41,6 +41,7 @@ on:
       - 'assets/site-search.js'
       - 'assets/reader-tools.css'
       - 'search.html'
+      - 'research-updates.html'
       - 'scripts/*phoenix*'
       - 'scripts/test-search-print.mjs'
       - '.github/workflows/phoenix-records-qa.yml'
