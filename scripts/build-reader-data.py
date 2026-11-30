@@ -55,6 +55,10 @@ for rel in TUCSON_PAGES:
   if container is not None and container.tag=='tr':label=' · '.join(clean(' '.join(c.itertext())) for c in list(container)[:2])
   if container is not None and container.get('id')=='report':label=current
   historical=any(a.get('id') in HISTORICAL or a.get('data-search-history')=='true' or (a.tag=='details' and any(word in clean(' '.join(a.xpath('./summary//text()'))).lower() for word in ['superseded','historical'])) for a in chain)
+  if (rel == 'research-updates.html' and anchor == 'housing-plans-2026-11-05-0839'
+      and any(a.tag == 'p' and a.get('data-feed-exclude') == 'true' for a in chain)):
+   historical=False
+   label='Tucson Community Preference listening session · December 2, 2026'
   key=(anchor or '',historical)
   if key not in buckets:buckets[key]={'title':('Historical wording: ' if historical else '')+label,'parts':[],'historical':historical}
   buckets[key]['parts'].append(clean(value));count+=1
