@@ -81,6 +81,36 @@ BOND_VALIDATION = (
 BOND_VALIDATION_DIGEST = '69de96d2c00af4a6ee376c11f7dacb84882a8ff8eaf61ad490f81bce05a0cd97'
 
 
+CONTACT_BASE = '7ff2034ff996c45a9e565bd4ea95bfc1415f646b'
+CONTACT_GUARD = 'scripts/site_inspection_preservation.py'
+CONTACT_PINS = {
+    'contact.html': 'd08cd344b52674533866b429aabef7cf7eb89cc6cf9d1d498c845ae0edf93536',
+    'assets/search-index.js': 'd9dcf2894e44e3aa226df703107ed36b01137c77d879dcdd6f822a830ad4c1f4',
+    '.github/workflows/phoenix-records-qa.yml': '88dc18599fecb8eedb7f018dd8fba752e5aa45e82454701afc4a9edd3ea8fa96',
+    '.github/reader-qa/project-cards-q016.py': '82d274eb28eff5fbd032dc1eb9d42d8803119a88bfbb4c2c9ef0f8df0e99c733',
+}
+CONTACT_GUARD_DIGEST = 'd434a0f5f7fa29ef4725bf624434df9aea6d93dd1b90e886224fa65744f45d33'
+
+
+@lru_cache(maxsize=1)
+def contact_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', CONTACT_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', CONTACT_BASE, '--').decode().splitlines())
+    assert changed == CONTACT_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Contact paths', changed)
+    assert not git('diff', '--summary', CONTACT_BASE, '--'), 'Unexpected Contact file mode change'
+    for name, digest in CONTACT_PINS.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Contact bytes', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"CONTACT_GUARD_DIGEST = '{CONTACT_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"CONTACT_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == CONTACT_GUARD_DIGEST, 'Unreviewed Contact guard'
+    return changed
+
+
 @lru_cache(maxsize=1)
 def bond_transition(root):
     def git(*args):
@@ -88,7 +118,8 @@ def bond_transition(root):
 
     assert git('rev-list', '--parents', '-n1', BOND_CONTENT).split() == [BOND_CONTENT, BOND_BASE]
     assert git('rev-parse', BOND_CONTENT + '^{tree}') == BOND_TREE
-    changed = set(git('diff', '--name-only', BOND_CONTENT, '--').splitlines())
+    contact_paths = contact_transition(root)
+    changed = set(git('diff', '--name-only', BOND_CONTENT, CONTACT_BASE, '--').splitlines())
     assert changed == set(BOND_VALIDATION), ('Unexpected File 21039 validation paths', changed)
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unexpected untracked file'
     # Bind complete bytes and the Git mode even for the validation files. Normalize
@@ -98,7 +129,8 @@ def bond_transition(root):
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
         assert git('ls-files', '--stage', '--', name).startswith('100644 '), name
-        data = path.read_bytes()
+        data = (subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
+                if name in contact_paths else path.read_bytes())
         if name == 'scripts/site_inspection_preservation.py':
             literal = ("BOND_VALIDATION_DIGEST = '" + BOND_VALIDATION_DIGEST + "'").encode()
             assert data.count(literal) == 1
@@ -237,6 +269,8 @@ def predecessor_bytes(root, name):
         return tucson_prior[name]
     if name in bond_transition(root):
         return subprocess.check_output(['git', 'show', BOND_BASE + ':' + name], cwd=root)
+    if name in contact_transition(root):
+        return subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -292,7 +326,8 @@ def verify_release(root):
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
     expected = (q016_transition(root) | project_card_transition(root) |
                 verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
-                verify_tucson_listening_successor(root).keys() | bond_transition(root))
+                verify_tucson_listening_successor(root).keys() | bond_transition(root) |
+                contact_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
