@@ -47,6 +47,9 @@ on:
       - 'scripts/*phoenix*'
       - 'scripts/test-search-print.mjs'
       - '.github/workflows/phoenix-records-qa.yml'
+      - '.github/workflows/reader-tools-qa.yml'
+      - '.github/reader-qa/pr35-current-a4.mjs'
+      - '.github/reader-qa/pr35-current-a4.json'
   workflow_dispatch:
 permissions:
   contents: read
