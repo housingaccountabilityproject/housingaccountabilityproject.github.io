@@ -97,6 +97,15 @@ jobs:
           path: ${{ runner.temp }}/hap-reader-upgrade-tracker/
           if-no-files-found: error
           retention-days: 7
+      - name: Verify reader upgrade / catalogs on the audited build
+        run: node .github/reader-qa/reader-upgrade-catalogs.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-reader-upgrade-catalogs"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
+        with:
+          name: reader-upgrade-catalogs-evidence
+          path: ${{ runner.temp }}/hap-reader-upgrade-catalogs/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify HAMC cutoff placements, searches and PDF citations
         run: node .github/reader-qa/hamc-cutoff.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-hamc-cutoff"
       - uses: actions/upload-artifact@v4

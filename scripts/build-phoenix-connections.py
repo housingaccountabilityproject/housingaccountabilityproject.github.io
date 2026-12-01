@@ -62,10 +62,22 @@ def filters(label, options):
 <button type="reset">Clear filters</button></form>'''
 
 
-def workspace(controls, cards, count):
+def project_jumps(projects):
+    """Link to the existing project anchors in reader-facing name order."""
+    ordered = sorted(projects, key=lambda project: project['name'].casefold())
+    links = ''.join(f'<li><a href="#project-{escape(project["id"], quote=True)}">'
+                    f'{escape(project["name"])}</a></li>' for project in ordered)
+    return ('<nav aria-label="Project jump list"><details class="project-jump-list">'
+            '<summary>Find a project by name</summary>'
+            '<p>Project milestones describe what the cited records document. '
+            'Check Housing Help for current application information.</p>'
+            f'<ul>{links}</ul></details></nav>\n')
+
+
+def workspace(controls, cards, count, before_results=''):
     return f'''<section class="wrap connection-workspace" aria-label="Browse connected evidence">{controls}
 <noscript><p>All entries are available below. Use your browser’s Find command to search without JavaScript.</p></noscript>
-<p id="connection-count" role="status" aria-live="polite" aria-atomic="true">{count} entries</p>
+{before_results}<p id="connection-count" role="status" aria-live="polite" aria-atomic="true">{count} entries</p>
 <p id="connection-empty" hidden>No entries match. Try a broader search or clear the filters.</p>
 <div class="search-print-toolbar"><button type="button" id="print-search-results" hidden>Print search results</button><p>Prints all matching entries with connected evidence expanded. Save a PDF from the print dialog.</p></div><div id="connection-results">{''.join(cards)}</div><p class="records-download"><a href="../data/phoenix-connections.json" download>Download project, question and comparison relationships (JSON)</a></p></section>'''
 
@@ -149,7 +161,7 @@ def build():
 <p>On November 19, the Phoenix Industrial Development Authority gave preliminary approval to up to $40 million in bond financing for Laveen Commons at 7260 South 59th Avenue. This is a separate project from <a href="records.html#PHX-WEB-034">Laveen Park Place</a>. The approval does not show that bonds were issued, financing closed, or homes were delivered.</p>
 <p><a href="https://phoenixida.com/wp-content/uploads/2026/11/11192026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2">Board results, page 2, item 6 (PDF)</a></p>
 </div></section>'''
-    (ROOT / 'phoenix/projects.html').write_text(city_layout(shell('projects.html', 'Projects & phases', introduction, note + workspace(controls, cards, len(cards))), 'phoenix/projects.html'))
+    (ROOT / 'phoenix/projects.html').write_text(city_layout(shell('projects.html', 'Projects & phases', introduction, note + workspace(controls, cards, len(cards), project_jumps(data['projects']))), 'phoenix/projects.html'))
 
     cards = []
     for entry in data['question_connections']:
