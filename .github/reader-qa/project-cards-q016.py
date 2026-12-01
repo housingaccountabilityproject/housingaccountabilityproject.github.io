@@ -48,6 +48,8 @@ with tempfile.TemporaryDirectory() as temporary:
     fixture['content_sha256'].update({'assets/search-index.js': 'dfe25431dd00ec67edb4ce03aacf3084468ca0b205347a404fab67e4604e998c', 'assets/search-source-urls.js': '194150fe9cd504434ef1952715a60ef39f8beddd285753054a6f61e78e3ff6b7', 'data/search-coverage.json': 'c00e12cf5a7a993ecc90b8f4642c598b995beb611d6e74ddcc572a7108cf3f98', 'evidence.html': '976e558a0d00b33e4553aea8c08968454aa6319f6083fbce48cb9be156e578d5', 'data/category-search.json': '650de431d6644a1918e2859790dc545b4a69d8c5dd6f8196c6ae34e22278a28c', 'assets/category-search-data.js': '226ca9dca4d0a62fc55a08a0c88a2dbfe6ec449228fe669e73164a43731323a7'})
     for name in ('assets/search-index.js', 'data/search-coverage.json'):
         fixture['content_sha256'][name] = SESSION_SEARCH_PINS[name]
+    # The four provider cards update two generated artifacts; all historical fixture assertions remain.
+    fixture['content_sha256'].update({'assets/search-index.js': '052935080e2a6a9b2b9da018bfdf541a147c99a98e52f72a7d0f791d5daa333d', 'data/search-coverage.json': '37aa141208a29736ae190837ce30963bad82d78fab784f02b97df9ec79111ab6'})
     citations = [
         'https://pima.legistar.com/LegislationDetail.aspx?GUID=95BCD351-1FDC-4FDF-ACBF-F24B96214E15&ID=8327138',
         'https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf',
