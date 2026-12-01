@@ -17,6 +17,27 @@
     const ts=terms(s.query);const score=r=>ts.reduce((n,t)=>n+(fold(r.id)===t?100:0)+(fold(r.id).includes(t)?25:0)+(fold(r.title).includes(t)?10:0),0);
     return records.filter(r=>matches(r,s)).sort((a,b)=>score(b)-score(a));
   }
-  root.HAPPreviewCore={fold,terms,searchYears,matches,search};
+  const categories = ['funding','sources','questions','updates'];
+  function categoryResults(records, state) {
+    const groups = Object.fromEntries(categories.map(category => [category, search(records,
+      {...state, category, year:'', sourceType:'', subject:''}
+    )]));
+    const seen = new Set();
+    groups.all = categories.flatMap(category => groups[category]).filter(record => {
+      // Use the published regional key and record ID together. Keep rows with
+      // missing identity or conflicting IDs distinct.
+      const prefix = record.scope + ':';
+      if (!record.id || !record.key?.startsWith(prefix) || record.key.length === prefix.length) return true;
+      const identity = JSON.stringify([record.key,record.id]);
+      if (seen.has(identity)) return false;
+      seen.add(identity);
+      return true;
+    });
+    if (categories.includes(state.category) && (state.year || state.sourceType || state.subject)) {
+      groups[state.category] = search(records, state);
+    }
+    return groups;
+  }
+  root.HAPPreviewCore={fold,terms,searchYears,matches,search,categoryResults};
   if(typeof module!=='undefined')module.exports=root.HAPPreviewCore;
 })(typeof window==='undefined'?globalThis:window);

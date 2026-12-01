@@ -175,25 +175,72 @@ HAMC_CUTOFF_QA_PINS = {
 HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c83ca7c6cc818'
 
 
+# Verify this exact reader upgrade before replaying the deployed HAMC transition.
+READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
+READER_UPGRADE_PINS = {
+    ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
+    ".github/workflows/reader-tools-qa.yml": "f98df9e6f8399824d78f02852376a8788fbb1cd477cc4a95f6073ad27aef94df",
+    "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
+    "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
+    "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
+    "phoenix/search.html": "64279a6c49d5bb7ac3a45b3b83b31f1fe760c06e68cc9dfed735a695ce956bc0",
+    "search.html": "ffc9e1ac4970deeeb8d30459abc86291792890395ce54f6336b067b89bb01482"
+}
+READER_UPGRADE_GUARD_DIGEST = 'f997c280e400c1263d3c6ed2a671279c2464facca26b9d368fcefa726d0688c3'
+
+
+@lru_cache(maxsize=1)
+def reader_upgrade_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', READER_UPGRADE_BASE, 'HEAD')
+    expected = READER_UPGRADE_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only', READER_UPGRADE_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected reader upgrade paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed reader upgrade untracked files'
+    assert git('diff', '--summary', READER_UPGRADE_BASE, '--').decode().strip() == (
+        'create mode 100644 .github/reader-qa/reader-upgrade-search.mjs'
+    ), 'Unexpected reader upgrade modes'
+    for name, digest in (READER_UPGRADE_PINS | {CONTACT_GUARD: READER_UPGRADE_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"READER_UPGRADE_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"READER_UPGRADE_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed reader upgrade bytes', name)
+    return changed
+
+
+def reader_upgrade_predecessor(root, name):
+    if name in reader_upgrade_transition(root):
+        return subprocess.check_output(['git', 'show', READER_UPGRADE_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 @lru_cache(maxsize=1)
 def hamc_cutoff_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', HAMC_CUTOFF_BASE, 'HEAD')
+    reader_upgrade_transition(root)
     expected = HAMC_CUTOFF_PINS.keys() | HAMC_CUTOFF_QA_PINS.keys() | {CONTACT_GUARD, HAMC_CUTOFF_Q016_ADAPTER}
-    changed = set(git('diff', '--no-renames', '--name-only', HAMC_CUTOFF_BASE, '--').decode().splitlines())
+    changed = set(git('diff', '--no-renames', '--name-only', HAMC_CUTOFF_BASE, READER_UPGRADE_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected HAMC cutoff paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed HAMC cutoff untracked files'
-    assert git('diff', '--summary', HAMC_CUTOFF_BASE, '--').decode().strip() == (
+    assert git('diff', '--summary', HAMC_CUTOFF_BASE, READER_UPGRADE_BASE, '--').decode().strip() == (
         'create mode 100644 .github/reader-qa/hamc-cutoff.mjs'
     ), 'Unexpected HAMC cutoff modes'
     for name, digest in (HAMC_CUTOFF_PINS | HAMC_CUTOFF_QA_PINS | {HAMC_CUTOFF_Q016_ADAPTER: HAMC_CUTOFF_Q016_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, ('Unreviewed HAMC cutoff bytes', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(reader_upgrade_predecessor(root, name)).hexdigest() == digest, ('Unreviewed HAMC cutoff bytes', name)
+    guard = reader_upgrade_predecessor(root, CONTACT_GUARD)
     literal = f"HAMC_CUTOFF_GUARD_DIGEST = '{HAMC_CUTOFF_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"HAMC_CUTOFF_GUARD_DIGEST = '<reviewed>'")
@@ -204,7 +251,7 @@ def hamc_cutoff_transition(root):
 def hamc_cutoff_predecessor(root, name):
     if name in hamc_cutoff_transition(root):
         return subprocess.check_output(['git', 'show', HAMC_CUTOFF_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return reader_upgrade_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -589,7 +636,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

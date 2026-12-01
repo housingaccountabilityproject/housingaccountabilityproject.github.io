@@ -70,6 +70,15 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install chromium
+      - name: Verify reader upgrade / search on the audited build
+        run: node .github/reader-qa/reader-upgrade-search.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-reader-upgrade-search" all
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
+        with:
+          name: reader-upgrade-search-evidence
+          path: ${{ runner.temp }}/hap-reader-upgrade-search/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify HAMC cutoff placements, searches and PDF citations
         run: node .github/reader-qa/hamc-cutoff.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-hamc-cutoff"
       - uses: actions/upload-artifact@v4
