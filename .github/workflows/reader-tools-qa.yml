@@ -127,6 +127,15 @@ jobs:
       - run: node scripts/reader-browser-test.mjs
       - run: node scripts/report-smoke-test.mjs
       - run: node scripts/organization-browser-test.mjs
+      - name: Inspect current Craycroft A4 paths for PR35 reconciliation
+        run: node .github/reader-qa/pr35-current-a4.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-pr35-current-a4"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
+        with:
+          name: pr35-current-craycroft-a4
+          path: ${{ runner.temp }}/hap-pr35-current-a4/
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

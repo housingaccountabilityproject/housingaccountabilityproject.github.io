@@ -8,6 +8,9 @@ on:
       - '**.html'
       - 'assets/research-center*'
       - 'scripts/site-smoke-test.mjs'
+      - '.github/workflows/reader-tools-qa.yml'
+      - '.github/reader-qa/pr35-current-a4.mjs'
+      - '.github/reader-qa/pr35-current-a4.json'
   push:
     branches:
       - research-center-phase0-phase1-2026-11-04

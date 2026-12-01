@@ -125,21 +125,125 @@ SESSION_SEARCH_PINS = {
 SESSION_SEARCH_GUARD_DIGEST = '0403d1d72b19f1bff99fd03b282f529890a77092581d8130ca8b4fc84f532c17'
 
 
+# Exact, non-deploying PR35 diagnostic successor. Keep historical pins intact.
+PR35_A4_BASE = '65c92cfb91a90bb78844784c349112f78642d433'
+PR35_A4_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '79be60eab6bc2ce1dfc409c2bb9eeb7ab9a1d17658df5ed742a23797d535a351',
+    '.github/reader-qa/pr35-current-a4.mjs': 'a151aff04d46b8476f8af02fca0ccab2bba858c4e1da308026ffba6f29400f51',
+    '.github/workflows/phoenix-records-qa.yml': '61505ab964f95b6df23e0f8b6c68767ee853499d9366dd2d9ea020784ca48b50',
+    '.github/workflows/reader-tools-qa.yml': 'cd4ff4ec17b307aab909b7a8956adbe6d311a407e0717fba81224d74187817d9',
+    '.github/workflows/research-center-qa.yml': '0daf5011e1de76407f1062f6312893353bebf3a4bfd7c6998d1ff1dfc1ab392d',
+}
+PR35_A4_GUARD_DIGEST = 'faa447d49503723a866dc288703bf355b32b71c6cec60095f66bbe498622654e'
+
+
+# Exact print-only repair after the retained PR35 diagnostic revision.
+PR35_A4_REPAIR_BASE = '56af176e8d24b3fa24661d5be4045a92b052b9ce'
+PR35_A4_REPAIR_PINS = {
+    'assets/search-print.css': 'd65ef46d6cf9ea8f3371b43843842c3b0603501900e691f39f6f79b9bb018c53',
+    '.github/reader-qa/pr35-current-a4.json': 'fe9bf36ee295ec5d4827d0d40a32cdf9386c2fccbe4bd859cf1c67035b470210',
+}
+PR35_A4_REPAIR_GUARD_DIGEST = 'bc62e51be03bea6f11614f63c52e65e9c557b6ff9ffa19bf230d21d595f04ccf'
+
+
+# Exact test-only en-dash wrapping correction after the approved A4 repair.
+PR35_Q016_WRAP_BASE = 'ec409f6b5197bf983da51fff8f4f8fc2643dbf71'
+PR35_Q016_WRAP_PINS = {
+    '.github/reader-qa/q016.mjs': 'd6766c91d41c091ea1da1a608ba238e4b7509f72cbbdafc50f81505c0cee9252',
+    '.github/reader-qa/project-cards-q016.py': '8311117266f9d57bd91c30531b6fd2e171e4869e7728d0dc14983fd08236352d',
+}
+PR35_Q016_WRAP_GUARD_DIGEST = 'aa193c7cbcbcb6ef4ec1a7417a8d9e035ac9b73b3d9be92b249e72c202dd01ef'
+
+
+@lru_cache(maxsize=1)
+def pr35_q016_wrap_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', PR35_Q016_WRAP_BASE, 'HEAD')
+    changed = set(git('diff', '--no-renames', '--name-only', PR35_Q016_WRAP_BASE, '--').decode().splitlines())
+    assert changed == PR35_Q016_WRAP_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Q016 wrapping paths', changed)
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed Q016 wrapping untracked files'
+    assert not git('diff', '--summary', PR35_Q016_WRAP_BASE, '--'), 'Unexpected Q016 wrapping modes'
+    for name, digest in PR35_Q016_WRAP_PINS.items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, ('Unreviewed Q016 wrapping bytes', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"PR35_Q016_WRAP_GUARD_DIGEST = '{PR35_Q016_WRAP_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"PR35_Q016_WRAP_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == PR35_Q016_WRAP_GUARD_DIGEST, 'Unreviewed Q016 wrapping guard'
+    return changed
+
+
+@lru_cache(maxsize=1)
+def pr35_a4_repair_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', PR35_A4_REPAIR_BASE, 'HEAD')
+    pr35_q016_wrap_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', PR35_A4_REPAIR_BASE, PR35_Q016_WRAP_BASE, '--').decode().splitlines())
+    assert changed == PR35_A4_REPAIR_PINS.keys() | {CONTACT_GUARD}, ('Unexpected PR35 A4 repair paths', changed)
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed PR35 A4 repair untracked files'
+    assert not git('diff', '--summary', PR35_A4_REPAIR_BASE, PR35_Q016_WRAP_BASE, '--'), 'Unexpected PR35 A4 repair modes'
+    for name, digest in PR35_A4_REPAIR_PINS.items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        assert hashlib.sha256(git('show', PR35_Q016_WRAP_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed PR35 A4 repair bytes', name)
+    guard = git('show', PR35_Q016_WRAP_BASE + ':' + CONTACT_GUARD)
+    literal = f"PR35_A4_REPAIR_GUARD_DIGEST = '{PR35_A4_REPAIR_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"PR35_A4_REPAIR_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == PR35_A4_REPAIR_GUARD_DIGEST, 'Unreviewed PR35 A4 repair guard'
+    return changed
+
+
+@lru_cache(maxsize=1)
+def pr35_a4_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', PR35_A4_BASE, 'HEAD')
+    pr35_a4_repair_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', PR35_A4_BASE, PR35_A4_REPAIR_BASE, '--').decode().splitlines())
+    assert changed == PR35_A4_PINS.keys() | {CONTACT_GUARD}, ('Unexpected PR35 A4 diagnostic paths', changed)
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed PR35 A4 untracked files'
+    summary = set(git('diff', '--summary', PR35_A4_BASE, PR35_A4_REPAIR_BASE, '--').decode().splitlines())
+    assert summary == {' create mode 100644 .github/reader-qa/pr35-current-a4.json',
+                       ' create mode 100644 .github/reader-qa/pr35-current-a4.mjs'}, ('Unexpected PR35 A4 modes', summary)
+    for name, digest in PR35_A4_PINS.items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        assert hashlib.sha256(git('show', PR35_A4_REPAIR_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed PR35 A4 bytes', name)
+    guard = git('show', PR35_A4_REPAIR_BASE + ':' + CONTACT_GUARD)
+    literal = f"PR35_A4_GUARD_DIGEST = '{PR35_A4_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"PR35_A4_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == PR35_A4_GUARD_DIGEST, 'Unreviewed PR35 A4 guard'
+    return changed
+
+
 @lru_cache(maxsize=1)
 def session_search_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', SESSION_SEARCH_BASE, 'HEAD')
-    changed = set(git('diff', '--no-renames', '--name-only', SESSION_SEARCH_BASE, '--').decode().splitlines())
+    pr35_a4_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', SESSION_SEARCH_BASE, PR35_A4_BASE, '--').decode().splitlines())
     assert changed == SESSION_SEARCH_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Tucson search paths', changed)
-    summary = set(git('diff', '--summary', SESSION_SEARCH_BASE, '--').decode().splitlines())
+    summary = set(git('diff', '--summary', SESSION_SEARCH_BASE, PR35_A4_BASE, '--').decode().splitlines())
     assert summary == {' create mode 100644 .github/reader-qa/tucson-session.json',
                        ' create mode 100644 .github/reader-qa/tucson-session.mjs'}, (
         'Unexpected Tucson search file mode change', summary)
     for name, digest in SESSION_SEARCH_PINS.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Tucson search bytes', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(git('show', PR35_A4_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed Tucson search bytes', name)
+    guard = git('show', PR35_A4_BASE + ':' + CONTACT_GUARD)
     literal = f"SESSION_SEARCH_GUARD_DIGEST = '{SESSION_SEARCH_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"SESSION_SEARCH_GUARD_DIGEST = '<reviewed>'")
@@ -370,6 +474,10 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
     if name in corrections_transition(root):
         return subprocess.check_output(['git', 'show', CORRECTIONS_BASE + ':' + name], cwd=root)
+    if name in pr35_a4_repair_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_A4_REPAIR_BASE + ':' + name], cwd=root)
+    if name in pr35_q016_wrap_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_Q016_WRAP_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -427,7 +535,8 @@ def verify_release(root):
                 verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
-                session_search_transition(root))
+                session_search_transition(root) | pr35_a4_transition(root) |
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

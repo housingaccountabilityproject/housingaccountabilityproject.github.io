@@ -140,7 +140,7 @@ async function checkArrival(page, block, js, name, evidence) {
 const escapeRE = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function paragraphPattern(parts) {
  const escaped = parts.map(part => typeof part === 'string'
-  ? escapeRE(part).replace(/\s+/g,' ').replace(/-/g,'-\\s*')
+  ? escapeRE(part).replace(/\s+/g,' ').replace(/-/g,'-\\s*').replace(/–/g,'–\\s*')
   : ' \\(' + [...part.href].map(escapeRE).join('\\s*') + '\\)');
  return new RegExp(escaped.join('').trim().replace(/ +/g,'\\s+'));
 }
