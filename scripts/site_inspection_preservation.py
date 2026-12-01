@@ -179,7 +179,7 @@ HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c
 READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
 READER_UPGRADE_PINS = {
     ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
-    ".github/workflows/reader-tools-qa.yml": "851f796ed3b75e7c72c041d16db12fa7f2026a05afcf2e88cb7cda20694322a3",
+    ".github/workflows/reader-tools-qa.yml": "8294a5c08851dd822d7c37f6e31e43ca4e9767e9a264cae7d51affa945df9529",
     "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
     "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
     "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
@@ -187,9 +187,11 @@ READER_UPGRADE_PINS = {
     "search.html": "ffc9e1ac4970deeeb8d30459abc86291792890395ce54f6336b067b89bb01482",
     "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
-    ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4"
+    ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
+    "hud-coc-funding-court-tracker.html": "de23e289eddc9de7f140b8283a303f71002425ab727d7dae1dc484870abd3d0f",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "1ad6a6ee2ad6f4bd1b64ee178049309a2aefcc26a1da925b892abe87a854667d"
 }
-READER_UPGRADE_GUARD_DIGEST = 'f40dc683b2dcfda1a9047ad590875fc9038ae6efd889aa5f1626cda889a9c7c5'
+READER_UPGRADE_GUARD_DIGEST = '96e8de61d63f07295b323cfd81bef9fd5940a802357a4c9756b2196183024bc6'
 
 
 @lru_cache(maxsize=1)
@@ -203,7 +205,7 @@ def reader_upgrade_transition(root):
     assert changed == expected, ('Unexpected reader upgrade paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed reader upgrade untracked files'
     assert git('diff', '--summary', READER_UPGRADE_BASE, '--').decode().strip() == (
-        'create mode 100644 .github/reader-qa/reader-upgrade-library.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs'
+        'create mode 100644 .github/reader-qa/reader-upgrade-library.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-tracker.mjs'
     ), 'Unexpected reader upgrade modes'
     for name, digest in (READER_UPGRADE_PINS | {CONTACT_GUARD: READER_UPGRADE_GUARD_DIGEST}).items():
         path = root / name
