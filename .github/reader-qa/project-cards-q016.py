@@ -16,7 +16,7 @@ from site_inspection_preservation import (
 
 HERE = Path(__file__).resolve().parent
 PINS = {'assets/search-index.js': '35552b78e0b384061c7b3e081e45dd7f95828323ee82994e198270410f35ae3e', 'assets/search-source-urls.js': '433c43ef37f48c0522bc3e31628d4490c2abbdb0a2580772e5ee375ff3e4a836', 'data/search-coverage.json': '9c4b6be04b1b2a40d768e60138fe5132ec1fad48990521370470103cf0635b8e'}
-ORIGINAL_RUNNER = 'bdd5bf492ad42edb4421eca7e818d97e5642aea22f367164f74b326920ec4412'
+ORIGINAL_RUNNER = 'd6766c91d41c091ea1da1a608ba238e4b7509f72cbbdafc50f81505c0cee9252'
 ORIGINAL_FIXTURE = '6ac4629c0d112e6d7f9af67ccdcb7d36ddcfe52fd9947f6ce876e6ecc21d7ddc'
 
 with tempfile.TemporaryDirectory() as temporary:
