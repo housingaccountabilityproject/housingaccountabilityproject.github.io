@@ -155,22 +155,75 @@ PR35_Q016_WRAP_PINS = {
 PR35_Q016_WRAP_GUARD_DIGEST = 'aa193c7cbcbcb6ef4ec1a7417a8d9e035ac9b73b3d9be92b249e72c202dd01ef'
 
 
+# Exact post-cutoff HAMC successor. Historical checks still use sealed bytes.
+HAMC_CUTOFF_BASE = 'cef72ddb5f7ab9ad8eb2a224c7bcf55a359a51f7'
+HAMC_CUTOFF_PINS = {
+    'assets/category-search-data.js': '226ca9dca4d0a62fc55a08a0c88a2dbfe6ec449228fe669e73164a43731323a7',
+    'data/category-search.json': '650de431d6644a1918e2859790dc545b4a69d8c5dd6f8196c6ae34e22278a28c',
+    'data/phoenix-records.json': '5f108415b2416c7b081bc79b884b9e07a8b00f3f37ddcf65cc4863272ccd5ecd',
+    'phoenix/housing-help.html': 'e4c197770d3fd563d0ee1f982f6dc2e733096791dbc06f8bac6397a8ff5deaf0',
+    'phoenix/index.html': '72ff6be10d2a5a5c645ff7e3cf6884ff9205b07b497db3ed49a01aebc6feaae6',
+    'phoenix/records.html': '9017debdec80fef8f3752955d320850ccad6b4aeacffbc6dbce8b773ca216d0f',
+}
+HAMC_CUTOFF_Q016_ADAPTER = '.github/reader-qa/project-cards-q016.py'
+HAMC_CUTOFF_Q016_DIGEST = 'b4d0f71a5312ba950bd4f00f0c3c86894e184e1d38bc77549a94daac675585dc'
+HAMC_CUTOFF_QA_PINS = {
+    '.github/workflows/reader-tools-qa.yml': 'dbe07a8acde207b2a0017900eb702024892ee0b5ee3a529080fb4187c04129af',
+    '.github/reader-qa/hamc-cutoff.mjs': 'c14fb9d9c9ba23447d1529e34d44f89bbcbaa2df5e8940ffb1ff373b6506e76f',
+    'scripts/reader-browser-test.mjs': '3b219d884a0fde78c27bf812734848c219fab85399387904e072b459d775bc11',
+}
+HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c83ca7c6cc818'
+
+
+@lru_cache(maxsize=1)
+def hamc_cutoff_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', HAMC_CUTOFF_BASE, 'HEAD')
+    expected = HAMC_CUTOFF_PINS.keys() | HAMC_CUTOFF_QA_PINS.keys() | {CONTACT_GUARD, HAMC_CUTOFF_Q016_ADAPTER}
+    changed = set(git('diff', '--no-renames', '--name-only', HAMC_CUTOFF_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected HAMC cutoff paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed HAMC cutoff untracked files'
+    assert git('diff', '--summary', HAMC_CUTOFF_BASE, '--').decode().strip() == (
+        'create mode 100644 .github/reader-qa/hamc-cutoff.mjs'
+    ), 'Unexpected HAMC cutoff modes'
+    for name, digest in (HAMC_CUTOFF_PINS | HAMC_CUTOFF_QA_PINS | {HAMC_CUTOFF_Q016_ADAPTER: HAMC_CUTOFF_Q016_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, ('Unreviewed HAMC cutoff bytes', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"HAMC_CUTOFF_GUARD_DIGEST = '{HAMC_CUTOFF_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1
+    normalized = guard.replace(literal, b"HAMC_CUTOFF_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == HAMC_CUTOFF_GUARD_DIGEST, 'Unreviewed HAMC cutoff guard'
+    return changed
+
+
+def hamc_cutoff_predecessor(root, name):
+    if name in hamc_cutoff_transition(root):
+        return subprocess.check_output(['git', 'show', HAMC_CUTOFF_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 @lru_cache(maxsize=1)
 def pr35_q016_wrap_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', PR35_Q016_WRAP_BASE, 'HEAD')
-    changed = set(git('diff', '--no-renames', '--name-only', PR35_Q016_WRAP_BASE, '--').decode().splitlines())
+    hamc_cutoff_transition(root)
+    changed = set(git('diff', '--no-renames', '--name-only', PR35_Q016_WRAP_BASE, HAMC_CUTOFF_BASE, '--').decode().splitlines())
     assert changed == PR35_Q016_WRAP_PINS.keys() | {CONTACT_GUARD}, ('Unexpected Q016 wrapping paths', changed)
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed Q016 wrapping untracked files'
-    assert not git('diff', '--summary', PR35_Q016_WRAP_BASE, '--'), 'Unexpected Q016 wrapping modes'
+    assert not git('diff', '--summary', PR35_Q016_WRAP_BASE, HAMC_CUTOFF_BASE, '--'), 'Unexpected Q016 wrapping modes'
     for name, digest in PR35_Q016_WRAP_PINS.items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, ('Unreviewed Q016 wrapping bytes', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(git('show', HAMC_CUTOFF_BASE + ':' + name)).hexdigest() == digest, ('Unreviewed Q016 wrapping bytes', name)
+    guard = git('show', HAMC_CUTOFF_BASE + ':' + CONTACT_GUARD)
     literal = f"PR35_Q016_WRAP_GUARD_DIGEST = '{PR35_Q016_WRAP_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
     normalized = guard.replace(literal, b"PR35_Q016_WRAP_GUARD_DIGEST = '<reviewed>'")
@@ -281,7 +334,7 @@ def hamc_transition(root):
     changed = set(git('diff', '--no-renames', '--name-only', HAMC_BASE, CORRECTIONS_BASE, '--').decode().splitlines())
     assert changed == {HAMC_PAGE, CONTACT_GUARD}, ('Unexpected HAMC paths', changed)
     assert not git('diff', '--summary', HAMC_BASE, CORRECTIONS_BASE, '--'), 'Unexpected HAMC file mode change'
-    assert hashlib.sha256((root / HAMC_PAGE).read_bytes()).hexdigest() == HAMC_PAGE_DIGEST, 'Unreviewed HAMC page'
+    assert hashlib.sha256(hamc_cutoff_predecessor(root, HAMC_PAGE)).hexdigest() == HAMC_PAGE_DIGEST, 'Unreviewed HAMC page'
     guard = git('show', CORRECTIONS_BASE + ':' + CONTACT_GUARD)
     literal = f"HAMC_GUARD_DIGEST = '{HAMC_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1
@@ -331,7 +384,7 @@ def bond_transition(root):
         data = (subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
                 if name in contact_paths else
                 subprocess.check_output(['git', 'show', SESSION_SEARCH_BASE + ':' + name], cwd=root)
-                if name in session_search_transition(root) else path.read_bytes())
+                if name in session_search_transition(root) else hamc_cutoff_predecessor(root, name))
         if name == 'scripts/site_inspection_preservation.py':
             literal = ("BOND_VALIDATION_DIGEST = '" + BOND_VALIDATION_DIGEST + "'").encode()
             assert data.count(literal) == 1
@@ -478,7 +531,7 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', PR35_A4_REPAIR_BASE + ':' + name], cwd=root)
     if name in pr35_q016_wrap_transition(root):
         return subprocess.check_output(['git', 'show', PR35_Q016_WRAP_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return hamc_cutoff_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -536,7 +589,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

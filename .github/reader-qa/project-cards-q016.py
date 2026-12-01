@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as temporary:
     bond_transition(ROOT)
     fixture['search_count'] += 4
     fixture['category_count'] += 2
-    fixture['content_sha256'].update({'assets/search-index.js': 'dfe25431dd00ec67edb4ce03aacf3084468ca0b205347a404fab67e4604e998c', 'assets/search-source-urls.js': '194150fe9cd504434ef1952715a60ef39f8beddd285753054a6f61e78e3ff6b7', 'data/search-coverage.json': 'c00e12cf5a7a993ecc90b8f4642c598b995beb611d6e74ddcc572a7108cf3f98', 'evidence.html': '976e558a0d00b33e4553aea8c08968454aa6319f6083fbce48cb9be156e578d5', 'data/category-search.json': 'ee284db6d126cb09ab7bee563a986c95d7c621ae7d7db5f81da37a13e82d75f6', 'assets/category-search-data.js': 'fbdfddf2ae9feb7fd9771f1a47e722dfc21c9ef95471dea0e54ed4fdf49d5d96'})
+    fixture['content_sha256'].update({'assets/search-index.js': 'dfe25431dd00ec67edb4ce03aacf3084468ca0b205347a404fab67e4604e998c', 'assets/search-source-urls.js': '194150fe9cd504434ef1952715a60ef39f8beddd285753054a6f61e78e3ff6b7', 'data/search-coverage.json': 'c00e12cf5a7a993ecc90b8f4642c598b995beb611d6e74ddcc572a7108cf3f98', 'evidence.html': '976e558a0d00b33e4553aea8c08968454aa6319f6083fbce48cb9be156e578d5', 'data/category-search.json': '650de431d6644a1918e2859790dc545b4a69d8c5dd6f8196c6ae34e22278a28c', 'assets/category-search-data.js': '226ca9dca4d0a62fc55a08a0c88a2dbfe6ec449228fe669e73164a43731323a7'})
     for name in ('assets/search-index.js', 'data/search-coverage.json'):
         fixture['content_sha256'][name] = SESSION_SEARCH_PINS[name]
     citations = [
