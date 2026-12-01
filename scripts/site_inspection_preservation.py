@@ -167,7 +167,12 @@ HAMC_CUTOFF_PINS = {
 }
 HAMC_CUTOFF_Q016_ADAPTER = '.github/reader-qa/project-cards-q016.py'
 HAMC_CUTOFF_Q016_DIGEST = 'b4d0f71a5312ba950bd4f00f0c3c86894e184e1d38bc77549a94daac675585dc'
-HAMC_CUTOFF_GUARD_DIGEST = 'fd2260b9312c199952939797547aef442cdf80728697933b0654d0634e3d2e94'
+HAMC_CUTOFF_QA_PINS = {
+    '.github/workflows/reader-tools-qa.yml': 'dbe07a8acde207b2a0017900eb702024892ee0b5ee3a529080fb4187c04129af',
+    '.github/reader-qa/hamc-cutoff.mjs': 'c14fb9d9c9ba23447d1529e34d44f89bbcbaa2df5e8940ffb1ff373b6506e76f',
+    'scripts/reader-browser-test.mjs': '3b219d884a0fde78c27bf812734848c219fab85399387904e072b459d775bc11',
+}
+HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c83ca7c6cc818'
 
 
 @lru_cache(maxsize=1)
@@ -176,12 +181,14 @@ def hamc_cutoff_transition(root):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', HAMC_CUTOFF_BASE, 'HEAD')
-    expected = HAMC_CUTOFF_PINS.keys() | {CONTACT_GUARD, HAMC_CUTOFF_Q016_ADAPTER}
+    expected = HAMC_CUTOFF_PINS.keys() | HAMC_CUTOFF_QA_PINS.keys() | {CONTACT_GUARD, HAMC_CUTOFF_Q016_ADAPTER}
     changed = set(git('diff', '--no-renames', '--name-only', HAMC_CUTOFF_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected HAMC cutoff paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed HAMC cutoff untracked files'
-    assert not git('diff', '--summary', HAMC_CUTOFF_BASE, '--'), 'Unexpected HAMC cutoff modes'
-    for name, digest in (HAMC_CUTOFF_PINS | {HAMC_CUTOFF_Q016_ADAPTER: HAMC_CUTOFF_Q016_DIGEST}).items():
+    assert git('diff', '--summary', HAMC_CUTOFF_BASE, '--').decode().strip() == (
+        'create mode 100644 .github/reader-qa/hamc-cutoff.mjs'
+    ), 'Unexpected HAMC cutoff modes'
+    for name, digest in (HAMC_CUTOFF_PINS | HAMC_CUTOFF_QA_PINS | {HAMC_CUTOFF_Q016_ADAPTER: HAMC_CUTOFF_Q016_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
@@ -377,7 +384,7 @@ def bond_transition(root):
         data = (subprocess.check_output(['git', 'show', CONTACT_BASE + ':' + name], cwd=root)
                 if name in contact_paths else
                 subprocess.check_output(['git', 'show', SESSION_SEARCH_BASE + ':' + name], cwd=root)
-                if name in session_search_transition(root) else path.read_bytes())
+                if name in session_search_transition(root) else hamc_cutoff_predecessor(root, name))
         if name == 'scripts/site_inspection_preservation.py':
             literal = ("BOND_VALIDATION_DIGEST = '" + BOND_VALIDATION_DIGEST + "'").encode()
             assert data.count(literal) == 1

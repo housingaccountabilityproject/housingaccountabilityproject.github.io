@@ -70,6 +70,15 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install chromium
+      - name: Verify HAMC cutoff placements, searches and PDF citations
+        run: node .github/reader-qa/hamc-cutoff.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-hamc-cutoff"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
+        with:
+          name: hamc-cutoff-reader-evidence
+          path: ${{ runner.temp }}/hap-hamc-cutoff/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify Tucson listening-session search and PDF on the audited build
         run: node .github/reader-qa/tucson-session.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-tucson-session"
       - uses: actions/upload-artifact@v4
