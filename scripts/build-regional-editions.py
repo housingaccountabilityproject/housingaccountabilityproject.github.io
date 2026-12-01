@@ -234,7 +234,7 @@ def library():
         extra = [('Current regional edition', region + '.html', 'Lead Story, Keep Reading and the regional watchlist.'), ('Research Archive', 'archive-' + region + '.html', 'The full published regional record index.'), ('Watchlist', 'watch-' + region + '.html', 'Published open questions.'), ('Glossary', 'glossary.html' if region == 'tucson' else 'phoenix/glossary.html', 'Research definitions.')]
         if region == 'phoenix':
             extra += [('Corrections', 'phoenix/corrections.html', 'The public correction log.'), ('Comparisons', 'phoenix/comparisons.html', 'Dated source statements side by side.'), ('Inaugural report', 'phoenix/inaugural-report.html', 'The original regional report.')]
-        content += '<section class="edition-library" id="' + region + '"><header class="section-head"><h2>' + escape(REGIONS[region]) + '</h2></header>' + library_cards(paths_for(region) + extra) + '</section>'
+        content += '<section class="edition-library" id="' + region + '"><header class="section-head"><h2>' + escape(REGIONS[region]) + '</h2></header>' + library_cards(extra[:1] + paths_for(region)[-1:] + paths_for(region)[:-1] + extra[1:]) + '</section>'
     return shell(None, 'Research Library', '<main id="main" class="wrap statewide" tabindex="-1">' + content + '</main>')
 
 

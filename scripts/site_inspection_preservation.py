@@ -179,14 +179,17 @@ HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c
 READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
 READER_UPGRADE_PINS = {
     ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
-    ".github/workflows/reader-tools-qa.yml": "f98df9e6f8399824d78f02852376a8788fbb1cd477cc4a95f6073ad27aef94df",
+    ".github/workflows/reader-tools-qa.yml": "851f796ed3b75e7c72c041d16db12fa7f2026a05afcf2e88cb7cda20694322a3",
     "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
     "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
     "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
     "phoenix/search.html": "64279a6c49d5bb7ac3a45b3b83b31f1fe760c06e68cc9dfed735a695ce956bc0",
-    "search.html": "ffc9e1ac4970deeeb8d30459abc86291792890395ce54f6336b067b89bb01482"
+    "search.html": "ffc9e1ac4970deeeb8d30459abc86291792890395ce54f6336b067b89bb01482",
+    "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
+    "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
+    ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4"
 }
-READER_UPGRADE_GUARD_DIGEST = 'f997c280e400c1263d3c6ed2a671279c2464facca26b9d368fcefa726d0688c3'
+READER_UPGRADE_GUARD_DIGEST = 'f40dc683b2dcfda1a9047ad590875fc9038ae6efd889aa5f1626cda889a9c7c5'
 
 
 @lru_cache(maxsize=1)
@@ -200,7 +203,7 @@ def reader_upgrade_transition(root):
     assert changed == expected, ('Unexpected reader upgrade paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed reader upgrade untracked files'
     assert git('diff', '--summary', READER_UPGRADE_BASE, '--').decode().strip() == (
-        'create mode 100644 .github/reader-qa/reader-upgrade-search.mjs'
+        'create mode 100644 .github/reader-qa/reader-upgrade-library.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs'
     ), 'Unexpected reader upgrade modes'
     for name, digest in (READER_UPGRADE_PINS | {CONTACT_GUARD: READER_UPGRADE_GUARD_DIGEST}).items():
         path = root / name
