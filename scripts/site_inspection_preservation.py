@@ -188,14 +188,14 @@ READER_UPGRADE_PINS = {
     "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
     ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
-    "hud-coc-funding-court-tracker.html": "de23e289eddc9de7f140b8283a303f71002425ab727d7dae1dc484870abd3d0f",
-    ".github/reader-qa/reader-upgrade-tracker.mjs": "1ad6a6ee2ad6f4bd1b64ee178049309a2aefcc26a1da925b892abe87a854667d",
+    "hud-coc-funding-court-tracker.html": "c65002bb840cefd68ce4ef3e5e78f3d3e6f658670919554f5351fd59a6669319",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "d06460ee66511af7a80c539fd6a5bc2a926b6ba87ad21a4fba26f6fb4de9f0ca",
     "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
     ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = 'a3c1e345847fb3b31be35785d1a75c8e1d33df5e0b8e98d51a4fedb4b528dd3c'
+READER_UPGRADE_GUARD_DIGEST = '4e48dfa0ae372196c81357da11afc6d03512a2afd7b9705a8ede7743c15e23c1'
 
 
 @lru_cache(maxsize=1)
