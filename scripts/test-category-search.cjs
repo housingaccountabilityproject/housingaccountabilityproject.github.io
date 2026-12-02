@@ -18,9 +18,13 @@ for(const scope of ['tucson','phoenix'])for(const category of ['funding','source
 }
 const ruralUpdateKey='tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02';
 const ruralUpdateRows=records.filter(r=>r.key===ruralUpdateKey);
-check(records.length-ruralUpdateRows.length===238,'236 preserved records plus two Pima sources');
+const voucherKey='phoenix:PHX-HCV-001';
+const vouchers=records.filter(r=>r.key===voucherKey);
+check(vouchers.length===1&&vouchers[0].url==='https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027','One Phoenix voucher result goes directly to the existing card');
+for(const [scope,expected] of [['phoenix',[voucherKey]],['tucson',[]]])check(JSON.stringify(core.search(records,{...base,scope,query:'"payment standards effective january 1, 2027"'}).map(r=>r.key))===JSON.stringify(expected),'Voucher search scope: '+scope);
+check(records.length-ruralUpdateRows.length-vouchers.length===238,'236 preserved records plus two Pima sources');
 check(ruralUpdateRows.length===1,'One reviewed rural grant addition');
-check(new Set(records.map(r=>r.key)).size===239,'Unique stable keys');
+check(new Set(records.map(r=>r.key)).size===240,'Unique stable keys');
 for(const [scope,expected] of [['tucson',[ruralUpdateKey]],['phoenix',[]]]) check(JSON.stringify(core.search(records,{...base,scope,category:'updates',query:'"Rural grant FAQ for organizations"'}).map(r=>r.key))===JSON.stringify(expected),'Rural grant Updates scope: '+scope);
 check(JSON.stringify(core.search(records,{...base,category:'updates',query:'"Desert Cove"'}).map(r=>r.key))===JSON.stringify(['tucson:desert-cove-approvals-2026-11-19']),'One canonical Desert Cove story');
 check(core.search(records,{...base,category:'funding',query:'"Desert Cove"'}).length===0,'No new Desert Cove funding entry where the baseline has none');
@@ -32,7 +36,7 @@ check(core.search(records,{...base,scope:'phoenix',category:'funding',query:'yea
 const source=records.find(r=>r.id==='SRC-100');check(source.correctedSourceUrl.includes('/erlink?f=ERR_900000010528814_'),'Correct SRC-100');check(source.linkWarnings.some(w=>w.url.includes('/8818?')&&w.text.includes('Renton')),'Old mismatch retained visibly');
 const context={window:{}};vm.runInNewContext(fs.readFileSync('assets/category-search-data.js','utf8'),context);check(JSON.stringify(context.window.HAP_CATEGORY_SEARCH_DATA)===JSON.stringify(dataset),'Committed browser bundle matches public snapshot');
 check(!JSON.stringify(dataset).includes('/workspace/'),'No local paths');
-console.log(`PASS: ${assertions} category-search assertions; 239 records, 30 funding entries, 17 supported period references, 12 unknown periods and one not-applicable guidance record.`);
+console.log(`PASS: ${assertions} category-search assertions; 240 records, 30 funding entries, 17 supported period references, 12 unknown periods and one not-applicable guidance record.`);
 
 vm.runInNewContext(fs.readFileSync('assets/category-search-coverage.js','utf8'),context);
 const periods=require('../data/funding-periods.json');check(periods.records.length===30,'30 sanitized public period records');check(!('evidenceReports' in periods)&&!('preparedFor' in periods),'No internal report wrapper');check(context.window.HAP_FULL_SEARCH_COVERAGE.records===require('../data/search-coverage.json').reduce((n,p)=>n+p.records,0),'Current generated full-page count');
