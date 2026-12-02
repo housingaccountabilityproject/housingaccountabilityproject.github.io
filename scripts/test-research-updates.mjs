@@ -1,4 +1,4 @@
-// One regression: inventory + synthetic growth, then five bounded browser checks.
+// One regression: inventory + synthetic growth, then bounded browser checks.
 import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -14,7 +14,8 @@ const base = 'http://127.0.0.1:8797';
 const server = spawn('python3', ['-m', 'http.server', '8797', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});
 const source = 'research-updates.html';
 const current = 'pchip-qa-2026-11-24';
-const newest = 'pima-mortgage-revenue-bonds-2026-11-24';
+const newest = 'pima-rural-csbg-faq-2026-12-02';
+const bond = 'pima-mortgage-revenue-bonds-2026-11-24';
 const older = 'county-housing-fy27-q1-2026-11-06';
 const olderAnchor = 'one-pima-fy27-q1-version-comparison';
 let browser;
@@ -49,6 +50,8 @@ try {
   // 2. Keyboard: Tab reaches visible links, Enter opens the article, focus follows it.
   await page.goto(base + '/' + source);
   const first = page.locator('[data-update-summary]').first().locator('h2 a');
+  assert.equal(await first.getAttribute('href'), source + '#' + newest);
+  assert.equal(await page.locator('[data-update-summary]').nth(1).getAttribute('data-update-summary'), bond);
   for (let key = 0; key < 80; key++) {
     if (await first.evaluate(node => node === document.activeElement)) break;
     await page.keyboard.press('Tab');
@@ -63,6 +66,15 @@ try {
   await page.locator('#updates-recent').waitFor({state: 'visible'});
   assert.equal(await page.locator('[data-update-summary]:visible').count(), 6);
   checks.push('keyboard navigation and focus');
+
+  // Preserve the historic bond URL independently of the newest-card test.
+  await page.goto(base + '/' + source + '#' + bond);
+  const bondArticle = page.locator('#' + bond);
+  await page.waitForFunction(id => location.hash === '#' + id && document.activeElement.id === id, bond);
+  assert(await bondArticle.isVisible());
+  assert.match(await bondArticle.innerText(), /mortgage revenue bonds/i);
+  assert.equal(await page.locator('[data-update-summary]:visible').count(), 0);
+  checks.push('existing bond article direct link');
 
   // 3. Current deep link: approved P-CHIP body, deadline, both sources, single search entry.
   await page.goto(base + '/' + source + '#' + current);
