@@ -200,6 +200,50 @@ READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff9
 
 
 
+DEC02_PHX_BASE = '165b95b20ff2f0834f1489c58675e47b728aee4e'
+DEC02_PHX_PINS = {
+    '.github/reader-qa/project-cards-q016.py': 'cc06c1e8286415be23fb60659e75b2e9fe255b432b3339a38f1e2f1155faa3b4',
+    'phoenix/housing-help.html': '369c43d0000c4c78019201d604ebd9a8271e6a002ca61bef39db17ca41dc5d36',
+    'archive-phoenix.html': 'a5d23b5c6693dfee7308e309ab950ab67dd417a97ab0666cc6e6244b096da810',
+    'scripts/check-regional-editions.py': 'e10770faddbbf407ecd18a17994b686523fef1b6364ad200120b90166d6b9a91',
+    'assets/category-search-data.js': '35edbac1a9371af1e6ec134d023cfd4808df817a1487c8107b485d1ccfc26353',
+    'data/category-search.json': '5888b717f87f4a80657649c4e7e11575522c2c35125c664ef2277f6ec5994ad0',
+    'scripts/test-category-search.cjs': '062c86f3c04beb38b2bfa23b30fdd707cf77512607ab5084dff6b60d376fb7c3',
+}
+DEC02_PHX_GUARD_DIGEST = 'd2d4c6c42468dc8f858fce26994c3e3d69b1aeab38badc71b59c59763cd23935'
+
+
+@lru_cache(maxsize=1)
+def dec02_phx_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', DEC02_PHX_BASE, 'HEAD')
+    expected = DEC02_PHX_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      DEC02_PHX_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected December 2 Phoenix paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', DEC02_PHX_BASE, '--'), 'Unexpected December 2 file modes'
+    for name, digest in (DEC02_PHX_PINS | {CONTACT_GUARD: DEC02_PHX_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"DEC02_PHX_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1
+            content = content.replace(literal, b"DEC02_PHX_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed December 2 Phoenix bytes', name)
+    return changed
+
+
+def dec02_phx_predecessor(root, name):
+    if name in dec02_phx_transition(root):
+        return subprocess.check_output(['git', 'show', DEC02_PHX_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
 DEC02_PIMA_PINS = {
     '.github/reader-qa/reader-upgrade-tracker.mjs': '0dcf20b5fa2678ecfac23c4052d387d2f33b9cc371d2503e275564c37e45c287',
@@ -236,17 +280,18 @@ def dec02_pima_transition(root):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', DEC02_PIMA_BASE, 'HEAD')
+    dec02_phx_transition(root)
     expected = DEC02_PIMA_PINS.keys() | {CONTACT_GUARD}
     changed = set(git('diff', '--no-renames', '--name-only',
-                      DEC02_PIMA_BASE, '--').decode().splitlines())
+                      DEC02_PIMA_BASE, DEC02_PHX_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected December 2 Pima paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert not git('diff', '--summary', DEC02_PIMA_BASE, '--'), 'Unexpected December 2 file modes'
+    assert not git('diff', '--summary', DEC02_PIMA_BASE, DEC02_PHX_BASE, '--'), 'Unexpected December 2 file modes'
     for name, digest in (DEC02_PIMA_PINS | {CONTACT_GUARD: DEC02_PIMA_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = dec02_phx_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"DEC02_PIMA_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1
@@ -258,7 +303,7 @@ def dec02_pima_transition(root):
 def dec02_pima_predecessor(root, name):
     if name in dec02_pima_transition(root):
         return subprocess.check_output(['git', 'show', DEC02_PIMA_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return dec02_phx_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -709,7 +754,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

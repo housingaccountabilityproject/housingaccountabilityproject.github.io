@@ -13,6 +13,7 @@ from site_inspection_preservation import (
     SITE_AUDIT_BASE, SITE_AUDIT_PINS, TUCSON_LISTENING_PINS,
     SESSION_SEARCH_PINS, CONTACT_PINS, bond_transition, verify_site_audit_successor, verify_tucson_listening_successor,
     DEC02_PIMA_PINS, dec02_pima_predecessor, dec02_pima_transition,
+    DEC02_PHX_PINS, dec02_phx_predecessor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -66,6 +67,13 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = DEC02_PIMA_PINS[name]
     fixture['search_count'] += 1
+    fixture['category_count'] += 1
+    phoenix_shared_search = {'assets/category-search-data.js', 'data/category-search.json'}
+    assert phoenix_shared_search == fixture['content_sha256'].keys() & DEC02_PHX_PINS.keys()
+    for name in sorted(phoenix_shared_search):
+        predecessor = dec02_phx_predecessor(ROOT, name)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = DEC02_PHX_PINS[name]
     fixture['category_count'] += 1
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
