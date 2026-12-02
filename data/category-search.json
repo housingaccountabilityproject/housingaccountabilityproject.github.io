@@ -30251,11 +30251,65 @@
         "url": "https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
       },
       "searchText": "tucson:evidence.html#src-127 SRC-127 src-127 tucson sources Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026 Preliminary official statement Bonds / financing Pima County Industrial Development Authority 2026 Preliminary official statement The preliminary official statement lists $25 million in Series 2026A principal, subject to change. The statement gives expected delivery on or about December 15, 2026. Actual delivery, issuance, spending and household lending remain unverified. PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. Website ID SRC-127 Workbook ID (separate namespace) SRC-263 https://housingaccountabilityproject.org/evidence.html#src-127 https://housingaccountabilityproject.org/research-updates.html#pima-mortgage-revenue-bonds-2026-11-24 Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026 https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf Website / workbook source ID crosswalk https://housingaccountabilityproject.org/evidence.html#source-id-crosswalk SRC-127 SRC-263 Preliminary statement date November 25, 2026 · Preliminary statement date Reports https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. 2026-11-25 Preliminary statement date PDF cover dated November 25, 2026, principal amount and preliminary-amount footnote. https://stifelinstitutional.com/wp-content/uploads/static-data/forward-calendar/F061EA5A-0059-4C10-B16E-BCEEE2B53A45.pdf"
+    },
+    {
+      "key": "tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02",
+      "id": "pima-rural-csbg-faq-2026-12-02",
+      "anchor": "pima-rural-csbg-faq-2026-12-02",
+      "scope": "tucson",
+      "category": "updates",
+      "title": "Rural grant FAQ for organizations",
+      "kind": "Research update",
+      "topics": [],
+      "agency": "Pima County",
+      "programs": [
+        "Community Services Block Grant"
+      ],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "Dated source check and December 2026 solicitation deadline",
+      "yearNote": "Source-check and application year; no publication timestamp inferred.",
+      "label": "Organization-facing solicitation",
+      "summary": [
+        "Pima County’s rural Community Services Block Grant solicitation accepts proposals from eligible organizations through December 21, 2026, at 11:59 p.m. Arizona time. The County lists a separate noon deadline that day for questions."
+      ],
+      "caveats": [
+        "The County’s FAQ explains that a proposal may serve one rural community. Housing navigation may qualify when it directly addresses housing instability and proposes measurable outcomes for low-income residents. Organizations should check the solicitation and FAQ for eligibility, budget and application rules."
+      ],
+      "notes": [],
+      "metadata": [
+        [
+          "Source check",
+          "December 2, 2026"
+        ]
+      ],
+      "url": "https://housingaccountabilityproject.org/research-updates.html#pima-rural-csbg-faq-2026-12-02",
+      "contextUrl": "https://housingaccountabilityproject.org/research-updates.html#pima-rural-csbg-faq-2026-12-02",
+      "originals": [
+        {
+          "title": "See the County opportunity and addenda",
+          "url": "https://www.pima.gov/rfps-funding-opportunities-and-public-notices"
+        },
+        {
+          "title": "Read the solicitation (PDF)",
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/f989a420-627e-4615-b770-071a02ed38bf"
+        },
+        {
+          "title": "Read the FAQ (PDF)",
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/af3de8ab-2452-45d9-a1aa-d30798a62317#page=3"
+        }
+      ],
+      "links": [],
+      "sourceIds": [],
+      "aliases": [],
+      "raw": {},
+      "searchText": "tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02 pima-rural-csbg-faq-2026-12-02 pima-rural-csbg-faq-2026-12-02 tucson updates Rural grant FAQ for organizations Research update Pima County Community Services Block Grant 2026 Dated source check and December 2026 solicitation deadline Source-check and application year; no publication timestamp inferred. Organization-facing solicitation Pima County’s rural Community Services Block Grant solicitation accepts proposals from eligible organizations through December 21, 2026, at 11:59 p.m. Arizona time. The County lists a separate noon deadline that day for questions. The County’s FAQ explains that a proposal may serve one rural community. Housing navigation may qualify when it directly addresses housing instability and proposes measurable outcomes for low-income residents. Organizations should check the solicitation and FAQ for eligibility, budget and application rules. Source check December 2, 2026 https://housingaccountabilityproject.org/research-updates.html#pima-rural-csbg-faq-2026-12-02 https://housingaccountabilityproject.org/research-updates.html#pima-rural-csbg-faq-2026-12-02 See the County opportunity and addenda https://www.pima.gov/rfps-funding-opportunities-and-public-notices Read the solicitation (PDF) https://content.civicplus.com/api/assets/az-pimacounty/f989a420-627e-4615-b770-071a02ed38bf Read the FAQ (PDF) https://content.civicplus.com/api/assets/az-pimacounty/af3de8ab-2452-45d9-a1aa-d30798a62317#page=3"
     }
   ],
   "coverage": {
     "phoenix": "104 public entries. 18 funding entries, 60 source and evidence entries, 13 questions and 13 updates. Selected records are not complete program or year coverage.",
-    "tucson": "136 public entries. 12 funding entries, 70 source and evidence entries, 23 questions and 31 updates. Selected records are not complete program or year coverage."
+    "tucson": "137 public entries. 12 funding entries, 70 source and evidence entries, 23 questions and 32 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
     "phoenix": [
