@@ -189,19 +189,21 @@ READER_UPGRADE_PINS = {
     "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
     ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
-    "hud-coc-funding-court-tracker.html": "c65002bb840cefd68ce4ef3e5e78f3d3e6f658670919554f5351fd59a6669319",
-    ".github/reader-qa/reader-upgrade-tracker.mjs": "d06460ee66511af7a80c539fd6a5bc2a926b6ba87ad21a4fba26f6fb4de9f0ca",
+    "hud-coc-funding-court-tracker.html": "181eb34533cbf1d6874b204490533fe498bfed53140ab947f6c022ed02d31ec5",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "b33ee38ad0673b9363c708ec47121d80544951825c67914cd51821fc3178900a",
     "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
     ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = '1ce75e16e8c71d71178d07fa7d0412082551ec43377db0c5c5b6f8f858cbd03a'
+READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff90a7ba83ba1f28b2'
 
 
 
-DEC02_PIMA_BASE = '4c3f67af9b2d14023ecb003743d29ef96f00e6a0'
+DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
 DEC02_PIMA_PINS = {
+    '.github/reader-qa/pima-bond.mjs': '6a1e77c8f30fba352b6ac999f1bb9fa6fce590fd35f1adfc4e3c1400b0a4c22b',
+    '.github/reader-qa/project-cards-q016.py': '7afc2419316215e4882d1479ce5da6b0c9eed0b1ecef98249b712aa47f56ed86',
     '_data/research_updates_publication_order.json': 'efebffeceb12a4e4dff947e53a3a40bd6f6374004848d5395287913516bd6609',
     'assets/category-search-coverage.js': '39b34b128e5ac15c577122f39039feb081324a079195a67d1383c0db1377fc6e',
     'assets/category-search-data.js': '95eb01bb3337ac2209b396b97125c5269a46b4f5774b5e2c535d6731217053c1',
@@ -222,7 +224,7 @@ DEC02_PIMA_PINS = {
     'scripts/check-regional-editions.py': '90a95eb85113f3fdf4170d8c84c71f1bf422d90d096a40ee5a26fcc2593bb5a7',
     'scripts/test-research-updates.mjs': '8a67fa211d199b1db6296a2787a8775c6c54d57e914254e0295ae8020fdbd3aa',
 }
-DEC02_PIMA_GUARD_DIGEST = '43fe9587b06ae166ee142ae769ac4fc00773d0ffffcd8daef8d0deb3210d6364'
+DEC02_PIMA_GUARD_DIGEST = 'bed1472c6a7fa63175f00436a1f99aa85c74255251a3f07db13d9dc594c30f34'
 
 
 @lru_cache(maxsize=1)
