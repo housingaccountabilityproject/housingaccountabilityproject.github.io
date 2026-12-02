@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from site_inspection_preservation import (
     SITE_AUDIT_BASE, SITE_AUDIT_PINS, TUCSON_LISTENING_PINS,
     SESSION_SEARCH_PINS, CONTACT_PINS, bond_transition, verify_site_audit_successor, verify_tucson_listening_successor,
+    DEC02_PIMA_PINS, dec02_pima_predecessor, dec02_pima_transition,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -54,5 +55,17 @@ with tempfile.TemporaryDirectory() as temporary:
     ]
     assert set(citations).isdisjoint(evidence_context['after'])
     evidence_context['after'] = sorted(evidence_context['after'] + citations)
+    dec02_pima_transition(ROOT)
+    pima_shared_search = {
+        'assets/category-search-data.js', 'assets/search-index.js', 'assets/search-source-urls.js',
+        'data/category-search.json', 'data/search-coverage.json',
+    }
+    assert pima_shared_search == fixture['content_sha256'].keys() & DEC02_PIMA_PINS.keys()
+    for name in sorted(pima_shared_search):
+        predecessor = dec02_pima_predecessor(ROOT, name)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = DEC02_PIMA_PINS[name]
+    fixture['search_count'] += 1
+    fixture['category_count'] += 1
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

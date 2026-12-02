@@ -36,9 +36,9 @@ try {
     const page = await browser.newPage({viewport:{width,height:844}});
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.goto(origin + 'research-updates.html');
-    const first = page.locator('[data-update-summary] h2 a').first();
-    assert.equal(await first.getAttribute('href'),path);
-    await first.click();
+    const bondSummary = page.locator('[data-update-summary] h2 a').nth(1);
+    assert.equal(await bondSummary.getAttribute('href'),path);
+    await bondSummary.click();
     await page.waitForFunction(id => document.activeElement?.id === id, article);
     const card = page.locator('#'+article);
     assert(await card.isVisible());

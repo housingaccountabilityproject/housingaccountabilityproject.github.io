@@ -70,7 +70,12 @@ const pimaUrls = [
 ];
 const session = JSON.parse(fs.readFileSync(path.join(root,'.github/reader-qa/tucson-session.json')));
 const sessionURL = new URL(session.destination).pathname.slice(1) + new URL(session.destination).hash;
-assert.equal(data.length, 401 + 1);
+const ruralUpdateURL = 'research-updates.html#pima-rural-csbg-faq-2026-12-02';
+const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
+assert.equal(data.length - ruralUpdates.length, 401 + 1);
+assert.equal(ruralUpdates.length, 1);
+assert.equal(ruralUpdates[0].category, 'Updates');
+assert.equal(query('"Rural grant FAQ for organizations"').filter(card => card.querySelector('a').href === ruralUpdateURL).length, 1);
 for (const spec of [session.notice, session.control]) {
   const rows = data.filter(row => row.url === sessionURL && row.historical === spec.historical);
   assert.equal(rows.length, 1);

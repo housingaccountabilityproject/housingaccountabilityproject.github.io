@@ -189,14 +189,76 @@ READER_UPGRADE_PINS = {
     "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
     ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
-    "hud-coc-funding-court-tracker.html": "6d063a74e10abce6832ad2e3713bcbf6308f9c08e7c77c2ba64c83af26e553ea",
-    ".github/reader-qa/reader-upgrade-tracker.mjs": "0dcf20b5fa2678ecfac23c4052d387d2f33b9cc371d2503e275564c37e45c287",
+    "hud-coc-funding-court-tracker.html": "181eb34533cbf1d6874b204490533fe498bfed53140ab947f6c022ed02d31ec5",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "b33ee38ad0673b9363c708ec47121d80544951825c67914cd51821fc3178900a",
     "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
     ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = '5f05a33aacce16091dc69aede6212420218836d9b008d237bd9296d9ca2e0738'
+READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff90a7ba83ba1f28b2'
+
+
+
+DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
+DEC02_PIMA_PINS = {
+    '.github/reader-qa/reader-upgrade-tracker.mjs': '0dcf20b5fa2678ecfac23c4052d387d2f33b9cc371d2503e275564c37e45c287',
+    'hud-coc-funding-court-tracker.html': '6d063a74e10abce6832ad2e3713bcbf6308f9c08e7c77c2ba64c83af26e553ea',
+    '.github/reader-qa/pima-bond.mjs': '6a1e77c8f30fba352b6ac999f1bb9fa6fce590fd35f1adfc4e3c1400b0a4c22b',
+    '.github/reader-qa/pr35-current-a4.json': 'f5d9639275e6ed87fd4bdfce0a953409448d02698f7bca8715e59b633296ca14',
+    '.github/reader-qa/project-cards-q016.py': '7afc2419316215e4882d1479ce5da6b0c9eed0b1ecef98249b712aa47f56ed86',
+    '_data/research_updates_publication_order.json': 'efebffeceb12a4e4dff947e53a3a40bd6f6374004848d5395287913516bd6609',
+    'assets/category-search-coverage.js': '39b34b128e5ac15c577122f39039feb081324a079195a67d1383c0db1377fc6e',
+    'assets/category-search-data.js': '95eb01bb3337ac2209b396b97125c5269a46b4f5774b5e2c535d6731217053c1',
+    'assets/search-index.js': 'de052146e11e7f843cc8440ee8b43c2ee493995918e1c805fd0a80b229840b1e',
+    'assets/search-source-urls.js': 'b94b4409e3203a04fcc3f2634c1d7911559263656737907537205fb9d3e8b4d2',
+    'data/category-search.json': '48252457750c4361fc68b91752e545f363ebad0c5167f63bfec8e25013737b96',
+    'data/search-coverage.json': '626292427d6a7623d565d4e223eaa946fac37f88016fae64fa358c3c654cafaa',
+    'research-updates-archive-2.html': '7be37c77290494f2a9347b510c3dc318ab2fb6082acffc32358526e717fb9ac1',
+    'research-updates-archive-3.html': '98525f771a24ec256a9c9022a0b132c6907780d0adeb814b49b05cd1c39e232c',
+    'research-updates-archive-4.html': '4c3fb20441968da3fd400305ee1dfdaad99445b1a704d35b5d9e6aac9962a72f',
+    'research-updates-archive-5.html': '7d69af9eea53d64b185cee2435cff4bc871731df7208c126a17d14514cbaa626',
+    'research-updates-archive-6.html': '7798e3a9d60825b27fa61797fd429017702431e233803983ac24fcc72dac771a',
+    'research-updates-archive.html': '6eecdf961f18ae0b9040fa2dbc54204ae4834b236eb19378e922b16c9445bed4',
+    'research-updates.html': '0aa22eddfd170d1746940a2b82733e1358fb3e15d11f3d41c2f3f3b30b12351e',
+    'scripts/test-category-search.cjs': '46573341fb1ab5d31351a4c9f0fd7525d446b96df92f1b12665e2cdee61c6335',
+    'scripts/test-search.cjs': '0991b2cfc3f8cfbce7e6e42f87adbe859e186fa5ae807010a0e5ba0e6fd3d328',
+    'archive-tucson.html': 'ab2daff4c9b189fa0589cb6b996dca70dd90692e721206b0fb556649ede35f27',
+    'scripts/check-regional-editions.py': '90a95eb85113f3fdf4170d8c84c71f1bf422d90d096a40ee5a26fcc2593bb5a7',
+    'scripts/test-research-updates.mjs': '8a67fa211d199b1db6296a2787a8775c6c54d57e914254e0295ae8020fdbd3aa',
+}
+DEC02_PIMA_GUARD_DIGEST = '32d260797467c8ca00e51f851c98b0ce092410504e6d95823cf769d1f2f862ba'
+
+
+@lru_cache(maxsize=1)
+def dec02_pima_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', DEC02_PIMA_BASE, 'HEAD')
+    expected = DEC02_PIMA_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      DEC02_PIMA_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected December 2 Pima paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', DEC02_PIMA_BASE, '--'), 'Unexpected December 2 file modes'
+    for name, digest in (DEC02_PIMA_PINS | {CONTACT_GUARD: DEC02_PIMA_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"DEC02_PIMA_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1
+            content = content.replace(literal, b"DEC02_PIMA_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed December 2 Pima bytes', name)
+    return changed
+
+
+def dec02_pima_predecessor(root, name):
+    if name in dec02_pima_transition(root):
+        return subprocess.check_output(['git', 'show', DEC02_PIMA_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
 
 
 @lru_cache(maxsize=1)
@@ -205,18 +267,19 @@ def reader_upgrade_transition(root):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', READER_UPGRADE_BASE, 'HEAD')
+    dec02_pima_transition(root)
     expected = READER_UPGRADE_PINS.keys() | {CONTACT_GUARD}
-    changed = set(git('diff', '--no-renames', '--name-only', READER_UPGRADE_BASE, '--').decode().splitlines())
+    changed = set(git('diff', '--no-renames', '--name-only', READER_UPGRADE_BASE, DEC02_PIMA_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected reader upgrade paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed reader upgrade untracked files'
-    assert git('diff', '--summary', READER_UPGRADE_BASE, '--').decode().strip() == (
+    assert git('diff', '--summary', READER_UPGRADE_BASE, DEC02_PIMA_BASE, '--').decode().strip() == (
         'create mode 100644 .github/reader-qa/reader-upgrade-catalogs.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-library.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-tracker.mjs'
     ), 'Unexpected reader upgrade modes'
     for name, digest in (READER_UPGRADE_PINS | {CONTACT_GUARD: READER_UPGRADE_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = dec02_pima_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"READER_UPGRADE_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -228,7 +291,7 @@ def reader_upgrade_transition(root):
 def reader_upgrade_predecessor(root, name):
     if name in reader_upgrade_transition(root):
         return subprocess.check_output(['git', 'show', READER_UPGRADE_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return dec02_pima_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -646,7 +709,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
