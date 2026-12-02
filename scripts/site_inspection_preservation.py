@@ -180,6 +180,7 @@ READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
 READER_UPGRADE_PINS = {
     ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
     ".github/workflows/reader-tools-qa.yml": "d86c4c5beba22d2cedb01124f3c7026f9b061cc10e89191bdd29d0157c52ff4b",
+    ".github/workflows/phoenix-records-qa.yml": "b1b696f62d685b5297f7d9e4a40aa248f4a7698febab8ee34f855f22e006bc21",
     "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
     "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
     "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
@@ -195,7 +196,7 @@ READER_UPGRADE_PINS = {
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = '4e48dfa0ae372196c81357da11afc6d03512a2afd7b9705a8ede7743c15e23c1'
+READER_UPGRADE_GUARD_DIGEST = '1ce75e16e8c71d71178d07fa7d0412082551ec43377db0c5c5b6f8f858cbd03a'
 
 
 @lru_cache(maxsize=1)
