@@ -190,13 +190,13 @@ READER_UPGRADE_PINS = {
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
     ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
     "hud-coc-funding-court-tracker.html": "181eb34533cbf1d6874b204490533fe498bfed53140ab947f6c022ed02d31ec5",
-    ".github/reader-qa/reader-upgrade-tracker.mjs": "d33b3cb04c885b8998dfaa50d776d819a3211bfe493a03b65eb03c82c0cb1bd7",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "b33ee38ad0673b9363c708ec47121d80544951825c67914cd51821fc3178900a",
     "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
     ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = '3d131cc56f763f2a66399583715cd96ad2282999a3e784b8a64d81b73b63c16c'
+READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff90a7ba83ba1f28b2'
 
 
 @lru_cache(maxsize=1)

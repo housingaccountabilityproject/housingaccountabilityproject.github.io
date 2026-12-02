@@ -22,7 +22,12 @@ try {
   const page = await browser.newPage();
   await page.route('**/*', route => new URL(route.request().url()).origin === origin
     ? route.continue() : route.abort());
-  const open = async path => assert((await page.goto(origin + path)).ok(), path);
+  const open = async path => {
+    // Start each viewport with a real document load and require HTTP success.
+    await page.goto('about:blank');
+    const response = await page.goto(origin + path);
+    assert(response && response.ok(), path);
+  };
   const fits = async () => {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
       'Page overflows horizontally');
@@ -49,7 +54,7 @@ try {
       assert.equal(await timeline.locator('h2').innerText(), 'HUD funding timeline: What happened and when');
       assert.equal(await timeline.locator('h2 + p').innerText(), 'This timeline separates what the courts ordered, what the parties asked for, what HUD announced, and what records show about local submissions. Neither a request to the court nor a scheduled award date shows that HUD actually awarded funding.');
       assert.equal(await page.getByText('HUD funding timeline: What happened and when', {exact:true}).count(), 1);
-      await open('/hud-coc-funding-court-tracker.html#timeline');
+      await page.goto(origin + '/hud-coc-funding-court-tracker.html#timeline');
       assert.equal(await page.evaluate(() => location.hash), '#timeline');
       const headingBounds = await timeline.locator('h2').boundingBox();
       assert(headingBounds && headingBounds.y >= 0 && headingBounds.y < 850, 'Timeline anchor lands on the heading');
