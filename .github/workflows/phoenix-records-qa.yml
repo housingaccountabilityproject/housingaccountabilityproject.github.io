@@ -44,6 +44,7 @@ on:
       - 'search.html'
       - 'contact.html'
       - 'research-updates.html'
+      - 'hud-coc-funding-court-tracker.html'
       - 'scripts/*phoenix*'
       - 'scripts/test-search-print.mjs'
       - '.github/workflows/phoenix-records-qa.yml'

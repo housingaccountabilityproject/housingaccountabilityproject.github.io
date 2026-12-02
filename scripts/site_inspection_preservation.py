@@ -180,6 +180,7 @@ READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
 READER_UPGRADE_PINS = {
     ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
     ".github/workflows/reader-tools-qa.yml": "d86c4c5beba22d2cedb01124f3c7026f9b061cc10e89191bdd29d0157c52ff4b",
+    ".github/workflows/phoenix-records-qa.yml": "b1b696f62d685b5297f7d9e4a40aa248f4a7698febab8ee34f855f22e006bc21",
     "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
     "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
     "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
@@ -188,14 +189,14 @@ READER_UPGRADE_PINS = {
     "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
     "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
     ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
-    "hud-coc-funding-court-tracker.html": "de23e289eddc9de7f140b8283a303f71002425ab727d7dae1dc484870abd3d0f",
-    ".github/reader-qa/reader-upgrade-tracker.mjs": "1ad6a6ee2ad6f4bd1b64ee178049309a2aefcc26a1da925b892abe87a854667d",
+    "hud-coc-funding-court-tracker.html": "c65002bb840cefd68ce4ef3e5e78f3d3e6f658670919554f5351fd59a6669319",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "d06460ee66511af7a80c539fd6a5bc2a926b6ba87ad21a4fba26f6fb4de9f0ca",
     "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
     ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
     "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
     "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = 'a3c1e345847fb3b31be35785d1a75c8e1d33df5e0b8e98d51a4fedb4b528dd3c'
+READER_UPGRADE_GUARD_DIGEST = '1ce75e16e8c71d71178d07fa7d0412082551ec43377db0c5c5b6f8f858cbd03a'
 
 
 @lru_cache(maxsize=1)
