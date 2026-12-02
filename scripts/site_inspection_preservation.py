@@ -202,6 +202,8 @@ READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff9
 
 DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
 DEC02_PIMA_PINS = {
+    '.github/reader-qa/reader-upgrade-tracker.mjs': '0dcf20b5fa2678ecfac23c4052d387d2f33b9cc371d2503e275564c37e45c287',
+    'hud-coc-funding-court-tracker.html': '6d063a74e10abce6832ad2e3713bcbf6308f9c08e7c77c2ba64c83af26e553ea',
     '.github/reader-qa/pima-bond.mjs': '6a1e77c8f30fba352b6ac999f1bb9fa6fce590fd35f1adfc4e3c1400b0a4c22b',
     '.github/reader-qa/pr35-current-a4.json': 'f5d9639275e6ed87fd4bdfce0a953409448d02698f7bca8715e59b633296ca14',
     '.github/reader-qa/project-cards-q016.py': '7afc2419316215e4882d1479ce5da6b0c9eed0b1ecef98249b712aa47f56ed86',
@@ -225,7 +227,7 @@ DEC02_PIMA_PINS = {
     'scripts/check-regional-editions.py': '90a95eb85113f3fdf4170d8c84c71f1bf422d90d096a40ee5a26fcc2593bb5a7',
     'scripts/test-research-updates.mjs': '8a67fa211d199b1db6296a2787a8775c6c54d57e914254e0295ae8020fdbd3aa',
 }
-DEC02_PIMA_GUARD_DIGEST = 'ecd553976f12d2740b80a871fede9121418f90d8be39488e9bb5310ac92bc36e'
+DEC02_PIMA_GUARD_DIGEST = '32d260797467c8ca00e51f851c98b0ce092410504e6d95823cf769d1f2f862ba'
 
 
 @lru_cache(maxsize=1)
