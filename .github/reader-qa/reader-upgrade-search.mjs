@@ -120,8 +120,8 @@ try {
         assert.equal(await guide.getAttribute('href'), 'evidence.html#source-excerpts');
       }
       const coverage = await page.locator('#coverage-audit').textContent();
-      assert(coverage.includes('239 unique records and 241 regional placements'));
-      assert(coverage.includes('214 records have at least one indexed year, and 25 have none.'));
+      assert(coverage.includes('240 unique records and 243 regional placements'));
+      assert(coverage.includes('215 records have at least one indexed year, and 25 have none.'));
       assert(coverage.includes('403 overlapping text chunks across 15 pages'));
       await query.fill(queryText);
       await query.press('Enter');
@@ -143,6 +143,29 @@ try {
       const response = await page.request.get(origin + destination.pathname);
       assert(response.ok(), target);
       assert((await response.text()).includes(`id="${destination.hash.slice(1)}"`), target);
+    });
+  }
+  for (const [region, path] of [['tucson','/search.html'], ['phoenix','/phoenix/search.html']]) {
+    await run(`shared-arizona-report-${region}`, async () => {
+      await page.setViewportSize({width:390,height:850});
+      await open(path);
+      await select('updates').press('Enter');
+      await query.fill('"Arizona housing research update"');
+      await query.press('Enter');
+      assert.equal(await count(),1);
+      assert.deepEqual(await keys(),['tucson:arizona-housing-research-2026-11-14']);
+      const reportUrl='https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html';
+      assert.equal(await page.locator('#results .record-id').getAttribute('href'),reportUrl);
+      assert((await page.locator('#results').textContent()).includes('November 14, 2026'));
+      await page.locator('#print').press('Enter');
+      assert.equal(await page.locator('#print-sheet article').count(),1);
+      const pdf=join(output,`${region}-shared-arizona-report.pdf`);
+      await page.pdf({path:pdf,format:'A4',tagged:true});
+      assert(execPDF('pdfinfo',['-url',pdf],{encoding:'utf8'}).includes(reportUrl));
+      const response=await page.request.get(origin+new URL(reportUrl).pathname);
+      assert(response.ok());
+      const html=await response.text();
+      for (const locator of [163,176,180]) assert(html.includes(`#page=${locator}"`));
     });
   }
 } finally {
