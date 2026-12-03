@@ -575,6 +575,7 @@ def pr35_n02_n03_predecessor(root, name):
 PR35_S03_BASE = '5ad1dbbf00de32a0ed8a729c62df839b34143031'
 PR35_S03_PINS = {
     '.github/reader-qa/project-cards-q016.py': '07c153f04d59ac9da947bf5a49ea58ec70125c23ca7c6103afd1f7712f0e22de',
+    'archive-phoenix.html': 'bb159546ed43d639937c0ad3008a50d7bb0b4667d2ab0b509f3ba6e4c2a35d5c',
     'assets/category-search-data.js': '04bd50413f49d905ad627add048350acccdad18c08ab379e8fb26906476dc96c',
     'data/category-search.json': '9e1cf8671ff9fe3207181706398fd911709e60fd0b7276dfcc1272da9697cbf5',
     'data/phoenix-records.json': '875009c100182963ddaf49b61bffce6bbff7e211f5dca828578ca58c5d3986aa',
@@ -587,7 +588,7 @@ PR35_S03_PINS = {
     'scripts/test-phoenix-filters.mjs': 'de3c82e1142daff0403a48c5630a03e0f3e27a806a43f91e05846983cf7e8f7e',
     'scripts/test-phoenix-index.mjs': '4c498f0904f5d7824b7fc47d32b3acea2578ea47bd9f59fdffa374a6510e92de',
 }
-PR35_S03_GUARD_DIGEST = '176c6d5a22940924d88c830f86c2814dde4478ddbccc3a8c6528863f19bf6d2d'
+PR35_S03_GUARD_DIGEST = '30e2a2cdb5a7e4ca145368b6cc44d320e7eea0b60ce49a61f5e3f52b28b1e1a0'
 
 
 @lru_cache(maxsize=1)
