@@ -114,9 +114,14 @@ try {
     await run(`canonical-${region}`, async () => {
       await page.setViewportSize({width: 390, height: 850});
       await open(path);
+      if (region === 'tucson') {
+        const guide = page.getByRole('link', {name: 'Read the Tucson and Pima County evidence guide'});
+        assert(await guide.isVisible());
+        assert.equal(await guide.getAttribute('href'), 'evidence.html#source-excerpts');
+      }
       const coverage = await page.locator('#coverage-audit').textContent();
-      assert(coverage.includes('240 unique records and 242 regional placements'));
-      assert(coverage.includes('215 records have at least one indexed year, and 25 have none.'));
+      assert(coverage.includes('239 unique records and 241 regional placements'));
+      assert(coverage.includes('214 records have at least one indexed year, and 25 have none.'));
       assert(coverage.includes('403 overlapping text chunks across 15 pages'));
       await query.fill(queryText);
       await query.press('Enter');

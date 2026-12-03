@@ -593,13 +593,43 @@ PR35_S03_GUARD_DIGEST = '30e2a2cdb5a7e4ca145368b6cc44d320e7eea0b60ce49a61f5e3f52
 
 @lru_cache(maxsize=1)
 def pr35_s03_transition(root):
+    pr35_i04_transition(root)
     return pr35_release_transition(root, PR35_S03_BASE, PR35_S03_PINS,
-                                   'PR35_S03_GUARD_DIGEST', PR35_S03_GUARD_DIGEST)
+                                   'PR35_S03_GUARD_DIGEST', PR35_S03_GUARD_DIGEST,
+                                   successor=PR35_I04_BASE)
 
 
 def pr35_s03_predecessor(root, name):
     if name in pr35_s03_transition(root):
         return subprocess.check_output(['git', 'show', PR35_S03_BASE + ':' + name], cwd=root)
+    return pr35_i04_predecessor(root, name)
+
+
+PR35_I04_BASE = 'a03ac5cad535d9087ffb74fb888eea8d85f3f754'
+PR35_I04_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '74743365bf9fcfdc721ba6d93982031df3c74619f6d2e1232a9f4454198eb0e5',
+    '.github/reader-qa/reader-upgrade-search.mjs': 'd90d9893f9b0771c4b5a7ad19428b59fc47904dcef7209f79d45fa9e828f971c',
+    'archive-tucson.html': '1b6f79a61af13f253f7b0513a1d4d1fbc7bf3e40694137ceb4de7b0b2a6132b2',
+    'assets/category-search-data.js': 'f8042b2e31ddf768956a232a3226fddc7af3b4b580c4a3727292bc5805e4da22',
+    'data/category-search.json': '37ae3ea4483504c398c88dedeb565c05c8f3746d7748d7ceaee4a6b762c9aefc',
+    'scripts/check-list-baseline.py': 'a74e16cd52a130ac04b6f8b35a8b73b957ff1914723cc50974299ec5682abfe2',
+    'scripts/check-regional-editions.py': '1e61e933c32ac988727b3d45fa6f4a60fbe2e8c17d30e5369161d825c29b2b36',
+    'scripts/test-category-search.cjs': '182e723f78988462f9f182b1b4a4a36365c6047265ab7eb64cd06890782cc9a0',
+    'scripts/test-category-search.mjs': '0d9b3afa15376d574944454c77b3f8f5ab13a5bdf89424e55191467e9a9e2c20',
+    'search.html': '9fd16261fc8a62e42d480b1963bda923cb93a7ebdec793db24e8d0c600690e91',
+}
+PR35_I04_GUARD_DIGEST = '46f3e36bfe2ebc6e3160fc4043e2f51cbc7ab31d813eb8c2a0c165fe98733730'
+
+
+@lru_cache(maxsize=1)
+def pr35_i04_transition(root):
+    return pr35_release_transition(root, PR35_I04_BASE, PR35_I04_PINS,
+                                   'PR35_I04_GUARD_DIGEST', PR35_I04_GUARD_DIGEST)
+
+
+def pr35_i04_predecessor(root, name):
+    if name in pr35_i04_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_I04_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1283,7 +1313,8 @@ def verify_release(root):
                 pr35_p03_transition(root) |
                 pr35_x03_transition(root) |
                 pr35_n02_n03_transition(root) |
-                pr35_s03_transition(root))
+                pr35_s03_transition(root) |
+                pr35_i04_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

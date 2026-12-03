@@ -793,7 +793,7 @@ pchip_previous_catalog = json.loads(pchip_preserved_bytes('data/category-search.
 assert Counter(record['key'] for record in api['CATALOG']) == Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
  'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127',
  'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
- 'phoenix:PHX-HCV-001']), 'Unreviewed regional record identity change'
+ 'phoenix:PHX-HCV-001']) - Counter(['tucson:evidence.html#source-excerpts']), 'Unreviewed regional record identity change'
 current_keys = Counter(record['key'] for record in pchip_previous_catalog)
 assert set(original_keys) <= set(current_keys) and all(count == 1 for count in current_keys.values()), 'Lost or duplicated stable record identity'
 assert set(current_keys) - set(original_keys) == set(research['addedRecordKeys']+review['addedRecordKeys']), 'Unreviewed record addition'
