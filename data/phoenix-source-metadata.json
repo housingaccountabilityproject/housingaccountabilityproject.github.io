@@ -1101,6 +1101,20 @@
       "date_basis": "November 24, 2026 is the City report date for this observation.",
       "date_basis_url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
       "retrieved_on": "2026-12-03"
+    },
+    "PHX-EXT-PROJECT-005": {
+      "agency": "city-phoenix",
+      "programs": [
+        "arpa"
+      ],
+      "document_type": "council-report",
+      "reporting_years": [
+        "2023"
+      ],
+      "year_status": "stated",
+      "date_basis": "February 15, 2023 is the Council action date. The ordinance set a Phase I authorization ceiling.",
+      "date_basis_url": "index.html#PHX-WEB-009",
+      "retrieved_on": "2026-12-03"
     }
   },
   "research_snapshot": "2026-11-10"

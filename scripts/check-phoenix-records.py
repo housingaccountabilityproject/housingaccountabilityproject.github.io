@@ -15,7 +15,7 @@ data = json.loads((ROOT / 'data/phoenix-records.json').read_text())
 page = html.parse(str(ROOT / 'phoenix/records.html'))
 records = data['records']
 sources = {s['id']: s for s in data['sources']}
-assert len(sources) == len(data['sources']) == 68
+assert len(sources) == len(data['sources']) == 69
 metadata = json.loads((ROOT / 'data/phoenix-source-metadata.json').read_text())
 assert set(metadata['sources']) == set(sources), 'Every indexed source needs explicit navigation metadata'
 for sid, source in sources.items():
@@ -138,8 +138,8 @@ assert len({p['id'] for p in projects}) == len(projects) == 19
 assert sum(p['kind'] == 'development' for p in projects) == 18
 assert sum(p['kind'] == 'planning-area' for p in projects) == 1
 overview = html.parse(str(ROOT / 'phoenix/index.html'))
-assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['121 evidence browser entries']
-assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 68 source IDs · 10 questions · 3 evidence needs.']
+assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['122 evidence browser entries']
+assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 69 source IDs · 10 questions · 3 evidence needs.']
 assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['18 developments + 1 planning area']
 assert {p['id'] for p in projects if 'PHX-WEB-002' in p['record_ids']} == {'bell', 'pueblo', 'garfield-ii', 'falcon-park', 'harmony'}
 record_map = {r['id']: r for r in records}
@@ -160,6 +160,11 @@ comparisons = connections['comparisons']
 project_specs = connections['project_details']
 assert len(project_specs) == 1 and project_specs[0]['id'] == 'moreland'
 moreland = html.parse(str(ROOT / 'phoenix/projects/moreland.html'))
+phase_one = record_map['PHX-WEB-009']
+phase_one_pdf, = [item for item in phase_one['citations'] if item['source_ids'] == ['PHX-EXT-PROJECT-005']]
+assert 'S-49424' in phase_one['summary'][0] and 'planned 132-unit' in phase_one['summary'][0]
+assert phase_one_pdf['url'].startswith('https://apps-secure.phoenix.gov/PublicRecordsSearch/') and phase_one_pdf['url'].endswith('#page=1')
+assert moreland.xpath('//*[@id="sources"]//a[@href=$url]', url=phase_one_pdf['url'])
 for rid in ['PHX-WEB-007','PHX-WEB-009','PHX-WEB-010']:
     panel = moreland.xpath('//*[@data-origin-record=$id]', id=rid)[0]
     for paragraph in record_map[rid]['summary'] + record_map[rid]['limitations']:
@@ -203,6 +208,6 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-records.py')],
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-connections.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-project-pages.py')], check=True)
 assert before == [hashlib.sha256(p.read_bytes()).digest() for p in outputs], 'Index is stale or nondeterministic'
-print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 68 linked source IDs; unique IDs, local destinations and deterministic generation.')
+print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 69 linked source IDs; unique IDs, local destinations and deterministic generation.')
 print('PASS: 18 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
 print('PASS: 2 dated comparisons preserve published statements, limitations, date meanings and source relationships.')
