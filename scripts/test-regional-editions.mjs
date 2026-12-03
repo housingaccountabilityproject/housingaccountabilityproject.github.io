@@ -147,7 +147,7 @@ try{
   assert(text.includes('6 matching records'));
   for(const key of ids){const record=data.find(r=>r.key===key);assert(text.includes('Record ID: '+record.id),record.id);}
   const urls=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
-  assert(urls.includes('https://housingaccountabilityproject.github.io/phoenix/'));
+  assert(urls.includes('https://housingaccountabilityproject.org/phoenix/'));
   assert(!urls.includes(base));
   if(mode==='full-preview')await page.getByRole('button',{name:'← Back to search',exact:true}).click();
   assert.equal(await page.locator('#query').inputValue(),before.query);assert.equal(await page.locator('#count').textContent(),before.count);assert.equal(await page.locator('#page-count').textContent(),before.range);

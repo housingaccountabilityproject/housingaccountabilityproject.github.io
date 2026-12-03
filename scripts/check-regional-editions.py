@@ -154,7 +154,7 @@ def three_atom(contents):
     root=etree.fromstring(contents)
     return {e.xpath('string(a:id)',namespaces=ns):e for e in root.xpath('//a:entry',namespaces=ns)}
 three_old_feed=three_atom(three_predecessor['feed.xml'])
-three_new_feed=three_atom((ROOT/'feed.xml').read_bytes())
+three_new_feed=three_atom(org_search_preserved_bytes('feed.xml'))
 assert list(three_old_feed)==list(three_new_feed)
 for url,old_item in three_old_feed.items():
     if url.endswith('#county-housing-fy27-q1-2026-11-06'):
@@ -791,7 +791,9 @@ original_keys = Counter(record['key'] for record in original_records)
 # against the verified pre-P-CHIP catalog. The full live catalog is pinned above.
 pchip_previous_catalog = json.loads(pchip_preserved_bytes('data/category-search.json'))['records']
 assert Counter(record['key'] for record in api['CATALOG']) == Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
- 'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127']), 'Unreviewed Tucson record identity change'
+ 'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127',
+ 'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
+ 'phoenix:PHX-HCV-001']), 'Unreviewed regional record identity change'
 current_keys = Counter(record['key'] for record in pchip_previous_catalog)
 assert set(original_keys) <= set(current_keys) and all(count == 1 for count in current_keys.values()), 'Lost or duplicated stable record identity'
 assert set(current_keys) - set(original_keys) == set(research['addedRecordKeys']+review['addedRecordKeys']), 'Unreviewed record addition'

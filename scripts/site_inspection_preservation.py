@@ -179,20 +179,354 @@ HAMC_CUTOFF_GUARD_DIGEST = '324f575d78864c5d4b25571d33a5df01ba3134ab59d02fc40f3c
 READER_UPGRADE_BASE = '1037bd7a27f3951255163371eb2723d62ce0a501'
 READER_UPGRADE_PINS = {
     ".github/reader-qa/reader-upgrade-search.mjs": "3097bcb45f7fb3739b5a18f09e59133c825cc759dff144fd992b4945b9fa70bb",
-    ".github/workflows/reader-tools-qa.yml": "5ab545b772a963c19601b8f7763665224826e284b606c2452047d35427b4be03",
+    ".github/workflows/reader-tools-qa.yml": "d86c4c5beba22d2cedb01124f3c7026f9b061cc10e89191bdd29d0157c52ff4b",
+    ".github/workflows/phoenix-records-qa.yml": "b1b696f62d685b5297f7d9e4a40aa248f4a7698febab8ee34f855f22e006bc21",
     "assets/category-search-core.js": "daf60459a7d55c88eb4d4348c8746e42e54b20300d903c7d5f3fb53eb1a63863",
     "assets/category-search.css": "dc74426a91b264dbaebb4fd3705b073460ed7d8086a49675f667a5a7de3fa1ad",
     "assets/category-search.js": "c228327671367f88237e3b7662c39f7205d40e5edb62064e9fe1339e4b6a4662",
     "phoenix/search.html": "64279a6c49d5bb7ac3a45b3b83b31f1fe760c06e68cc9dfed735a695ce956bc0",
     "search.html": "ffc9e1ac4970deeeb8d30459abc86291792890395ce54f6336b067b89bb01482",
-    ".github/reader-qa/reader-upgrade-help.mjs": "297333b3ad513db1201c0895a5d118368642fe50c98bb17029e1b44c70872a0c",
-    ".github/reader-qa/project-cards-q016.py": "31a5f084a20ddc2fc734d9de2d56b22b7752f692466e274d3e40614302f73576",
-    "assets/search-index.js": "052935080e2a6a9b2b9da018bfdf541a147c99a98e52f72a7d0f791d5daa333d",
-    "phoenix/housing-help.html": "bc59637d64911daed8fb221bb5bd78c89b6fb5723b8b9240a45af9acac2320f3",
-    "data/search-coverage.json": "37aa141208a29736ae190837ce30963bad82d78fab784f02b97df9ec79111ab6",
-    "housing-help.html": "cc88cd09e0c791bf4db6a58d027218b93f900821451e02e30d76ceec3239b903"
+    "scripts/build-regional-editions.py": "42f481e57c17a67be36ae6527b521d42effb40b632e914088fe1325c5f540fb0",
+    "library.html": "579b5aa4f63fa8e5f89c7b4c897e3c3637ec8d668f3a86a389cf76bc9bc0afac",
+    ".github/reader-qa/reader-upgrade-library.mjs": "4fd7239f3d63a5666e9c7b38260e06636f143cce789a8e2e8966188156ba16b4",
+    "hud-coc-funding-court-tracker.html": "181eb34533cbf1d6874b204490533fe498bfed53140ab947f6c022ed02d31ec5",
+    ".github/reader-qa/reader-upgrade-tracker.mjs": "b33ee38ad0673b9363c708ec47121d80544951825c67914cd51821fc3178900a",
+    "housing-projects.html": "aa284952e928be15dd7151b1447fee7e3dfbd85d2535c57c9381b50882ff1299",
+    ".github/reader-qa/reader-upgrade-catalogs.mjs": "c3462a93284374e26093d7f4e532459d414c84bee23c51942e0f049d3d65500d",
+    "scripts/build-phoenix-connections.py": "2b0d6cae825513ac648dd18614cc8a6d1cd87a482265a002b6745b45a26df44f",
+    "phoenix/projects.html": "e65d3d4b5612ff95e1f80dec39a29d1504bf6d7f9d20f82cc50f8a63fda74748"
 }
-READER_UPGRADE_GUARD_DIGEST = '080435571ecb444afd29b6ddf228f9e37c761680a25ca3346d153527a236b45c'
+READER_UPGRADE_GUARD_DIGEST = 'd87565e47e3c572d20817a9e420a2def4b2db6cd92292cff90a7ba83ba1f28b2'
+
+
+
+DEC02_PHX_BASE = '165b95b20ff2f0834f1489c58675e47b728aee4e'
+DEC02_PHX_PINS = {
+    '.github/reader-qa/project-cards-q016.py': 'cc06c1e8286415be23fb60659e75b2e9fe255b432b3339a38f1e2f1155faa3b4',
+    'phoenix/housing-help.html': '369c43d0000c4c78019201d604ebd9a8271e6a002ca61bef39db17ca41dc5d36',
+    'archive-phoenix.html': 'a5d23b5c6693dfee7308e309ab950ab67dd417a97ab0666cc6e6244b096da810',
+    'scripts/check-regional-editions.py': 'e10770faddbbf407ecd18a17994b686523fef1b6364ad200120b90166d6b9a91',
+    'assets/category-search-data.js': '35edbac1a9371af1e6ec134d023cfd4808df817a1487c8107b485d1ccfc26353',
+    'data/category-search.json': '5888b717f87f4a80657649c4e7e11575522c2c35125c664ef2277f6ec5994ad0',
+    'scripts/test-category-search.cjs': '062c86f3c04beb38b2bfa23b30fdd707cf77512607ab5084dff6b60d376fb7c3',
+}
+DEC02_PHX_GUARD_DIGEST = 'd2d4c6c42468dc8f858fce26994c3e3d69b1aeab38badc71b59c59763cd23935'
+
+
+AUDIT_SEARCH_BASE = '3b92b740fdcd8aeb952bfb8ab20de7bb174092d8'
+AUDIT_SEARCH_PINS = {
+    '.github/reader-qa/reader-upgrade-search.mjs': '80de723b5abac78cefffc013d88a946eb794ef156f36e17a7d5854911a239152',
+    'assets/category-link-targets.js': 'a9980b75fd726507a81eaa7ebeaf0a862a11f3424a2b762ca8572187d5aecbb3',
+    'assets/category-search-card.js': '1d958270f0fc326a34686296fde0d8ed91915f1832e6905c7d5ccd278ede6977',
+    'assets/category-search.js': '0e085824149c77213f50a2ad6083b323edec465831522dfd81f243586cdf2c44',
+    'phoenix/search.html': 'e425d64e1fe095b277d498ab2b57819664af9b07e378a4a3939750719ad89bdc',
+    'reports/tucson-housing-funding-outcomes-2026.html': '220c1959bdc5e568766ffc9c13ddcabf73c0a6407ce36c99d1696c2f08f64042',
+    'scripts/build-search-source-urls.py': '97be4e8df43678b0cfd95a4bc9ac089c86099879cb2bd7c5a9ced6e5358b3296',
+    'scripts/test-regional-editions.mjs': '5b84368e944386c4102ffb0b289b8cedd7f8ec71ae90035f12527103487e39ec',
+    'search.html': '516ba19230ecf804c2106c58566a1d053f455961549414deff307af9ec3f797d',
+}
+AUDIT_SEARCH_GUARD_DIGEST = 'ad5383585d64cdd913494b1af75d9e1ac3c0e36d6b240ba787a868aee43017b4'
+
+
+# Additive Atom restart. All historical publication and migration pins remain
+# unchanged; this exact successor admits one reviewed Phoenix summary only.
+ATOM_FEED_BASE = '3fdeb93a113b93c4bd866238da0e4a5a9ebb8ccc'
+ATOM_FEED_ID = 'https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027'
+ATOM_FEED_UPDATED = '2026-12-02T22:28:14-07:00'
+ATOM_FEED_OLD_UPDATED = '2026-11-10T10:24:54-07:00'
+ATOM_FEED_OLD_SHA256 = 'e7fd890dd59417fb9e77f4511baaa553a5ca690a10029b74ba82a8995780db67'
+ATOM_FEED_SUMMARY = 'HAP added Phoenix’s Housing Choice Voucher payment standards effective January 1, 2027, with links to the City’s ZIP-code and bedroom-size tables. The standards help determine the maximum subsidy; they do not establish a household’s actual subsidy or rent, or show that a waitlist is open.'
+ATOM_FEED_SOURCE_LINKS = (
+    'https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/section8/HCV_Payment_Standards_Jan2027.pdf',
+    'https://www.phoenix.gov/administration/departments/housing/section-8-housing/section-8-tenants/payment-standards.html',
+)
+ATOM_FEED_PINS = {
+    '.github/workflows/phoenix-records-qa.yml': '5c4278996022479af6231724369745f53f8030df3c6ca409a29d5fcb3c6ff29d',
+    '.github/workflows/research-center-qa.yml': '7eb647799a4978921989d62fe227d87e02d59034a847882894f0cd2c9c1fa41a',
+    'data/feed-editorial.json': 'b98a129f4e5c05df2d1d8aff0a635aef594bdbdcf5b1c0fb1831fe136f488b5f',
+    'feed.xml': 'd5c985e90118ecce38d52b79508f467b673174609544e3a560072604cc425b5f',
+    'scripts/build-reader-data.py': 'd52ee14165f5376bf7c0ba810b20f73b1a85924e8cdaba12445dd2922f05abfe',
+    'scripts/build-research-updates.py': 'e072b3e5e32311406961f4fa30e92c474c543ac6839d92d96f84a8bf19c15a66',
+    'scripts/check-org-search.py': '8f10bffa7cbd0159df5ebfaa5faed2e8740b37a6df74a0a15ca41f1c682cafdb',
+    'scripts/check-reader-data.py': 'abf58fa25cb111444922c76afe2778bd9108ac6cac308233b0f0b7d11a18c3da',
+    'scripts/check-regional-editions.py': 'bf9fecb25f016be709df482c66789245e956c1b9865b7e9a8c8a3c5f4d86aa92',
+    'scripts/test-search-data.py': '775719d12e5789d12d991d2dde3cd99efbf4383f16b4aacf6bed56d1537247f2',
+}
+ATOM_FEED_GUARD_DIGEST = 'c59fdfe995e132211d69f86b2a1f5a31ff7f4e390bf4c8bf927302b6fa5ec002'
+
+
+def atom_feed_legacy_bytes(root, content=None):
+    """Validate the one explicit entry, then recover every old feed byte.
+
+    This uses the independently frozen pre-restart feed digest, so it also works
+    in archive-growth fixtures without a Git directory. A current output is never
+    used to replace the historical expectation.
+    """
+    from lxml import etree, html
+    body = (root / 'feed.xml').read_bytes() if content is None else content
+    feed = etree.fromstring(body)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    entries = feed.findall('a:entry', ns)
+    assert len(entries) == 14, 'Atom restart needs exactly thirteen old entries and one new entry'
+    selected = [entry for entry in entries if entry.findtext('a:id', namespaces=ns) == ATOM_FEED_ID]
+    assert len(selected) == 1 and entries[0] is selected[0], 'Wrong or duplicate Atom launch entry'
+    entry = selected[0]
+    assert [etree.QName(node).localname for node in entry] == ['id', 'title', 'link', 'updated', 'content']
+    assert entry.attrib == {} and all(node.attrib == {} for node in entry[:2])
+    assert entry.findtext('a:title', namespaces=ns) == 'Phoenix voucher payment standards for January 2027'
+    assert entry.find('a:link', ns).attrib == {'href': ATOM_FEED_ID, 'rel': 'alternate'}
+    assert entry.findtext('a:updated', namespaces=ns) == ATOM_FEED_UPDATED
+    assert entry.find('a:updated', ns).attrib == {}
+    assert entry.find('a:content', ns).attrib == {'type': 'html'}
+    article = html.fromstring(entry.findtext('a:content', namespaces=ns))
+    assert article.tag == 'article' and article.attrib == {}
+    paragraphs = list(article)
+    assert len(paragraphs) == 5 and all(node.tag == 'p' for node in paragraphs)
+    assert paragraphs[0].attrib == {'class': 'meta'}
+    assert paragraphs[0].text_content() == 'Phoenix & Maricopa County · Original HAP public date: 2026-12-02.'
+    assert paragraphs[1].attrib == {} and len(paragraphs[1]) == 0
+    assert paragraphs[1].text_content() == ATOM_FEED_SUMMARY
+    expected_links = (ATOM_FEED_ID,) + ATOM_FEED_SOURCE_LINKS
+    assert article.xpath('.//a/@href') == list(expected_links)
+    expected_labels = ('Read the HAP update', 'Open the January 2027 payment standards (PDF)', 'See both 2026 and 2027 tables')
+    for paragraph, target, label in zip(paragraphs[2:], expected_links, expected_labels):
+        assert paragraph.attrib == {} and len(paragraph) == 1
+        anchor = paragraph[0]
+        assert anchor.tag == 'a' and anchor.attrib == {'href': target}
+        assert anchor.text == label and len(anchor) == 0 and anchor.tail is None
+    assert feed.findtext('a:updated', namespaces=ns) == ATOM_FEED_UPDATED
+    # Removing only the new entry and restoring only feed-level updated must
+    # recreate the complete historical XML, not merely matching selected fields.
+    feed.remove(entry)
+    feed.find('a:updated', ns).text = ATOM_FEED_OLD_UPDATED
+    legacy = etree.tostring(feed, encoding='utf-8', xml_declaration=True, pretty_print=True)
+    assert hashlib.sha256(legacy).hexdigest() == ATOM_FEED_OLD_SHA256, 'Historical Atom bytes changed'
+    return legacy
+
+
+def verify_atom_feed(root):
+    import json
+    from lxml import html
+    atom_feed_legacy_bytes(root)
+    for name in ('feed.xml', 'data/feed-editorial.json'):
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == ATOM_FEED_PINS[name], ('Unreviewed Atom entry metadata or bytes', name)
+    metadata = json.loads((root / 'data/feed-editorial.json').read_text())
+    assert metadata['version'] == 1 and len(metadata['entries']) == 1
+    item = metadata['entries'][0]
+    assert item['history_key'] == 'phoenix-hcv-payment-standards-2027'
+    assert item['history_key'] != item['reader_url'] and item['id'] == item['reader_url'] == ATOM_FEED_ID
+    assert item['original_public_date'] == '2026-12-02' and 'published' not in item
+    source = html.parse(str(root / 'phoenix/housing-help.html'))
+    block = source.xpath('//*[@id="phoenix-hcv-payment-standards-2027"]')
+    assert len(block) == 1 and block[0].xpath('.//a/@href') == list(ATOM_FEED_SOURCE_LINKS), 'Selected Atom source/bookmark changed'
+    return True
+
+
+HELP80_BASE = '61878dedafc6e9b4eb7b33e55e55d9d941c19f5a'
+HELP80_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': 'bd0075206557249cab4e54cc6215c8cd9028467bfc05578d86074098a173d416',
+    '.github/reader-qa/project-cards-q016.py': 'b69cb14fc85f170a8a09d814e7e1ce0ae3887be966e9720dd48db5e3049236f9',
+    '.github/reader-qa/reader-upgrade-help.mjs': 'e8500b8e99f1b8fd0446cb37b61f739f199540c0d28e039f28ca8cd34b9d1efd',
+    '.github/workflows/reader-tools-qa.yml': 'f3d1b624940f70f9547e88553b30db629bf219b7bc1cc0cb8dc95b190c3cd0c6',
+    'assets/search-index.js': 'db97f3e2a95f53542c465c18deb8d0a52b6d81ea553229d3b96f4a2e4ef33ca7',
+    'data/search-coverage.json': '2b6d19e2e72d4ff26770c5e3164425613baccdba9dfa99d048c43bcb45c9fe84',
+    'housing-help.html': 'cc88cd09e0c791bf4db6a58d027218b93f900821451e02e30d76ceec3239b903',
+    'phoenix/housing-help.html': '0ee4a7a2046baa861f355a6bb8429fe1e19ef9a9ba03638bc03d8cde49428fb6',
+}
+HELP80_GUARD_DIGEST = '0a15e0cef12b2111613e7a0ba4d7fb296bb330d177a76223e092e02f37afb3c3'
+
+
+@lru_cache(maxsize=1)
+def help80_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', HELP80_BASE, 'HEAD')
+    expected = HELP80_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only', HELP80_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected Housing Help paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert git('diff', '--summary', HELP80_BASE, '--').decode().strip() == 'create mode 100644 .github/reader-qa/reader-upgrade-help.mjs', 'Unexpected Housing Help file modes'
+    for name, digest in (HELP80_PINS | {CONTACT_GUARD: HELP80_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"HELP80_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed Housing Help bytes', name)
+    for name in ('feed.xml', 'data/feed-editorial.json', 'data/publication-history.json'):
+        assert (root / name).read_bytes() == git('show', HELP80_BASE + ':' + name), ('Housing Help changed publication history', name)
+    return changed
+
+
+def help80_predecessor(root, name):
+    if name in help80_transition(root):
+        return subprocess.check_output(['git', 'show', HELP80_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
+@lru_cache(maxsize=1)
+def atom_feed_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', ATOM_FEED_BASE, 'HEAD')
+    help80_transition(root)
+    expected = ATOM_FEED_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only', ATOM_FEED_BASE, HELP80_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected Atom restart paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert git('diff', '--summary', ATOM_FEED_BASE, HELP80_BASE, '--').decode().strip() == 'create mode 100644 data/feed-editorial.json', 'Unexpected Atom file modes'
+    for name, digest in (ATOM_FEED_PINS | {CONTACT_GUARD: ATOM_FEED_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = help80_predecessor(root, name)
+        if name == CONTACT_GUARD:
+            literal = f"ATOM_FEED_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"ATOM_FEED_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed Atom restart bytes', name)
+    for name in ('assets/search-index.js', 'data/search-coverage.json', 'assets/search-source-urls.js', 'data/publication-history.json'):
+        assert help80_predecessor(root, name) == git('show', ATOM_FEED_BASE + ':' + name), ('Atom restart changed search or publication history', name)
+    verify_atom_feed(root)
+    return changed
+
+
+def atom_feed_predecessor(root, name):
+    if name in atom_feed_transition(root):
+        return subprocess.check_output(['git', 'show', ATOM_FEED_BASE + ':' + name], cwd=root)
+    return help80_predecessor(root, name)
+
+
+@lru_cache(maxsize=1)
+def audit_search_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', AUDIT_SEARCH_BASE, 'HEAD')
+    atom_feed_transition(root)
+    expected = AUDIT_SEARCH_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      AUDIT_SEARCH_BASE, ATOM_FEED_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected search audit paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert git('diff', '--summary', AUDIT_SEARCH_BASE, ATOM_FEED_BASE, '--').decode().strip() == (
+        'create mode 100644 assets/category-link-targets.js'), 'Unexpected search audit file modes'
+    for name, digest in (AUDIT_SEARCH_PINS | {CONTACT_GUARD: AUDIT_SEARCH_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = atom_feed_predecessor(root, name)
+        if name == CONTACT_GUARD:
+            literal = f"AUDIT_SEARCH_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"AUDIT_SEARCH_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed search audit bytes', name)
+    return changed
+
+
+def audit_search_predecessor(root, name):
+    if name in audit_search_transition(root):
+        return subprocess.check_output(['git', 'show', AUDIT_SEARCH_BASE + ':' + name], cwd=root)
+    return atom_feed_predecessor(root, name)
+
+
+@lru_cache(maxsize=1)
+def dec02_phx_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', DEC02_PHX_BASE, 'HEAD')
+    audit_search_transition(root)
+    expected = DEC02_PHX_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      DEC02_PHX_BASE, AUDIT_SEARCH_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected December 2 Phoenix paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', DEC02_PHX_BASE, AUDIT_SEARCH_BASE, '--'), 'Unexpected December 2 file modes'
+    for name, digest in (DEC02_PHX_PINS | {CONTACT_GUARD: DEC02_PHX_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = audit_search_predecessor(root, name)
+        if name == CONTACT_GUARD:
+            literal = f"DEC02_PHX_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1
+            content = content.replace(literal, b"DEC02_PHX_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed December 2 Phoenix bytes', name)
+    return changed
+
+
+def dec02_phx_predecessor(root, name):
+    if name in dec02_phx_transition(root):
+        return subprocess.check_output(['git', 'show', DEC02_PHX_BASE + ':' + name], cwd=root)
+    return audit_search_predecessor(root, name)
+
+
+DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
+DEC02_PIMA_PINS = {
+    '.github/reader-qa/reader-upgrade-tracker.mjs': '0dcf20b5fa2678ecfac23c4052d387d2f33b9cc371d2503e275564c37e45c287',
+    'hud-coc-funding-court-tracker.html': '6d063a74e10abce6832ad2e3713bcbf6308f9c08e7c77c2ba64c83af26e553ea',
+    '.github/reader-qa/pima-bond.mjs': '6a1e77c8f30fba352b6ac999f1bb9fa6fce590fd35f1adfc4e3c1400b0a4c22b',
+    '.github/reader-qa/pr35-current-a4.json': 'f5d9639275e6ed87fd4bdfce0a953409448d02698f7bca8715e59b633296ca14',
+    '.github/reader-qa/project-cards-q016.py': '7afc2419316215e4882d1479ce5da6b0c9eed0b1ecef98249b712aa47f56ed86',
+    '_data/research_updates_publication_order.json': 'efebffeceb12a4e4dff947e53a3a40bd6f6374004848d5395287913516bd6609',
+    'assets/category-search-coverage.js': '39b34b128e5ac15c577122f39039feb081324a079195a67d1383c0db1377fc6e',
+    'assets/category-search-data.js': '95eb01bb3337ac2209b396b97125c5269a46b4f5774b5e2c535d6731217053c1',
+    'assets/search-index.js': 'de052146e11e7f843cc8440ee8b43c2ee493995918e1c805fd0a80b229840b1e',
+    'assets/search-source-urls.js': 'b94b4409e3203a04fcc3f2634c1d7911559263656737907537205fb9d3e8b4d2',
+    'data/category-search.json': '48252457750c4361fc68b91752e545f363ebad0c5167f63bfec8e25013737b96',
+    'data/search-coverage.json': '626292427d6a7623d565d4e223eaa946fac37f88016fae64fa358c3c654cafaa',
+    'research-updates-archive-2.html': '7be37c77290494f2a9347b510c3dc318ab2fb6082acffc32358526e717fb9ac1',
+    'research-updates-archive-3.html': '98525f771a24ec256a9c9022a0b132c6907780d0adeb814b49b05cd1c39e232c',
+    'research-updates-archive-4.html': '4c3fb20441968da3fd400305ee1dfdaad99445b1a704d35b5d9e6aac9962a72f',
+    'research-updates-archive-5.html': '7d69af9eea53d64b185cee2435cff4bc871731df7208c126a17d14514cbaa626',
+    'research-updates-archive-6.html': '7798e3a9d60825b27fa61797fd429017702431e233803983ac24fcc72dac771a',
+    'research-updates-archive.html': '6eecdf961f18ae0b9040fa2dbc54204ae4834b236eb19378e922b16c9445bed4',
+    'research-updates.html': '0aa22eddfd170d1746940a2b82733e1358fb3e15d11f3d41c2f3f3b30b12351e',
+    'scripts/test-category-search.cjs': '46573341fb1ab5d31351a4c9f0fd7525d446b96df92f1b12665e2cdee61c6335',
+    'scripts/test-search.cjs': '0991b2cfc3f8cfbce7e6e42f87adbe859e186fa5ae807010a0e5ba0e6fd3d328',
+    'archive-tucson.html': 'ab2daff4c9b189fa0589cb6b996dca70dd90692e721206b0fb556649ede35f27',
+    'scripts/check-regional-editions.py': '90a95eb85113f3fdf4170d8c84c71f1bf422d90d096a40ee5a26fcc2593bb5a7',
+    'scripts/test-research-updates.mjs': '8a67fa211d199b1db6296a2787a8775c6c54d57e914254e0295ae8020fdbd3aa',
+}
+DEC02_PIMA_GUARD_DIGEST = '32d260797467c8ca00e51f851c98b0ce092410504e6d95823cf769d1f2f862ba'
+
+
+@lru_cache(maxsize=1)
+def dec02_pima_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', DEC02_PIMA_BASE, 'HEAD')
+    dec02_phx_transition(root)
+    expected = DEC02_PIMA_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      DEC02_PIMA_BASE, DEC02_PHX_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected December 2 Pima paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', DEC02_PIMA_BASE, DEC02_PHX_BASE, '--'), 'Unexpected December 2 file modes'
+    for name, digest in (DEC02_PIMA_PINS | {CONTACT_GUARD: DEC02_PIMA_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = dec02_phx_predecessor(root, name)
+        if name == CONTACT_GUARD:
+            literal = f"DEC02_PIMA_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1
+            content = content.replace(literal, b"DEC02_PIMA_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed December 2 Pima bytes', name)
+    return changed
+
+
+def dec02_pima_predecessor(root, name):
+    if name in dec02_pima_transition(root):
+        return subprocess.check_output(['git', 'show', DEC02_PIMA_BASE + ':' + name], cwd=root)
+    return dec02_phx_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -201,18 +535,19 @@ def reader_upgrade_transition(root):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', READER_UPGRADE_BASE, 'HEAD')
+    dec02_pima_transition(root)
     expected = READER_UPGRADE_PINS.keys() | {CONTACT_GUARD}
-    changed = set(git('diff', '--no-renames', '--name-only', READER_UPGRADE_BASE, '--').decode().splitlines())
+    changed = set(git('diff', '--no-renames', '--name-only', READER_UPGRADE_BASE, DEC02_PIMA_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected reader upgrade paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed reader upgrade untracked files'
-    assert git('diff', '--summary', READER_UPGRADE_BASE, '--').decode().strip() == (
-        'create mode 100644 .github/reader-qa/reader-upgrade-help.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs'
+    assert git('diff', '--summary', READER_UPGRADE_BASE, DEC02_PIMA_BASE, '--').decode().strip() == (
+        'create mode 100644 .github/reader-qa/reader-upgrade-catalogs.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-library.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-search.mjs\n create mode 100644 .github/reader-qa/reader-upgrade-tracker.mjs'
     ), 'Unexpected reader upgrade modes'
     for name, digest in (READER_UPGRADE_PINS | {CONTACT_GUARD: READER_UPGRADE_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = dec02_pima_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"READER_UPGRADE_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -224,7 +559,7 @@ def reader_upgrade_transition(root):
 def reader_upgrade_predecessor(root, name):
     if name in reader_upgrade_transition(root):
         return subprocess.check_output(['git', 'show', READER_UPGRADE_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return dec02_pima_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -642,7 +977,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root) | atom_feed_transition(root) | help80_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from lxml import etree, html
 from org_search_preservation import BASE, MANIFEST, canonical_successor, homepage_wording_successor
 
-from site_inspection_preservation import released_source, verify_release
+from site_inspection_preservation import atom_feed_legacy_bytes, released_source, verify_atom_feed, verify_release
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://housingaccountabilityproject.org'
@@ -111,6 +111,11 @@ def main():
     directives = [s.partition(':')[2].strip() for s in robots.splitlines() if s.lower().startswith('sitemap:')]
     assert directives == [ORIGIN + '/sitemap.xml'], 'Wrong or duplicate robots Sitemap directive'
     for name in ('feed.xml', 'google7522bd7ac47935b5.html', 'CNAME', '_config.yml'):
+        if name == 'feed.xml':
+            verify_atom_feed(ROOT)
+            assert atom_feed_legacy_bytes(ROOT) == original(name), 'Protected historical feed changed'
+            assert (output / name).read_bytes() == (ROOT / name).read_bytes(), 'Built Atom successor differs from source'
+            continue
         assert (ROOT / name).read_bytes() == original(name), ('Protected source changed', name)
         if name != '_config.yml':
             assert (output / name).read_bytes() == original(name), ('Protected output changed', name)
@@ -127,7 +132,7 @@ def main():
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS {report["scope"]}: 38 unchanged sitemap paths, 46 .org canonicals, '
-          'sitemap/canonical agreement, robots directive and unchanged feed/verification/config/CNAME.')
+          'sitemap/canonical agreement, robots directive, exact Atom successor and unchanged verification/config/CNAME.')
     print('EXISTING EXCEPTION: six Research Updates archive pages and two Watchlist pages already remain outside the sitemap; not added by this migration.')
 
 

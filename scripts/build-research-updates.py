@@ -17,6 +17,7 @@ import sys
 import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
+from site_inspection_preservation import atom_feed_legacy_bytes
 PAGE = 'research-updates.html'
 LIMIT = 6
 START = '<!-- BEGIN UPDATE BROWSER -->'
@@ -163,9 +164,12 @@ def verify_inventory(root=ROOT):
         assert [record['id'] for record in actual] == expected_order, 'Publication order differs from protected-main history'
         for record in actual:
             assert (record['publication_sequence'], record['first_main_commit']) == first[record['id']]
-    assert hashlib.sha256((root / 'feed.xml').read_bytes()).hexdigest() == publication['feed_sha256'], 'Feed bytes changed'
+    # Preserve the historical feed pin; the additive Atom successor verifies
+    # the one selected new entry before reconstructing these exact old bytes.
+    historical_feed = atom_feed_legacy_bytes(root)
+    assert hashlib.sha256(historical_feed).hexdigest() == publication['feed_sha256'], 'Historical feed bytes changed'
     ns = {'a': 'http://www.w3.org/2005/Atom'}
-    feed = etree.parse(str(root / 'feed.xml'))
+    feed = etree.fromstring(historical_feed)
     assert feed.xpath('//a:entry/a:link/@href', namespaces=ns) == publication['feed_destinations'], 'Feed destinations changed'
     for url in publication['feed_destinations']:
         parsed = urlsplit(url)

@@ -22,7 +22,12 @@ for record in data['records']:
     else:
         node=doc.xpath('//main')[0]
     # These are contextual links from the containing section/page, not a claim-level audit.
-    urls=sorted({u for u in node.xpath('.//a/@href') if u.startswith('https://') and
+    # The older report's public navigation migrated from github.io to .org.
+    report_navigation = {
+        'https://housingaccountabilityproject.org/findings.html',
+        'https://housingaccountabilityproject.org/evidence.html',
+    } if path == 'reports/tucson-housing-funding-outcomes-2026.html' else set()
+    urls=sorted({u for u in node.xpath('.//a/@href') if u.startswith('https://') and u not in report_navigation and
                  not any(host in u for host in ('facebook.com','goatcounter.com','housingaccountabilityproject.github.io'))})
     links[record['url']]=urls
 serialized=json.dumps(links,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')

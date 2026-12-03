@@ -33,8 +33,14 @@ try {
     cases[id] = 'PASS';
   };
   for (const [path,names] of [
-    ['/housing-help.html',[/Tucson Pima Coordinated Entry/,/Pima County Emergency Services Program/]],
-    ['/phoenix/housing-help.html',[/Rent, utility and crisis assistance/,/Facing eviction/]],
+    ['/housing-help.html',[
+      [/Tucson Pima Coordinated Entry/, 'https://tpch.net/coordinated-entry-for-homeless-services/'],
+      [/Pima County Emergency Services Program/, 'https://www.pima.gov/emergency-services-program'],
+    ]],
+    ['/phoenix/housing-help.html',[
+      [/Rent, utility and crisis assistance/, 'https://www.phoenix.gov/administration/departments/humanservices/programs-services/crisis-assistance.html'],
+      [/Facing eviction/, 'https://www.phoenix.gov/administration/departments/humanservices/programs-services/eviction-legal-services-program.html'],
+    ]],
   ]) {
     await run(path, async () => {
       for (const width of [320,390,1280]) {
@@ -43,11 +49,15 @@ try {
         await page.getByRole('link',{name:'Rent or utility help',exact:true}).press('Enter');
         await page.waitForURL(origin+path+'#help-rent');
         await fits();
-        for (const name of names) {
+        for (const [name, official] of names) {
           const card=page.locator('main article').filter({has:page.getByRole('heading',{name})}).first();
           assert.match(await card.innerText(),/Who it serves/);
           assert.match(await card.innerText(),/Next step/);
           assert.equal(await card.locator('time').getAttribute('datetime'),'2026-12-01');
+          const provider = card.locator(`a[href="${official}"]`);
+          assert.equal(await provider.count(),1,official);
+          await provider.focus();
+          assert(await provider.evaluate(link => link === document.activeElement),official);
         }
         if (path.includes('phoenix')) {
           assert.match(await page.locator('#hamc-waitlist-notice').innerText(),/8 a\.m\. MST on December 1, 2026/);
@@ -55,6 +65,17 @@ try {
       }
     });
   }
+  await run('tucson-housing-help-search', async () => {
+    await open('/search-all.html');
+    const query = page.locator('#site-query');
+    await query.fill('"call for an eligibility screening"');
+    await query.press('Enter');
+    const hit = page.locator('#search-results a[href="housing-help.html#help-links"]');
+    assert.equal(await hit.count(),1);
+    await hit.press('Enter');
+    await page.waitForURL(origin+'/housing-help.html#help-links');
+    assert(await page.getByRole('heading',{name:'Pima County Emergency Services Program'}).count());
+  });
 } finally {
   writeFileSync(join(output,'results.json'), JSON.stringify({
     revision: process.env.GITHUB_SHA, chromium: browser?.version(), cases,

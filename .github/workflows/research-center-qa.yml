@@ -4,6 +4,7 @@ on:
     paths:
       - 'CNAME'
       - '_config.yml'
+      - 'feed.xml'
       - 'assets/search-index.js'
       - '**.html'
       - 'assets/research-center*'
