@@ -222,9 +222,10 @@ AUDIT_SEARCH_PINS = {
     'phoenix/search.html': 'e425d64e1fe095b277d498ab2b57819664af9b07e378a4a3939750719ad89bdc',
     'reports/tucson-housing-funding-outcomes-2026.html': '220c1959bdc5e568766ffc9c13ddcabf73c0a6407ce36c99d1696c2f08f64042',
     'scripts/build-search-source-urls.py': '97be4e8df43678b0cfd95a4bc9ac089c86099879cb2bd7c5a9ced6e5358b3296',
+    'scripts/test-regional-editions.mjs': '5b84368e944386c4102ffb0b289b8cedd7f8ec71ae90035f12527103487e39ec',
     'search.html': '516ba19230ecf804c2106c58566a1d053f455961549414deff307af9ec3f797d',
 }
-AUDIT_SEARCH_GUARD_DIGEST = '1fbbecb50a1bfe195ff0dcafcaaf2c62b52a036e4e6b6360214cee0d63e97cea'
+AUDIT_SEARCH_GUARD_DIGEST = 'ad5383585d64cdd913494b1af75d9e1ac3c0e36d6b240ba787a868aee43017b4'
 
 
 @lru_cache(maxsize=1)
