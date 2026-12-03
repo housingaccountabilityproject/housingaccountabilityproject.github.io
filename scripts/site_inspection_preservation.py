@@ -373,13 +373,39 @@ def pr35_release_transition(root, base, pins, guard_name, guard_digest, successo
 
 @lru_cache(maxsize=1)
 def pr35_s07_date_transition(root):
+    pr35_h07_transition(root)
     return pr35_release_transition(root, PR35_S07_DATE_BASE, PR35_S07_DATE_PINS,
-                                   'PR35_S07_DATE_GUARD_DIGEST', PR35_S07_DATE_GUARD_DIGEST)
+                                   'PR35_S07_DATE_GUARD_DIGEST', PR35_S07_DATE_GUARD_DIGEST,
+                                   successor=PR35_H07_BASE)
 
 
 def pr35_s07_date_predecessor(root, name):
     if name in pr35_s07_date_transition(root):
         return subprocess.check_output(['git', 'show', PR35_S07_DATE_BASE + ':' + name], cwd=root)
+    return pr35_h07_predecessor(root, name)
+
+
+PR35_H07_BASE = '9ad043cf0e1511753805f9b794307638864cc94d'
+PR35_H07_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': 'd5e90e157fb055973c067f1e45c664af8a204be0d3a842b0ae44618c6d009d0a',
+    '.github/reader-qa/project-cards-q016.py': '2995f77b7d94ed46e36ff65c5eb6369510c0fcd9f9645678706000befcfe49c5',
+    'assets/search-index.js': '99f62cfeb5258895794964f1eac996ea9d3df6d4c7dfbb02f39680af7aac61a2',
+    'data/search-coverage.json': '743096cf11c011ce4a88f24990b035a272c2f103ce11213b78daea7b03ea1cf6',
+    'research-updates.html': '47ffb487de8bf11fd6f2c9af76f994f857c94256917ab84ee7b2526405418ae3',
+    'scripts/build-research-updates.py': 'a6c465ae06d65bf4a05c15bfec549a3a75b35095ec20aacaa0e26fc601c9df11',
+}
+PR35_H07_GUARD_DIGEST = '59aab570323079ffbb045e40f2b805130928e3c5815188ef2a7ca6fbb5e3f422'
+
+
+@lru_cache(maxsize=1)
+def pr35_h07_transition(root):
+    return pr35_release_transition(root, PR35_H07_BASE, PR35_H07_PINS,
+                                   'PR35_H07_GUARD_DIGEST', PR35_H07_GUARD_DIGEST)
+
+
+def pr35_h07_predecessor(root, name):
+    if name in pr35_h07_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_H07_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1057,7 +1083,8 @@ def verify_release(root):
                 hamc_cutoff_transition(root) | reader_upgrade_transition(root) |
                 dec02_pima_transition(root) | dec02_phx_transition(root) |
                 audit_search_transition(root) | atom_feed_transition(root) |
-                help80_transition(root) | pr35_s07_transition(root) | pr35_s07_date_transition(root))
+                help80_transition(root) | pr35_s07_transition(root) |
+                pr35_s07_date_transition(root) | pr35_h07_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

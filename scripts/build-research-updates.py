@@ -128,6 +128,11 @@ def verify_inventory(root=ROOT):
     assert historical.count(corrections_link) == 1, 'Expected the reviewed corrections address exactly once'
     historical = historical.replace(corrections_link,
         '<a href="mailto:hap.research.info@gmail.com">hap.research.info@gmail.com</a>', 1)
+    el_portal_topic = r'<details><summary>El Portal and Applicant Policies</summary>.*?</details>'
+    reviewed_topic, = re.findall(el_portal_topic, historical, re.DOTALL)
+    historic_topic, = re.findall(el_portal_topic, saved, re.DOTALL)
+    assert hashlib.sha256(reviewed_topic.encode()).hexdigest() == 'f98b2432e4747063871a9d64ebcc29117d94d51daad5343133b189498896cb2d', 'Unexpected El Portal topic update'
+    historical = historical.replace(reviewed_topic, historic_topic, 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
