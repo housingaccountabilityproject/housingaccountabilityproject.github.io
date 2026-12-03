@@ -15,7 +15,7 @@ data = json.loads((ROOT / 'data/phoenix-records.json').read_text())
 page = html.parse(str(ROOT / 'phoenix/records.html'))
 records = data['records']
 sources = {s['id']: s for s in data['sources']}
-assert len(sources) == len(data['sources']) == 67
+assert len(sources) == len(data['sources']) == 68
 metadata = json.loads((ROOT / 'data/phoenix-source-metadata.json').read_text())
 assert set(metadata['sources']) == set(sources), 'Every indexed source needs explicit navigation metadata'
 for sid, source in sources.items():
@@ -62,6 +62,20 @@ assert 'Phoenix & Maricopa County' in home.getroot().text_content()
 help_page = html.parse(str(ROOT / 'phoenix/housing-help.html'))
 assert help_page.xpath('//*[@id="hamc-waitlist-notice"]')
 findings = {r['id']: r for r in records}
+master_lease = findings['PHX-WEB-031']
+november, october = master_lease['summary']
+assert october.startswith('October 29, 2026.') and '15 private-market units' in october
+assert november.startswith('November 24, 2026.') and '16 units' in november
+assert master_lease['source_ids'] == ['PHX-N24-LEASE', 'PHX-N19-07-01', 'PHX-N19-07-02']
+assert [c['url'] for c in master_lease['citations'][:2]] == [
+    'https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6',
+    sources['PHX-N19-07-01']['url'],
+]
+assert sources['PHX-N19-07-01']['url'].endswith('#page=8')
+assert not sources['PHX-N24-LEASE']['metadata']['reporting_years']
+assert all(term in ' '.join(master_lease['limitations'])
+           for term in ['signed provider agreement', 'number of signed leases',
+                        'program payments', 'completed move-ins', 'remain unverified'])
 for rid, expected_sources, phrases in [
     ('PHX-WEB-028', ['PHX-R4-001','PHX-R4-002'], ['450 existing', 'preservation', 'Occupancy, household outcomes']),
     ('PHX-WEB-029', ['PHX-TEMPE-001', 'PHX-TEMPE-002', 'PHX-TEMPE-003', 'PHX-TEMPE-004'], ['two 52-apartment', '104 apartments', '19 townhomes', 'opened and were leasing', '109 rental units', 'not been independently reconciled', 'Current rental vacancies', 'active funding period or disbursement']),
@@ -124,8 +138,8 @@ assert len({p['id'] for p in projects}) == len(projects) == 19
 assert sum(p['kind'] == 'development' for p in projects) == 18
 assert sum(p['kind'] == 'planning-area' for p in projects) == 1
 overview = html.parse(str(ROOT / 'phoenix/index.html'))
-assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['120 evidence browser entries']
-assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 67 source IDs · 10 questions · 3 evidence needs.']
+assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['121 evidence browser entries']
+assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 68 source IDs · 10 questions · 3 evidence needs.']
 assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['18 developments + 1 planning area']
 assert {p['id'] for p in projects if 'PHX-WEB-002' in p['record_ids']} == {'bell', 'pueblo', 'garfield-ii', 'falcon-park', 'harmony'}
 record_map = {r['id']: r for r in records}
@@ -189,6 +203,6 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-records.py')],
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-connections.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-project-pages.py')], check=True)
 assert before == [hashlib.sha256(p.read_bytes()).digest() for p in outputs], 'Index is stale or nondeterministic'
-print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 67 linked source IDs; unique IDs, local destinations and deterministic generation.')
+print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 68 linked source IDs; unique IDs, local destinations and deterministic generation.')
 print('PASS: 18 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
 print('PASS: 2 dated comparisons preserve published statements, limitations, date meanings and source relationships.')

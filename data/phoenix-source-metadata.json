@@ -1089,6 +1089,18 @@
           "url": "https://www.maricopa.gov/DocumentCenter/View/124812/Public-Comment-Period---DRAFT-Maricopa-County-2025-2029-Consolidated-Plan-Substantial-Amendment-Member-changes-from-PY27-29_ESG-Goal-?bidId="
         }
       ]
+    },
+    "PHX-N24-LEASE": {
+      "agency": "city-phoenix",
+      "programs": [
+        "general"
+      ],
+      "document_type": "status-report",
+      "reporting_years": [],
+      "year_status": "not-established",
+      "date_basis": "November 24, 2026 is the City report date for this observation.",
+      "date_basis_url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+      "retrieved_on": "2026-12-03"
     }
   },
   "research_snapshot": "2026-11-10"
