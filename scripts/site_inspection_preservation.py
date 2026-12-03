@@ -333,36 +333,68 @@ PR35_S07_PINS = {
 }
 PR35_S07_GUARD_DIGEST = 'f6807e66b4daddd25117b6793133564672152e1741699b24f95644acebc25d62'
 
+PR35_S07_DATE_BASE = '9572ee4ac0d19c601be8370ba8e78402c00b462d'
+PR35_S07_DATE_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '749a01db77dcd61247d022106ac15bcb566c7dcd0f8c564dacbdcf0893936228',
+    'assets/category-search-data.js': 'c0da8008ff8ad55807fcae0646bf3909db88349d05ad65af8c4c7e298f458c9f',
+    'data/category-search.json': '9b37bf584cee1193a5000c50fe597e7c65ada7d96c25c195bc94c7e3e2031efb',
+    'data/funding-periods.json': '4a2854db6d6a227e9a727b111d42c9b14ac48e83cee042ba747f6a5b3db37b92',
+    'scripts/site-smoke-test.mjs': '74d14101dcc161e68745bdf7259c6e4e4c4eacd52a71697fdb8e36a0f63bc356',
+}
+PR35_S07_DATE_GUARD_DIGEST = '86a55924735e319d6cfa188777b99109bad620b897fdae425cd0f55d69edcecb'
 
-@lru_cache(maxsize=1)
-def pr35_s07_transition(root):
+
+def pr35_release_transition(root, base, pins, guard_name, guard_digest, successor=None):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
-    git('merge-base', '--is-ancestor', PR35_S07_BASE, 'HEAD')
-    expected = PR35_S07_PINS.keys() | {CONTACT_GUARD}
-    changed = set(git('diff', '--no-renames', '--name-only',
-                      PR35_S07_BASE, '--').decode().splitlines())
-    assert changed == expected, ('Unexpected PR35-S07 paths', sorted(changed ^ expected))
+    git('merge-base', '--is-ancestor', base, 'HEAD')
+    revisions = [base]
+    if successor is not None:
+        git('merge-base', '--is-ancestor', successor, 'HEAD')
+        revisions.append(successor)
+    expected = pins.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected PR35 release paths', base, sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert not git('diff', '--summary', PR35_S07_BASE, '--'), 'Unexpected PR35-S07 file modes'
-    for name, expected_digest in (PR35_S07_PINS | {CONTACT_GUARD: PR35_S07_GUARD_DIGEST}).items():
+    assert not git('diff', '--summary', *revisions, '--'), ('Unexpected PR35 release file modes', base)
+    for name, expected_digest in (pins | {CONTACT_GUARD: guard_digest}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = path.read_bytes() if successor is None else git('show', successor + ':' + name)
         if name == CONTACT_GUARD:
-            literal = f"PR35_S07_GUARD_DIGEST = '{expected_digest}'".encode()
+            literal = f"{guard_name} = '{expected_digest}'".encode()
             assert content.count(literal) == 1, name
-            content = content.replace(literal, b"PR35_S07_GUARD_DIGEST = '<reviewed>'", 1)
-        assert hashlib.sha256(content).hexdigest() == expected_digest, ('Unreviewed PR35-S07 bytes', name)
+            content = content.replace(literal, f"{guard_name} = '<reviewed>'".encode(), 1)
+        assert hashlib.sha256(content).hexdigest() == expected_digest, ('Unreviewed PR35 release bytes', base, name)
     return changed
+
+
+@lru_cache(maxsize=1)
+def pr35_s07_date_transition(root):
+    return pr35_release_transition(root, PR35_S07_DATE_BASE, PR35_S07_DATE_PINS,
+                                   'PR35_S07_DATE_GUARD_DIGEST', PR35_S07_DATE_GUARD_DIGEST)
+
+
+def pr35_s07_date_predecessor(root, name):
+    if name in pr35_s07_date_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_S07_DATE_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
+@lru_cache(maxsize=1)
+def pr35_s07_transition(root):
+    pr35_s07_date_transition(root)
+    return pr35_release_transition(root, PR35_S07_BASE, PR35_S07_PINS,
+                                   'PR35_S07_GUARD_DIGEST', PR35_S07_GUARD_DIGEST,
+                                   successor=PR35_S07_DATE_BASE)
 
 
 def pr35_s07_predecessor(root, name):
     if name in pr35_s07_transition(root):
         return subprocess.check_output(['git', 'show', PR35_S07_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return pr35_s07_date_predecessor(root, name)
 
 
 HELP80_BASE = '61878dedafc6e9b4eb7b33e55e55d9d941c19f5a'
@@ -1021,7 +1053,11 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root) | atom_feed_transition(root) | help80_transition(root) | pr35_s07_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) |
+                hamc_cutoff_transition(root) | reader_upgrade_transition(root) |
+                dec02_pima_transition(root) | dec02_phx_transition(root) |
+                audit_search_transition(root) | atom_feed_transition(root) |
+                help80_transition(root) | pr35_s07_transition(root) | pr35_s07_date_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
