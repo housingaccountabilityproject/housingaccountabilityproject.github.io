@@ -4,7 +4,14 @@ const missing='Not established in this index';
 const scopes={tucson:'Tucson / Pima County',phoenix:'Phoenix and Maricopa County'};
 function metadata(r,key){return (r.metadata||[]).filter(([k])=>k===key).map(([,v])=>v).join(' · ');}
 function useful(v){return v&&v!=='Not separately tagged'&&v!=='other'&&v!=='unresolved'?v:'';}
-function original(r){const links=[...(r.correctedSourceUrl?[{title:'Corrected source',url:r.correctedSourceUrl}]:[]),...(r.originals||[]),...(r.programPeriod?.evidence||[]).map(e=>({title:e.locator||'Period evidence',url:e.url})),...(r.links||[])];return links.find(l=>l.url&&!l.url.startsWith('https://housingaccountabilityproject.github.io/'))||links[0]||{title:'Full public record',url:r.url};}
+function isExternalEvidence(href){
+ try {
+  const url=new URL(href);
+  return ['https:','http:'].includes(url.protocol) &&
+   !['housingaccountabilityproject.github.io','housingaccountabilityproject.org'].includes(url.hostname);
+ } catch { return false; }
+}
+function original(r){const links=[...(r.correctedSourceUrl?[{title:'Corrected source',url:r.correctedSourceUrl}]:[]),...(r.originals||[]),...(r.programPeriod?.evidence||[]).map(e=>({title:e.locator||'Period evidence',url:e.url})),...(r.links||[])];return links.find(l=>isExternalEvidence(l.url))||links[0]||{title:'Full public record',url:r.url};}
 function formatInstant(value){
  if(!/^\d{4}-\d{2}-\d{2}T/.test(value))return value;
  return new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',dateStyle:'long',timeStyle:'medium'}).format(new Date(value))+' MST (UTC−7)';
@@ -46,5 +53,5 @@ function fields(r,programNames){
  if(r.category==='questions')return [['Place / scope',place],['Period',period(r)],['Related evidence',related(r)]];
  return [['Actual publication date',publication(r)],['Affected records',related(r)]];
 }
-root.HAPCardStandard={metadata,formatInstant,publication,documentDate,period,summary,original,fields};if(typeof module!=='undefined')module.exports=root.HAPCardStandard;
+root.HAPCardStandard={isExternalEvidence,metadata,formatInstant,publication,documentDate,period,summary,original,fields};if(typeof module!=='undefined')module.exports=root.HAPCardStandard;
 })(typeof window==='undefined'?globalThis:window);
