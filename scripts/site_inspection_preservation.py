@@ -322,6 +322,49 @@ def verify_atom_feed(root):
     return True
 
 
+PR35_S07_BASE = '1a976a6cd91bbd9912890302ddca952e974a0a8e'
+PR35_S07_PINS = {
+    ".github/reader-qa/project-cards-q016.py": "b0f133e073a7d65a818680f57b71de1843c09b9c2a0e261ca4a624b6c8384820",
+    "assets/category-search-data.js": "7142c6ca52e1c5aa362f94492af3e8fe0de308f52430f0e635b8863f4ff438bf",
+    "data/category-search.json": "37ad3f18c091b907bcbba65760f753e53e30de7d07d829a69ff105e325eac23d",
+    "data/phoenix-records.json": "c8d82f1b7531b6f407d01a63abb1d37b0ae0cfaaad709aac25bb6bf8c644e399",
+    "phoenix/index.html": "c3f7f2074919ad47254f863ff95d91a16e6cc761c041b0fac3ef2ece81c23a7c",
+    "phoenix/records.html": "56c39dbafbf10c8af3d1928d7c94c61865ad1190849410ea58e9ef769cabe472"
+}
+PR35_S07_GUARD_DIGEST = 'f6807e66b4daddd25117b6793133564672152e1741699b24f95644acebc25d62'
+
+
+@lru_cache(maxsize=1)
+def pr35_s07_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', PR35_S07_BASE, 'HEAD')
+    expected = PR35_S07_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      PR35_S07_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected PR35-S07 paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', PR35_S07_BASE, '--'), 'Unexpected PR35-S07 file modes'
+    for name, expected_digest in (PR35_S07_PINS | {CONTACT_GUARD: PR35_S07_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"PR35_S07_GUARD_DIGEST = '{expected_digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"PR35_S07_GUARD_DIGEST = '<reviewed>'", 1)
+        assert hashlib.sha256(content).hexdigest() == expected_digest, ('Unreviewed PR35-S07 bytes', name)
+    return changed
+
+
+def pr35_s07_predecessor(root, name):
+    if name in pr35_s07_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_S07_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 HELP80_BASE = '61878dedafc6e9b4eb7b33e55e55d9d941c19f5a'
 HELP80_PINS = {
     '.github/reader-qa/pr35-current-a4.json': 'bd0075206557249cab4e54cc6215c8cd9028467bfc05578d86074098a173d416',
@@ -342,16 +385,17 @@ def help80_transition(root):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', HELP80_BASE, 'HEAD')
+    pr35_s07_transition(root)
     expected = HELP80_PINS.keys() | {CONTACT_GUARD}
-    changed = set(git('diff', '--no-renames', '--name-only', HELP80_BASE, '--').decode().splitlines())
+    changed = set(git('diff', '--no-renames', '--name-only', HELP80_BASE, PR35_S07_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected Housing Help paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert git('diff', '--summary', HELP80_BASE, '--').decode().strip() == 'create mode 100644 .github/reader-qa/reader-upgrade-help.mjs', 'Unexpected Housing Help file modes'
+    assert git('diff', '--summary', HELP80_BASE, PR35_S07_BASE, '--').decode().strip() == 'create mode 100644 .github/reader-qa/reader-upgrade-help.mjs', 'Unexpected Housing Help file modes'
     for name, digest in (HELP80_PINS | {CONTACT_GUARD: HELP80_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = pr35_s07_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -365,7 +409,7 @@ def help80_transition(root):
 def help80_predecessor(root, name):
     if name in help80_transition(root):
         return subprocess.check_output(['git', 'show', HELP80_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return pr35_s07_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -977,7 +1021,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root) | atom_feed_transition(root) | help80_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root) | atom_feed_transition(root) | help80_transition(root) | pr35_s07_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
