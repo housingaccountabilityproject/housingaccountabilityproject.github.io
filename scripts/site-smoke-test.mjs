@@ -82,6 +82,18 @@ for (const width of [390,1280]) {
     await page.goto(localPageUrl(path));
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
+  await page.goto(localPageUrl('phoenix/search.html'));
+  await page.locator('#category-funding').click();
+  await page.locator('#query').fill('MC-HOME-WEB-001');
+  await page.locator('#query').press('Enter');
+  const home = page.locator('#results [data-record-key="phoenix:MC-HOME-WEB-001"]');
+  await home.getByText('Full record, dates & source notes', {exact:true}).click();
+  const notes = await home.innerText();
+  if (!notes.includes('The November 10, 2026, review covered the County notice and packet listing.') ||
+      !notes.includes('On December 3, 2026, HAP checked PDF page 2 of both application packets') ||
+      notes.includes('the application packet bodies remain unverified')) {
+    failures.push(`Maricopa HOME search mixed the dated packet reviews at ${width}px`);
+  }
   await page.close();
 }
 await browser.close();
