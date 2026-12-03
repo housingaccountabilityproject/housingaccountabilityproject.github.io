@@ -757,6 +757,13 @@ for route in baseline['routes']:
             assert not obsolete or obsolete == set(provenance), ('Historical URL not preserved verbatim', path)
             assert provenance[0] not in doc.xpath('//a/@href'), ('Obsolete URL is still actionable', path)
             expected_citations -= obsolete
+        if path == 'updates/2026-11-14-arizona-housing-research.html':
+            draft = 'https://www.maricopa.gov/DocumentCenter/View/124812/DRAFT-Public-Comment-Period---Maricopa-County-2025-2029-Consolidated-Plan-Substantial-Amendment-Member-changes-from-PY27-29_ESG-Goal-'
+            old_locator = draft + '#page=186'
+            assert old_locator in expected_citations, 'Missing earlier draft citation'
+            expected_citations.remove(old_locator)
+            expected_citations.update(draft + '#page=' + page for page in ('163', '176', '180'))
+            assert old_locator not in doc.xpath('//a/@href'), 'Incorrect draft locator is still actionable'
         # Historic inventory includes the two replaced shell destinations.
         # Preserve its complete assertion on verified predecessor bytes,
         # while the new verified transition checks actual shell and body.
@@ -793,7 +800,7 @@ pchip_previous_catalog = json.loads(pchip_preserved_bytes('data/category-search.
 assert Counter(record['key'] for record in api['CATALOG']) == Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
  'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127',
  'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
- 'phoenix:PHX-HCV-001']) - Counter(['tucson:evidence.html#source-excerpts']), 'Unreviewed regional record identity change'
+ 'phoenix:PHX-HCV-001', 'tucson:arizona-housing-research-2026-11-14']) - Counter(['tucson:evidence.html#source-excerpts']), 'Unreviewed regional record identity change'
 current_keys = Counter(record['key'] for record in pchip_previous_catalog)
 assert set(original_keys) <= set(current_keys) and all(count == 1 for count in current_keys.values()), 'Lost or duplicated stable record identity'
 assert set(current_keys) - set(original_keys) == set(research['addedRecordKeys']+review['addedRecordKeys']), 'Unreviewed record addition'

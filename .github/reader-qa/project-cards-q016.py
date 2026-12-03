@@ -23,6 +23,7 @@ from site_inspection_preservation import (
     PR35_N02_N03_PINS, pr35_n02_n03_predecessor,
     PR35_S03_PINS, pr35_s03_predecessor,
     PR35_I04_PINS, pr35_i04_predecessor,
+    PR35_I05_S09_PINS, pr35_i05_s09_predecessor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -128,5 +129,11 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = PR35_I04_PINS[name]
     fixture['category_count'] -= 1
+    assert reviewed_search == fixture['content_sha256'].keys() & PR35_I05_S09_PINS.keys()
+    for name in sorted(reviewed_search):
+        predecessor = pr35_i05_s09_predecessor(ROOT, name)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = PR35_I05_S09_PINS[name]
+    fixture['category_count'] += 1
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

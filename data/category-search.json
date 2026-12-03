@@ -30255,11 +30255,63 @@
       "yearNote": "Effective January 1, 2027.",
       "sourceType": "Official notices",
       "searchText": "phoenix:PHX-HCV-001 PHX-HCV-001 phoenix-hcv-payment-standards-2027 phoenix sources Phoenix Housing Choice Voucher payment standards effective January 1, 2027 Official payment schedule Housing Choice Vouchers City of Phoenix Housing Choice Voucher 2027 Effective January 1, 2027 City of Phoenix voucher payment standards by ZIP code and bedroom size, effective January 1, 2027. Payment standards help determine subsidy. They do not establish the rent a landlord may charge, a household’s subsidy amount, or an open waitlist. https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027 https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027 Phoenix Housing Help voucher card https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027 Official City payment standards index https://www.phoenix.gov/administration/departments/housing/section-8-housing/section-8-tenants/payment-standards.html January 2027 schedule (PDF) https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/section8/HCV_Payment_Standards_Jan2027.pdf Published schedule effective year Effective January 1, 2027. Official notices"
+    },
+    {
+      "key": "tucson:arizona-housing-research-2026-11-14",
+      "id": "arizona-housing-research-2026-11-14",
+      "anchor": "",
+      "scope": "tucson",
+      "regionalScopes": [
+        "tucson",
+        "phoenix"
+      ],
+      "category": "updates",
+      "title": "Arizona housing research update",
+      "kind": "Shared regional research update",
+      "topics": [
+        "Voucher history",
+        "Housing projects",
+        "Federal housing funding"
+      ],
+      "agency": "Housing Accountability Project",
+      "programs": [],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "Source-check date",
+      "yearNote": "November 14, 2026 is the source-check date. The underlying records retain their own dates and periods.",
+      "label": "Source check · November 14, 2026",
+      "summary": [
+        "A dated review of housing projects, voucher history and federal funding in Tucson and Pima County and Phoenix and Maricopa County."
+      ],
+      "caveats": [
+        "Read the findings as of the dated review. Proposed targets and funding requests do not establish awards, payments, lease-ups or current housing availability."
+      ],
+      "notes": [],
+      "metadata": [],
+      "url": "https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html",
+      "contextUrl": "https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html",
+      "originals": [
+        {
+          "title": "Arizona housing research update",
+          "url": "https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html"
+        }
+      ],
+      "links": [
+        {
+          "title": "Arizona housing research update",
+          "url": "https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html"
+        }
+      ],
+      "sourceIds": [],
+      "aliases": [],
+      "raw": {},
+      "searchText": "tucson:arizona-housing-research-2026-11-14 arizona-housing-research-2026-11-14  tucson tucson phoenix updates Arizona housing research update Shared regional research update Voucher history Housing projects Federal housing funding Housing Accountability Project 2026 Source-check date November 14, 2026 is the source-check date. The underlying records retain their own dates and periods. Source check · November 14, 2026 A dated review of housing projects, voucher history and federal funding in Tucson and Pima County and Phoenix and Maricopa County. Read the findings as of the dated review. Proposed targets and funding requests do not establish awards, payments, lease-ups or current housing availability. https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html Arizona housing research update https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html Arizona housing research update https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html"
     }
   ],
   "coverage": {
-    "phoenix": "105 public entries. 18 funding entries, 61 source and evidence entries, 13 questions and 13 updates. Selected records are not complete program or year coverage.",
-    "tucson": "136 public entries. 12 funding entries, 69 source and evidence entries, 23 questions and 32 updates. Selected records are not complete program or year coverage."
+    "phoenix": "106 public entries. 18 funding entries, 61 source and evidence entries, 13 questions and 14 updates. Selected records are not complete program or year coverage.",
+    "tucson": "137 public entries. 12 funding entries, 69 source and evidence entries, 23 questions and 33 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
     "phoenix": [

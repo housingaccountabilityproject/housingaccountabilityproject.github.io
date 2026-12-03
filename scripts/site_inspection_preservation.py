@@ -623,13 +623,43 @@ PR35_I04_GUARD_DIGEST = '46f3e36bfe2ebc6e3160fc4043e2f51cbc7ab31d813eb8c2a0c165f
 
 @lru_cache(maxsize=1)
 def pr35_i04_transition(root):
+    pr35_i05_s09_transition(root)
     return pr35_release_transition(root, PR35_I04_BASE, PR35_I04_PINS,
-                                   'PR35_I04_GUARD_DIGEST', PR35_I04_GUARD_DIGEST)
+                                   'PR35_I04_GUARD_DIGEST', PR35_I04_GUARD_DIGEST,
+                                   successor=PR35_I05_S09_BASE)
 
 
 def pr35_i04_predecessor(root, name):
     if name in pr35_i04_transition(root):
         return subprocess.check_output(['git', 'show', PR35_I04_BASE + ':' + name], cwd=root)
+    return pr35_i05_s09_predecessor(root, name)
+
+
+PR35_I05_S09_BASE = 'dc0fbddebfb4e5067eb5c20d892c03ea459163c6'
+PR35_I05_S09_PINS = {
+    '.github/reader-qa/project-cards-q016.py': 'e6450b71bcd889819712a2e02c322b5d22574e732a068b1cc54547570a8faf0a',
+    '.github/reader-qa/reader-upgrade-search.mjs': 'df63c6640ccbde9af982015cc34e635473b46abb9c16356e6fdec4d4bf2fe3e8',
+    'archive-phoenix.html': 'a6725fc832ccf901f3b20cbbe4d6c33049d4ad53de7697324b16b6b59ca95886',
+    'archive-tucson.html': 'bdd96c404267f8278be4058e6c4da1295d2ab1e18e3efc10eb92ef56ad93b1ba',
+    'assets/category-search-data.js': 'a7d194cc42de832f95c5551b481bd3ee5786ec63f59d0c5c92f68f269cdeb90b',
+    'data/category-search.json': '073ebf8ac34b9643c72f6b97c5cd07b7e609dcce6d7a9a589ecaa26bc32fe9ee',
+    'scripts/check-regional-editions.py': '76f0ead2e76a136772b993d7be8eb5c8e4767bfc7508e4677c3c50c83cd8faae',
+    'scripts/test-category-search.cjs': '557b9ee88340f948b4769e5b5c97f6197c7512428af57befad242f037fc03869',
+    'scripts/test-list-browser.mjs': '8603cb91c0dbdb971b92eedd3f255d4e48247b9b0f64606c7eff1d5e7fec7132',
+    'updates/2026-11-14-arizona-housing-research.html': '9c932f1364a7d24f734cdea479bc3395b3ac63fd987cedb68b10c5a6c93c08f2',
+}
+PR35_I05_S09_GUARD_DIGEST = '5638443eff8570a7f6afe00d0ef83720edb9d7f475ef1fb0e6a47631ef5f6388'
+
+
+@lru_cache(maxsize=1)
+def pr35_i05_s09_transition(root):
+    return pr35_release_transition(root, PR35_I05_S09_BASE, PR35_I05_S09_PINS,
+                                   'PR35_I05_S09_GUARD_DIGEST', PR35_I05_S09_GUARD_DIGEST)
+
+
+def pr35_i05_s09_predecessor(root, name):
+    if name in pr35_i05_s09_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_I05_S09_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1314,7 +1344,8 @@ def verify_release(root):
                 pr35_x03_transition(root) |
                 pr35_n02_n03_transition(root) |
                 pr35_s03_transition(root) |
-                pr35_i04_transition(root))
+                pr35_i04_transition(root) |
+                pr35_i05_s09_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
