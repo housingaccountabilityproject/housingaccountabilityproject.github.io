@@ -339,8 +339,9 @@ PR35_S07_DATE_PINS = {
     'assets/category-search-data.js': 'c0da8008ff8ad55807fcae0646bf3909db88349d05ad65af8c4c7e298f458c9f',
     'data/category-search.json': '9b37bf584cee1193a5000c50fe597e7c65ada7d96c25c195bc94c7e3e2031efb',
     'data/funding-periods.json': '4a2854db6d6a227e9a727b111d42c9b14ac48e83cee042ba747f6a5b3db37b92',
+    'scripts/site-smoke-test.mjs': '74d14101dcc161e68745bdf7259c6e4e4c4eacd52a71697fdb8e36a0f63bc356',
 }
-PR35_S07_DATE_GUARD_DIGEST = 'ce6a3845af4379db0c2ca4dd12cdba5ec43912a27484d52936a95d9147288cd2'
+PR35_S07_DATE_GUARD_DIGEST = '86a55924735e319d6cfa188777b99109bad620b897fdae425cd0f55d69edcecb'
 
 
 def pr35_release_transition(root, base, pins, guard_name, guard_digest, successor=None):
