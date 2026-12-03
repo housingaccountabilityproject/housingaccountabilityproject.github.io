@@ -157,6 +157,16 @@ try {
         assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),`${path} 200% zoom`);
       }
     }
+    await page.goto(base+'/tucson/index.html#about');
+    const story=page.getByRole('link',{name:'Read Our Story',exact:true});
+    await story.waitFor({state:'visible'});
+    await assertReaderContrast(page,`Read Our Story at ${width}: normal`);
+    await story.hover();
+    await assertReaderContrast(page,`Read Our Story at ${width}: hover`);
+    await page.mouse.move(0,0);
+    await story.focus();
+    assert(await story.evaluate(link=>link===document.activeElement));
+    await assertReaderContrast(page,`Read Our Story at ${width}: focus`);
     await page.close();
     console.log(`PASS shared theme, ${all.length} pages, learning paths, city navigation and search journeys at ${width}.`);
   }
