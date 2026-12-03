@@ -35,6 +35,9 @@ const expectedPhoenixRecordIds=[
  'source-PHX-N24-LEASE',
  ...batchAPhoenixRecordIds.slice(masterLeaseInsertion),
 ];
+const morelandSourceInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-EXT-PROJECT-003');
+assert(morelandSourceInsertion >= 0, 'Moreland Phase I source insertion anchor survives');
+expectedPhoenixRecordIds.splice(morelandSourceInsertion, 0, 'source-PHX-EXT-PROJECT-005');
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
 const specs=[
  ['evidence.html','#sources tbody tr','sources',0],['evidence.html','#questions tbody tr','questions',1],

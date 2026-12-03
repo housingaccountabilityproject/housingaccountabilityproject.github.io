@@ -396,6 +396,27 @@
       }
     },
     {
+      "id": "PHX-EXT-PROJECT-005",
+      "title": "February 15, 2023 Moreland Phase I Council report (PDF, page 1)",
+      "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=D9DmSSc9bkRii2t2WOGpDc4Mfz5Jjxg4UVMOogEiC9Y%3D#page=1",
+      "note": "PHX-EXT-PROJECT-005 · Item 38, printed page 96. Ordinance S-49424, adopted February 15, 2023 (File 23-0134).",
+      "page_url": "index.html#source-PHX-EXT-PROJECT-005",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "arpa"
+        ],
+        "document_type": "council-report",
+        "reporting_years": [
+          "2023"
+        ],
+        "year_status": "stated",
+        "date_basis": "February 15, 2023 is the Council action date. The ordinance set a Phase I authorization ceiling.",
+        "date_basis_url": "index.html#PHX-WEB-009",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
       "id": "PHX-EXT-PROJECT-003",
       "title": "November 5, 2025 Moreland I Council report",
       "url": "https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551",
@@ -2223,21 +2244,31 @@
         "Issuer-reported closed conduit financing; not City spending"
       ],
       "summary": [
+        "On February 15, 2023, Phoenix City Council adopted Ordinance S-49424, authorizing up to $10 million in American Rescue Plan Act (ARPA) funds for the planned 132-unit Moreland Phase I.",
         "Phoenix IDA reports $43.1 million of Moreland I financing closed in December 2025; the preceding Council approval allowed up to $50 million."
       ],
       "context": [
-        "Scope Moreland I Series 2025 notes Time period Council approval November 5, 2025; reported closing December 2025",
+        "Scope Moreland Phase I ARPA authorization and Series 2025 notes Time period ARPA authorization February 15, 2023; bond authorization November 5, 2025; reported closing December 2025",
         "PHX-WEB-009 · Issuance ceiling followed by reported financial closing"
       ],
       "limitations": [
-        "Keep in mind. Do not add $50m and $43.1m. Neither amount is total City assistance, a HOME disbursement or audited final development cost."
+        "Keep in mind. Do not add $50m and $43.1m. Neither amount is total City assistance, a HOME disbursement or audited final development cost. The ARPA ceiling applies to Phase I. Phase II has its own June 2026 funding authorization. This record does not establish Phase I ARPA payments or completed units."
       ],
       "source_ids": [
         "PHX-EXT-PROJECT-001",
         "PHX-EXT-PROJECT-114",
+        "PHX-EXT-PROJECT-005",
         "PHX-EXT-PROJECT-003"
       ],
       "citations": [
+        {
+          "source_ids": [
+            "PHX-EXT-PROJECT-005"
+          ],
+          "title": "February 15, 2023 Moreland Phase I Council report (PDF, page 1)",
+          "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=D9DmSSc9bkRii2t2WOGpDc4Mfz5Jjxg4UVMOogEiC9Y%3D#page=1",
+          "locator": ""
+        },
         {
           "source_ids": [
             "PHX-EXT-PROJECT-114"

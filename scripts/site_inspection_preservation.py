@@ -560,13 +560,45 @@ PR35_N02_N03_GUARD_DIGEST = 'd8c10c0ed25d51bd0fc66bc493af2b48be6c934032065c9dea5
 
 @lru_cache(maxsize=1)
 def pr35_n02_n03_transition(root):
+    pr35_s03_transition(root)
     return pr35_release_transition(root, PR35_N02_N03_BASE, PR35_N02_N03_PINS,
-                                   'PR35_N02_N03_GUARD_DIGEST', PR35_N02_N03_GUARD_DIGEST)
+                                   'PR35_N02_N03_GUARD_DIGEST', PR35_N02_N03_GUARD_DIGEST,
+                                   successor=PR35_S03_BASE)
 
 
 def pr35_n02_n03_predecessor(root, name):
     if name in pr35_n02_n03_transition(root):
         return subprocess.check_output(['git', 'show', PR35_N02_N03_BASE + ':' + name], cwd=root)
+    return pr35_s03_predecessor(root, name)
+
+
+PR35_S03_BASE = '5ad1dbbf00de32a0ed8a729c62df839b34143031'
+PR35_S03_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '07c153f04d59ac9da947bf5a49ea58ec70125c23ca7c6103afd1f7712f0e22de',
+    'assets/category-search-data.js': '04bd50413f49d905ad627add048350acccdad18c08ab379e8fb26906476dc96c',
+    'data/category-search.json': '9e1cf8671ff9fe3207181706398fd911709e60fd0b7276dfcc1272da9697cbf5',
+    'data/phoenix-records.json': '875009c100182963ddaf49b61bffce6bbff7e211f5dca828578ca58c5d3986aa',
+    'data/phoenix-source-metadata.json': '97f4a566e02875c3fe96739ee421b8b8554c46e09ce1af5f7f06c47a6e39da64',
+    'phoenix/index.html': '1f75da314a6672719d464718fb8d2513bfba3cb27425d392d17948f7a9f8bd18',
+    'phoenix/projects/moreland.html': '48873a74eba39644ef62f0ef8eae7fc8aee6b9b3016494ff64d8d9a0e95e10d5',
+    'phoenix/records.html': '0bb3303538e631387bad4fca23feba94cf75437a747f4c49b52d7c2383463368',
+    'scripts/check-phoenix-records.py': '13b116d12a58510d29c108ccadac64629a8a263b26c9a772223b98ce2c878ea1',
+    'scripts/test-list-browser.mjs': '996deab9ba9c3ba87b8a7580869209cf73fd26d8dc33cf4e9ee668c2f96ba73f',
+    'scripts/test-phoenix-filters.mjs': 'de3c82e1142daff0403a48c5630a03e0f3e27a806a43f91e05846983cf7e8f7e',
+    'scripts/test-phoenix-index.mjs': '4c498f0904f5d7824b7fc47d32b3acea2578ea47bd9f59fdffa374a6510e92de',
+}
+PR35_S03_GUARD_DIGEST = '176c6d5a22940924d88c830f86c2814dde4478ddbccc3a8c6528863f19bf6d2d'
+
+
+@lru_cache(maxsize=1)
+def pr35_s03_transition(root):
+    return pr35_release_transition(root, PR35_S03_BASE, PR35_S03_PINS,
+                                   'PR35_S03_GUARD_DIGEST', PR35_S03_GUARD_DIGEST)
+
+
+def pr35_s03_predecessor(root, name):
+    if name in pr35_s03_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_S03_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1249,7 +1281,8 @@ def verify_release(root):
                 master_lease_transition(root) | pr35_h06_transition(root) |
                 pr35_p03_transition(root) |
                 pr35_x03_transition(root) |
-                pr35_n02_n03_transition(root))
+                pr35_n02_n03_transition(root) |
+                pr35_s03_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
