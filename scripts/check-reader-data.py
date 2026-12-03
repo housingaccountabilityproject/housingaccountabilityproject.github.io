@@ -6,6 +6,7 @@ from lxml import html,etree
 from datetime import datetime
 import json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
+from site_inspection_preservation import ATOM_FEED_ID, verify_atom_feed
 files=[*ROOT.glob('*.html'),*ROOT.glob('reports/*.html')]
 pages={('tucson/index.html' if p.name=='index.html' else p.relative_to(ROOT).as_posix()):html.parse(str(ROOT/'tucson/index.html' if p.name=='index.html' else p)) for p in files if not p.name.startswith('google')}
 for rel,doc in pages.items():
@@ -84,7 +85,8 @@ for path, page in release_articles.items():
  else:
   assert listed and len(release.xpath('.//time[@data-publication="true"]'))==1
   release_count+=1
-assert len(entries)==(10 if pending else 11)+release_count
+verify_atom_feed(ROOT)
+assert len(entries)==(10 if pending else 11)+release_count+1
 new_url='https://housingaccountabilityproject.github.io/research-updates.html#craycroft-council-vote-2026-11-09'
 assert (new_url in feed.xpath('//a:entry/a:id/text()',namespaces=ns)) == (not bool(pending))
 new_article=pages['research-updates.html'].xpath('//*[@id="craycroft-council-vote-2026-11-09"]')[0]
@@ -92,6 +94,10 @@ assert '6–0' in new_article.text_content() and 'Item J' in new_article.text_co
 assert new_article.xpath('.//a[@href="evidence.html#src-125"]')
 for e in entries:
  get=lambda k:e.findtext('{'+ns['a']+'}'+k)
+ if get('id') == ATOM_FEED_ID:
+  # Exact editorial entry, optional publication instant and direct .org source
+  # are checked independently above; historical timestamp checks stay intact.
+  continue
  assert datetime.fromisoformat(get('published'))<=datetime.fromisoformat(get('updated'))
  url=urlsplit(get('id'))
  page=phoenix_page if url.path=='/phoenix/index.html' else pages[url.path.lstrip('/')]
@@ -111,4 +117,4 @@ old={p:(ROOT/p).read_bytes() for p in ['feed.xml','assets/search-index.js','data
 subprocess.run(['python','scripts/build-reader-data.py'],cwd=ROOT,check=True)
 subprocess.run(['python','scripts/build-search-source-urls.py'],cwd=ROOT,check=True)
 assert all((ROOT/p).read_bytes()==b for p,b in old.items())
-print(f'PASS: {len(pages)} pages; local links, unique IDs, landmarks, analytics/discovery; {len(index["records"])} search sections; 69 sources; 15 mappings; {len(entries)} timestamp-verified feed entries; deterministic generation.')
+print(f'PASS: {len(pages)} pages; local links, unique IDs, landmarks, analytics/discovery; {len(index["records"])} search sections; 69 sources; 15 mappings; {len(entries)-1} timestamp-verified historical feed entries plus one exact editorial entry; deterministic generation.')
