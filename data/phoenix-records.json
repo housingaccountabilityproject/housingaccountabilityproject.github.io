@@ -1954,13 +1954,15 @@
         "Maricopa County · PY2027–28 funding opportunities · Phoenix city excluded"
       ],
       "summary": [
-        "The County estimates $768,000 for HOME Urban County and $667,529 for Community Housing Development Organizations. Both competitions exclude the City of Phoenix. Applications are due December 8, 2026 at 5 p.m."
+        "The County estimates $768,000 for HOME Urban County and $667,529 for Community Housing Development Organizations. Both competitions exclude the City of Phoenix. Apply through the County’s Neighborly portal before 5 p.m. Arizona time on December 8, 2026."
       ],
       "context": [
         "Scope Maricopa County competitions; each packet has its own eligible service area Time period PY2027–28; applications due December 8, 2026",
         "MC-HOME-WEB-001 · Two separate competitive funding estimates, not awards or expenditures"
       ],
       "limitations": [
+        "Who can apply. Households seeking housing use resident services. HOME-UC accepts eligible nonprofit and for-profit affordable-housing developers and multi-agency collaborations. HOME-CHDO accepts nonprofits certified as CHDOs by Maricopa County for this cycle.",
+        "HOME-CHDO applicants upload their County certification packet with their application.",
         "Keep in mind. These are estimates for competitive funding, not confirmed awards or spending. They are not City of Phoenix funds. Read each packet’s geographic and applicant eligibility rules before applying."
       ],
       "source_ids": [
@@ -1972,16 +1974,16 @@
           "source_ids": [
             "MC-HOME-001"
           ],
-          "title": "Urban County packet: estimate PDF page 3; geography page 4",
-          "url": "https://www.maricopa.gov/DocumentCenter/View/124207/NOFA-HOME-Urban-County-Application-Information-Packet-PY27-28",
+          "title": "Urban County packet, PDF page 2 for application and eligibility, page 3 for estimate, page 4 for geography",
+          "url": "https://www.maricopa.gov/DocumentCenter/View/124207/NOFA-HOME-Urban-County-Application-Information-Packet-PY27-28#page=2",
           "locator": ""
         },
         {
           "source_ids": [
             "MC-HOME-002"
           ],
-          "title": "CHDO packet: estimate PDF page 3; geography page 5",
-          "url": "https://www.maricopa.gov/DocumentCenter/View/124208/NOFA-HOME-CHDO-Application-Information-Packet-PY27-28",
+          "title": "CHDO packet, PDF page 2 for application and eligibility, page 3 for estimate, page 5 for geography",
+          "url": "https://www.maricopa.gov/DocumentCenter/View/124208/NOFA-HOME-CHDO-Application-Information-Packet-PY27-28#page=2",
           "locator": ""
         }
       ],
