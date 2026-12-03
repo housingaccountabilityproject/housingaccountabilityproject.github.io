@@ -78,11 +78,12 @@
       function prepare(){
         removeReport();
         const choice=selection||choose('all','full'),reg=choice.register;
+        const includeTerms=privacy?.includeTerms();
         const all=reg.results(),entries=choice.scope==='current'?(reg.currentResults?.()||all.slice(0,6)):all;
         const report=make('section');report.id='search-print-output';report.className='print-'+choice.detail;report.setAttribute('aria-label',title);
         report.append(make('p','Housing Accountability Project'),make('h1',title),make('p','List: '+value(reg.label)),make('p',(choice.detail==='compact'?'Compact':'Full evidence')+' · '+(choice.scope==='current'?'Current page (up to six)':'All matches')));
         for(const line of (reg.describe||describe)()){
-          if(!privacy?.includeTerms() && /^Search:/.test(line))continue;
+          if(!includeTerms && /^Search:/.test(line))continue;
           report.append(make('p',line));
         }
         report.append(make('p',`${all.length} matching result${all.length===1?'':'s'} · ${choice.scope==='current'?entries.length+' records from the current page':'complete results for this search'}`));
@@ -100,6 +101,7 @@
           }
         }
         for(const entry of entries)report.append(clone(entry,choice.detail));
+        if(!includeTerms)window.HAPSearchText?.clear(report);
         if(!entries.length)report.append(make('p','No results match the active search.'));
         document.body.append(report);privacy?.showPrint(report);document.body.classList.add('printing-search-results');
       }
