@@ -431,13 +431,38 @@ MASTER_LEASE_GUARD_DIGEST = 'd989d0b7ed91bc3dc90ff106631cb9224389e39e139065c490d
 
 @lru_cache(maxsize=1)
 def master_lease_transition(root):
+    pr35_h06_transition(root)
     return pr35_release_transition(root, MASTER_LEASE_BASE, MASTER_LEASE_PINS,
-                                   'MASTER_LEASE_GUARD_DIGEST', MASTER_LEASE_GUARD_DIGEST)
+                                   'MASTER_LEASE_GUARD_DIGEST', MASTER_LEASE_GUARD_DIGEST,
+                                   successor=PR35_H06_BASE)
 
 
 def master_lease_predecessor(root, name):
     if name in master_lease_transition(root):
         return subprocess.check_output(['git', 'show', MASTER_LEASE_BASE + ':' + name], cwd=root)
+    return pr35_h06_predecessor(root, name)
+
+
+PR35_H06_BASE = '538ce273098433473d547e6b3a2be7bffed1cc2c'
+PR35_H06_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': 'f7ccadcd72b70aeabf93e2d691deb4e9a82339cea106cdbdabab314bc752db7b',
+    '.github/reader-qa/project-cards-q016.py': '99b553c2124005389441fa3da42ee5fecffb3088d55ce4059db55684b53004ae',
+    'assets/search-index.js': '04af2f5858fc95b6b15df22085f99f5f01ee12ca64480a512cbe797dc938816a',
+    'research-updates.html': 'ebd9365e661609113cb16c39febfb58c229abbd851934f2e09bb97042ce6b6fe',
+    'scripts/build-research-updates.py': 'd42a0959473e7843a7f96298bde7dfbb09b5af8a6d9f2a7a1eb1f26d1233aaab',
+}
+PR35_H06_GUARD_DIGEST = '3b2385f4c70ff9af71ca9c1104bad499afa5212b44e7e38c0dc828276f67d2a5'
+
+
+@lru_cache(maxsize=1)
+def pr35_h06_transition(root):
+    return pr35_release_transition(root, PR35_H06_BASE, PR35_H06_PINS,
+                                   'PR35_H06_GUARD_DIGEST', PR35_H06_GUARD_DIGEST)
+
+
+def pr35_h06_predecessor(root, name):
+    if name in pr35_h06_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_H06_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1117,7 +1142,7 @@ def verify_release(root):
                 audit_search_transition(root) | atom_feed_transition(root) |
                 help80_transition(root) | pr35_s07_transition(root) |
                 pr35_s07_date_transition(root) | pr35_h07_transition(root) |
-                master_lease_transition(root))
+                master_lease_transition(root) | pr35_h06_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
