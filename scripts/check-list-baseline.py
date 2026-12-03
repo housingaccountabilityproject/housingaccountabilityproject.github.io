@@ -310,9 +310,8 @@ records=json.loads((ROOT/'data/category-search.json').read_text())['records']
 source_records=[r for r in records if r['scope']=='tucson' and r['category']=='sources']
 source_ids=[r['id'] for r in fixture['registers']['evidence.html'][0]]
 extra=[r for r in source_records if r['url'].split('#')[-1] not in source_ids]
-assert len(source_records)==70 and len(source_ids)==67
-assert [(r['id'],r['title']) for r in extra]==[('source-excerpts','Let Readers Check the Evidence'),
- ('SRC-126','Pima County Board of Supervisors, File 21039, Resolution 2026-71'),
+assert len(source_records)==69 and len(source_ids)==67
+assert [(r['id'],r['title']) for r in extra]==[('SRC-126','Pima County Board of Supervisors, File 21039, Resolution 2026-71'),
  ('SRC-127','Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026')]
 print(f"PASS reviewed research baseline {fixture.get('research_update_baseline', fixture['commit'])}: {len(fixture['files'])} data/download hashes and {count} ordered record fingerprints match the individually reviewed changes; other text, dates, IDs, aliases, links and qualifications are preserved.")
-print('PASS scope difference: 67 historical register rows plus two Pima sources and the explanatory evidence section (70).')
+print('PASS scope difference: 67 historical register rows plus two Pima sources (69).')

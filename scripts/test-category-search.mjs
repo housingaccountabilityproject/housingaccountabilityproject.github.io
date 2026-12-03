@@ -23,7 +23,7 @@ const pdfOptions={
 };
 const printSearches={
  tucson:{category:'sources',query:'Craycroft',ids:[
-  'SRC-064','SRC-078','SRC-089','SRC-100','SRC-076','SRC-092','SRC-098','SRC-099','SRC-125','source-excerpts',
+  'SRC-064','SRC-078','SRC-089','SRC-100','SRC-076','SRC-092','SRC-098','SRC-099','SRC-125',
  ]},
  phoenix:{category:'funding',query:'year:unknown',ids:[
   'PHX-WEB-009','PHX-WEB-010','PHX-WEB-012','PHX-CFP-WEB-003','PHX-CFP-WEB-007',
