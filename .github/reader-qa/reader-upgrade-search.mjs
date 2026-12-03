@@ -103,6 +103,43 @@ try {
       await page.screenshot({path:join(output,`${scope}-search-phone.png`)});
     });
   }
+  for (const [region, path, queryText, record, target, original] of [
+    ['tucson', '/search.html', 'SRC-109', 'tucson:evidence.html#src-109',
+      'https://housingaccountabilityproject.org/evidence.html#src-109',
+      'https://pro.tucsonaz.gov/permitdetails/TC-CFO-1026-00207/'],
+    ['phoenix', '/phoenix/search.html', 'MC-HAMC-WEB-001', 'phoenix:MC-HAMC-WEB-001',
+      'https://housingaccountabilityproject.org/phoenix/records.html#MC-HAMC-WEB-001',
+      'https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1'],
+  ]) {
+    await run(`canonical-${region}`, async () => {
+      await page.setViewportSize({width: 390, height: 850});
+      await open(path);
+      const coverage = await page.locator('#coverage-audit').textContent();
+      assert(coverage.includes('240 unique records and 242 regional placements'));
+      assert(coverage.includes('215 records have at least one indexed year, and 25 have none.'));
+      assert(coverage.includes('403 overlapping text chunks across 15 pages'));
+      await query.fill(queryText);
+      await query.press('Enter');
+      const row = page.locator(`#results [data-record-key="${record}"]`);
+      assert.equal(await row.locator('.record-id').getAttribute('href'), target);
+      assert.equal(await row.getByRole('link', {name: 'Original source ↗'}).getAttribute('href'), original);
+
+      await page.locator('#print').press('Enter');
+      const printRow = page.locator(`#print-sheet [data-record-key="${record}"]`);
+      for (const url of [target, original])
+        assert(await printRow.locator(`a[href="${url}"]`).count(), url);
+      const pdf = join(output, `${region}-canonical.pdf`);
+      await page.pdf({path: pdf, format: 'Letter', tagged: true});
+      assert(clean(execPDF('pdftotext', [pdf, '-'], {encoding: 'utf8'})).includes(`Record ID: ${queryText}`));
+      const links = execPDF('pdfinfo', ['-url', pdf], {encoding: 'utf8'});
+      for (const url of [target, original]) assert(links.includes(url), url);
+
+      const destination = new URL(target);
+      const response = await page.request.get(origin + destination.pathname);
+      assert(response.ok(), target);
+      assert((await response.text()).includes(`id="${destination.hash.slice(1)}"`), target);
+    });
+  }
 } finally {
   writeFileSync(join(output,'results.json'), JSON.stringify({
     revision: process.env.GITHUB_SHA, chromium: browser?.version(), cases,
