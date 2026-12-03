@@ -517,6 +517,7 @@ def pr35_x03_predecessor(root, name):
 PR35_N02_N03_BASE = '44b87f17f570216528cfc186d79abfc2d79aa8e5'
 PR35_N02_N03_PINS = {
     '.github/reader-qa/pr35-current-a4.json': '1572f01ad49fb7128bf33f342780cc0f2ca22cbf874821c45d06e67bd6500dad',
+    '.github/reader-qa/project-cards-q016.py': '9ef4d58b49ae3fcf3fdafd1779cf899464219ed8fc776f784aed6feffa339186',
     'about.html': '64b5641ca5071f257306dcda1c46804362556b1f9561d55b133e18ac60271a12',
     'assets/city-layout.css': '22c7fd672841fbfa12a8120dae7155eee83a3cd51267c122e6795dc31410afc5',
     'assets/city-layout.js': 'ec26d61eabd5743c5c23426e683fb5196bd7c05cc7ea3c7e24d0545fe687023a',
@@ -554,7 +555,7 @@ PR35_N02_N03_PINS = {
     'search.html': '15f0db6e4c41b543605e1a3510fceaafaec63b8e71cbda92bf4227c2d3e8a365',
     'tucson/index.html': 'f01b2e80402f2f6582844b8651b8eca0fc5c261c1fb2e72bba0201ab3f5c1831',
 }
-PR35_N02_N03_GUARD_DIGEST = '10b01ff608bfc6dd974451a32a6896f32c1b2fab8b8fb9576609d27a3a6a72df'
+PR35_N02_N03_GUARD_DIGEST = 'd8c10c0ed25d51bd0fc66bc493af2b48be6c934032065c9dea56dfbb3a8124bb'
 
 
 @lru_cache(maxsize=1)
