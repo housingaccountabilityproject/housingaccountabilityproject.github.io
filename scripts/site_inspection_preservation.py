@@ -213,23 +213,71 @@ DEC02_PHX_PINS = {
 DEC02_PHX_GUARD_DIGEST = 'd2d4c6c42468dc8f858fce26994c3e3d69b1aeab38badc71b59c59763cd23935'
 
 
+AUDIT_SEARCH_BASE = '3b92b740fdcd8aeb952bfb8ab20de7bb174092d8'
+AUDIT_SEARCH_PINS = {
+    '.github/reader-qa/reader-upgrade-search.mjs': '80de723b5abac78cefffc013d88a946eb794ef156f36e17a7d5854911a239152',
+    'assets/category-link-targets.js': 'a9980b75fd726507a81eaa7ebeaf0a862a11f3424a2b762ca8572187d5aecbb3',
+    'assets/category-search-card.js': '1d958270f0fc326a34686296fde0d8ed91915f1832e6905c7d5ccd278ede6977',
+    'assets/category-search.js': '0e085824149c77213f50a2ad6083b323edec465831522dfd81f243586cdf2c44',
+    'phoenix/search.html': 'e425d64e1fe095b277d498ab2b57819664af9b07e378a4a3939750719ad89bdc',
+    'reports/tucson-housing-funding-outcomes-2026.html': '220c1959bdc5e568766ffc9c13ddcabf73c0a6407ce36c99d1696c2f08f64042',
+    'scripts/build-search-source-urls.py': '97be4e8df43678b0cfd95a4bc9ac089c86099879cb2bd7c5a9ced6e5358b3296',
+    'scripts/test-regional-editions.mjs': '5b84368e944386c4102ffb0b289b8cedd7f8ec71ae90035f12527103487e39ec',
+    'search.html': '516ba19230ecf804c2106c58566a1d053f455961549414deff307af9ec3f797d',
+}
+AUDIT_SEARCH_GUARD_DIGEST = 'ad5383585d64cdd913494b1af75d9e1ac3c0e36d6b240ba787a868aee43017b4'
+
+
+@lru_cache(maxsize=1)
+def audit_search_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', AUDIT_SEARCH_BASE, 'HEAD')
+    expected = AUDIT_SEARCH_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only',
+                      AUDIT_SEARCH_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected search audit paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert git('diff', '--summary', AUDIT_SEARCH_BASE, '--').decode().strip() == (
+        'create mode 100644 assets/category-link-targets.js'), 'Unexpected search audit file modes'
+    for name, digest in (AUDIT_SEARCH_PINS | {CONTACT_GUARD: AUDIT_SEARCH_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"AUDIT_SEARCH_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"AUDIT_SEARCH_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed search audit bytes', name)
+    return changed
+
+
+def audit_search_predecessor(root, name):
+    if name in audit_search_transition(root):
+        return subprocess.check_output(['git', 'show', AUDIT_SEARCH_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 @lru_cache(maxsize=1)
 def dec02_phx_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', DEC02_PHX_BASE, 'HEAD')
+    audit_search_transition(root)
     expected = DEC02_PHX_PINS.keys() | {CONTACT_GUARD}
     changed = set(git('diff', '--no-renames', '--name-only',
-                      DEC02_PHX_BASE, '--').decode().splitlines())
+                      DEC02_PHX_BASE, AUDIT_SEARCH_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected December 2 Phoenix paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert not git('diff', '--summary', DEC02_PHX_BASE, '--'), 'Unexpected December 2 file modes'
+    assert not git('diff', '--summary', DEC02_PHX_BASE, AUDIT_SEARCH_BASE, '--'), 'Unexpected December 2 file modes'
     for name, digest in (DEC02_PHX_PINS | {CONTACT_GUARD: DEC02_PHX_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = audit_search_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"DEC02_PHX_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1
@@ -241,7 +289,7 @@ def dec02_phx_transition(root):
 def dec02_phx_predecessor(root, name):
     if name in dec02_phx_transition(root):
         return subprocess.check_output(['git', 'show', DEC02_PHX_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return audit_search_predecessor(root, name)
 
 
 DEC02_PIMA_BASE = 'a78b73df588ad18f42f3924d62371c4024153751'
@@ -754,7 +802,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
