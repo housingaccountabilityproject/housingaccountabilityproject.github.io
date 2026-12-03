@@ -479,13 +479,36 @@ PR35_P03_GUARD_DIGEST = '28cbae591c3143f1628ebb1515e9f54f749cfaeb9c874e0d7a544bc
 
 @lru_cache(maxsize=1)
 def pr35_p03_transition(root):
+    pr35_x03_transition(root)
     return pr35_release_transition(root, PR35_P03_BASE, PR35_P03_PINS,
-                                   'PR35_P03_GUARD_DIGEST', PR35_P03_GUARD_DIGEST)
+                                   'PR35_P03_GUARD_DIGEST', PR35_P03_GUARD_DIGEST,
+                                   successor=PR35_X03_BASE)
 
 
 def pr35_p03_predecessor(root, name):
     if name in pr35_p03_transition(root):
         return subprocess.check_output(['git', 'show', PR35_P03_BASE + ':' + name], cwd=root)
+    return pr35_x03_predecessor(root, name)
+
+
+PR35_X03_BASE = '89e18125de059863d346c37cb2c2a34c23db2b0f'
+PR35_X03_PINS = {
+    'scripts/reader-contrast.mjs': '916274cef39c86cdb54d10ce3a82ec58a51940f8894e0a94c7489415351dfa4d',
+    'scripts/test-city-reader-journeys.mjs': '1fdc7c0d9d55f42ddb6b4b5bbaa09899550a6ba77005bcb6c6b2987a1fa6dabe',
+    'tucson/index.html': '1db6c006cee002c04f3070e0363d249e097db06fe9664ab512d8ab0acc67a67a',
+}
+PR35_X03_GUARD_DIGEST = 'a0b7e8ffd8af62a8c068b61a9a49733d01bc1e64af338cca45ec9fcb73b28d31'
+
+
+@lru_cache(maxsize=1)
+def pr35_x03_transition(root):
+    return pr35_release_transition(root, PR35_X03_BASE, PR35_X03_PINS,
+                                   'PR35_X03_GUARD_DIGEST', PR35_X03_GUARD_DIGEST)
+
+
+def pr35_x03_predecessor(root, name):
+    if name in pr35_x03_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_X03_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1166,7 +1189,8 @@ def verify_release(root):
                 help80_transition(root) | pr35_s07_transition(root) |
                 pr35_s07_date_transition(root) | pr35_h07_transition(root) |
                 master_lease_transition(root) | pr35_h06_transition(root) |
-                pr35_p03_transition(root))
+                pr35_p03_transition(root) |
+                pr35_x03_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
