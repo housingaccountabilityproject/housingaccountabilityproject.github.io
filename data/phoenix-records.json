@@ -753,6 +753,25 @@
       }
     },
     {
+      "id": "PHX-N24-LEASE",
+      "title": "November 24 City packet, PDF page 6",
+      "url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+      "note": "November 24, 2026 General Information Packet, PDF page 6. Staff reported 16 units identified for the first group. Source checked December 3, 2026.",
+      "page_url": "index.html#source-PHX-N24-LEASE",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "general"
+        ],
+        "document_type": "status-report",
+        "reporting_years": [],
+        "year_status": "not-established",
+        "date_basis": "November 24, 2026 is the City report date for this observation.",
+        "date_basis_url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
       "id": "PHX-N19-07-01",
       "title": "City implementation memo, p. 8",
       "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/10-29-26_General_Information_Packet.pdf#page=8",
@@ -2429,23 +2448,33 @@
       "kind": "reported",
       "title": "Phoenix Master Lease",
       "labels": [
-        "Source check · November 19, 2026"
+        "City reports · October 29 and November 24, 2026"
       ],
       "summary": [
-        "A Phoenix staff memo dated October 29 reports that the city identified 15 private-market units for the first group of its master-leasing program and selected A New Leaf. The memo describes planned leasing and support services; the city’s published qualified-vendor list identifies A New Leaf for housing-based services."
+        "November 24, 2026. Phoenix reported identifying 16 units for the first group. The City said A New Leaf was arranging leases directly with the property owner and the City contract was still being finalized.",
+        "October 29, 2026. Phoenix reported identifying 15 private-market units for the first group of its Master Lease program and selecting A New Leaf as its partner. The memo described planned leasing and support services. The City’s published vendor roster lists A New Leaf for housing-based services."
       ],
       "context": [
         "Dated authorization, implementation or preservation record; the qualifications remain attached.",
         "PHX-WEB-031"
       ],
       "limitations": [
-        "The records reviewed do not establish the final scope of a signed agreement, the number of signed leases, or tenant move-ins."
+        "The signed provider agreement, the number of signed leases, program payments and completed move-ins remain unverified."
       ],
       "source_ids": [
+        "PHX-N24-LEASE",
         "PHX-N19-07-01",
         "PHX-N19-07-02"
       ],
       "citations": [
+        {
+          "source_ids": [
+            "PHX-N24-LEASE"
+          ],
+          "title": "November 24 City packet, PDF page 6",
+          "url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+          "locator": ""
+        },
         {
           "source_ids": [
             "PHX-N19-07-01"

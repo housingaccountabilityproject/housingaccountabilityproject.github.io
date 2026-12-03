@@ -399,13 +399,45 @@ PR35_H07_GUARD_DIGEST = '59aab570323079ffbb045e40f2b805130928e3c5815188ef2a7ca6f
 
 @lru_cache(maxsize=1)
 def pr35_h07_transition(root):
+    master_lease_transition(root)
     return pr35_release_transition(root, PR35_H07_BASE, PR35_H07_PINS,
-                                   'PR35_H07_GUARD_DIGEST', PR35_H07_GUARD_DIGEST)
+                                   'PR35_H07_GUARD_DIGEST', PR35_H07_GUARD_DIGEST,
+                                   successor=MASTER_LEASE_BASE)
 
 
 def pr35_h07_predecessor(root, name):
     if name in pr35_h07_transition(root):
         return subprocess.check_output(['git', 'show', PR35_H07_BASE + ':' + name], cwd=root)
+    return master_lease_predecessor(root, name)
+
+
+MASTER_LEASE_BASE = 'ca8c29c6f6e53fd4ab8f0db6935057461e465280'
+MASTER_LEASE_PINS = {
+    'scripts/test-list-browser.mjs': '898485283e8f0ce9658471c73d0513b36521af616e01df49ad13fe3cc83a6979',
+    '.github/reader-qa/project-cards-q016.py': '6aeed464e9652d480daf4b0d709155e5ccb1ef5b85330f5d3bb432577c44c60c',
+    'archive-phoenix.html': '04ad0f87eac5b820ae5a344aa0a7e407d4a6541b31308f6b08056758e6fa7dab',
+    'assets/category-search-data.js': 'dee8dc96765ee30bf651e6cdce948ed6a96f4256c10983600fc3e4048e9eeb56',
+    'data/category-search.json': '5b44ac5bba9bcccb071838fe68fef009298ec4bbd81263fd6e9b07c38d652d06',
+    'data/phoenix-records.json': '092851c135d42c7d10e85afa3495e686c2efde4fc65b6514aa7f9260cdb248e7',
+    'data/phoenix-source-metadata.json': '12c2ae19edb925861c4777e7ff98b6a216e9871221e36335e098051e6ecd48cb',
+    'phoenix/index.html': 'aaf9472f541dca01533c2da935e25dce40d602fa4059ce726e80e1c88860fb19',
+    'phoenix/records.html': '1d09700f76c520aaef92889f917907f5646143262ac1e7d0e08a00bfd7235ce9',
+    'scripts/check-phoenix-records.py': 'df9795ce7ecbf32f21df3e026e2c3c7b7439a5dbb20d2a25f89c1a8894afc0ce',
+    'scripts/test-phoenix-filters.mjs': '90bd9efc760ba8c4b8b1f5eac5bf1d951c1049d9434b8c330bb608b11a77aa47',
+    'scripts/test-phoenix-index.mjs': '33de2d6bedc10f529ca2596e03d59c6c9b4cd3c04197acca70c34bd4ff7a083c',
+}
+MASTER_LEASE_GUARD_DIGEST = 'd989d0b7ed91bc3dc90ff106631cb9224389e39e139065c490decdab43518676'
+
+
+@lru_cache(maxsize=1)
+def master_lease_transition(root):
+    return pr35_release_transition(root, MASTER_LEASE_BASE, MASTER_LEASE_PINS,
+                                   'MASTER_LEASE_GUARD_DIGEST', MASTER_LEASE_GUARD_DIGEST)
+
+
+def master_lease_predecessor(root, name):
+    if name in master_lease_transition(root):
+        return subprocess.check_output(['git', 'show', MASTER_LEASE_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1084,7 +1116,8 @@ def verify_release(root):
                 dec02_pima_transition(root) | dec02_phx_transition(root) |
                 audit_search_transition(root) | atom_feed_transition(root) |
                 help80_transition(root) | pr35_s07_transition(root) |
-                pr35_s07_date_transition(root) | pr35_h07_transition(root))
+                pr35_s07_date_transition(root) | pr35_h07_transition(root) |
+                master_lease_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

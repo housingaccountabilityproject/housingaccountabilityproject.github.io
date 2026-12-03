@@ -18,6 +18,7 @@ from site_inspection_preservation import (
     PR35_S07_PINS, pr35_s07_predecessor,
     PR35_S07_DATE_PINS, pr35_s07_date_predecessor,
     PR35_H07_PINS, pr35_h07_predecessor,
+    MASTER_LEASE_PINS, master_lease_predecessor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -89,6 +90,7 @@ with tempfile.TemporaryDirectory() as temporary:
     for pins, read_prior in (
         (PR35_S07_PINS, pr35_s07_predecessor),
         (PR35_S07_DATE_PINS, pr35_s07_date_predecessor),
+        (MASTER_LEASE_PINS, master_lease_predecessor),
     ):
         assert reviewed_search == fixture['content_sha256'].keys() & pins.keys()
         for name in sorted(reviewed_search):

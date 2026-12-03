@@ -21,14 +21,21 @@ const projectCatalogs=JSON.parse(readFileSync(new URL('../.github/reader-qa/proj
 const priorPhoenixRecordIds=fixture.registers['phoenix/records.html'][0].map(r=>r.id);
 const phoenixSourceInsertion=priorPhoenixRecordIds.indexOf(batchA.sourceInsertionAfter);
 assert(phoenixSourceInsertion>=0,'Independent Phoenix source insertion anchor survives');
-const expectedPhoenixRecordIds=[
+const batchAPhoenixRecordIds=[
  ...batchA.addedRecordIds,
  ...priorPhoenixRecordIds.slice(0,phoenixSourceInsertion+1),
  ...batchA.addedSourceIds,
  ...priorPhoenixRecordIds.slice(phoenixSourceInsertion+1),
 ];
+assert.deepEqual(batchAPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
+const masterLeaseInsertion=batchAPhoenixRecordIds.indexOf('source-PHX-N19-07-01');
+assert(masterLeaseInsertion>=0,'October Master Lease source remains an independent anchor');
+const expectedPhoenixRecordIds=[
+ ...batchAPhoenixRecordIds.slice(0,masterLeaseInsertion),
+ 'source-PHX-N24-LEASE',
+ ...batchAPhoenixRecordIds.slice(masterLeaseInsertion),
+];
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
-assert.deepEqual(expectedPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
 const specs=[
  ['evidence.html','#sources tbody tr','sources',0],['evidence.html','#questions tbody tr','questions',1],
  ['questions-records.html','[data-catalog-entry]','catalog',0],['funding-explorer.html','[data-catalog-entry]','catalog',0],['housing-projects.html','[data-catalog-entry]','catalog',0],
