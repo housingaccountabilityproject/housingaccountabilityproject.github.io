@@ -113,10 +113,42 @@ for page, ids in feed_pages.items():
   for link in copy.xpath('.//a[@href]'):
    link.set('href',urljoin(SITE+page,link.get('href')))
   title=clean(copy.xpath('.//h2')[0].text_content())
-  entries.append((updated,SITE+page+'#'+aid,title,published,etree.tostring(copy,encoding='unicode',method='html')))
+  url=SITE+page+'#'+aid
+  entries.append((updated,url,title,published,etree.tostring(copy,encoding='unicode',method='html'),url))
+# Editorial syndication is explicit and independent of legacy publication-history
+# URL keys. A calendar publication date is not an invented publication instant.
+editorial=json.loads((ROOT/'data/feed-editorial.json').read_text())
+assert set(editorial) == {'version','entries'} and editorial['version'] == 1
+assert len(editorial['entries']) == 1, 'This release syndicates exactly one selected entry'
+for item in editorial['entries']:
+ assert set(item) == {'history_key','id','reader_url','source_page','source_anchor','source_links','original_public_date','updated','title','region','summary'}
+ assert item['history_key'] == 'phoenix-hcv-payment-standards-2027'
+ assert item['source_page'] == 'phoenix/housing-help.html' and item['source_anchor'] == item['history_key']
+ assert item['reader_url'] == 'https://housingaccountabilityproject.org/'+item['source_page']+'#'+item['source_anchor']
+ assert item['id'] == item['reader_url'] and item['id'] not in {entry[1] for entry in entries}
+ assert datetime.strptime(item['original_public_date'],'%Y-%m-%d').date().isoformat() == item['original_public_date']
+ assert datetime.fromisoformat(item['updated']).utcoffset() is not None, 'Editorial update needs an explicit time zone'
+ source=html.parse(str(ROOT/item['source_page']))
+ matches=source.xpath('//*[@id=$aid]',aid=item['source_anchor'])
+ assert len(matches) == 1, 'Editorial reader bookmark must resolve exactly once'
+ source_links=matches[0].xpath('.//a/@href')
+ assert source_links == item['source_links'], 'Selected official citations changed'
+ content=html.Element('article')
+ meta=etree.SubElement(content,'p',{'class':'meta'})
+ meta.text=item['region']+' · Original HAP public date: '+item['original_public_date']+'.'
+ etree.SubElement(content,'p').text=item['summary']
+ paragraph=etree.SubElement(content,'p')
+ etree.SubElement(paragraph,'a',href=item['reader_url']).text='Read the HAP update'
+ for source_link in matches[0].xpath('.//a[@href]'):
+  paragraph=etree.SubElement(content,'p')
+  copied_link=deepcopy(source_link);copied_link.tail=None
+  paragraph.append(copied_link)
+ entries.append((item['updated'],item['id'],item['title'],None,etree.tostring(content,encoding='unicode',method='html'),item['reader_url']))
 sub(feed,'updated',max(e[0] for e in entries))
-for updated,url,title,published,content in sorted(entries,reverse=True):
+for updated,entry_id,title,published,content,url in sorted(entries,reverse=True):
  entry=sub(feed,'entry')
- sub(entry,'id',url);sub(entry,'title',title);sub(entry,'link',href=url,rel='alternate');sub(entry,'published',published);sub(entry,'updated',updated);sub(entry,'content',content,type='html')
+ sub(entry,'id',entry_id);sub(entry,'title',title);sub(entry,'link',href=url,rel='alternate')
+ if published is not None:sub(entry,'published',published)
+ sub(entry,'updated',updated);sub(entry,'content',content,type='html')
 write('feed.xml',etree.tostring(feed,encoding='utf-8',xml_declaration=True,pretty_print=True).decode())
 print(f'Built {len(records)} search sections across {len(coverage)} pages; {len(entries)} dated feed entries.')

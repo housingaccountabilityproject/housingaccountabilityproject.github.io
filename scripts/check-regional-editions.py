@@ -154,7 +154,7 @@ def three_atom(contents):
     root=etree.fromstring(contents)
     return {e.xpath('string(a:id)',namespaces=ns):e for e in root.xpath('//a:entry',namespaces=ns)}
 three_old_feed=three_atom(three_predecessor['feed.xml'])
-three_new_feed=three_atom((ROOT/'feed.xml').read_bytes())
+three_new_feed=three_atom(org_search_preserved_bytes('feed.xml'))
 assert list(three_old_feed)==list(three_new_feed)
 for url,old_item in three_old_feed.items():
     if url.endswith('#county-housing-fy27-q1-2026-11-06'):

@@ -228,24 +228,152 @@ AUDIT_SEARCH_PINS = {
 AUDIT_SEARCH_GUARD_DIGEST = 'ad5383585d64cdd913494b1af75d9e1ac3c0e36d6b240ba787a868aee43017b4'
 
 
+# Additive Atom restart. All historical publication and migration pins remain
+# unchanged; this exact successor admits one reviewed Phoenix summary only.
+ATOM_FEED_BASE = '3fdeb93a113b93c4bd866238da0e4a5a9ebb8ccc'
+ATOM_FEED_ID = 'https://housingaccountabilityproject.org/phoenix/housing-help.html#phoenix-hcv-payment-standards-2027'
+ATOM_FEED_UPDATED = '2026-12-02T22:28:14-07:00'
+ATOM_FEED_OLD_UPDATED = '2026-11-10T10:24:54-07:00'
+ATOM_FEED_OLD_SHA256 = 'e7fd890dd59417fb9e77f4511baaa553a5ca690a10029b74ba82a8995780db67'
+ATOM_FEED_SUMMARY = 'HAP added Phoenix’s Housing Choice Voucher payment standards effective January 1, 2027, with links to the City’s ZIP-code and bedroom-size tables. The standards help determine the maximum subsidy; they do not establish a household’s actual subsidy or rent, or show that a waitlist is open.'
+ATOM_FEED_SOURCE_LINKS = (
+    'https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/section8/HCV_Payment_Standards_Jan2027.pdf',
+    'https://www.phoenix.gov/administration/departments/housing/section-8-housing/section-8-tenants/payment-standards.html',
+)
+ATOM_FEED_PINS = {
+    '.github/workflows/phoenix-records-qa.yml': '5c4278996022479af6231724369745f53f8030df3c6ca409a29d5fcb3c6ff29d',
+    '.github/workflows/research-center-qa.yml': '7eb647799a4978921989d62fe227d87e02d59034a847882894f0cd2c9c1fa41a',
+    'data/feed-editorial.json': 'b98a129f4e5c05df2d1d8aff0a635aef594bdbdcf5b1c0fb1831fe136f488b5f',
+    'feed.xml': 'd5c985e90118ecce38d52b79508f467b673174609544e3a560072604cc425b5f',
+    'scripts/build-reader-data.py': 'd52ee14165f5376bf7c0ba810b20f73b1a85924e8cdaba12445dd2922f05abfe',
+    'scripts/build-research-updates.py': 'e072b3e5e32311406961f4fa30e92c474c543ac6839d92d96f84a8bf19c15a66',
+    'scripts/check-org-search.py': '8f10bffa7cbd0159df5ebfaa5faed2e8740b37a6df74a0a15ca41f1c682cafdb',
+    'scripts/check-reader-data.py': 'abf58fa25cb111444922c76afe2778bd9108ac6cac308233b0f0b7d11a18c3da',
+    'scripts/check-regional-editions.py': 'bf9fecb25f016be709df482c66789245e956c1b9865b7e9a8c8a3c5f4d86aa92',
+    'scripts/test-search-data.py': '775719d12e5789d12d991d2dde3cd99efbf4383f16b4aacf6bed56d1537247f2',
+}
+ATOM_FEED_GUARD_DIGEST = 'c59fdfe995e132211d69f86b2a1f5a31ff7f4e390bf4c8bf927302b6fa5ec002'
+
+
+def atom_feed_legacy_bytes(root, content=None):
+    """Validate the one explicit entry, then recover every old feed byte.
+
+    This uses the independently frozen pre-restart feed digest, so it also works
+    in archive-growth fixtures without a Git directory. A current output is never
+    used to replace the historical expectation.
+    """
+    from lxml import etree, html
+    body = (root / 'feed.xml').read_bytes() if content is None else content
+    feed = etree.fromstring(body)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    entries = feed.findall('a:entry', ns)
+    assert len(entries) == 14, 'Atom restart needs exactly thirteen old entries and one new entry'
+    selected = [entry for entry in entries if entry.findtext('a:id', namespaces=ns) == ATOM_FEED_ID]
+    assert len(selected) == 1 and entries[0] is selected[0], 'Wrong or duplicate Atom launch entry'
+    entry = selected[0]
+    assert [etree.QName(node).localname for node in entry] == ['id', 'title', 'link', 'updated', 'content']
+    assert entry.attrib == {} and all(node.attrib == {} for node in entry[:2])
+    assert entry.findtext('a:title', namespaces=ns) == 'Phoenix voucher payment standards for January 2027'
+    assert entry.find('a:link', ns).attrib == {'href': ATOM_FEED_ID, 'rel': 'alternate'}
+    assert entry.findtext('a:updated', namespaces=ns) == ATOM_FEED_UPDATED
+    assert entry.find('a:updated', ns).attrib == {}
+    assert entry.find('a:content', ns).attrib == {'type': 'html'}
+    article = html.fromstring(entry.findtext('a:content', namespaces=ns))
+    assert article.tag == 'article' and article.attrib == {}
+    paragraphs = list(article)
+    assert len(paragraphs) == 5 and all(node.tag == 'p' for node in paragraphs)
+    assert paragraphs[0].attrib == {'class': 'meta'}
+    assert paragraphs[0].text_content() == 'Phoenix & Maricopa County · Original HAP public date: 2026-12-02.'
+    assert paragraphs[1].attrib == {} and len(paragraphs[1]) == 0
+    assert paragraphs[1].text_content() == ATOM_FEED_SUMMARY
+    expected_links = (ATOM_FEED_ID,) + ATOM_FEED_SOURCE_LINKS
+    assert article.xpath('.//a/@href') == list(expected_links)
+    expected_labels = ('Read the HAP update', 'Open the January 2027 payment standards (PDF)', 'See both 2026 and 2027 tables')
+    for paragraph, target, label in zip(paragraphs[2:], expected_links, expected_labels):
+        assert paragraph.attrib == {} and len(paragraph) == 1
+        anchor = paragraph[0]
+        assert anchor.tag == 'a' and anchor.attrib == {'href': target}
+        assert anchor.text == label and len(anchor) == 0 and anchor.tail is None
+    assert feed.findtext('a:updated', namespaces=ns) == ATOM_FEED_UPDATED
+    # Removing only the new entry and restoring only feed-level updated must
+    # recreate the complete historical XML, not merely matching selected fields.
+    feed.remove(entry)
+    feed.find('a:updated', ns).text = ATOM_FEED_OLD_UPDATED
+    legacy = etree.tostring(feed, encoding='utf-8', xml_declaration=True, pretty_print=True)
+    assert hashlib.sha256(legacy).hexdigest() == ATOM_FEED_OLD_SHA256, 'Historical Atom bytes changed'
+    return legacy
+
+
+def verify_atom_feed(root):
+    import json
+    from lxml import html
+    atom_feed_legacy_bytes(root)
+    for name in ('feed.xml', 'data/feed-editorial.json'):
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == ATOM_FEED_PINS[name], ('Unreviewed Atom entry metadata or bytes', name)
+    metadata = json.loads((root / 'data/feed-editorial.json').read_text())
+    assert metadata['version'] == 1 and len(metadata['entries']) == 1
+    item = metadata['entries'][0]
+    assert item['history_key'] == 'phoenix-hcv-payment-standards-2027'
+    assert item['history_key'] != item['reader_url'] and item['id'] == item['reader_url'] == ATOM_FEED_ID
+    assert item['original_public_date'] == '2026-12-02' and 'published' not in item
+    source = html.parse(str(root / 'phoenix/housing-help.html'))
+    block = source.xpath('//*[@id="phoenix-hcv-payment-standards-2027"]')
+    assert len(block) == 1 and block[0].xpath('.//a/@href') == list(ATOM_FEED_SOURCE_LINKS), 'Selected Atom source/bookmark changed'
+    return True
+
+
+@lru_cache(maxsize=1)
+def atom_feed_transition(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', ATOM_FEED_BASE, 'HEAD')
+    expected = ATOM_FEED_PINS.keys() | {CONTACT_GUARD}
+    changed = set(git('diff', '--no-renames', '--name-only', ATOM_FEED_BASE, '--').decode().splitlines())
+    assert changed == expected, ('Unexpected Atom restart paths', sorted(changed ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert git('diff', '--summary', ATOM_FEED_BASE, '--').decode().strip() == 'create mode 100644 data/feed-editorial.json', 'Unexpected Atom file modes'
+    for name, digest in (ATOM_FEED_PINS | {CONTACT_GUARD: ATOM_FEED_GUARD_DIGEST}).items():
+        path = root / name
+        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+        content = path.read_bytes()
+        if name == CONTACT_GUARD:
+            literal = f"ATOM_FEED_GUARD_DIGEST = '{digest}'".encode()
+            assert content.count(literal) == 1, name
+            content = content.replace(literal, b"ATOM_FEED_GUARD_DIGEST = '<reviewed>'")
+        assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed Atom restart bytes', name)
+    for name in ('assets/search-index.js', 'data/search-coverage.json', 'assets/search-source-urls.js', 'data/publication-history.json'):
+        assert (root / name).read_bytes() == git('show', ATOM_FEED_BASE + ':' + name), ('Atom restart changed search or publication history', name)
+    verify_atom_feed(root)
+    return changed
+
+
+def atom_feed_predecessor(root, name):
+    if name in atom_feed_transition(root):
+        return subprocess.check_output(['git', 'show', ATOM_FEED_BASE + ':' + name], cwd=root)
+    return (root / name).read_bytes()
+
+
 @lru_cache(maxsize=1)
 def audit_search_transition(root):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     git('merge-base', '--is-ancestor', AUDIT_SEARCH_BASE, 'HEAD')
+    atom_feed_transition(root)
     expected = AUDIT_SEARCH_PINS.keys() | {CONTACT_GUARD}
     changed = set(git('diff', '--no-renames', '--name-only',
-                      AUDIT_SEARCH_BASE, '--').decode().splitlines())
+                      AUDIT_SEARCH_BASE, ATOM_FEED_BASE, '--').decode().splitlines())
     assert changed == expected, ('Unexpected search audit paths', sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert git('diff', '--summary', AUDIT_SEARCH_BASE, '--').decode().strip() == (
+    assert git('diff', '--summary', AUDIT_SEARCH_BASE, ATOM_FEED_BASE, '--').decode().strip() == (
         'create mode 100644 assets/category-link-targets.js'), 'Unexpected search audit file modes'
     for name, digest in (AUDIT_SEARCH_PINS | {CONTACT_GUARD: AUDIT_SEARCH_GUARD_DIGEST}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes()
+        content = atom_feed_predecessor(root, name)
         if name == CONTACT_GUARD:
             literal = f"AUDIT_SEARCH_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -257,7 +385,7 @@ def audit_search_transition(root):
 def audit_search_predecessor(root, name):
     if name in audit_search_transition(root):
         return subprocess.check_output(['git', 'show', AUDIT_SEARCH_BASE + ':' + name], cwd=root)
-    return (root / name).read_bytes()
+    return atom_feed_predecessor(root, name)
 
 
 @lru_cache(maxsize=1)
@@ -802,7 +930,7 @@ def verify_release(root):
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
-                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root))
+                pr35_a4_repair_transition(root) | pr35_q016_wrap_transition(root) | hamc_cutoff_transition(root) | reader_upgrade_transition(root) | dec02_pima_transition(root) | dec02_phx_transition(root) | audit_search_transition(root) | atom_feed_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

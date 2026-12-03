@@ -12,8 +12,10 @@ with TemporaryDirectory(prefix='hap-search-') as tmp:
  shutil.copytree(ROOT/'tucson',root/'tucson')
  (root/'phoenix').mkdir()
  shutil.copy2(ROOT/'phoenix/index.html',root/'phoenix/index.html')
+ shutil.copy2(ROOT/'phoenix/housing-help.html',root/'phoenix/housing-help.html')
  (root/'data').mkdir()
  shutil.copy2(ROOT/'data/publication-history.json',root/'data/publication-history.json')
+ shutil.copy2(ROOT/'data/feed-editorial.json',root/'data/feed-editorial.json')
  (root/'scripts').mkdir()
  shutil.copy2(ROOT/'scripts/build-reader-data.py',root/'scripts/build-reader-data.py')
  # Distinct sentinels prevent a UI title inheriting a preceding research heading
