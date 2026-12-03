@@ -1,8 +1,19 @@
 (() => {
   const nav = document.querySelector('.city-main-nav');
   if (!nav) return;
+  function markCurrent(link) {
+    const exactPage = link.pathname === location.pathname && !link.hash;
+    link.setAttribute('aria-current', exactPage ? 'page' : 'location');
+  }
+  const city = document.body.classList.contains('city-phoenix') ? 'phoenix'
+    : document.body.classList.contains('city-tucson') ? 'tucson' : '';
+  if (city) {
+    const region = [...document.querySelectorAll('.city-switcher a')]
+      .find(link => link.pathname.endsWith('/' + city + '.html'));
+    if (region) markCurrent(region);
+  }
   function currentView() {
-    if (!document.body.classList.contains('city-phoenix')) return;
+    if (city !== 'phoenix') return;
     const selected = document.querySelector('.record-views button[aria-pressed="true"]')?.dataset.view;
     let key;
     if (selected) key = selected === 'source' ? 'sources' : selected === 'funding' ? 'funding' : selected === 'question' ? 'questions' : 'search';
@@ -10,7 +21,7 @@
     else if (/capital-fund\.html$/.test(location.pathname)) key = 'funding';
     if (!key) return;
     for (const link of nav.querySelectorAll('[data-city-route]')) {
-      if (link.dataset.cityRoute === key) link.setAttribute('aria-current', 'page');
+      if (link.dataset.cityRoute === key) markCurrent(link);
       else link.removeAttribute('aria-current');
     }
   }

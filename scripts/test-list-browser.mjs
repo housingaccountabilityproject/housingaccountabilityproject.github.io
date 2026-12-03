@@ -145,6 +145,39 @@ try{
  await page.locator('#search').fill('no-record-49494');await page.goto(base+'/evidence.html#src-073');assert(await page.locator('#src-024').isVisible());assert(await page.locator('.list-link-notice').isVisible());
  for(const [alias,canonical] of [['project-cost-table-2026','q-018'],['housing-first-reallocation-2026','q-019'],['unnamed-coc-decisions-2026','q-020']]){await page.goto(base+'/questions-records.html#'+alias);assert(await page.locator('#'+canonical).isVisible());await page.waitForFunction(id=>document.activeElement.id===id,canonical);assert.equal(await page.evaluate(()=>document.activeElement.id),canonical,'Empty aliases focus the real record');}
  for(const [alias,canonical] of [['PHX-WEB-001','PHX-WEB-002'],['PHX-WEB-022','PHX-WEB-020'],['PHX-CFP-011','source-PHX-CFP-011']]){await page.goto(base+'/phoenix/records.html#'+alias);assert(await page.locator('#'+canonical).isVisible());assert((await page.locator('.list-link-notice').textContent()).includes(alias));}
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});
+  const records=base+'/phoenix/records.html';
+  await page.goto(records);
+  const query=page.locator('#record-query');
+  await query.fill('Moreland');
+  assert(await query.evaluate(field=>field===document.activeElement));
+  await page.goto(records+'#BELL-04');
+  await page.locator('#BELL-04').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.activeElement.id==='BELL-04');
+  await page.goBack();
+  assert.equal(page.url(),records,'Back returns to the original address');
+  assert.equal(await query.inputValue(),'Moreland','Back restores the focused Moreland query');
+  assert(await query.evaluate(field=>field===document.activeElement));
+  await page.goForward();
+  assert.equal(page.url(),records+'#BELL-04');
+  assert(await page.locator('#BELL-04').isVisible());
+  for(const [view,topic,label] of [['source','Sources','source references'],['funding','Funding','funding entries'],['question','Questions','question entries'],['all','Search','evidence-browser entries']]){
+   await page.locator('.record-views [data-view="'+view+'"]').click();
+   const current=page.locator('.city-main-nav [aria-current="location"]');
+   assert.equal(await current.textContent(),topic);
+   const name='Phoenix & Maricopa County '+label;
+   assert.equal(await page.locator('#records-pagination').getAttribute('aria-label'),name+' pages');
+   assert.equal(await page.locator('#records-previous').getAttribute('aria-label'),'Previous page of '+name);
+   assert.equal(await page.locator('#records-next').getAttribute('aria-label'),'Next page of '+name);
+  }
+  await page.goto(base+'/phoenix/projects/moreland.html');
+  assert.equal(await page.locator('.city-main-nav [aria-current="location"]').textContent(),'Projects');
+  assert.equal(await page.locator('.city-switcher [aria-current="location"]').textContent(),'Phoenix & Maricopa County');
+  await page.goto(base+'/tucson/index.html');
+  assert.equal(await page.locator('.city-main-nav [aria-current="page"]').textContent(),'Overview');
+  assert.equal(await page.locator('.city-switcher [aria-current="location"]').textContent(),'Tucson & Pima County');
+ }
  // Complete-index action is deliberately distinct from ordinary reports and clears filters.
  await page.goto(base+'/evidence.html');await page.locator('#search').fill('CDBG');
  await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});await page.locator('#print-all').click();

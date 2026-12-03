@@ -502,13 +502,71 @@ PR35_X03_GUARD_DIGEST = 'a0b7e8ffd8af62a8c068b61a9a49733d01bc1e64af338cca45ec9fc
 
 @lru_cache(maxsize=1)
 def pr35_x03_transition(root):
+    pr35_n02_n03_transition(root)
     return pr35_release_transition(root, PR35_X03_BASE, PR35_X03_PINS,
-                                   'PR35_X03_GUARD_DIGEST', PR35_X03_GUARD_DIGEST)
+                                   'PR35_X03_GUARD_DIGEST', PR35_X03_GUARD_DIGEST,
+                                   successor=PR35_N02_N03_BASE)
 
 
 def pr35_x03_predecessor(root, name):
     if name in pr35_x03_transition(root):
         return subprocess.check_output(['git', 'show', PR35_X03_BASE + ':' + name], cwd=root)
+    return pr35_n02_n03_predecessor(root, name)
+
+
+PR35_N02_N03_BASE = '44b87f17f570216528cfc186d79abfc2d79aa8e5'
+PR35_N02_N03_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '1572f01ad49fb7128bf33f342780cc0f2ca22cbf874821c45d06e67bd6500dad',
+    '.github/reader-qa/project-cards-q016.py': '9ef4d58b49ae3fcf3fdafd1779cf899464219ed8fc776f784aed6feffa339186',
+    'about.html': '64b5641ca5071f257306dcda1c46804362556b1f9561d55b133e18ac60271a12',
+    'assets/city-layout.css': '22c7fd672841fbfa12a8120dae7155eee83a3cd51267c122e6795dc31410afc5',
+    'assets/city-layout.js': 'ec26d61eabd5743c5c23426e683fb5196bd7c05cc7ea3c7e24d0545fe687023a',
+    'assets/list-browser.js': '185515fe1bf46c408b0cd26989c800f488ca4d28a2b02d5c7b0da2ab9fe979b7',
+    'assets/phoenix-records.js': 'c5e4551c5ea29911b7a7d2228fa5e1b989a8a306e695dba0e4e5161900220be8',
+    'contact.html': '870b6bbe9b92d695a7e3cda17e7f1e6a74fd4c786730ef9b4081c8f456979635',
+    'evidence.html': 'b722effd8a04a44fc01caebc38c1c8c73230d76f82f24ce24d4a1f9d079ead99',
+    'findings.html': '0f4b6bfeddfac7c91c9cd733730556bdbc596ba492e406d07115886987c427d4',
+    'funding-explorer.html': 'ff0810cbf01efa9a3032177f2af2ffa3f7e0141d36c5b74a3536da7df6a1aa8e',
+    'glossary.html': 'c9375d14059ee719ce349990a4082002fb7fa757d92e1f445e7d95800799052e',
+    'housing-help.html': '814c826b9903af8886b5f0edd16b965d24fd30eb1acd562c7c963eaba5227df9',
+    'housing-projects.html': 'c1c1e4a382e67e0cf32e1d068cdd6c1fc5b15d308a5e16e52b0357e7f6acb61f',
+    'index.html': '994ea23d65b5b3501df422cc0ee8e44dbbec3297d2f86c5e49f831f51caa63f9',
+    'phoenix/capital-fund.html': '12d26885a5d53c0a2db601cc5ed389c3b55baaf59d433128fad60b4bc04d1f75',
+    'phoenix/comparisons.html': '85450c97875945ccb763260d0ad5de1e3824be6d66b6b60fc6db52528a7a0b90',
+    'phoenix/corrections.html': 'c69c46d6e9f97eb328f479c50cdec410fe03f03a37bf953ada51206a36aeae1c',
+    'phoenix/glossary.html': '082c80813eb663bdfddb28cde1fc93eb19463f5c0b7d1d12a8455f4189d76785',
+    'phoenix/housing-help.html': '24b37647f1cc634789b440246315d921ecb093bce984ed174af1d7b22c39d219',
+    'phoenix/inaugural-report.html': '99254aa94a15f07311d2a45420d93e96ad9ff47020eea76292f7e3f1609e6e5a',
+    'phoenix/index.html': '4ea22601a37a68b46819e2fb789a68900a7bfd078cb9d84d58e945ba8e36d09f',
+    'phoenix/projects.html': 'ba681aa4d17a21f696ed96525aa1c2a81dc5684c32f3411af5cbb05f2e3c7515',
+    'phoenix/projects/25th-at-bell.html': 'e55acfa36a81f60dc2605cfe26520b97f0558298a0e44f842017e3fd5204d9d4',
+    'phoenix/projects/moreland.html': '27a43b2d6b1b049cb1414c6f4b0d290e74440f5ca02ab9e144aaaaae2d77711b',
+    'phoenix/questions.html': '6e54df4735fc7a0f62821456b3c56f9a72911bb1d2138aea013d5f649fc844b3',
+    'phoenix/records.html': '374cbb5537cae4778350ee94291e549ceafea4e2996caeeecbec1da08eb1ac1d',
+    'phoenix/search.html': '4d0a7f9fb03fe97ce1dbf1c4b3c483f671013bab1b23e2607b6bf922eb034e50',
+    'privacy.html': '4aadf429f54195aca1b6527b17789fc050efeacbf1112d69079905d4162171ea',
+    'questions-records.html': 'b3eb0d4884a78c26a5b0b5a0f73fae3a49293a779b1cfcb5a143dbc260d55261',
+    'reports/tucson-housing-funding-outcomes-2026.html': '191b43fa60a02a90a4be039728101bf3ec99f8c288ce0a2efa489be85af7fb3d',
+    'research-center.html': 'a539bdefa93445ec41158cd0efad0c1e94fbd92c6c87e913625cf960b042cbe4',
+    'research-updates.html': '0267a8be3b4e45d47fb92112f704d39858ba2d2cec67b35add6be102451215be',
+    'research.html': '5371b0f45ad3a839381849ec8d14d64ef874baf142e72667c6f26bad6d4819d3',
+    'scripts/test-list-browser.mjs': '8df23238f672d69d65c16012b80ece8c1aa26fac1d18525f7bafcf4f16540b3e',
+    'search-all.html': '18d0b885c73e60f3d4fe1444d94ddc2b1a40367069e33ae3a4a5f0989919b448',
+    'search.html': '15f0db6e4c41b543605e1a3510fceaafaec63b8e71cbda92bf4227c2d3e8a365',
+    'tucson/index.html': 'f01b2e80402f2f6582844b8651b8eca0fc5c261c1fb2e72bba0201ab3f5c1831',
+}
+PR35_N02_N03_GUARD_DIGEST = 'd8c10c0ed25d51bd0fc66bc493af2b48be6c934032065c9dea56dfbb3a8124bb'
+
+
+@lru_cache(maxsize=1)
+def pr35_n02_n03_transition(root):
+    return pr35_release_transition(root, PR35_N02_N03_BASE, PR35_N02_N03_PINS,
+                                   'PR35_N02_N03_GUARD_DIGEST', PR35_N02_N03_GUARD_DIGEST)
+
+
+def pr35_n02_n03_predecessor(root, name):
+    if name in pr35_n02_n03_transition(root):
+        return subprocess.check_output(['git', 'show', PR35_N02_N03_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1190,7 +1248,8 @@ def verify_release(root):
                 pr35_s07_date_transition(root) | pr35_h07_transition(root) |
                 master_lease_transition(root) | pr35_h06_transition(root) |
                 pr35_p03_transition(root) |
-                pr35_x03_transition(root))
+                pr35_x03_transition(root) |
+                pr35_n02_n03_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
