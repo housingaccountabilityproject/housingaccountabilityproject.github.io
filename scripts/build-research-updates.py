@@ -128,11 +128,16 @@ def verify_inventory(root=ROOT):
     assert historical.count(corrections_link) == 1, 'Expected the reviewed corrections address exactly once'
     historical = historical.replace(corrections_link,
         '<a href="mailto:hap.research.info@gmail.com">hap.research.info@gmail.com</a>', 1)
-    el_portal_topic = r'<details><summary>El Portal and Applicant Policies</summary>.*?</details>'
-    reviewed_topic, = re.findall(el_portal_topic, historical, re.DOTALL)
-    historic_topic, = re.findall(el_portal_topic, saved, re.DOTALL)
-    assert hashlib.sha256(reviewed_topic.encode()).hexdigest() == 'f98b2432e4747063871a9d64ebcc29117d94d51daad5343133b189498896cb2d', 'Unexpected El Portal topic update'
-    historical = historical.replace(reviewed_topic, historic_topic, 1)
+    reviewed_topics = {
+        'El Portal and Applicant Policies': 'f98b2432e4747063871a9d64ebcc29117d94d51daad5343133b189498896cb2d',
+        'Craycroft and Lee Street': '553a1db7acd1071c35ee645c7697ad697265e58ff96c7e7b242ecbfcc469e8b5',
+    }
+    for title, digest in reviewed_topics.items():
+        pattern = r'<details><summary>' + re.escape(title) + r'</summary>.*?</details>'
+        reviewed_topic, = re.findall(pattern, historical, re.DOTALL)
+        historic_topic, = re.findall(pattern, saved, re.DOTALL)
+        assert hashlib.sha256(reviewed_topic.encode()).hexdigest() == digest, ('Unexpected topic update', title)
+        historical = historical.replace(reviewed_topic, historic_topic, 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
