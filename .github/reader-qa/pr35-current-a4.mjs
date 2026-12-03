@@ -7,8 +7,7 @@ import {spawn, execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {execPDF} from '../../scripts/pdf-tools.mjs';
 
-// Diagnostic successor to the unmerged #35 A4 case. No product code is applied.
-// All browser cases use the complete output already audited by Reader Tools.
+// Exercise the supported A4 print paths on the output audited by Reader Tools.
 const here=fileURLToPath(new URL('.',import.meta.url));
 const fixture=JSON.parse(readFileSync(join(here,'pr35-current-a4.json'),'utf8'));
 const sourceRoot=resolve(here,'../..');
@@ -56,12 +55,36 @@ receipt.playwright=require('playwright/package.json').version;
 const server=spawn('python3',['-m','http.server','8794','--bind','127.0.0.1','--directory',builtRoot],{stdio:'ignore'});
 const base='http://127.0.0.1:8794';
 let browser;
+const queryLabel='Search: '+fixture.query;
 const capture=async(name,action)=>{try{const detail=await action();receipt.cases.push({name,status:'PASS',detail});return detail;}catch(error){receipt.cases.push({name,status:'FAIL',error:error.stack});return null;}};
 const inspect=page=>page.locator('#search-print-output').evaluate(report=>{
   const cards=[...report.querySelectorAll(':scope > article')];
   const style=getComputedStyle(report);
-  return {title:report.querySelector('h1')?.textContent,header:[...report.querySelectorAll(':scope > p')].map(p=>p.textContent),links:cards.map(c=>c.querySelector('h2 a')?.href),titles:cards.map(c=>c.querySelector('h2 a')?.textContent),context:[...report.querySelectorAll('div.print-source-urls > p')].map(p=>p.textContent),geometry:{width:style.width,maxWidth:style.maxWidth,margin:style.margin,padding:style.padding,linkLabelFont:cards[0]&&getComputedStyle(cards[0].querySelector('h2 a'),'::after').font}};
+  return {title:report.querySelector('h1')?.textContent,header:[...report.querySelectorAll(':scope > p')].map(p=>p.textContent),queryMarks:report.querySelectorAll('mark[data-search-mark]').length,links:cards.map(c=>c.querySelector('h2 a')?.href),titles:cards.map(c=>c.querySelector('h2 a')?.textContent),context:[...report.querySelectorAll('div.print-source-urls > p')].map(p=>p.textContent),geometry:{width:style.width,maxWidth:style.maxWidth,margin:style.margin,padding:style.padding,linkLabelFont:cards[0]&&getComputedStyle(cards[0].querySelector('h2 a'),'::after').font}};
 });
+async function openReport(page,mode,includeTerms) {
+  await page.emulateMedia({media:'screen'});
+  await page.goto(base+'/search-all.html');
+  await page.getByLabel('Search Tucson & Pima County research',{exact:true}).fill(fixture.query);
+  await page.getByRole('button',{name:'Search',exact:true}).click();
+  const terms=page.locator('#include-search-terms');
+  assert(!(await terms.isChecked()),'Search terms are off on a fresh page');
+  assert(await page.locator('#search-results mark[data-search-mark]').count()>0,'On-screen search still highlights matches');
+  if(includeTerms)await terms.check();
+  await page.locator('#print-scope').selectOption('all');
+  await page.locator('#print-detail').selectOption('full');
+  if(mode==='preview')await page.getByRole('button',{name:'Preview print results',exact:true}).click();
+  else{
+    // Substitute only the OS dialog, keeping the real selection and beforeprint.
+    await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});
+    await page.getByRole('button',{name:'Print search results',exact:true}).click();
+  }
+  await page.emulateMedia({media:'print'});
+  const snapshot=await inspect(page);
+  assert.equal(snapshot.header.includes(queryLabel),includeTerms,'Query header follows the print terms choice');
+  assert.equal(snapshot.queryMarks>0,includeTerms,'Query highlighting follows the print terms choice');
+  return snapshot;
+}
 const verifyPDF=(name,path,snapshot)=>{
   const audit=JSON.parse(execPDF('audit',[path],{encoding:'utf8',maxBuffer:80*1024*1024}));
   assert(audit.pages.length>0,'Nonempty PDF');
@@ -70,6 +93,7 @@ const verifyPDF=(name,path,snapshot)=>{
   const text=norm(audit.pages.map(p=>p.text).join(' '));
   assert(text.includes('Tucson & Pima County search results'),'Correct report');
   assert(text.includes('44 matching results'),'All-match identity');
+  assert.equal(text.includes(queryLabel),snapshot.header.includes(queryLabel),'A4 text respects the print terms choice');
   const targets=audit.pages.flatMap(p=>p.links).map(l=>l.uri).filter(Boolean);
   for(const url of recordLinks)assert(targets.includes(url),'Clickable result retained '+url);
   // URL wrapping is checked separately from body wording and clickable targets.
@@ -91,32 +115,26 @@ try{
     await page.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
     try{
       const ready=await capture(mode+'-supported-report',async()=>{
-        await page.goto(base+'/search-all.html');
-        await page.getByLabel('Search Tucson & Pima County research',{exact:true}).fill(fixture.query);
-        await page.getByRole('button',{name:'Search',exact:true}).click();
-        await page.locator('#print-scope').selectOption('all');
-        await page.locator('#print-detail').selectOption('full');
-        if(mode==='preview')await page.getByRole('button',{name:'Preview print results',exact:true}).click();
-        else{
-          // Substitute only the unavailable OS dialog; keep the supported button,
-          // selection and the real beforeprint handler. Never inject a report.
-          await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});
-          await page.getByRole('button',{name:'Print search results',exact:true}).click();
-        }
-        await page.emulateMedia({media:'print'});
-        const s=await inspect(page);
+        const s=await openReport(page,mode,false);
         assert.equal(s.title,'Tucson & Pima County search results');
         assert(s.header.some(t=>t==='Full evidence · All matches'));
         checkLinks(s.links);
         assert.deepEqual([...new Set(s.context)].sort(),fixture.contextUrls,'All 96 context URLs');
         snapshots[mode]=s;writeFileSync(join(output,mode+'-report.json'),JSON.stringify(s,null,2));
-        return {records:s.links.length,contextUrls:new Set(s.context).size,geometry:s.geometry};
+        return {records:s.links.length,contextUrls:new Set(s.context).size,queryMarks:s.queryMarks,geometry:s.geometry};
       });
       if(ready){
         const path=join(output,'tucson-craycroft-'+mode+'-A4.pdf');
         const pdf=await capture(mode+'-actual-A4',async()=>{await page.pdf({path,format:'A4',tagged:true,displayHeaderFooter:false});return verifyPDF(mode,path,snapshots[mode]);});
         if(pdf)await capture(mode+'-labeled-final-page',()=>{assert(pdf.tailLabeled,'Final A4 page contains only unlabelled continuation URLs');return {pages:pdf.pages};});
       }
+      await capture(mode+'-terms-opt-in',async()=>{
+        const snapshot=await openReport(page,mode,true);
+        checkLinks(snapshot.links);
+        const name=mode+'-opt-in',path=join(output,'tucson-craycroft-'+name+'-A4.pdf');
+        await page.pdf({path,format:'A4',tagged:true,displayHeaderFooter:false});
+        return {...verifyPDF(name,path,snapshot),queryMarks:snapshot.queryMarks};
+      });
       await capture(mode+'-page-errors',()=>assert.deepEqual(errors,[]));
     }finally{await context.close();}
   }
@@ -129,7 +147,7 @@ try{
 }catch(error){receipt.cases.push({name:'runner',status:'FAIL',error:error.stack});}
 finally{
   await browser?.close();server.kill();
-  for(const name of ['direct-supported-report','direct-actual-A4','direct-labeled-final-page','direct-page-errors','preview-supported-report','preview-actual-A4','preview-labeled-final-page','preview-page-errors','direct-preview-paper-parity']){
+  for(const name of ['direct-supported-report','direct-actual-A4','direct-labeled-final-page','direct-terms-opt-in','direct-page-errors','preview-supported-report','preview-actual-A4','preview-labeled-final-page','preview-terms-opt-in','preview-page-errors','direct-preview-paper-parity']){
     if(!receipt.cases.some(c=>c.name===name))receipt.cases.push({name,status:'NOT RUN',reason:'An earlier prerequisite failed'});
   }
   writeFileSync(join(output,'results.json'),JSON.stringify(receipt,null,2));
