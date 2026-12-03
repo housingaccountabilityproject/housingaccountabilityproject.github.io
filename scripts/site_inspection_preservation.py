@@ -413,6 +413,7 @@ def pr35_h07_predecessor(root, name):
 
 MASTER_LEASE_BASE = 'ca8c29c6f6e53fd4ab8f0db6935057461e465280'
 MASTER_LEASE_PINS = {
+    'scripts/test-list-browser.mjs': '898485283e8f0ce9658471c73d0513b36521af616e01df49ad13fe3cc83a6979',
     '.github/reader-qa/project-cards-q016.py': '6aeed464e9652d480daf4b0d709155e5ccb1ef5b85330f5d3bb432577c44c60c',
     'archive-phoenix.html': '04ad0f87eac5b820ae5a344aa0a7e407d4a6541b31308f6b08056758e6fa7dab',
     'assets/category-search-data.js': 'dee8dc96765ee30bf651e6cdce948ed6a96f4256c10983600fc3e4048e9eeb56',
@@ -425,7 +426,7 @@ MASTER_LEASE_PINS = {
     'scripts/test-phoenix-filters.mjs': '90bd9efc760ba8c4b8b1f5eac5bf1d951c1049d9434b8c330bb608b11a77aa47',
     'scripts/test-phoenix-index.mjs': '33de2d6bedc10f529ca2596e03d59c6c9b4cd3c04197acca70c34bd4ff7a083c',
 }
-MASTER_LEASE_GUARD_DIGEST = '7f92009b29d94c008805a12b633ffc456f7552436bab1d796d9a53e5500ce22d'
+MASTER_LEASE_GUARD_DIGEST = 'd989d0b7ed91bc3dc90ff106631cb9224389e39e139065c490decdab43518676'
 
 
 @lru_cache(maxsize=1)
