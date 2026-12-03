@@ -12,17 +12,18 @@
     const controls = make('nav');
     controls.className = 'list-pagination screen-only';
     controls.id = id + '-pagination';
-    controls.setAttribute('aria-label', (typeof label==='function'?label():label) + ' pages');
     const previous = make('button', 'Previous'), next = make('button', 'Next');
     previous.type = next.type = 'button';
     previous.id = id + '-previous'; next.id = id + '-next';
-    previous.setAttribute('aria-label', 'Previous page of ' + (typeof label==='function'?label():label));
-    next.setAttribute('aria-label', 'Next page of ' + (typeof label==='function'?label():label));
     const status = make('span'); status.id = id + '-page';
     status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
     controls.append(previous, status, next); mount.append(controls);
     if (focusTarget) focusTarget.tabIndex = -1;
     function render(focus = false) {
+      const listLabel = typeof label === 'function' ? label() : label;
+      controls.setAttribute('aria-label', listLabel + ' pages');
+      previous.setAttribute('aria-label', 'Previous page of ' + listLabel);
+      next.setAttribute('aria-label', 'Next page of ' + listLabel);
       const pages = Math.max(1, Math.ceil(matches.length / 6));
       page = Math.min(pages, Math.max(1, Number.isSafeInteger(page) ? page : 1));
       const start = (page - 1) * 6, visible = matches.slice(start, start + 6);
@@ -30,7 +31,7 @@
       allEntries().forEach(entry => { entry.hidden = !shown.has(entry); });
       status.textContent = `Page ${page} of ${pages}`;
       previous.disabled = page === 1; next.disabled = page === pages;
-      if (count) count.textContent = `${matches.length} of ${total?total():allEntries().length} ${typeof label==='function'?label():label}${matches.length ? ` · Showing ${start + 1}–${start + visible.length}` : ' · No matches'}`;
+      if (count) count.textContent = `${matches.length} of ${total?total():allEntries().length} ${listLabel}${matches.length ? ` · Showing ${start + 1}–${start + visible.length}` : ' · No matches'}`;
       if (empty) empty.hidden = matches.length > 0;
       if (focus && focusTarget) { focusTarget.focus({preventScroll:true}); focusTarget.scrollIntoView({block:'start'}); }
     }

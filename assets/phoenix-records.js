@@ -192,7 +192,11 @@
   }
   form.addEventListener('submit', event => { event.preventDefault(); update(); navigation.commit(); });
   form.addEventListener('input', event => {if(event.target===query){update(); navigation.commit('typing');}});
-  form.addEventListener('change', () => {update(); navigation.commit('filter');});
+  form.addEventListener('change', event => {
+    // Text edits already have a history entry from the input handler.
+    if (event.target === query) return;
+    update(); navigation.commit('filter');
+  });
   form.addEventListener('reset', event => { event.preventDefault(); options.reset(); clear(); update(); navigation.commit(); });
   buttons.forEach(button => button.addEventListener('click', () => {
     view = button.dataset.view;
