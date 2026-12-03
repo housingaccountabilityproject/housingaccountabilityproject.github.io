@@ -14,6 +14,7 @@ from site_inspection_preservation import (
     SESSION_SEARCH_PINS, CONTACT_PINS, bond_transition, verify_site_audit_successor, verify_tucson_listening_successor,
     DEC02_PIMA_PINS, dec02_pima_predecessor, dec02_pima_transition,
     DEC02_PHX_PINS, dec02_phx_predecessor,
+    HELP80_PINS, help80_predecessor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -75,5 +76,11 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = DEC02_PHX_PINS[name]
     fixture['category_count'] += 1
+    help_generated = {'assets/search-index.js', 'data/search-coverage.json'}
+    assert help_generated == fixture['content_sha256'].keys() & HELP80_PINS.keys()
+    for name in sorted(help_generated):
+        predecessor = help80_predecessor(ROOT, name)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = HELP80_PINS[name]
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
