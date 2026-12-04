@@ -817,6 +817,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', READER_DATES_BASE + ':' + name], cwd=root)
     if name in tucson_project_transition(root):
         return subprocess.check_output(['git', 'show', TUCSON_PROJECT_BASE + ':' + name], cwd=root)
+    if name in arizona_snapshot_transition(root):
+        return subprocess.check_output(['git', 'show', ARIZONA_SNAPSHOT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -975,7 +977,26 @@ TUCSON_PROJECT_GUARD_DIGEST = '7eb58a730bf9e02aaa03294252f3a10b935067e19c20661d6
 @lru_cache(maxsize=1)
 def tucson_project_transition(root):
     return pr35_release_transition(root, TUCSON_PROJECT_BASE, TUCSON_PROJECT_PINS,
-                                   'TUCSON_PROJECT_GUARD_DIGEST', TUCSON_PROJECT_GUARD_DIGEST)
+                                   'TUCSON_PROJECT_GUARD_DIGEST', TUCSON_PROJECT_GUARD_DIGEST,
+                                   successor=ARIZONA_SNAPSHOT_BASE)
+
+
+ARIZONA_SNAPSHOT_BASE = '1ce35063e41e0283dd21cc027e7437cb1d5cde3e'
+ARIZONA_SNAPSHOT_PINS = {
+    '.github/reader-qa/project-cards-q016.py': '4b7903ba0dcbbac91e661acc5cf99a85e7e7d221440ec72fae40496f2d7729df',
+    'archive-phoenix.html': '718c5e9bc6f113e4501200ba7c813715fac4bd02c88a5e2c0b4c892725be8a18',
+    'archive-tucson.html': 'cb277d35dab8b61b058b7efbbe5c83c56ac9f99a1b5080fd993b870908163bff',
+    'assets/category-search-data.js': '8c70580a8c8fe9960b695b13fa9b823171573475c6e5ef1568f1a08c1c3233be',
+    'data/category-search.json': 'b7931fdc1a058c1c6e0a51860682decc5539724ada6ea316097fa4e9467cfd80',
+    'updates/2026-11-14-arizona-housing-research.html': '8effd8183c29ffb57d5285957b48fbdf4d1a334e28c889e1dc49264c49c85c4b',
+}
+ARIZONA_SNAPSHOT_GUARD_DIGEST = 'b90318708abb097b730d2e6bbbdc8d706e8842703ac0a5b501f4c2617379f499'
+
+
+@lru_cache(maxsize=1)
+def arizona_snapshot_transition(root):
+    return pr35_release_transition(root, ARIZONA_SNAPSHOT_BASE, ARIZONA_SNAPSHOT_PINS,
+                                   'ARIZONA_SNAPSHOT_GUARD_DIGEST', ARIZONA_SNAPSHOT_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1665,7 +1686,8 @@ def verify_release(root):
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
-                reader_dates_transition(root) | tucson_project_transition(root))
+                reader_dates_transition(root) | tucson_project_transition(root) |
+                arizona_snapshot_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
