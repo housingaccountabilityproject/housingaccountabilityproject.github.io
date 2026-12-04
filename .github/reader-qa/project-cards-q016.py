@@ -27,6 +27,7 @@ from site_inspection_preservation import (
     TONIGHT_BUNDLE_PINS, tonight_bundle_predecessor,
     DEC4_AUDIT_BASE, DEC4_AUDIT_PINS, dec4_audit_transition,
     READER_DATES_BASE, READER_DATES_PINS, reader_dates_transition,
+    TUCSON_PROJECT_BASE, TUCSON_PROJECT_PINS, tucson_project_transition,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -171,5 +172,10 @@ with tempfile.TemporaryDirectory() as temporary:
         prior = subprocess.check_output(['git', 'show', READER_DATES_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = READER_DATES_PINS[name]
+    tucson_project_transition(ROOT)
+    for name in sorted(fixture['content_sha256'].keys() & TUCSON_PROJECT_PINS.keys()):
+        prior = subprocess.check_output(['git', 'show', TUCSON_PROJECT_BASE + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = TUCSON_PROJECT_PINS[name]
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

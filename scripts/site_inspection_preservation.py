@@ -815,6 +815,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', ATOM_ALTERNATE_BASE + ':' + name], cwd=root)
     if name in reader_dates_transition(root):
         return subprocess.check_output(['git', 'show', READER_DATES_BASE + ':' + name], cwd=root)
+    if name in tucson_project_transition(root):
+        return subprocess.check_output(['git', 'show', TUCSON_PROJECT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -949,7 +951,29 @@ READER_DATES_GUARD_DIGEST = 'ca2b35b3f8deee5daaf15a1f3a94fb20734f552f66a0c4deb39
 @lru_cache(maxsize=1)
 def reader_dates_transition(root):
     return pr35_release_transition(root, READER_DATES_BASE, READER_DATES_PINS,
-                                   'READER_DATES_GUARD_DIGEST', READER_DATES_GUARD_DIGEST)
+                                   'READER_DATES_GUARD_DIGEST', READER_DATES_GUARD_DIGEST,
+                                   successor=TUCSON_PROJECT_BASE)
+
+
+TUCSON_PROJECT_BASE = '94d7c6a3bbf5c41a57a9d68993a3b3e040b5b5bd'
+TUCSON_PROJECT_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '947982be851a63794b3ee79208a90799281536987954433fcc15fcd9af10b24f',
+    '.github/reader-qa/project-cards-q016.py': '733a5c308775c9f4c32edff3c6f25dc6980027334ded66aa40a9dc3d089cb99d',
+    'assets/search-index.js': 'e5933efb2bccf89446025e85a47ab91721c02ec7f7a60582e1eb11607159e610',
+    'assets/search-source-urls.js': 'd0dfaf605579da99d379b6e4cb9df5e1e9cfa100948a7eb19ecbabeeff699607',
+    'data/city-reader-guide.json': '6d3ce4d8fb69f2e1cf69d65dd23cf24a66aec899465ff7643091295899ac3496',
+    'data/search-coverage.json': '1edc285187b583d36cca6fa0aae6c7419141111de95c48ff788ddacf735dea0b',
+    'housing-projects.html': 'e96056d6ffae6a2fbbd9114459a8ffab0a02262201e630852eefbb84656abf5a',
+    'scripts/city_reader_guide.py': 'e8d9ea1bbe6986cfe7bdf6e1b92d420e70208ca9e3595974f707c0af7c374ff1',
+    'tucson/index.html': '4af2b58b599ef2a2788b2201931531ba998341e2a2b2e6e4f26a446d62781b7b',
+}
+TUCSON_PROJECT_GUARD_DIGEST = '129750086b72da8f8fa8b0eeeed0402e015b3b6d2a05952f26e0bcb0ed1e4a44'
+
+
+@lru_cache(maxsize=1)
+def tucson_project_transition(root):
+    return pr35_release_transition(root, TUCSON_PROJECT_BASE, TUCSON_PROJECT_PINS,
+                                   'TUCSON_PROJECT_GUARD_DIGEST', TUCSON_PROJECT_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1639,7 +1663,7 @@ def verify_release(root):
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
-                reader_dates_transition(root))
+                reader_dates_transition(root) | tucson_project_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

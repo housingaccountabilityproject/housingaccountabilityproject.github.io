@@ -64,10 +64,14 @@ def project_facts(project):
 
 
 def project_card(project, path):
-    return f'<article class="city-project-card"><h3>{escape(project["name"])}</h3><p class="city-overview-homes">{escape(project["homes"])}</p><p class="city-overview-stage">{escape(project["stage"])}</p><a class="city-text-link" href="{href(project["href"],path)}">Explore {escape(project["name"])} <span aria-hidden="true">→</span></a></article>'
+    stage = escape(project["stage"])
+    if "source_url" in project:
+        stage = f'<a href="{escape(project["source_url"], quote=True)}">{stage}</a>'
+    return f'<article class="city-project-card"><h3>{escape(project["name"])}</h3><p class="city-overview-homes">{escape(project["homes"])}</p><p class="city-overview-stage">{stage}</p><a class="city-text-link" href="{href(project["href"],path)}">Explore {escape(project["name"])} <span aria-hidden="true">→</span></a></article>'
 
 
 def stages(spec, path):
+    heading_tag, step_tag = ('h3', 'h4') if path in ('tucson/index.html', 'phoenix/index.html') else ('h2', 'h3')
     steps = [
         ('Approved', 'Permission or a ceiling.', 'An adopted action or authorization shows what is permitted. It does not prove that an agreement was executed or money was paid.'),
         ('Financing secured', 'A financing event.', 'A reported closing describes financing. Read the closing documents and the funder’s role before describing it as City spending.'),
@@ -77,13 +81,13 @@ def stages(spec, path):
     cards = []
     for index, (title, short, explanation) in enumerate(steps):
         example = spec['stage_examples'][index]
-        cards.append(f'<li><span class="city-stage-letter" aria-hidden="true">{chr(65+index)}</span><h3>{title}</h3><p>{short}</p><details><summary>What does this establish?</summary><p>{explanation}</p><a href="{href(example["href"],path)}">{escape(example["label"])}</a></details></li>')
-    return '<div class="city-stage-guide"><h2>Four records. Four different meanings.</h2><p class="city-stage-note">These are separate measures, not a guaranteed sequence. Evidence of one does not establish the others.</p><ol class="city-stage-grid">' + ''.join(cards) + '</ol></div>'
+        cards.append(f'<li><span class="city-stage-letter" aria-hidden="true">{chr(65+index)}</span><{step_tag}>{title}</{step_tag}><p>{short}</p><details><summary>What does this establish?</summary><p>{explanation}</p><a href="{href(example["href"],path)}">{escape(example["label"])}</a></details></li>')
+    return f'<div class="city-stage-guide"><{heading_tag}>Four records. Four different meanings.</{heading_tag}><p class="city-stage-note">These are separate measures, not a guaranteed sequence. Evidence of one does not establish the others.</p><ol class="city-stage-grid">' + ''.join(cards) + '</ol></div>'
 
 
 def guide(city, spec, path, projects):
     findings = ''.join(f'<article><h3>{escape(item["title"])}</h3><p>{escape(item["text"])}</p><a class="city-text-link" href="{href(item["href"],path)}">Read the finding <span aria-hidden="true">→</span></a></article>' for item in spec['findings'])
-    featured = ''.join(project_card(projects[key], path) for key in spec['featured_projects'])
+    featured = ''.join(project_card(projects[item] if isinstance(item, str) else item, path) for item in spec['featured_projects'])
     questions = ''.join(f'<article><h3>{escape(item["title"])}</h3><p>{escape(item["text"])}</p><a class="city-text-link" href="{href(item["href"],path)}">Follow the question <span aria-hidden="true">→</span></a></article>' for item in spec['questions'])
     return f'''<div class="city-reading-guide city-wrap" data-city-guide-version="2">
 <nav class="city-guide-jump" aria-label="Overview sections"><a href="#guide-findings">Key findings</a><a href="#guide-projects">Projects &amp; funding</a><a href="#guide-questions">Open questions</a><a href="#guide-sources">Sources</a></nav>
