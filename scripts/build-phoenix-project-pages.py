@@ -42,14 +42,6 @@ def build_project(spec, records, sources):
     scope = records[spec['scope_record_id']]
     record_ids = [scope['id'], *[phase['record_id'] for phase in spec['phases']]]
     assert all(rid in records for rid in record_ids)
-    phase_summary = ''.join(f'<a href="#{escape(p["id"])}"><strong>{escape(p["title"])}</strong><span>{escape(p["planned_units"])}</span></a>' for p in spec['phases'])
-    phase_sections = ''.join(f'<section id="{escape(p["id"])}" class="project-file-section"><div class="project-file-heading"><span class="eyebrow accent">{escape(p["planned_units"])}</span><h2>{escape(p["title"])}: the funding record</h2><p>{escape(p["scope_note"])}</p></div>{record_panel(records[p["record_id"]])}</section>' for p in spec['phases'])
-    timeline = []
-    for event in spec['timeline']:
-        assert event['source_id'] in records[event['record_id']]['source_ids']
-        source = sources[event['source_id']]
-        timeline.append(f'<li><p class="event-date">{escape(event["date"])}</p><h3>{escape(event["label"])}</h3><p>{escape(event["text"])}</p><a href="{escape(source["url"], quote=True)}">{escape(source["title"])}</a><p class="event-id">{escape(source["id"])}</p></li>')
-    gaps = ''.join(f'<article><h3>{escape(item["title"])}</h3><p>{escape(item["text"])}</p><a href="questions.html#need-{escape(item["question_id"])}">Follow the evidence needed</a></article>' for item in spec['evidence_needed'])
     citations = []
     seen = set()
     for rid in record_ids:
@@ -59,14 +51,23 @@ def build_project(spec, records, sources):
                 continue
             seen.add(key)
             citations.append(f'<li><a href="{escape(citation["url"], quote=True)}">{escape(citation["title"])}</a><p>{escape(citation["locator"])}</p><span>{escape(" · ".join(citation["source_ids"]))}</span></li>')
-    body = f'''<div class="wrap project-file">
-<nav class="project-file-jump" aria-label="Moreland project sections"><a href="#scope">Planned scope</a><a href="#phase-i">Phase I</a><a href="#phase-ii">Phase II</a><a href="#dated-records">Dated records</a><a href="#evidence-needed">Open questions</a><a href="#sources">Sources</a></nav>
-<div class="project-print"><button type="button" id="print-project-file" hidden>Print project file / Save PDF</button></div>
-<section id="scope" class="project-file-section"><h2>Keep the planned phases separate.</h2><div class="project-phase-summary">{phase_summary}</div>{record_panel(scope)}<div class="connection-limit"><strong>Boundary of this project file</strong><p>{escape(spec['limits'])}</p></div></section>
-{phase_sections}<section id="dated-records" class="project-file-section"><h2>Follow the sequence of records.</h2><p>The dates connect the evidence. The amounts are not balances in one calculation.</p><ol class="project-record-timeline">{''.join(timeline)}</ol></section>
-<section id="evidence-needed" class="project-file-section"><h2>What evidence is still needed?</h2><div class="project-file-gaps">{gaps}</div></section>
-<section id="sources" class="project-file-section"><h2>Check the original sources.</h2><p>These citations come from the existing published findings; assembling this page does not recheck the external documents.</p><ul class="connection-links">{''.join(citations)}</ul><p><a href="corrections.html">Recorded corrections and change history</a> · <a href="projects.html#project-moreland">Back to the project directory</a></p></section></div>'''
+    source_keys = {
+        'council_june': 'PHX-EXT-PROJECT-002', 'earlier': 'PHX-EXT-PROJECT-004',
+        'ceiling': 'PHX-EXT-PROJECT-003', 'ida': 'PHX-EXT-PROJECT-114',
+        'arpa': 'PHX-EXT-PROJECT-005', 'adoption': 'PHX-EXT-PROJECT-001',
+        'credits': 'PHX-N19-03-01', 'trust': 'PHX-N19-03-02', 'agency': 'PHX-CITY-010',
+    }
+    links = {
+        key: f'<a href="{escape(sources[sid]["url"], quote=True)}">{escape(sources[sid]["title"])}</a>'
+        for key, sid in source_keys.items()
+    }
+    template = (ROOT / '_data/moreland_project_brief.html').read_text()
+    body = template.format(citations=''.join(citations), scope_limits=escape(spec['limits']),
+                           record_panels=''.join(record_panel(records[rid]) for rid in record_ids),
+                           **links)
     output = pages.shell(spec['filename'], spec['title'], spec['intro'], body)
+    banner = '<div class="city-page-banner" aria-hidden="true"><img src="../assets/arizona-landscape.webp" width="1983" height="793" alt="" decoding="async"></div>'
+    output = output.replace('</header>', '</header>' + banner, 1)
     output = output.replace('</head>', '<link rel="stylesheet" href="../assets/phoenix-project-file.css"><script src="../assets/phoenix-project-file.js" defer></script></head>')
     (ROOT / 'phoenix' / spec['filename']).write_text(city_layout(rebase(output, spec['filename']), 'phoenix/' + spec['filename']))
 

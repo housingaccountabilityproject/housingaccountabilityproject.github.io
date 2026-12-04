@@ -168,8 +168,10 @@ def apply(output, path):
         output = re.sub(r'(<main\b[^>]*>)', lambda m: m.group(1) + f'<nav class="city-breadcrumbs breadcrumbs" aria-label="Breadcrumb">{crumb}</nav>', output, count=1)
     if path in ['tucson/index.html','phoenix/index.html']:
         output = overview(output, path, city)
-    output = reader_guide(output, path)
-    output = site_design(output, path)
+    # This project supplies its own cited brief and timeline inside the shared shell.
+    if path != 'phoenix/projects/moreland.html':
+        output = reader_guide(output, path)
+        output = site_design(output, path)
     output = re.sub(r'<link rel="stylesheet" href="[^"]*assets/city-layout.css(?:\?[^"]*)?">', '', output)
     output = re.sub(r'<script src="[^"]*assets/city-layout.js(?:\?[^"]*)?" defer></script>', '', output)
     output = output.replace('</head>', f'<link rel="stylesheet" href="{escape(relative("assets/city-layout.css", path))}"><script src="{escape(relative("assets/city-layout.js", path))}" defer></script></head>')
