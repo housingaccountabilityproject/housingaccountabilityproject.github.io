@@ -32,6 +32,20 @@ try {
       const response=await page.goto(base+'/'+path);
       assert.equal(response.status(),200,path);
       assert.equal(await page.locator('main h1').count(),1,path);
+      if (path === '404.html') {
+        const recovery = page.getByRole('navigation', {name: 'Housing help and research'});
+        assert.equal(await page.locator('main h1').innerText(), 'Page not found');
+        const paths = await recovery.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')));
+        assert.deepEqual(paths, ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html', '/phoenix/search.html']);
+        for (const href of paths) {
+          const response = await page.request.get(new URL(href, base + '/example/deep/missing').href);
+          assert.equal(response.status(), 200, href);
+        }
+        if (width === 320) pageIds.set(path, new Set(await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id))));
+        assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), path);
+        await assertReaderContrast(page, path);
+        continue;
+      }
       if(await page.locator('body[data-editorial-navigation="true"]').count()) {
         assert.equal(await page.locator('.mast').count(),1,path);
         assert.equal(await page.locator('.footer').count(),1,path);

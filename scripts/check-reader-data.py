@@ -13,9 +13,21 @@ for rel,doc in pages.items():
  actual_rel='tucson/index.html' if rel=='index.html' else rel
  ids=doc.xpath('//@id');assert len(ids)==len(set(ids)),('duplicate ID',rel)
  assert len(doc.xpath('//h1'))==len(doc.xpath('//main'))==1,('landmarks',rel)
- assert doc.xpath('//nav[@aria-label="Reader tools"]'),('reader tools',rel)
- assert doc.xpath('//link[@rel="alternate"][@type="application/atom+xml"]'),('feed discovery',rel)
- assert len(doc.xpath('//script[@data-goatcounter]'))==1,('analytics count',rel)
+ if rel == '404.html':
+  assert doc.xpath('//h1/text()') == ['Page not found']
+  assert doc.xpath('//meta[@name="robots"]/@content') == ['noindex']
+  assert not doc.xpath('//script|//meta[translate(@http-equiv,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="refresh"]|//base')
+  links = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html',
+           '/search.html', '/phoenix/search.html']
+  assert doc.xpath('//nav[@aria-label="Housing help and research"]//a/@href') == links
+  assert all(urlsplit(url).path.startswith('/') and not urlsplit(url).netloc
+             and not urlsplit(url).scheme for url in doc.xpath('//@src | //@href'))
+  assert not etree.parse(str(ROOT/'sitemap.xml')).xpath(
+      '//*[local-name()="loc" and text()="https://housingaccountabilityproject.org/404.html"]')
+ else:
+  assert doc.xpath('//nav[@aria-label="Reader tools"]'),('reader tools',rel)
+  assert doc.xpath('//link[@rel="alternate"][@type="application/atom+xml"]'),('feed discovery',rel)
+  assert len(doc.xpath('//script[@data-goatcounter]'))==1,('analytics count',rel)
  for href in doc.xpath('//a/@href|//script/@src|//link[@rel="stylesheet"]/@href|//img/@src'):
   u=urlsplit(href)
   if u.scheme or u.netloc:continue
@@ -44,7 +56,7 @@ update_archives={p for p in pages if re.fullmatch(r'research-updates-archive(?:-
 assert editorial == {'tucson.html','phoenix.html','watch-tucson.html','watch-phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html'} | update_archives
 # The cross-regional court tracker has its own publication and is not a
 # Tucson-only search record. Its live links still receive the same checks.
-expected=set(pages)-{'search.html','search-all.html','hud-coc-funding-court-tracker.html'}-editorial
+expected=set(pages)-{'404.html','search.html','search-all.html','hud-coc-funding-court-tracker.html'}-editorial
 assert set(x['page'] for x in index['coverage'])==expected
 for r in index['records']:
  path,_,anchor=r['url'].partition('#');assert path in expected
