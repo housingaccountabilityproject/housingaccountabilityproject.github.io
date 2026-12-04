@@ -728,6 +728,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
     if name in tonight_search_options_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_SEARCH_OPTIONS_BASE + ':' + name], cwd=root)
+    if name in abc_mainstream_transition(root):
+        return subprocess.check_output(['git', 'show', ABC_MAINSTREAM_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -744,7 +746,29 @@ TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST = '284b792f14f1af9d8dd5dac060ab5c76b089c0bff
 def tonight_search_options_transition(root):
     return pr35_release_transition(root, TONIGHT_SEARCH_OPTIONS_BASE, TONIGHT_SEARCH_OPTIONS_PINS,
                                    'TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST',
-                                   TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST)
+                                   TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST,
+                                   successor=ABC_MAINSTREAM_BASE)
+
+
+ABC_MAINSTREAM_BASE = '99f640eeb058b460544b6fcda59628c80b2e9473'
+ABC_MAINSTREAM_PINS = {
+    'scripts/test-list-browser.mjs': '8b0b6d56c410f74cd5439817bfc9534e5d9853a0bf18117ac2870e27b194a0a2',
+    '.github/reader-qa/project-cards-q016.py': '716a3470540a8068cc5399e6f83587434f5a765ae32bf1483ba1830b303783b6',
+    '.github/reader-qa/reader-upgrade-search.mjs': '3470d7421b683f54369c68ee047377a1a5f739c67a2546d49291622356744335',
+    'archive-phoenix.html': '94e71798cc79e0f67185ddb93a3a96f974f4a131093b235ca97b50af099766ab',
+    'scripts/test-category-search.cjs': '5b2333bcb061001379ebda738395af2b7946b3a6c14d31cca5d091970f4bb672',
+    'assets/category-search-data.js': '43cad44148bdfeb69236897a443d904151f21717343516e6269036cb50eb7e7a',
+    'data/category-search.json': '0aa0da044ef12a6678ae591888028b1d385ab992a4ac239b480cb336211c148e',
+    'phoenix/housing-help.html': '80b3c20d367567dd043ac38cbe14dcdc6088673e6f81f1ef015b5a4c5d5d1352',
+    'scripts/check-regional-editions.py': '3eb7456710d0e5e320de5dde314d931fd83312220f0ed67691a0daafe7981747',
+}
+ABC_MAINSTREAM_GUARD_DIGEST = '464217315ae108ee265f075fc942b27b99463a3a220bb5cddebc3528cdc46af7'
+
+
+@lru_cache(maxsize=1)
+def abc_mainstream_transition(root):
+    return pr35_release_transition(root, ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS,
+                                   'ABC_MAINSTREAM_GUARD_DIGEST', ABC_MAINSTREAM_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1430,7 +1454,8 @@ def verify_release(root):
                 pr35_s03_transition(root) |
                 pr35_i04_transition(root) |
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
-                tonight_test_transition(root) | tonight_search_options_transition(root))
+                tonight_test_transition(root) | tonight_search_options_transition(root) |
+                abc_mainstream_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

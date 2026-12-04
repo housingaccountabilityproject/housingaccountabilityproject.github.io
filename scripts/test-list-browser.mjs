@@ -15,9 +15,10 @@ const priorPhoenixUpdates=approvedLists.phoenixUpdates.expectedIds;
 const addedPhoenixUpdate='phoenix:PHX-WEB-037'; // The 71,128 explainer (038) belongs to Sources.
 assert(batchA.addedRecordIds.includes(addedPhoenixUpdate.split(':')[1]),'Survey is an approved Batch A record');
 const sharedArizonaReport='tucson:arizona-housing-research-2026-11-14';
-const expectedPhoenixUpdates=[...priorPhoenixUpdates,addedPhoenixUpdate,sharedArizonaReport];
+const preAbcPhoenixUpdates=[...priorPhoenixUpdates,addedPhoenixUpdate,sharedArizonaReport];
+const expectedPhoenixUpdates=[...preAbcPhoenixUpdates,'phoenix:abc-mainstream-plan-public-comment'];
 assert.equal(new Set(expectedPhoenixUpdates).size,expectedPhoenixUpdates.length,'Independent approved Phoenix Update IDs are unique');
-assert.deepEqual(expectedPhoenixUpdates.filter(id=>!approvedLists.phoenixUpdates.sharedIds.includes(id)&&id!==sharedArizonaReport),[...approvedLists.phoenixUpdates.preSharedIds,addedPhoenixUpdate],'Approved shared stories preserve the existing Phoenix Update order');
+assert.deepEqual(preAbcPhoenixUpdates.filter(id=>!approvedLists.phoenixUpdates.sharedIds.includes(id)&&id!==sharedArizonaReport),[...approvedLists.phoenixUpdates.preSharedIds,addedPhoenixUpdate],'Approved shared stories preserve the existing Phoenix Update order');
 const projectCatalogs=JSON.parse(readFileSync(new URL('../.github/reader-qa/project-cards-r5.json',import.meta.url)));
 const priorPhoenixRecordIds=fixture.registers['phoenix/records.html'][0].map(r=>r.id);
 const phoenixSourceInsertion=priorPhoenixRecordIds.indexOf(batchA.sourceInsertionAfter);
