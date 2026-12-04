@@ -255,6 +255,81 @@ ATOM_FEED_PINS = {
 ATOM_FEED_GUARD_DIGEST = 'c59fdfe995e132211d69f86b2a1f5a31ff7f4e390bf4c8bf927302b6fa5ec002'
 
 
+# Exact alternate-link-only successor. IDs and publication history remain frozen.
+ATOM_ALTERNATE_BASE = '4eb31e7a163a8f1b559ed9731baceac1040551cf'
+ATOM_ALTERNATE_LINKS = (
+    ('https://housingaccountabilityproject.github.io/research-updates.html#src-100-citation-correction',
+     'https://housingaccountabilityproject.github.io/research-updates.html#src-100-citation-correction',
+     'https://housingaccountabilityproject.org/research-updates.html#src-100-citation-correction'),
+    ('https://housingaccountabilityproject.github.io/phoenix/index.html#project-counts-and-shelter-funding',
+     'https://housingaccountabilityproject.github.io/phoenix/index.html#project-counts-and-shelter-funding',
+     'https://housingaccountabilityproject.org/phoenix/index.html#project-counts-and-shelter-funding'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#craycroft-council-vote-2026-11-09',
+     'https://housingaccountabilityproject.github.io/research-updates.html#craycroft-council-vote-2026-11-09',
+     'https://housingaccountabilityproject.org/research-updates.html#craycroft-council-vote-2026-11-09'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#county-housing-funding-2026-11-08',
+     'https://housingaccountabilityproject.github.io/research-updates.html#county-housing-funding-2026-11-08',
+     'https://housingaccountabilityproject.org/research-updates.html#county-housing-funding-2026-11-08'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#upcoming-housing-measures-2026-11-07',
+     'https://housingaccountabilityproject.github.io/research-updates.html#upcoming-housing-measures-2026-11-07',
+     'https://housingaccountabilityproject.org/research-updates.html#upcoming-housing-measures-2026-11-07'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07',
+     'https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07',
+     'https://housingaccountabilityproject.org/research-updates.html#payments-projects-outcomes-2026-11-07'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#records-clarified-2026-11-07',
+     'https://housingaccountabilityproject.github.io/research-updates.html#records-clarified-2026-11-07',
+     'https://housingaccountabilityproject.org/research-updates.html#records-clarified-2026-11-07'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#housing-questions-2026-11-06',
+     'https://housingaccountabilityproject.github.io/research-updates.html#housing-questions-2026-11-06',
+     'https://housingaccountabilityproject.org/research-updates.html#housing-questions-2026-11-06'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#housing-plans-2026-11-05-0839',
+     'https://housingaccountabilityproject.github.io/research-updates.html#housing-plans-2026-11-05-0839',
+     'https://housingaccountabilityproject.org/research-updates.html#housing-plans-2026-11-05-0839'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#county-housing-fy27-q1-2026-11-06',
+     'https://housingaccountabilityproject.github.io/research-updates.html#county-housing-fy27-q1-2026-11-06',
+     'https://housingaccountabilityproject.org/research-updates.html#county-housing-fy27-q1-2026-11-06'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#audit-corrections-2026-11-06',
+     'https://housingaccountabilityproject.github.io/research-updates.html#audit-corrections-2026-11-06',
+     'https://housingaccountabilityproject.org/research-updates.html#audit-corrections-2026-11-06'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#privacy-correction-2026-11-06',
+     'https://housingaccountabilityproject.github.io/research-updates.html#privacy-correction-2026-11-06',
+     'https://housingaccountabilityproject.org/research-updates.html#privacy-correction-2026-11-06'),
+    ('https://housingaccountabilityproject.github.io/research-updates.html#cdbg-review-2026-11-06',
+     'https://housingaccountabilityproject.github.io/research-updates.html#cdbg-review-2026-11-06',
+     'https://housingaccountabilityproject.org/research-updates.html#cdbg-review-2026-11-06'),
+)
+ATOM_ALTERNATE_PINS = {
+    'feed.xml': '8361760bf3042d44ce3fe90781b53da814fdcce844d1c47de31be11f98f40cbe',
+    'scripts/build-reader-data.py': 'd468abe5010321114c06db333ec00ac3f7b09aac34bfee99d2f4fe454ea5a420',
+}
+ATOM_ALTERNATE_GUARD_DIGEST = '18b447dac498c2a28a902970736bdcce52054123397b6541e7d62424baaf199a'
+
+
+def atom_alternate_predecessor_bytes(root, content=None):
+    """Reverse only the thirteen reviewed alternate hrefs to the exact old feed.
+
+    The stable ID sequence and independently pinned whole-feed digest preserve
+    every other byte, including dates, content links, feed links and Phoenix.
+    This pure check also runs in archive-growth fixtures without Git metadata.
+    """
+    from lxml import etree
+    body = (root / 'feed.xml').read_bytes() if content is None else content
+    feed = etree.fromstring(body)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    entries = feed.findall('a:entry', ns)
+    expected_ids = [ATOM_FEED_ID] + [item[0] for item in ATOM_ALTERNATE_LINKS]
+    assert [entry.findtext('a:id', namespaces=ns) for entry in entries] == expected_ids, 'Atom entry IDs added, missing, duplicated or reordered'
+    for entry, (entry_id, old_url, new_url) in zip(entries[1:], ATOM_ALTERNATE_LINKS):
+        assert entry.findtext('a:id', namespaces=ns) == entry_id, ('Wrong Atom alternate-link entry', entry_id)
+        links = entry.findall('a:link', ns)
+        assert len(links) == 1 and links[0].attrib == {'href': new_url, 'rel': 'alternate'}, ('Unexpected Atom alternate destination', entry_id)
+        links[0].set('href', old_url)
+    predecessor = etree.tostring(feed, encoding='utf-8', xml_declaration=True, pretty_print=True)
+    assert hashlib.sha256(predecessor).hexdigest() == ATOM_FEED_PINS['feed.xml'], 'Reversing only approved alternate links did not recover the exact baseline feed'
+    assert hashlib.sha256(body).hexdigest() == ATOM_ALTERNATE_PINS['feed.xml'], 'Unreviewed Atom alternate-link bytes'
+    return predecessor
+
+
 def atom_feed_legacy_bytes(root, content=None):
     """Validate the one explicit entry, then recover every old feed byte.
 
@@ -263,7 +338,7 @@ def atom_feed_legacy_bytes(root, content=None):
     used to replace the historical expectation.
     """
     from lxml import etree, html
-    body = (root / 'feed.xml').read_bytes() if content is None else content
+    body = atom_alternate_predecessor_bytes(root, content)
     feed = etree.fromstring(body)
     ns = {'a': 'http://www.w3.org/2005/Atom'}
     entries = feed.findall('a:entry', ns)
@@ -309,7 +384,8 @@ def verify_atom_feed(root):
     from lxml import html
     atom_feed_legacy_bytes(root)
     for name in ('feed.xml', 'data/feed-editorial.json'):
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == ATOM_FEED_PINS[name], ('Unreviewed Atom entry metadata or bytes', name)
+        content = atom_alternate_predecessor_bytes(root) if name == 'feed.xml' else (root / name).read_bytes()
+        assert hashlib.sha256(content).hexdigest() == ATOM_FEED_PINS[name], ('Unreviewed Atom entry metadata or bytes', name)
     metadata = json.loads((root / 'data/feed-editorial.json').read_text())
     assert metadata['version'] == 1 and len(metadata['entries']) == 1
     item = metadata['entries'][0]
@@ -735,6 +811,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', DEC4_AUDIT_BASE + ':' + name], cwd=root)
     if name != '404.html' and name in reader_recovery_transition(root):
         return subprocess.check_output(['git', 'show', READER_RECOVERY_BASE + ':' + name], cwd=root)
+    if name in atom_alternate_transition(root):
+        return subprocess.check_output(['git', 'show', ATOM_ALTERNATE_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -828,9 +906,17 @@ READER_RECOVERY_GUARD_DIGEST = '8e0f6a54d2174fc88fa1165c9b49ab4a0b17b81788755108
 
 @lru_cache(maxsize=1)
 def reader_recovery_transition(root):
+    atom_alternate_transition(root)
     return pr35_release_transition(root, READER_RECOVERY_BASE, READER_RECOVERY_PINS,
                                    'READER_RECOVERY_GUARD_DIGEST', READER_RECOVERY_GUARD_DIGEST,
-                                   added=('404.html',))
+                                   successor=ATOM_ALTERNATE_BASE, added=('404.html',))
+
+
+@lru_cache(maxsize=1)
+def atom_alternate_transition(root):
+    atom_alternate_predecessor_bytes(root)
+    return pr35_release_transition(root, ATOM_ALTERNATE_BASE, ATOM_ALTERNATE_PINS,
+                                   'ATOM_ALTERNATE_GUARD_DIGEST', ATOM_ALTERNATE_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -884,7 +970,8 @@ def help80_transition(root):
             content = content.replace(literal, b"HELP80_GUARD_DIGEST = '<reviewed>'")
         assert hashlib.sha256(content).hexdigest() == digest, ('Unreviewed Housing Help bytes', name)
     for name in ('feed.xml', 'data/feed-editorial.json', 'data/publication-history.json'):
-        assert (root / name).read_bytes() == git('show', HELP80_BASE + ':' + name), ('Housing Help changed publication history', name)
+        content = atom_alternate_predecessor_bytes(root) if name == 'feed.xml' else (root / name).read_bytes()
+        assert content == git('show', HELP80_BASE + ':' + name), ('Housing Help changed publication history', name)
     return changed
 
 
@@ -1518,7 +1605,7 @@ def verify_release(root):
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
-                reader_recovery_transition(root))
+                reader_recovery_transition(root) | atom_alternate_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

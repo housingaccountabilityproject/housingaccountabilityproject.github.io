@@ -91,6 +91,22 @@ feed_pages={
  'research-updates.html': ['craycroft-council-vote-2026-11-09','county-housing-funding-2026-11-08','payments-projects-outcomes-2026-11-07','upcoming-housing-measures-2026-11-07','records-clarified-2026-11-07','county-housing-fy27-q1-2026-11-06','audit-corrections-2026-11-06','privacy-correction-2026-11-06','cdbg-review-2026-11-06','housing-questions-2026-11-06','housing-plans-2026-11-05-0839','src-100-citation-correction'],
  'phoenix/index.html': ['project-counts-and-shelter-funding'],
 }
+# Only these reviewed permanent entry IDs receive a new reader destination.
+HISTORICAL_ALTERNATE_LINKS = {
+ 'https://housingaccountabilityproject.github.io/research-updates.html#src-100-citation-correction': ('https://housingaccountabilityproject.github.io/research-updates.html#src-100-citation-correction', 'https://housingaccountabilityproject.org/research-updates.html#src-100-citation-correction'),
+ 'https://housingaccountabilityproject.github.io/phoenix/index.html#project-counts-and-shelter-funding': ('https://housingaccountabilityproject.github.io/phoenix/index.html#project-counts-and-shelter-funding', 'https://housingaccountabilityproject.org/phoenix/index.html#project-counts-and-shelter-funding'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#craycroft-council-vote-2026-11-09': ('https://housingaccountabilityproject.github.io/research-updates.html#craycroft-council-vote-2026-11-09', 'https://housingaccountabilityproject.org/research-updates.html#craycroft-council-vote-2026-11-09'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#county-housing-funding-2026-11-08': ('https://housingaccountabilityproject.github.io/research-updates.html#county-housing-funding-2026-11-08', 'https://housingaccountabilityproject.org/research-updates.html#county-housing-funding-2026-11-08'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#upcoming-housing-measures-2026-11-07': ('https://housingaccountabilityproject.github.io/research-updates.html#upcoming-housing-measures-2026-11-07', 'https://housingaccountabilityproject.org/research-updates.html#upcoming-housing-measures-2026-11-07'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07': ('https://housingaccountabilityproject.github.io/research-updates.html#payments-projects-outcomes-2026-11-07', 'https://housingaccountabilityproject.org/research-updates.html#payments-projects-outcomes-2026-11-07'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#records-clarified-2026-11-07': ('https://housingaccountabilityproject.github.io/research-updates.html#records-clarified-2026-11-07', 'https://housingaccountabilityproject.org/research-updates.html#records-clarified-2026-11-07'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#housing-questions-2026-11-06': ('https://housingaccountabilityproject.github.io/research-updates.html#housing-questions-2026-11-06', 'https://housingaccountabilityproject.org/research-updates.html#housing-questions-2026-11-06'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#housing-plans-2026-11-05-0839': ('https://housingaccountabilityproject.github.io/research-updates.html#housing-plans-2026-11-05-0839', 'https://housingaccountabilityproject.org/research-updates.html#housing-plans-2026-11-05-0839'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#county-housing-fy27-q1-2026-11-06': ('https://housingaccountabilityproject.github.io/research-updates.html#county-housing-fy27-q1-2026-11-06', 'https://housingaccountabilityproject.org/research-updates.html#county-housing-fy27-q1-2026-11-06'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#audit-corrections-2026-11-06': ('https://housingaccountabilityproject.github.io/research-updates.html#audit-corrections-2026-11-06', 'https://housingaccountabilityproject.org/research-updates.html#audit-corrections-2026-11-06'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#privacy-correction-2026-11-06': ('https://housingaccountabilityproject.github.io/research-updates.html#privacy-correction-2026-11-06', 'https://housingaccountabilityproject.org/research-updates.html#privacy-correction-2026-11-06'),
+ 'https://housingaccountabilityproject.github.io/research-updates.html#cdbg-review-2026-11-06': ('https://housingaccountabilityproject.github.io/research-updates.html#cdbg-review-2026-11-06', 'https://housingaccountabilityproject.org/research-updates.html#cdbg-review-2026-11-06'),
+}
 ns='http://www.w3.org/2005/Atom'
 feed=etree.Element('{'+ns+'}feed',nsmap={None:ns})
 def sub(el,name,text=None,**attrs):
@@ -114,7 +130,9 @@ for page, ids in feed_pages.items():
    link.set('href',urljoin(SITE+page,link.get('href')))
   title=clean(copy.xpath('.//h2')[0].text_content())
   url=SITE+page+'#'+aid
-  entries.append((updated,url,title,published,etree.tostring(copy,encoding='unicode',method='html'),url))
+  old_alternate, reader_alternate = HISTORICAL_ALTERNATE_LINKS[url]
+  assert url == old_alternate, ('Unexpected historical alternate URL', url)
+  entries.append((updated,url,title,published,etree.tostring(copy,encoding='unicode',method='html'),reader_alternate))
 # Editorial syndication is explicit and independent of legacy publication-history
 # URL keys. A calendar publication date is not an invented publication instant.
 editorial=json.loads((ROOT/'data/feed-editorial.json').read_text())
