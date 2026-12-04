@@ -24,7 +24,7 @@ function checkFixture(){
   assert.equal(fixture.base,'65c92cfb91a90bb78844784c349112f78642d433');
   assert.equal(fixture.query,'Craycroft');
   assert.equal(fixture.records.length,44);
-  assert.equal(fixture.contextUrls.length,96);
+  assert.equal(fixture.contextUrls.length,97);
   assert(fixture.contextUrls.every(x=>x.startsWith('https://')));
   checkLinks(recordLinks);
 }
@@ -119,7 +119,7 @@ try{
         assert.equal(s.title,'Tucson & Pima County search results');
         assert(s.header.some(t=>t==='Full evidence · All matches'));
         checkLinks(s.links);
-        assert.deepEqual([...new Set(s.context)].sort(),fixture.contextUrls,'All 96 context URLs');
+        assert.deepEqual([...new Set(s.context)].sort(),fixture.contextUrls,'All 97 context URLs');
         snapshots[mode]=s;writeFileSync(join(output,mode+'-report.json'),JSON.stringify(s,null,2));
         return {records:s.links.length,contextUrls:new Set(s.context).size,queryMarks:s.queryMarks,geometry:s.geometry};
       });

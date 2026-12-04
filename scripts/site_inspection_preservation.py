@@ -957,17 +957,19 @@ def reader_dates_transition(root):
 
 TUCSON_PROJECT_BASE = '94d7c6a3bbf5c41a57a9d68993a3b3e040b5b5bd'
 TUCSON_PROJECT_PINS = {
-    '.github/reader-qa/pr35-current-a4.json': '947982be851a63794b3ee79208a90799281536987954433fcc15fcd9af10b24f',
+    '.github/reader-qa/pr35-current-a4.json': '72ae4cf4474f423ee7e7d6e3367c68141ad004a1cfea7dc913bf2d2d3ef4756d',
+    '.github/reader-qa/pr35-current-a4.mjs': '90335a52b415410233ec5f5eb8e953c7dca200bb73b7d609c864d4ebab8b6cc4',
     '.github/reader-qa/project-cards-q016.py': '733a5c308775c9f4c32edff3c6f25dc6980027334ded66aa40a9dc3d089cb99d',
-    'assets/search-index.js': 'e5933efb2bccf89446025e85a47ab91721c02ec7f7a60582e1eb11607159e610',
-    'assets/search-source-urls.js': 'd0dfaf605579da99d379b6e4cb9df5e1e9cfa100948a7eb19ecbabeeff699607',
+    'assets/search-index.js': '2a87ddce5f38a67301cb148b50a8d3b63f858c64d1c6e050b2604da1e523f72c',
+    'assets/search-source-urls.js': 'd194b8107d817cab7bdb974ca7df3f09a392990696db5bab294addcad671208e',
     'data/city-reader-guide.json': '6d3ce4d8fb69f2e1cf69d65dd23cf24a66aec899465ff7643091295899ac3496',
-    'data/search-coverage.json': '1edc285187b583d36cca6fa0aae6c7419141111de95c48ff788ddacf735dea0b',
+    'data/search-coverage.json': '0fb326636898dc01b72c9cadfe162ee3e773cac93123c9469166c4265fdd74c2',
     'housing-projects.html': 'e96056d6ffae6a2fbbd9114459a8ffab0a02262201e630852eefbb84656abf5a',
+    'reports/tucson-housing-funding-outcomes-2026.html': '8422e1f3ca0bacfca59d9f51a1af09447b5b66c0581de60d65a0b216858d2827',
     'scripts/city_reader_guide.py': 'e8d9ea1bbe6986cfe7bdf6e1b92d420e70208ca9e3595974f707c0af7c374ff1',
     'tucson/index.html': '4af2b58b599ef2a2788b2201931531ba998341e2a2b2e6e4f26a446d62781b7b',
 }
-TUCSON_PROJECT_GUARD_DIGEST = '129750086b72da8f8fa8b0eeeed0402e015b3b6d2a05952f26e0bcb0ed1e4a44'
+TUCSON_PROJECT_GUARD_DIGEST = '7eb58a730bf9e02aaa03294252f3a10b935067e19c20661d6c41118ae8ef3217'
 
 
 @lru_cache(maxsize=1)
