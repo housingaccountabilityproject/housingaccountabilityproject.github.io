@@ -131,9 +131,9 @@ for(const width of [390,1280]) {
   assert(content.includes('December 1, 2026'));
   if (label==='hamc-help') {
    assert(content.includes('8 a.m. MST'));
-   assert(content.includes('The schedule linked by HAMC is dated November 5.'));
-   assert(content.includes('Check the agency’s latest notices for any reopening or property-specific update.'));
-   assert(content.includes('A waitlist is not a vacancy'));
+   assert(content.includes('The November 5 schedule remains available as a historical reference.'));
+   assert(content.includes('schedule dated December 1, 2026 lists'));
+   assert(content.includes('A waitlist closure does not establish vacancy or applicant eligibility.'));
    assert(content.includes('all bedroom sizes')&&content.includes('paper applications would not be accepted'));
    for(const property of ['Casa Bonitas Apartments','Clare Feldstadt Apartments','Heritage at Surprise Apartments','Heritage Senior Apartments']) assert(content.includes(property));
   } else {

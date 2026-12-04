@@ -654,12 +654,56 @@ PR35_I05_S09_GUARD_DIGEST = '5638443eff8570a7f6afe00d0ef83720edb9d7f475ef1fb0e6a
 @lru_cache(maxsize=1)
 def pr35_i05_s09_transition(root):
     return pr35_release_transition(root, PR35_I05_S09_BASE, PR35_I05_S09_PINS,
-                                   'PR35_I05_S09_GUARD_DIGEST', PR35_I05_S09_GUARD_DIGEST)
+                                   'PR35_I05_S09_GUARD_DIGEST', PR35_I05_S09_GUARD_DIGEST,
+                                   successor=TONIGHT_BUNDLE_BASE)
 
 
 def pr35_i05_s09_predecessor(root, name):
     if name in pr35_i05_s09_transition(root):
         return subprocess.check_output(['git', 'show', PR35_I05_S09_BASE + ':' + name], cwd=root)
+    return tonight_bundle_predecessor(root, name)
+
+
+TONIGHT_BUNDLE_BASE = 'a7ea7d12c88d280166e5e1f34b10b78065085060'
+TONIGHT_BUNDLE_PINS = {
+    '.github/reader-qa/hamc-cutoff.mjs': 'ab5657b0acdb2ac3442c2f866f2e3215e5b1a30e2e1fcee6d7d01772eeaf9818',
+    '.github/reader-qa/project-cards-q016.py': 'd48b60c271fd2f9bc0d3b93496c4de2921a732b73d80996fd62967b2d9516a2c',
+    '.github/reader-qa/reader-upgrade-search.mjs': '4c4a8698a480eb77d095f2f8a3c89f45fe2fa0947f845c7c5c085e6c0bbf910f',
+    'archive-phoenix.html': 'e636f7a555dc1146db6cd7d3a4020016498f41a92c2111f5db967e58c293824a',
+    'archive-tucson.html': '2b3355c5380c6cf314b9332c8bc6fc9d05c976fff08a060d7eb5f4e07302a289',
+    'assets/category-search-coverage.js': 'afe00e0d5f045086b345e719dd6aaeacecef68c804ce2c710f29e8c818ac9e53',
+    'assets/category-search-data.js': 'e9e5739f10caa1a3b7ade9f428086315f108810351553562db25eb729610b9b8',
+    'assets/search-index.js': '1e8e526e04f9dd374d956ec2587aa5de01de46143f5ca610e4dc27a599caf006',
+    'assets/search-source-urls.js': '862d4bdac2d6520adc597a90b57ed99b93b1867fcfc0f8588e275d478ba455c9',
+    'data/category-search.json': 'd321bec45084891cbe47cac94ce12d56afbf85ea0aa8df21130cae0511f043a9',
+    'data/phoenix-records.json': '6354cc53dfba0b6c8bcd12cf322bd7842bd599856c8dfe3ff91acf3c97f0b2cc',
+    'data/phoenix-source-metadata.json': '5b085557b35ee62be70817c5d16fb16440cea06d0360767e8c9cbb0400711898',
+    'data/search-coverage.json': '6f419df0552724c94c1281eb2130fd1200f50b0e0321b7393b737bd6b077f928',
+    'housing-help.html': 'a185bc5f1fedd5212dfd07a105bf4d63d0a0d8bc534d3f96b92a29ab779ca8df',
+    'phoenix/housing-help.html': '1025e87e42bb5552b464bb5100ad3cafa691b232fc78d3a4da1dde8cb5e6f01e',
+    'phoenix/index.html': '00072020ed88cd1cc98cc1c1833083cb3bec276e4b2b177c068539bc39988e4b',
+    'phoenix/records.html': '2d3d2e7da6b30bb346fc5a00f3636fab1e577e1c54e36727a7a86d8fe52d6910',
+    'scripts/build-phoenix-records.py': 'b4f6a72eb080615371ac1230225e6df797ba7e5551aade6171d691ead424f5dc',
+    'scripts/check-phoenix-records.py': '7187dfe6bde7aa98a1380e9ac1be56b7240a05fadd073c564be21b72fe473de3',
+    'scripts/check-regional-editions.py': 'a576f3d1158202f7b14d2854b437aa4ff2e5ae9d050bf2074479c01bd1f97717',
+    'scripts/reader-browser-test.mjs': 'd8ed4353cbd3c82ba4c92b36efb6bf3d22d118b20784a042517bf8b931c56e50',
+    'scripts/test-category-search.cjs': '213e853f9fd780950e1d960686d07aa23a8f849d1de38e8b93855b18897d2fd4',
+    'scripts/test-phoenix-filters.mjs': '5f90895f8d17f4b5eff562573d6edeaa54a44b49948ca1660c197a0245f9d76a',
+    'scripts/test-phoenix-index.mjs': '12dc87e3cd6298bc92d35916191d239270633f95f3d61ec272bd412f5a73db10',
+    'scripts/test-search.cjs': '25bd7fd2c905e270abdba7dbd3ab9109291580e882bfdfb2fd0989f6b0102337',
+}
+TONIGHT_BUNDLE_GUARD_DIGEST = 'bac43836997a475366e4b2023af820462c7ced5afb6364ad143f4413c3dcdf56'
+
+
+@lru_cache(maxsize=1)
+def tonight_bundle_transition(root):
+    return pr35_release_transition(root, TONIGHT_BUNDLE_BASE, TONIGHT_BUNDLE_PINS,
+                                   'TONIGHT_BUNDLE_GUARD_DIGEST', TONIGHT_BUNDLE_GUARD_DIGEST)
+
+
+def tonight_bundle_predecessor(root, name):
+    if name in tonight_bundle_transition(root):
+        return subprocess.check_output(['git', 'show', TONIGHT_BUNDLE_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1345,7 +1389,7 @@ def verify_release(root):
                 pr35_n02_n03_transition(root) |
                 pr35_s03_transition(root) |
                 pr35_i04_transition(root) |
-                pr35_i05_s09_transition(root))
+                pr35_i05_s09_transition(root) | tonight_bundle_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

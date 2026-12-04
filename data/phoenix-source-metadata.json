@@ -1115,6 +1115,20 @@
       "date_basis": "February 15, 2023 is the Council action date. The ordinance set a Phase I authorization ceiling.",
       "date_basis_url": "index.html#PHX-WEB-009",
       "retrieved_on": "2026-12-03"
+    },
+    "PHX-HAMC-003": {
+      "agency": "hamc",
+      "programs": [
+        "waitlists"
+      ],
+      "document_type": "waitlist-schedule",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "PDF page 1 identifies December 1, 2026 and dates the four property closures.",
+      "date_basis_url": "index.html#MC-HAMC-WEB-001",
+      "retrieved_on": "2026-12-03"
     }
   },
   "research_snapshot": "2026-11-10"
