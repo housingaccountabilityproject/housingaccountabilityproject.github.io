@@ -172,13 +172,25 @@ async function category(width,scope){
  const rows=dataset.records.filter(r=>r.scope===scope&&r.category==='funding'),ids=rows.map(r=>r.id);
  const select=page.locator('#category-filter'),input=page.locator('#query');
  assert.equal(await page.locator('#filter-label').textContent(),'Funding year / period');
- assert.equal(rows.length,scope==='tucson'?12:18);
+ assert.equal(rows.length,scope==='tucson'?12:19);
+ if(scope==='phoenix'){
+  const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
+  assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');
+  assert.equal(notices[0].url,'https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09');
+ }
  async function check(expected,label){
   assert((await page.locator('#count').textContent()).startsWith(expected.length+' match'),surface+' '+label);
   assert.equal(await page.locator('#results article.card').count(),Math.min(6,expected.length));
   await fits(page,surface);note(width,surface,label,expected.length);
  }
  await check(ids,'initial');
+ if(scope==='phoenix'){
+  await select.selectOption('__unindexed');
+  await input.fill('CFI FY27-086-09');
+  await check(['phoenix-home-rental-cfi-fy27-086-09'],'new HOME solicitation without an established funding period');
+  assert.equal(await page.locator('#results article.card').getAttribute('data-record-key'),'phoenix:phoenix-home-rental-cfi-fy27-086-09');
+  await page.locator('#reset').press('Enter');
+ }
  // All four category tabs retain search and their existing filter; period is a Funding-only concept.
  for(const category of ['sources','questions','updates','funding']){
   await page.locator(`[data-category="${category}"]`).press('Enter');

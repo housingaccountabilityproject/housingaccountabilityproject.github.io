@@ -698,12 +698,33 @@ TONIGHT_BUNDLE_GUARD_DIGEST = 'bac43836997a475366e4b2023af820462c7ced5afb6364ad1
 @lru_cache(maxsize=1)
 def tonight_bundle_transition(root):
     return pr35_release_transition(root, TONIGHT_BUNDLE_BASE, TONIGHT_BUNDLE_PINS,
-                                   'TONIGHT_BUNDLE_GUARD_DIGEST', TONIGHT_BUNDLE_GUARD_DIGEST)
+                                   'TONIGHT_BUNDLE_GUARD_DIGEST', TONIGHT_BUNDLE_GUARD_DIGEST,
+                                   successor=TONIGHT_TEST_BASE)
 
 
 def tonight_bundle_predecessor(root, name):
     if name in tonight_bundle_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_BUNDLE_BASE + ':' + name], cwd=root)
+    return tonight_test_predecessor(root, name)
+
+
+TONIGHT_TEST_BASE = '753d1efd71542d3d6051cf562ae1f6c3f3ee283a'
+TONIGHT_TEST_PINS = {
+    'scripts/test-funding-framework.mjs': '47be9cc67541820569b7d84a6022a1f58f0df56d7af7c549bcc3060fa137a157',
+    'scripts/test-list-browser.mjs': '53f2278283f4877252d2de74d87b91373c7af7e69dc132ada0c371d3e8c6caaf',
+}
+TONIGHT_TEST_GUARD_DIGEST = '5d4853800072f65b1e540d681f09e5505a6ac67ac3cc664078c52f3bbd3d6b2e'
+
+
+@lru_cache(maxsize=1)
+def tonight_test_transition(root):
+    return pr35_release_transition(root, TONIGHT_TEST_BASE, TONIGHT_TEST_PINS,
+                                   'TONIGHT_TEST_GUARD_DIGEST', TONIGHT_TEST_GUARD_DIGEST)
+
+
+def tonight_test_predecessor(root, name):
+    if name in tonight_test_transition(root):
+        return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1389,7 +1410,8 @@ def verify_release(root):
                 pr35_n02_n03_transition(root) |
                 pr35_s03_transition(root) |
                 pr35_i04_transition(root) |
-                pr35_i05_s09_transition(root) | tonight_bundle_transition(root))
+                pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
+                tonight_test_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
