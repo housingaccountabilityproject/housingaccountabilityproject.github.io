@@ -72,7 +72,10 @@ const session = JSON.parse(fs.readFileSync(path.join(root,'.github/reader-qa/tuc
 const sessionURL = new URL(session.destination).pathname.slice(1) + new URL(session.destination).hash;
 const ruralUpdateURL = 'research-updates.html#pima-rural-csbg-faq-2026-12-02';
 const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
-assert.equal(data.length - ruralUpdates.length, 401 + 1);
+const casitas = data.filter(row => row.url === "housing-help.html#casitas-on-park-homeownership");
+assert.equal(casitas.length, 1);
+assert.match(casitas[0].text, /first 10 homes/);
+assert.equal(data.length - ruralUpdates.length - casitas.length, 401 + 1);
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');
 assert.equal(query('"Rural grant FAQ for organizations"').filter(card => card.querySelector('a').href === ruralUpdateURL).length, 1);

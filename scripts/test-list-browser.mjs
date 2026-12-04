@@ -39,6 +39,9 @@ const expectedPhoenixRecordIds=[
 const morelandSourceInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-EXT-PROJECT-003');
 assert(morelandSourceInsertion >= 0, 'Moreland Phase I source insertion anchor survives');
 expectedPhoenixRecordIds.splice(morelandSourceInsertion, 0, 'source-PHX-EXT-PROJECT-005');
+const hamcScheduleInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-HAMC-002');
+assert(hamcScheduleInsertion >= 0, 'Earlier HAMC schedule remains an independent anchor');
+expectedPhoenixRecordIds.splice(hamcScheduleInsertion + 1, 0, 'source-PHX-HAMC-003');
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
 const specs=[
  ['evidence.html','#sources tbody tr','sources',0],['evidence.html','#questions tbody tr','questions',1],

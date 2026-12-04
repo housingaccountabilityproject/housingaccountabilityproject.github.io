@@ -13,7 +13,16 @@ const funding=JSON.parse(readFileSync(new URL('../data/funding-browser-periods.j
 const output=process.env.CATEGORY_TEST_OUTPUT||'/tmp/hap-category-search';
 const categories=['funding','sources','questions','updates'];
 const countText=n=>new RegExp('^'+n+' match');
-const years=r=>r.category==='funding'?funding.records.find(x=>x.scope===r.scope&&x.id===r.id).programPeriod.years:r.years;
+const homeSolicitationId='phoenix-home-rental-cfi-fy27-086-09';
+function years(record) {
+ if(record.category!=='funding')return record.years;
+ const period=funding.records.find(row=>row.scope===record.scope&&row.id===record.id);
+ if(period)return period.programPeriod.years;
+ assert.equal(record.scope+':'+record.id,'phoenix:'+homeSolicitationId,'Every other funding record has a period fixture');
+ assert.equal(record.programPeriod.status,'not_established');
+ assert.deepEqual(record.programPeriod.years,[]);
+ return record.programPeriod.years;
+}
 const focusOn=el=>el.evaluate(node=>node===document.activeElement);
 const recordCount=(page,n)=>page.locator('#count').textContent().then(text=>assert.match(text,countText(n)));
 const pdfOptions={
@@ -28,6 +37,7 @@ const printSearches={
  phoenix:{category:'funding',query:'year:unknown',ids:[
   'PHX-WEB-009','PHX-WEB-010','PHX-WEB-012','PHX-CFP-WEB-003','PHX-CFP-WEB-007',
   'BELL-03','BELL-04','BELL-06','BELL-07','BELL-08','PHX-WEB-029','PHX-WEB-030',
+  homeSolicitationId,
  ]},
 };
 function pdfText(path){

@@ -7,7 +7,7 @@
       "anchor": "MC-HAMC-WEB-001",
       "scope": "phoenix",
       "category": "sources",
-      "title": "Four Maricopa County property waitlists will close December 1",
+      "title": "Four HAMC property waitlists closed as of December 1",
       "kind": "Dated waitlist notices",
       "topics": [
         "Maricopa County property waitlists"
@@ -19,16 +19,17 @@
       ],
       "label": "Housing Authority of Maricopa County · Dated property-waitlist notice",
       "summary": [
+        "The Housing Authority of Maricopa County’s schedule dated December 1, 2026 lists Casa Bonitas Apartments, Clare Feldstadt Apartments, Heritage at Surprise Apartments, and Heritage Senior Apartments as closed.",
         "The Housing Authority of Maricopa County announced that it would stop accepting applications for four property waitlists at 8 a.m. MST on December 1, 2026, until further notice.",
         "The notice names Casa Bonitas Apartments, Clare Feldstadt Apartments in Mesa, Heritage at Surprise Apartments, and Heritage Senior Apartments in Surprise. The notice says paper applications would not be accepted.",
         "The existing notice was checked on November 9, 2026; it was not newly issued."
       ],
       "caveats": [
-        "Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. Check HAMC’s latest notices for any reopening or property-specific update. This notice does not guarantee an apartment or change the City of Phoenix’s housing programs."
+        "Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. A waitlist closure does not guarantee an apartment or change the City of Phoenix’s housing programs."
       ],
       "notes": [
-        "Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates October 2026 closure notice and November 5, 2026 waitlist schedule; checked November 9, 2026",
-        "MC-HAMC-WEB-001 · PHX-HAMC-001 and PHX-HAMC-002 · Application closure notice, not a vacancy or eligibility determination"
+        "Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates December 1, 2026 closure status; earlier October notice and November 5 schedule checked November 9, 2026",
+        "MC-HAMC-WEB-001 · PHX-HAMC-001, PHX-HAMC-002 and PHX-HAMC-003 · Application closure notice, not a vacancy or eligibility determination"
       ],
       "metadata": [],
       "url": "https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001",
@@ -41,12 +42,20 @@
         {
           "title": "November 5 waitlist schedule, page 1",
           "url": "https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1"
+        },
+        {
+          "title": "December 1 waitlist schedule, page 1",
+          "url": "https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf#page=1"
         }
       ],
       "links": [
         {
           "title": "MC-HAMC-WEB-001",
           "url": "https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001"
+        },
+        {
+          "title": "December 1 waitlist schedule, page 1",
+          "url": "https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf#page=1"
         },
         {
           "title": "HAMC closure notice, page 1",
@@ -63,7 +72,8 @@
       ],
       "sourceIds": [
         "PHX-HAMC-001",
-        "PHX-HAMC-002"
+        "PHX-HAMC-002",
+        "PHX-HAMC-003"
       ],
       "aliases": [],
       "raw": {
@@ -71,25 +81,27 @@
         "aliases": [],
         "topic": "waitlists",
         "kind": "notice",
-        "title": "Four Maricopa County property waitlists will close December 1",
+        "title": "Four HAMC property waitlists closed as of December 1",
         "labels": [
           "Housing Authority of Maricopa County · Dated property-waitlist notice"
         ],
         "summary": [
+          "The Housing Authority of Maricopa County’s schedule dated December 1, 2026 lists Casa Bonitas Apartments, Clare Feldstadt Apartments, Heritage at Surprise Apartments, and Heritage Senior Apartments as closed.",
           "The Housing Authority of Maricopa County announced that it would stop accepting applications for four property waitlists at 8 a.m. MST on December 1, 2026, until further notice.",
           "The notice names Casa Bonitas Apartments, Clare Feldstadt Apartments in Mesa, Heritage at Surprise Apartments, and Heritage Senior Apartments in Surprise. The notice says paper applications would not be accepted.",
           "The existing notice was checked on November 9, 2026; it was not newly issued."
         ],
         "context": [
-          "Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates October 2026 closure notice and November 5, 2026 waitlist schedule; checked November 9, 2026",
-          "MC-HAMC-WEB-001 · PHX-HAMC-001 and PHX-HAMC-002 · Application closure notice, not a vacancy or eligibility determination"
+          "Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates December 1, 2026 closure status; earlier October notice and November 5 schedule checked November 9, 2026",
+          "MC-HAMC-WEB-001 · PHX-HAMC-001, PHX-HAMC-002 and PHX-HAMC-003 · Application closure notice, not a vacancy or eligibility determination"
         ],
         "limitations": [
-          "Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. Check HAMC’s latest notices for any reopening or property-specific update. This notice does not guarantee an apartment or change the City of Phoenix’s housing programs."
+          "Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. A waitlist closure does not guarantee an apartment or change the City of Phoenix’s housing programs."
         ],
         "source_ids": [
           "PHX-HAMC-001",
-          "PHX-HAMC-002"
+          "PHX-HAMC-002",
+          "PHX-HAMC-003"
         ],
         "citations": [
           {
@@ -107,15 +119,23 @@
             "title": "November 5 waitlist schedule, page 1",
             "url": "https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1",
             "locator": ""
+          },
+          {
+            "source_ids": [
+              "PHX-HAMC-003"
+            ],
+            "title": "December 1 waitlist schedule, page 1",
+            "url": "https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf#page=1",
+            "locator": ""
           }
         ],
         "page_url": "index.html#MC-HAMC-WEB-001"
       },
-      "searchText": "phoenix:MC-HAMC-WEB-001 MC-HAMC-WEB-001 MC-HAMC-WEB-001 phoenix sources Four Maricopa County property waitlists will close December 1 Dated waitlist notices Maricopa County property waitlists Housing Authority of Maricopa County 2026 Housing Authority of Maricopa County · Dated property-waitlist notice The Housing Authority of Maricopa County announced that it would stop accepting applications for four property waitlists at 8 a.m. MST on December 1, 2026, until further notice. The notice names Casa Bonitas Apartments, Clare Feldstadt Apartments in Mesa, Heritage at Surprise Apartments, and Heritage Senior Apartments in Surprise. The notice says paper applications would not be accepted. The existing notice was checked on November 9, 2026; it was not newly issued. Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. Check HAMC’s latest notices for any reopening or property-specific update. This notice does not guarantee an apartment or change the City of Phoenix’s housing programs. Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates October 2026 closure notice and November 5, 2026 waitlist schedule; checked November 9, 2026 MC-HAMC-WEB-001 · PHX-HAMC-001 and PHX-HAMC-002 · Application closure notice, not a vacancy or eligibility determination https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001 https://housingaccountabilityproject.github.io/phoenix/index.html#MC-HAMC-WEB-001 HAMC closure notice, page 1 https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1 November 5 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1 MC-HAMC-WEB-001 https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001 HAMC closure notice, page 1 https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1 November 5 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1 Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#MC-HAMC-WEB-001 PHX-HAMC-001 PHX-HAMC-002 Announced future application cutoff; supporting dated schedule 2026 is the announced December 1 waitlist cutoff year. The separate schedule is as of November 5, 2026. As of this audit, the cutoff is still future; these are not occupancy or vacancy dates. Later waitlist status is not established, and application limits in the November 5 schedule can apply earlier than the announced cutoff. Notices / opportunities Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. 2026 is the announced December 1 waitlist cutoff year. The separate schedule is as of November 5, 2026. As of this audit, the cutoff is still future; these are not occupancy or vacancy dates. Later waitlist status is not established, and application limits in the November 5 schedule can apply earlier than the announced cutoff. This is not a full audit of the financial or housing claims. https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf PDF page 1, first notice paragraph effective 8:00am December 1, 2026 (Arizona Time). https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf PDF page 1, introductory as-of statement as of November 05, 2026. The public original was retrieved and its cited date evidence checked.",
-      "yearBasis": "Announced future application cutoff; supporting dated schedule",
-      "yearNote": "2026 is the announced December 1 waitlist cutoff year. The separate schedule is as of November 5, 2026. As of this audit, the cutoff is still future; these are not occupancy or vacancy dates. Later waitlist status is not established, and application limits in the November 5 schedule can apply earlier than the announced cutoff.",
+      "searchText": "phoenix:MC-HAMC-WEB-001 MC-HAMC-WEB-001 MC-HAMC-WEB-001 phoenix sources Four HAMC property waitlists closed as of December 1 Dated waitlist notices Maricopa County property waitlists Housing Authority of Maricopa County 2026 Housing Authority of Maricopa County · Dated property-waitlist notice The Housing Authority of Maricopa County’s schedule dated December 1, 2026 lists Casa Bonitas Apartments, Clare Feldstadt Apartments, Heritage at Surprise Apartments, and Heritage Senior Apartments as closed. The Housing Authority of Maricopa County announced that it would stop accepting applications for four property waitlists at 8 a.m. MST on December 1, 2026, until further notice. The notice names Casa Bonitas Apartments, Clare Feldstadt Apartments in Mesa, Heritage at Surprise Apartments, and Heritage Senior Apartments in Surprise. The notice says paper applications would not be accepted. The existing notice was checked on November 9, 2026; it was not newly issued. Keep in mind. The November 5 schedule says property-specific application limits may apply earlier than the announced cutoff. A waitlist closure does not guarantee an apartment or change the City of Phoenix’s housing programs. Scope Four HAMC property waitlists, separate from City of Phoenix programs Source dates December 1, 2026 closure status; earlier October notice and November 5 schedule checked November 9, 2026 MC-HAMC-WEB-001 · PHX-HAMC-001, PHX-HAMC-002 and PHX-HAMC-003 · Application closure notice, not a vacancy or eligibility determination https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001 https://housingaccountabilityproject.github.io/phoenix/index.html#MC-HAMC-WEB-001 HAMC closure notice, page 1 https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1 November 5 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1 December 1 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf#page=1 MC-HAMC-WEB-001 https://housingaccountabilityproject.github.io/phoenix/records.html#MC-HAMC-WEB-001 December 1 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf#page=1 HAMC closure notice, page 1 https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1 November 5 waitlist schedule, page 1 https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf#page=1 Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#MC-HAMC-WEB-001 PHX-HAMC-001 PHX-HAMC-002 PHX-HAMC-003 Dated closure status and earlier announced application cutoff The December 1 schedule confirms closure for these four properties. November 5 was the earlier published schedule. Neither date establishes vacancies or applicant eligibility. Notices / opportunities Earlier closure notice and schedule reviewed November 9, 2026. December 1 schedule rechecked December 3, 2026. https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf PDF page 1, first notice paragraph effective 8:00am December 1, 2026 (Arizona Time). https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf PDF page 1, introductory as-of statement as of November 05, 2026. https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf PDF page 1, as-of statement and the four property rows The public original was retrieved and its cited date evidence checked.",
+      "yearBasis": "Dated closure status and earlier announced application cutoff",
+      "yearNote": "The December 1 schedule confirms closure for these four properties. November 5 was the earlier published schedule. Neither date establishes vacancies or applicant eligibility.",
       "sourceType": "Notices / opportunities",
-      "yearSourceCheck": "Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. 2026 is the announced December 1 waitlist cutoff year. The separate schedule is as of November 5, 2026. As of this audit, the cutoff is still future; these are not occupancy or vacancy dates. Later waitlist status is not established, and application limits in the November 5 schedule can apply earlier than the announced cutoff. This is not a full audit of the financial or housing claims.",
+      "yearSourceCheck": "Earlier closure notice and schedule reviewed November 9, 2026. December 1 schedule rechecked December 3, 2026.",
       "yearEvidence": [
         {
           "url": "https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf",
@@ -126,6 +146,10 @@
           "url": "https://maricopahousing.org/wp-content/uploads/2026/11/Wait-List-Schedule-As-of-11.05.2026.pdf",
           "locator": "PDF page 1, introductory as-of statement",
           "quote": "as of November 05, 2026."
+        },
+        {
+          "url": "https://maricopahousing.org/wp-content/uploads/2026/12/Wait-List-Schedule-As-of-12.3.2026.pdf",
+          "locator": "PDF page 1, as-of statement and the four property rows"
         }
       ],
       "dateCheckMethod": "The public original was retrieved and its cited date evidence checked."
@@ -30307,11 +30331,170 @@
       "aliases": [],
       "raw": {},
       "searchText": "tucson:arizona-housing-research-2026-11-14 arizona-housing-research-2026-11-14  tucson tucson phoenix updates Arizona housing research update Shared regional research update Voucher history Housing projects Federal housing funding Housing Accountability Project 2026 Source-check date November 14, 2026 is the source-check date. The underlying records retain their own dates and periods. Source check · November 14, 2026 A dated review of housing projects, voucher history and federal funding in Tucson and Pima County and Phoenix and Maricopa County. Read the findings as of the dated review. Proposed targets and funding requests do not establish awards, payments, lease-ups or current housing availability. https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html Arizona housing research update https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html Arizona housing research update https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html"
+    },
+    {
+      "key": "phoenix:phoenix-home-rental-cfi-fy27-086-09",
+      "id": "phoenix-home-rental-cfi-fy27-086-09",
+      "anchor": "phoenix-home-rental-cfi-fy27-086-09",
+      "scope": "phoenix",
+      "category": "funding",
+      "title": "Phoenix HOME financing for affordable rental developers",
+      "kind": "City developer financing solicitation",
+      "sourceType": "Official notices",
+      "topics": [
+        "Affordable rental development"
+      ],
+      "agency": "City of Phoenix",
+      "programs": [
+        "HOME"
+      ],
+      "years": [
+        "2026",
+        "2027"
+      ],
+      "label": "City developer financing solicitation",
+      "yearBasis": "Solicitation and application milestones",
+      "yearNote": "These dates describe the competition. Award, closing and expenditure dates remain unverified.",
+      "summary": [
+        "Phoenix’s Call for Interest CFI FY27-086-09 estimates $7 million for affordable rental development: $6 million in general HOME funds and $1 million for eligible Community Housing Development Organizations (CHDOs). Applicants may request up to $2 million per application.",
+        "Written questions are due December 16, 2026. The required Intent to Apply form is due February 2, 2027. Proposals are due February 16, 2027. All three cutoffs are at 4 p.m. Arizona time.",
+        "Use the official Intent to Apply form and follow its email instructions. The City sends applicants a unique secure upload link for proposals."
+      ],
+      "caveats": [
+        "This is development financing. Households seeking housing do not apply through this solicitation. The estimates do not establish awards or closings."
+      ],
+      "notes": [],
+      "metadata": [],
+      "url": "https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09",
+      "contextUrl": "https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09",
+      "originals": [
+        {
+          "title": "City solicitation and addenda",
+          "url": "https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html"
+        },
+        {
+          "title": "Official Intent to Apply form",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/development/2026-2027_cfi.pdf#page=32"
+        }
+      ],
+      "links": [],
+      "sourceIds": [],
+      "aliases": [],
+      "raw": {},
+      "programPeriod": {
+        "years": [],
+        "label": "Unknown / not established",
+        "kind": "solicitation_only",
+        "status": "not_established",
+        "explanation": "Deadlines establish the application schedule. The call does not establish the active financing period.",
+        "evidence": [
+          {
+            "url": "https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html",
+            "locator": "2026–2027 Call for Interest"
+          }
+        ]
+      },
+      "knownDates": [
+        {
+          "kind": "written_questions",
+          "label": "Written questions due",
+          "date": "2026-12-16",
+          "years": [
+            "2026"
+          ],
+          "status": "verified_date",
+          "evidence": [
+            {
+              "url": "https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html",
+              "locator": "Official form and December 3 presentation schedule"
+            }
+          ],
+          "explanation": "4 p.m. Arizona time"
+        },
+        {
+          "kind": "required_intent",
+          "label": "Required intent due",
+          "date": "2027-02-02",
+          "years": [
+            "2027"
+          ],
+          "status": "verified_date",
+          "evidence": [
+            {
+              "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/development/2026-2027_cfi.pdf#page=32",
+              "locator": "Official form and December 3 presentation schedule"
+            }
+          ],
+          "explanation": "4 p.m. Arizona time"
+        },
+        {
+          "kind": "proposal_deadline",
+          "label": "Proposals due",
+          "date": "2027-02-16",
+          "years": [
+            "2027"
+          ],
+          "status": "verified_date",
+          "evidence": [
+            {
+              "url": "https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html",
+              "locator": "Official form and December 3 presentation schedule"
+            }
+          ],
+          "explanation": "4 p.m. Arizona time"
+        }
+      ],
+      "periodLeads": [],
+      "searchText": "phoenix:phoenix-home-rental-cfi-fy27-086-09 phoenix-home-rental-cfi-fy27-086-09 phoenix-home-rental-cfi-fy27-086-09 phoenix funding Phoenix HOME financing for affordable rental developers City developer financing solicitation Official notices Affordable rental development City of Phoenix HOME 2026 2027 City developer financing solicitation Solicitation and application milestones These dates describe the competition. Award, closing and expenditure dates remain unverified. Phoenix’s Call for Interest CFI FY27-086-09 estimates $7 million for affordable rental development: $6 million in general HOME funds and $1 million for eligible Community Housing Development Organizations (CHDOs). Applicants may request up to $2 million per application. Written questions are due December 16, 2026. The required Intent to Apply form is due February 2, 2027. Proposals are due February 16, 2027. All three cutoffs are at 4 p.m. Arizona time. Use the official Intent to Apply form and follow its email instructions. The City sends applicants a unique secure upload link for proposals. This is development financing. Households seeking housing do not apply through this solicitation. The estimates do not establish awards or closings. https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09 https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09 City solicitation and addenda https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html Official Intent to Apply form https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/development/2026-2027_cfi.pdf#page=32 Unknown / not established solicitation_only not_established Deadlines establish the application schedule. The call does not establish the active financing period. https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html 2026–2027 Call for Interest written_questions Written questions due 2026-12-16 2026 verified_date https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html Official form and December 3 presentation schedule 4 p.m. Arizona time required_intent Required intent due 2027-02-02 2027 verified_date https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/development/2026-2027_cfi.pdf#page=32 Official form and December 3 presentation schedule 4 p.m. Arizona time proposal_deadline Proposals due 2027-02-16 2027 verified_date https://www.phoenix.gov/administration/departments/housing/building-affordable-housing/rental-loan-documents.html Official form and December 3 presentation schedule 4 p.m. Arizona time"
+    },
+    {
+      "key": "tucson:casitas-on-park-homeownership",
+      "id": "casitas-on-park-homeownership",
+      "anchor": "casitas-on-park-homeownership",
+      "scope": "tucson",
+      "category": "updates",
+      "title": "Casitas on Park Avenue homeownership applications",
+      "kind": "Provider homeownership intake",
+      "sourceType": "Official notices",
+      "topics": [
+        "Homeownership"
+      ],
+      "agency": "Habitat for Humanity Tucson",
+      "programs": [],
+      "years": [
+        "2026"
+      ],
+      "label": "Provider homeownership intake",
+      "yearBasis": "Provider application deadline",
+      "yearNote": "The deadline applies to intake for the first 10 planned homes.",
+      "summary": [
+        "Habitat for Humanity Tucson is accepting applications through December 31, 2026 for the first 10 homes in a planned 21-home community. The opportunity is for veterans or adults age 55 and older who meet Habitat’s homeownership requirements.",
+        "Complete the required free information session in English or Spanish before applying.",
+        "Call 520-326-1217 for application help."
+      ],
+      "caveats": [
+        "This is an opportunity to buy a home with a mortgage. It does not offer rental housing or guarantee placement."
+      ],
+      "notes": [],
+      "metadata": [],
+      "url": "https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership",
+      "contextUrl": "https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership",
+      "originals": [
+        {
+          "title": "Habitat Tucson intake and required free English or Spanish session",
+          "url": "https://habitattucson.org/casitas-on-park-avenue/"
+        }
+      ],
+      "links": [],
+      "sourceIds": [],
+      "aliases": [],
+      "raw": {},
+      "searchText": "tucson:casitas-on-park-homeownership casitas-on-park-homeownership casitas-on-park-homeownership tucson updates Casitas on Park Avenue homeownership applications Provider homeownership intake Official notices Homeownership Habitat for Humanity Tucson 2026 Provider homeownership intake Provider application deadline The deadline applies to intake for the first 10 planned homes. Habitat for Humanity Tucson is accepting applications through December 31, 2026 for the first 10 homes in a planned 21-home community. The opportunity is for veterans or adults age 55 and older who meet Habitat’s homeownership requirements. Complete the required free information session in English or Spanish before applying. Call 520-326-1217 for application help. This is an opportunity to buy a home with a mortgage. It does not offer rental housing or guarantee placement. https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership Habitat Tucson intake and required free English or Spanish session https://habitattucson.org/casitas-on-park-avenue/"
     }
   ],
   "coverage": {
-    "phoenix": "106 public entries. 18 funding entries, 61 source and evidence entries, 13 questions and 14 updates. Selected records are not complete program or year coverage.",
-    "tucson": "137 public entries. 12 funding entries, 69 source and evidence entries, 23 questions and 33 updates. Selected records are not complete program or year coverage."
+    "phoenix": "107 public entries. 19 funding entries, 61 source and evidence entries, 13 questions and 14 updates. Selected records are not complete program or year coverage.",
+    "tucson": "138 public entries. 12 funding entries, 69 source and evidence entries, 23 questions and 34 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
     "phoenix": [
@@ -30390,16 +30573,16 @@
     ]
   },
   "fundingPeriodSummary": {
-    "entries": 30,
+    "entries": 31,
     "supportedPeriodReferences": 17,
-    "sourceOrEventDatesOnly": 13,
+    "sourceOrEventDatesOnly": 14,
     "conflictingPeriodLabels": 1,
     "generalGuidanceWithoutPhoenixPeriod": 1,
     "entriesWithNoNamedProgram": 2,
     "normalizedNamedProgramFamilies": 15,
     "inventoryIsNotProgramCountOfCity": true,
     "networkRequests": 0,
-    "unknownPeriods": 12,
+    "unknownPeriods": 13,
     "notApplicablePeriods": 1
   },
   "researchSnapshots": {

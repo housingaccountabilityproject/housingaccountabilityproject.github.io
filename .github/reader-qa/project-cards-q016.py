@@ -24,6 +24,7 @@ from site_inspection_preservation import (
     PR35_S03_PINS, pr35_s03_predecessor,
     PR35_I04_PINS, pr35_i04_predecessor,
     PR35_I05_S09_PINS, pr35_i05_s09_predecessor,
+    TONIGHT_BUNDLE_PINS, tonight_bundle_predecessor,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -135,5 +136,15 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = PR35_I05_S09_PINS[name]
     fixture['category_count'] += 1
+    reviewed_bundle = {'assets/category-search-data.js', 'assets/search-index.js',
+                       'assets/search-source-urls.js', 'data/category-search.json',
+                       'data/search-coverage.json'}
+    assert reviewed_bundle == fixture['content_sha256'].keys() & TONIGHT_BUNDLE_PINS.keys()
+    for name in sorted(reviewed_bundle):
+        predecessor = tonight_bundle_predecessor(ROOT, name)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = TONIGHT_BUNDLE_PINS[name]
+    fixture['search_count'] += 1
+    fixture['category_count'] += 2
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

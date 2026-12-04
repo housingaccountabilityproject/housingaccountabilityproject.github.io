@@ -23,6 +23,9 @@ const insertReviewedSources=(ids)=>{
   const moreland = result.indexOf('source-PHX-EXT-PROJECT-003');
   assert(moreland >= 0, 'Moreland Phase I source insertion anchor survives');
   result.splice(moreland, 0, 'source-PHX-EXT-PROJECT-005');
+  const hamc = result.indexOf('source-PHX-HAMC-002');
+  assert(hamc >= 0, 'Earlier HAMC schedule remains an independent anchor');
+  result.splice(hamc + 1, 0, 'source-PHX-HAMC-003');
   return result;
 };
 const batchAAll=[...batchA.addedRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)];

@@ -17,10 +17,12 @@ const insertAfter = (values, after, additions) => {
 };
 const masterLeaseSource = 'source-PHX-N24-LEASE';
 const morelandSource = 'source-PHX-EXT-PROJECT-005';
-const withReviewedSources = ids => insertAfter(
-  insertAfter(ids, 'source-PHX-N19-03-02', [masterLeaseSource]),
-  'source-PHX-EXT-PROJECT-114', [morelandSource]
-);
+const hamcScheduleSource = 'source-PHX-HAMC-003';
+const withReviewedSources = ids => {
+  const lease = insertAfter(ids, 'source-PHX-N19-03-02', [masterLeaseSource]);
+  const moreland = insertAfter(lease, 'source-PHX-EXT-PROJECT-114', [morelandSource]);
+  return insertAfter(moreland, 'source-PHX-HAMC-002', [hamcScheduleSource]);
+};
 const expectedSourceIds = withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds));
 const expectedFundingIds = approvedLists.phoenixFunding.expectedIds;
 const expectedAllIds = [...batchA.addedRecordIds, ...withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds))];
@@ -31,6 +33,7 @@ assert.deepEqual(new Set(expectedSourceIds), new Set([
   ...batchA.addedSourceIds,
   masterLeaseSource,
   morelandSource,
+  hamcScheduleSource,
 ]), 'Expected sources contain exactly the protected-main references and approved additions');
 const base = process.env.PHOENIX_TEST_BASE_URL || 'http://127.0.0.1:8765';
 const server = process.env.PHOENIX_TEST_BASE_URL ? null : spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});
@@ -148,10 +151,11 @@ try {
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
     assert.equal(await visible.count(), 6); assert.match(await page.locator('#record-count').textContent(), new RegExp('^' + expectedAllIds.length + ' of '));
     await page.getByRole('searchbox').fill('MC-HAMC-WEB-001');
-    assert.equal(await visible.count(), 3);
+    assert.equal(await visible.count(), 4);
     assert(await page.locator('#MC-HAMC-WEB-001').isVisible());
     assert(await page.locator('#source-PHX-HAMC-001').isVisible());
     assert(await page.locator('#source-PHX-HAMC-002').isVisible());
+    assert(await page.locator('#source-PHX-HAMC-003').isVisible());
     await page.locator('#record-kind').selectOption('notice', {force:true});
     assert.equal(await visible.count(), 1);
     assert((await visible.first().textContent()).includes('application limits may apply earlier'));
