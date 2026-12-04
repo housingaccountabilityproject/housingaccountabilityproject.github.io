@@ -821,6 +821,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', ARIZONA_SNAPSHOT_BASE + ':' + name], cwd=root)
     if name in phoenix_first_report_transition(root):
         return subprocess.check_output(['git', 'show', PHOENIX_FIRST_REPORT_BASE + ':' + name], cwd=root)
+    if name != '_data/moreland_project_brief.html' and name in moreland_brief_transition(root):
+        return subprocess.check_output(['git', 'show', MORELAND_BRIEF_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1013,7 +1015,27 @@ PHOENIX_FIRST_REPORT_GUARD_DIGEST = '3630b63674aef8e2e7fb5ece0cb2af58f08c9b7891d
 @lru_cache(maxsize=1)
 def phoenix_first_report_transition(root):
     return pr35_release_transition(root, PHOENIX_FIRST_REPORT_BASE, PHOENIX_FIRST_REPORT_PINS,
-                                   'PHOENIX_FIRST_REPORT_GUARD_DIGEST', PHOENIX_FIRST_REPORT_GUARD_DIGEST)
+                                   'PHOENIX_FIRST_REPORT_GUARD_DIGEST', PHOENIX_FIRST_REPORT_GUARD_DIGEST,
+                                   successor=MORELAND_BRIEF_BASE)
+
+
+MORELAND_BRIEF_BASE = '5d4876fb03f60a235b1965d7a0e7d54deeed3c71'
+MORELAND_BRIEF_PINS = {
+    '_data/moreland_project_brief.html': 'bf25139a36c5010434790be5d85c97a2d7d285e18614fd480ff471c880d5a864',
+    'assets/phoenix-project-file.css': '47a48401054572446ea8c64c41d9a7691cc1aec9bb6a8cf7f9643f50958705e4',
+    'phoenix/projects/moreland.html': '14315224783c2899984b7d91528a49fa4cf756f451a58b9c02a707ad957944f3',
+    'scripts/build-phoenix-project-pages.py': '0e7cecb6048d6bfb5f0dcf2a2eed98c11c48cb3dea227fb83e2cbfc08def69a8',
+    'scripts/city_layout.py': '530efa7be1a077894b297c12e122141a4be5b3b2dbc0a82f033c8f52595d69a4',
+    'scripts/test-city-reader-journeys.mjs': '41ec7ed07099a8f355a668bd01da3490f2e40060031b185fa3f86816ca28a57c',
+}
+MORELAND_BRIEF_GUARD_DIGEST = '9f3c2a77a479617bed84778288d9135b1da1b78a87d631bf1d5b7af14f6f6780'
+
+
+@lru_cache(maxsize=1)
+def moreland_brief_transition(root):
+    return pr35_release_transition(root, MORELAND_BRIEF_BASE, MORELAND_BRIEF_PINS,
+                                   'MORELAND_BRIEF_GUARD_DIGEST', MORELAND_BRIEF_GUARD_DIGEST,
+                                   added=('_data/moreland_project_brief.html',))
 
 
 @lru_cache(maxsize=1)
@@ -1704,7 +1726,8 @@ def verify_release(root):
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
-                arizona_snapshot_transition(root) | phoenix_first_report_transition(root))
+                arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
+                moreland_brief_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

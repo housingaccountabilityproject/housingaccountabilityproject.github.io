@@ -161,9 +161,11 @@ try {
     assert(page.url().endsWith('/phoenix/projects/moreland.html'));
     assert((await page.locator('#phase-i').textContent()).includes('$43.1 million'));
     assert((await page.locator('#phase-ii').textContent()).includes('up to $10 million'));
-    assert((await page.locator('#scope').textContent()).includes('not to use that as completed Phase I units'));
+    const appendix = page.locator('#sources details').filter({hasText:'not to use that as completed Phase I units'});
+    await appendix.locator('summary').click();
+    assert(await appendix.getByText('The combined 237 apartments describe planned scope', {exact:false}).isVisible());
     assert((await page.locator('#sources').textContent()).includes('PHX-EXT-PROJECT-002'));
-    await page.locator('#evidence-needed').getByRole('link',{name:'Follow the evidence needed'}).first().click();
+    await page.locator('#evidence-needed').getByRole('link',{name:'Payment evidence',exact:true}).click();
     assert(page.url().endsWith('#need-question-overview-03'));
     if(width===1280) {
       for(const path of ['tucson/index.html','phoenix/index.html','phoenix/projects/moreland.html','search.html','phoenix/records.html']) {

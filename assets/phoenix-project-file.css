@@ -35,3 +35,38 @@
   .project-file h2, .project-file h3 { break-after: avoid; }
   .project-file .connection-links a[href]::after { content: ' (' attr(href) ')'; font-size: 9pt; overflow-wrap: anywhere; }
 }
+
+/* The Moreland phase comparison and cited brief. */
+.moreland-brief.city-project-story {padding-block:1rem;overflow-wrap:anywhere}
+.moreland-brief .brief-actions {margin:0 0 1.5rem;flex-wrap:wrap}
+.moreland-brief section[id], .moreland-appendix {padding-block:1rem}
+.moreland-brief h2,.moreland-appendix h2 {font:700 clamp(1.7rem,3vw,2.35rem)/1.12 Georgia,serif;color:#183a40;margin:.4rem 0}
+.moreland-brief p,.moreland-brief li,.moreland-appendix p {font-size:1rem;line-height:1.5}
+.moreland-brief nav a,.moreland-brief p a,.moreland-appendix a {color:#075c60;text-decoration:underline}
+.moreland-phases {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.moreland-phases section {padding:1.15rem;background:#f0f5f2;border-top:3px solid #416d67;min-width:0}
+.moreland-brief h3 {font:700 1.05rem/1.3 Arial,sans-serif;margin:0}
+.moreland-phases .phase-count {font:700 1.45rem/1.15 Georgia,serif;margin:.5rem 0}
+.moreland-events {margin:1rem 0 0;padding:0;list-style:none}
+.moreland-events li {border-top:1px solid #c0ceca;padding:.8rem 0}
+.moreland-events p {margin:.3rem 0}
+.moreland-appendix>details {padding:.7rem 0;border-top:1px solid #c0ceca}
+.moreland-appendix summary {cursor:pointer;font-weight:700}
+@media(max-width:680px){.moreland-phases {grid-template-columns:1fr}}
+@media print {
+ .moreland-brief .brief-actions {display:none!important}
+ .moreland-brief h2,.moreland-appendix h2 {font-size:15pt}
+ .moreland-brief p,.moreland-brief li {font:10pt/1.32 Arial,sans-serif}
+ .moreland-brief h3 {font-size:11pt}.moreland-phases {grid-template-columns:1fr 1fr;margin:5pt 0}
+ .moreland-phases section {break-inside:avoid}.moreland-brief section[id] {padding-block:5pt}
+ .moreland-events li {padding:4pt 0;break-inside:avoid}
+ .moreland-brief a::after {content:none!important}.moreland-appendix {break-before:page}
+ .moreland-appendix .city-story-source,.moreland-appendix details::details-content {break-inside:auto!important}
+ .moreland-appendix h2 {break-after:avoid}
+ .moreland-appendix .connection-links {display:block}
+ .moreland-appendix .connection-links li {display:block;padding:4pt 0;margin:0;break-inside:avoid}
+ .moreland-appendix .connection-links li p:empty {display:none}
+ .moreland-appendix .connection-links li span {display:block;margin:2pt 0;font-size:8pt}
+ .moreland-appendix .project-record {break-inside:auto}
+ #city-brief-print-output .city-story-publication {display:none}
+}
