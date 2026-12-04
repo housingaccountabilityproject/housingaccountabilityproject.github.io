@@ -108,9 +108,14 @@ def resource_panel(output,path):
     if path in ['housing-help.html','phoenix/housing-help.html']:
         output=flag(output,'city-help-page')
         body='<p>HAP publishes research; it does not provide housing, take applications, determine eligibility or offer legal advice.</p>'
-    elif path in ['research.html','phoenix/inaugural-report.html','reports/tucson-housing-funding-outcomes-2026.html']:
+    elif path == 'phoenix/inaugural-report.html':
+        output = flag(output, 'city-report-page')
+        body = ('<div class="phx-report-actions"><a href="#executive-summary">Read the report '
+                '<span aria-hidden="true">→</span></a><button type="button" data-city-print hidden>'
+                'Print / Save PDF</button></div>')
+    elif path in ['research.html','reports/tucson-housing-funding-outcomes-2026.html']:
         output=flag(output,'city-report-page')
-        target='reports/tucson-housing-funding-outcomes-2026.html' if path=='research.html' else 'phoenix/inaugural-report.html' if path.startswith('phoenix/') else path
+        target='reports/tucson-housing-funding-outcomes-2026.html' if path=='research.html' else path
         body=f'<div class="city-report-cover" aria-hidden="true">Housing Funding<br>&amp; Outcomes<span>Dated research</span></div><div><strong>Read the research.</strong><p>Keep the edition, source dates, corrections and limitations together.</p><a class="city-text-link" href="{href(target,path)}">Read the report →</a><button type="button" data-city-print hidden>Print this page / Save PDF</button></div>'
     elif path=='research-updates.html':
         output=flag(output,'city-history-page')
