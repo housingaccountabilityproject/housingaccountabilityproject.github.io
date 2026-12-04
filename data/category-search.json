@@ -30490,10 +30490,55 @@
       "aliases": [],
       "raw": {},
       "searchText": "tucson:casitas-on-park-homeownership casitas-on-park-homeownership casitas-on-park-homeownership tucson updates Casitas on Park Avenue homeownership applications Provider homeownership intake Official notices Homeownership Habitat for Humanity Tucson 2026 Provider homeownership intake Provider application deadline The deadline applies to intake for the first 10 planned homes. Habitat for Humanity Tucson is accepting applications through December 31, 2026 for the first 10 homes in a planned 21-home community. The opportunity is for veterans or adults age 55 and older who meet Habitat’s homeownership requirements. Complete the required free information session in English or Spanish before applying. Call 520-326-1217 for application help. This is an opportunity to buy a home with a mortgage. It does not offer rental housing or guarantee placement. https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership https://housingaccountabilityproject.org/housing-help.html#casitas-on-park-homeownership Habitat Tucson intake and required free English or Spanish session https://habitattucson.org/casitas-on-park-avenue/"
+    },
+    {
+      "key": "phoenix:abc-mainstream-plan-public-comment",
+      "id": "abc-mainstream-plan-public-comment",
+      "anchor": "abc-mainstream-plan-public-comment",
+      "scope": "phoenix",
+      "category": "updates",
+      "title": "ABC Mainstream voucher plan: public comments due December 28",
+      "kind": "Public comment notice",
+      "sourceType": "Official notices",
+      "topics": [
+        "Voucher administration"
+      ],
+      "agency": "Arizona Behavioral Health Corporation",
+      "programs": [
+        "Mainstream Section 8"
+      ],
+      "years": [
+        "2026"
+      ],
+      "label": "Proposed plan revision",
+      "yearBasis": "Public comment deadline",
+      "yearNote": "December 28 is the public comment date. The hearing starts at 10 a.m. Arizona time.",
+      "summary": [
+        "Arizona Behavioral Health Corporation proposes changes to its Mainstream Section 8 Administrative Plan covering federal administrative requirements, HUD inspection standards and Small Area Fair Market Rents.",
+        "The public and current Mainstream participants may comment through December 28, 2026. Email written comments to janet@hominc.com or mail them to HOM, Inc., Attn: Janet Flores, 5326 E. Washington St., Suite 5, Phoenix, AZ 85034. The public hearing is December 28 at 10 a.m. Arizona time at 501 E. Thomas Road, Phoenix."
+      ],
+      "caveats": [
+        "Participation is optional. This is a proposed plan revision and public comment opportunity. It does not open a housing waitlist."
+      ],
+      "notes": [],
+      "metadata": [],
+      "url": "https://housingaccountabilityproject.org/phoenix/housing-help.html#abc-mainstream-plan-public-comment",
+      "contextUrl": "https://housingaccountabilityproject.org/phoenix/housing-help.html#abc-mainstream-plan-public-comment",
+      "originals": [
+        {
+          "title": "Read the ABC notice and comment instructions (PDF, p. 1)",
+          "url": "https://www.hominc.com/wp-content/uploads/Public-Notice-Mainstream-Admin-Plan.pdf#page=1"
+        }
+      ],
+      "links": [],
+      "sourceIds": [],
+      "aliases": [],
+      "raw": {},
+      "searchText": "phoenix:abc-mainstream-plan-public-comment abc-mainstream-plan-public-comment abc-mainstream-plan-public-comment phoenix updates ABC Mainstream voucher plan: public comments due December 28 Public comment notice Official notices Voucher administration Arizona Behavioral Health Corporation Mainstream Section 8 2026 Proposed plan revision Public comment deadline December 28 is the public comment date. The hearing starts at 10 a.m. Arizona time. Arizona Behavioral Health Corporation proposes changes to its Mainstream Section 8 Administrative Plan covering federal administrative requirements, HUD inspection standards and Small Area Fair Market Rents. The public and current Mainstream participants may comment through December 28, 2026. Email written comments to janet@hominc.com or mail them to HOM, Inc., Attn: Janet Flores, 5326 E. Washington St., Suite 5, Phoenix, AZ 85034. The public hearing is December 28 at 10 a.m. Arizona time at 501 E. Thomas Road, Phoenix. Participation is optional. This is a proposed plan revision and public comment opportunity. It does not open a housing waitlist. https://housingaccountabilityproject.org/phoenix/housing-help.html#abc-mainstream-plan-public-comment https://housingaccountabilityproject.org/phoenix/housing-help.html#abc-mainstream-plan-public-comment Read the ABC notice and comment instructions (PDF, p. 1) https://www.hominc.com/wp-content/uploads/Public-Notice-Mainstream-Admin-Plan.pdf#page=1"
     }
   ],
   "coverage": {
-    "phoenix": "107 public entries. 19 funding entries, 61 source and evidence entries, 13 questions and 14 updates. Selected records are not complete program or year coverage.",
+    "phoenix": "108 public entries. 19 funding entries, 61 source and evidence entries, 13 questions and 15 updates. Selected records are not complete program or year coverage.",
     "tucson": "138 public entries. 12 funding entries, 69 source and evidence entries, 23 questions and 34 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
