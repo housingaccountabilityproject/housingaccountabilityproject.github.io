@@ -752,6 +752,7 @@ def tonight_search_options_transition(root):
 
 ABC_MAINSTREAM_BASE = '99f640eeb058b460544b6fcda59628c80b2e9473'
 ABC_MAINSTREAM_PINS = {
+    '.github/reader-qa/reader-upgrade-search.mjs': '3470d7421b683f54369c68ee047377a1a5f739c67a2546d49291622356744335',
     'archive-phoenix.html': '94e71798cc79e0f67185ddb93a3a96f974f4a131093b235ca97b50af099766ab',
     'scripts/test-category-search.cjs': '5b2333bcb061001379ebda738395af2b7946b3a6c14d31cca5d091970f4bb672',
     'assets/category-search-data.js': '43cad44148bdfeb69236897a443d904151f21717343516e6269036cb50eb7e7a',
@@ -759,7 +760,7 @@ ABC_MAINSTREAM_PINS = {
     'phoenix/housing-help.html': '80b3c20d367567dd043ac38cbe14dcdc6088673e6f81f1ef015b5a4c5d5d1352',
     'scripts/check-regional-editions.py': '3eb7456710d0e5e320de5dde314d931fd83312220f0ed67691a0daafe7981747',
 }
-ABC_MAINSTREAM_GUARD_DIGEST = '6b712ce9a2087ade2bce4f8c6c8e9ae375dcafdbdebfadee6175396795f48653'
+ABC_MAINSTREAM_GUARD_DIGEST = '53a3e2413f567d457bd4f1fcf9a744a7648c264ed62d0c0162b9d9063efed055'
 
 
 @lru_cache(maxsize=1)
