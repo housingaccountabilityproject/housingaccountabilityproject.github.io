@@ -49,7 +49,7 @@ try {
   }
   for (const [scope,category,query,filter,total] of [
     ['tucson','sources','HUD','Other source records',10],
-    ['phoenix','funding','year:unknown','__unindexed',12]
+    ['phoenix','funding','year:unknown','__unindexed',13]
   ]) {
     const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
     await page.goto(base+path); await page.waitForLoadState('networkidle');
@@ -61,7 +61,7 @@ try {
     await page.locator('[data-category="'+category+'"]').click();
     await page.locator('#query').fill(query);
     await page.locator('#category-filter').selectOption(filter);
-    assert((await page.locator('#count').textContent()).startsWith(total+' matches'));
+    assert.match(await page.locator('#count').textContent(), new RegExp('^'+total+' matches\\b'), scope+' filtered result count');
     await page.locator('#next').click();
     const state=await page.locator('#page-count').textContent();
     for (const mode of ['compact','full']) {
@@ -77,6 +77,10 @@ try {
       assert(pdf.includes(total+' matching records'));
       assert(!pdf.includes('Search: '+query));
       if(scope==='phoenix') {
+        assert.equal(await page.locator('.print-record').filter({
+          hasText: 'Phoenix HOME financing for affordable rental developers'
+        }).count(), 1, 'The approved HOME notice appears once in '+mode+' print');
+        assert(pdf.includes('Phoenix HOME financing for affordable rental developers'));
         assert(pdf.includes('104 apartments') && pdf.includes('19 townhomes') && pdf.includes('109 rental units') && pdf.includes('opened and were leasing'));
         assert(pdf.includes('$10 million') && pdf.includes('loan') && pdf.includes('grant'));
       }

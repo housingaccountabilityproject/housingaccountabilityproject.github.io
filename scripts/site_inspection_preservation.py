@@ -719,13 +719,32 @@ TONIGHT_TEST_GUARD_DIGEST = '5d4853800072f65b1e540d681f09e5505a6ac67ac3cc664078c
 @lru_cache(maxsize=1)
 def tonight_test_transition(root):
     return pr35_release_transition(root, TONIGHT_TEST_BASE, TONIGHT_TEST_PINS,
-                                   'TONIGHT_TEST_GUARD_DIGEST', TONIGHT_TEST_GUARD_DIGEST)
+                                   'TONIGHT_TEST_GUARD_DIGEST', TONIGHT_TEST_GUARD_DIGEST,
+                                   successor=TONIGHT_SEARCH_OPTIONS_BASE)
 
 
 def tonight_test_predecessor(root, name):
     if name in tonight_test_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
+    if name in tonight_search_options_transition(root):
+        return subprocess.check_output(['git', 'show', TONIGHT_SEARCH_OPTIONS_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
+
+
+TONIGHT_SEARCH_OPTIONS_BASE = '0e105ca07324b24b3d7d9679c9ea4edc49cfb692'
+TONIGHT_SEARCH_OPTIONS_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '875657e28f8c17b8b4f95db48ca4a40043bd1083a7fe7c1c969128a6415387a3',
+    'scripts/test-category-search.mjs': '05bcafa499b3844c589ffa26bc9fe2c9b7d7ca17faee46dc800bf77f5d660f0d',
+    'scripts/test-search-options.mjs': 'ee991ba38721a84da8f0dc74965d69f58f3c5c1c5bbbd3c3b41a949027b91a39',
+}
+TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST = '284b792f14f1af9d8dd5dac060ab5c76b089c0bff755f94bf0b652bc2e6cb6a9'
+
+
+@lru_cache(maxsize=1)
+def tonight_search_options_transition(root):
+    return pr35_release_transition(root, TONIGHT_SEARCH_OPTIONS_BASE, TONIGHT_SEARCH_OPTIONS_PINS,
+                                   'TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST',
+                                   TONIGHT_SEARCH_OPTIONS_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1411,7 +1430,7 @@ def verify_release(root):
                 pr35_s03_transition(root) |
                 pr35_i04_transition(root) |
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
-                tonight_test_transition(root))
+                tonight_test_transition(root) | tonight_search_options_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
