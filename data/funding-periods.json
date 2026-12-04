@@ -729,7 +729,7 @@
               "quote": "MatterPassedDate: 2020-04-01T00:00:00; MatterStatusName: Adopted"
             },
             {
-              "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+              "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
               "locator": "MatterTextMatterId 15733, title and authorization text",
               "quote": "Loan Federal HOME Funds for The Bell at 25th Apartments Affordable Housing Development (Ordinance S-46492)"
             }

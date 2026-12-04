@@ -26,6 +26,7 @@ from site_inspection_preservation import (
     PR35_I05_S09_PINS, pr35_i05_s09_predecessor,
     TONIGHT_BUNDLE_PINS, tonight_bundle_predecessor,
     DEC4_AUDIT_BASE, DEC4_AUDIT_PINS, dec4_audit_transition,
+    READER_DATES_BASE, READER_DATES_PINS, reader_dates_transition,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -162,5 +163,13 @@ with tempfile.TemporaryDirectory() as temporary:
         predecessor = subprocess.check_output(['git', 'show', DEC4_AUDIT_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = DEC4_AUDIT_PINS[name]
+    reader_dates_transition(ROOT)
+    shared = {'questions-records.html', 'assets/category-search-data.js',
+              'assets/search-index.js', 'data/category-search.json'}
+    assert shared == fixture['content_sha256'].keys() & READER_DATES_PINS.keys()
+    for name in sorted(shared):
+        prior = subprocess.check_output(['git', 'show', READER_DATES_BASE + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = READER_DATES_PINS[name]
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

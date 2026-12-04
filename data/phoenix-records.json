@@ -289,7 +289,7 @@
     {
       "id": "PHX-EXT-PROJECT-002",
       "title": "June 17, 2026 Moreland II Council report",
-      "url": "https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297",
+      "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5",
       "note": "PHX-EXT-PROJECT-002 · Adopted Council action; metadata in PHX-EXT-PROJECT-001. The Report Summary describes Phase I construction and the February 2028 forecast as of the June 17, 2026 action.",
       "page_url": "index.html#source-PHX-EXT-PROJECT-002",
       "metadata": {
@@ -312,7 +312,7 @@
     {
       "id": "PHX-EXT-PROJECT-004",
       "title": "June 18, 2025 Moreland Council report",
-      "url": "https://webapi.legistar.com/v1/phoenix/matters/32479/texts/32581",
+      "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5",
       "note": "PHX-EXT-PROJECT-004 · Adopted Council action; metadata in PHX-EXT-PROJECT-001",
       "page_url": "index.html#source-PHX-EXT-PROJECT-004",
       "metadata": {
@@ -440,7 +440,7 @@
     {
       "id": "PHX-EXT-PROJECT-003",
       "title": "November 5, 2025 Moreland I Council report",
-      "url": "https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551",
+      "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5",
       "note": "PHX-EXT-PROJECT-003 · Adopted Council action; metadata in PHX-EXT-PROJECT-001",
       "page_url": "index.html#source-PHX-EXT-PROJECT-003",
       "metadata": {
@@ -1496,7 +1496,7 @@
     {
       "id": "PHX-PROJECT-025",
       "title": "Bell HOME funding: Council text 20-0592, authorization terms",
-      "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+      "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
       "note": "PHX-PROJECT-025 · MatterTextPlain: Description, Procurement Information and Financial Impact",
       "page_url": "projects/25th-at-bell.html#source-PHX-PROJECT-025",
       "metadata": {
@@ -1580,7 +1580,7 @@
     {
       "id": "PHX-EXT-PROJECT-123",
       "title": "25th and Bell drainage, Ordinance S-48099: Council staff text, November 17, 2021",
-      "url": "https://webapi.legistar.com/v1/phoenix/matters/21002/texts/21105",
+      "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=21002&M=R&N=TextL5",
       "note": "PHX-EXT-PROJECT-123 · MatterTextPlain Summary, easement (a)",
       "page_url": "projects/25th-at-bell.html#source-PHX-EXT-PROJECT-123",
       "metadata": {
@@ -2194,7 +2194,7 @@
             "PHX-EXT-PROJECT-002"
           ],
           "title": "June 17, 2026 Moreland II Council report",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5",
           "locator": ""
         },
         {
@@ -2202,7 +2202,7 @@
             "PHX-EXT-PROJECT-004"
           ],
           "title": "June 18, 2025 Moreland Council report",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/32479/texts/32581",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5",
           "locator": ""
         },
         {
@@ -2313,7 +2313,7 @@
             "PHX-EXT-PROJECT-003"
           ],
           "title": "November 5, 2025 Moreland I Council report",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5",
           "locator": ""
         },
         {
@@ -2356,7 +2356,7 @@
             "PHX-EXT-PROJECT-002"
           ],
           "title": "June 17, 2026 Moreland II Council report",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5",
           "locator": ""
         },
         {
@@ -3307,7 +3307,7 @@
             "PHX-EXT-PROJECT-123"
           ],
           "title": "November 17, 2021 City staff report",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/21002/texts/21105",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=21002&M=R&N=TextL5",
           "locator": "PHX-EXT-PROJECT-123 · MatterTextPlain Summary, easement (a)"
         },
         {
@@ -3550,7 +3550,7 @@
             "PHX-PROJECT-025"
           ],
           "title": "Council authorization terms",
-          "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
           "locator": "PHX-PROJECT-025 · MatterTextPlain: Description, Procurement Information and Financial Impact"
         }
       ],
