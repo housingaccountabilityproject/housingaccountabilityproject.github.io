@@ -813,6 +813,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', READER_RECOVERY_BASE + ':' + name], cwd=root)
     if name in atom_alternate_transition(root):
         return subprocess.check_output(['git', 'show', ATOM_ALTERNATE_BASE + ':' + name], cwd=root)
+    if name in reader_dates_transition(root):
+        return subprocess.check_output(['git', 'show', READER_DATES_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -916,7 +918,38 @@ def reader_recovery_transition(root):
 def atom_alternate_transition(root):
     atom_alternate_predecessor_bytes(root)
     return pr35_release_transition(root, ATOM_ALTERNATE_BASE, ATOM_ALTERNATE_PINS,
-                                   'ATOM_ALTERNATE_GUARD_DIGEST', ATOM_ALTERNATE_GUARD_DIGEST)
+                                   'ATOM_ALTERNATE_GUARD_DIGEST', ATOM_ALTERNATE_GUARD_DIGEST,
+                                   successor=READER_DATES_BASE)
+
+
+READER_DATES_BASE = 'ee8186137eb7666f8a12463f7a7d87c500b8619e'
+READER_DATES_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '80f5cb80b951f083a18d4c7e3eccc5e663f03fd69ffa7efa190305e702e3aa87',
+    '.github/reader-qa/project-cards-q016.py': '671f6b1156ee628aceffe22888b4800456fe8a435c00524f9376fefb10548cad',
+    'archive-tucson.html': 'afd65d3dd5ca08a796258eff57ce04e3f28270d97060f4c59e42a6d479990a60',
+    'assets/category-search-data.js': '421065943484a7419a4fb20f6dc0889f909ce0da50b7244de2dcc6d6b15dd650',
+    'assets/funding-periods-data.js': '6f9ba4523457a8384a1d0027f133ddf134c2239b4207fffc3c7f8f789e397ce5',
+    'assets/search-index.js': '5f7f1bfa08bc69abdca6e62e085f9d388ae61b65d24365228b36a52f83f7a2cb',
+    'data/category-search.json': 'fb52ed25bf7309debc84cbf74644c791006a081b2a3bbec2cfb6fb9b0e0fa699',
+    'data/funding-browser-periods.json': '6501bc8af6661c870cb8995359ed2bc4ec1c223c6062bb66194b0ff11d93c87c',
+    'data/funding-periods.json': '78d39936c5beea7dd68ed29fb0aee9f12fa7bd45eb1bbd3e7028b903113bca32',
+    'data/phoenix-records.json': '3706d9df220f8f83b665b6eb32b3a0e863b3e6df4a79ae201d1da146daba8627',
+    'phoenix/glossary.html': '1b1d35b4205612ddd4db9cd2e8c61ff5056914abc18a0963be611ebdd92fc9ec',
+    'phoenix/inaugural-report.html': '65926c2bced044a537294516b88e80930fc81f85d05a001542e917da448a4f22',
+    'phoenix/index.html': '5ff1cc05686d91bb184d5506666ee21225f61d6b4842f2327b44fbacc716b673',
+    'phoenix/projects/25th-at-bell.html': '7c5161435f4c14822cb9efe3e609391acfb6e1e3591aadaac3dd03b30db0679b',
+    'phoenix/projects/moreland.html': 'fb7e3239d9039baff691120944bf26fec5983be2c0d66dd9bfe024cffa66a4d4',
+    'phoenix/records.html': '867320950d0141b7f6128385df847d41eab28a4ed4d2fdbcbfd24898559523f1',
+    'questions-records.html': 'cea4e73fe701fea3ab1a8eca3518dc1db3d8f3deed25c5d5e21046929670f5a0',
+    'scripts/test-funding-periods.cjs': '374c1ad64673517d2f2dc0f19cfdb0464323a03662e3002c0b029684fddef12b',
+}
+READER_DATES_GUARD_DIGEST = 'ca2b35b3f8deee5daaf15a1f3a94fb20734f552f66a0c4deb3923d34405f3994'
+
+
+@lru_cache(maxsize=1)
+def reader_dates_transition(root):
+    return pr35_release_transition(root, READER_DATES_BASE, READER_DATES_PINS,
+                                   'READER_DATES_GUARD_DIGEST', READER_DATES_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1605,7 +1638,8 @@ def verify_release(root):
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
-                reader_recovery_transition(root) | atom_alternate_transition(root))
+                reader_recovery_transition(root) | atom_alternate_transition(root) |
+                reader_dates_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

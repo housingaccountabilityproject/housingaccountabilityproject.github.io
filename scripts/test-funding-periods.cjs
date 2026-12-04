@@ -45,9 +45,26 @@ equal(integrated.core.matches(old,{scope:'tucson',category:'funding',year:'__not
 equal(integrated.core.matches(old,{scope:'tucson',category:'funding',year:'__unindexed',query:''}),false,'not-applicable remains distinct from unknown');
 equal(published.records.length,expectedTotal,'existing annotations plus independently reviewed additions');
 equal(published.requiredKeys,approved.baselinePeriodKeys,'required baseline identities are unchanged');
+const councilReports = new Map([
+ ['phoenix:PHX-WEB-009', ['https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5',
+  'https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551', 2]],
+ ['phoenix:PHX-WEB-010', ['https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5',
+  'https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297', 2]],
+ ['phoenix:BELL-06', ['https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5',
+  'https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838', 3]],
+]);
 for(const [key,hash] of Object.entries(approved.baselinePeriodHashes)){
  const row=published.records.find(r=>r.key===key);assert(row,key+' baseline row retained');assertions++;
- equal(createHash('sha256').update(JSON.stringify(row)).digest('hex'),hash,key+' baseline metadata unchanged');
+ // These three citations now open the City Council reports. Reconstruct
+ // the frozen row only after checking its exact number of new destinations.
+ let serialized = JSON.stringify(row);
+ const report = councilReports.get(key);
+ if (report) {
+  const [current, historical, count] = report;
+  equal(serialized.split(current).length - 1, count, key+' Council report citations');
+  serialized = serialized.replaceAll(current, historical);
+ }
+ equal(createHash('sha256').update(serialized).digest('hex'),hash,key+' baseline metadata unchanged');
 }
 const bundle=vm.createContext({window:{}});vm.runInContext(read('assets/funding-periods-data.js'),bundle);
 equal(bundle.window.HAP_FUNDING_PERIODS_DATA,published,'production bundle matches the handoff ledger exactly');

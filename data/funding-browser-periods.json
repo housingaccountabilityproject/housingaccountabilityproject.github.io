@@ -133,7 +133,7 @@
             "matchingBasis": "none; event/publication/retrieval years excluded",
             "evidence": [
               {
-                "url": "https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551",
+                "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5",
                 "locator": "MatterTextPlain, title / Description / Summary / Concurrence",
                 "basis": "Series 2025 and the authorization ceiling are stated; no funded fiscal year or use-of-proceeds term is given.",
                 "checkedOn": "2026-11-13",
@@ -154,7 +154,7 @@
         "explanation": "The checked evidence establishes a bond series label, authorization and closing events, not a fiscal/grant or active financing period. A year match identifies a source year label or coverage of an explicitly dated period; it does not prove an award, payment or expenditure in that calendar year.",
         "evidence": [
           {
-            "url": "https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551",
+            "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5",
             "locator": "MatterTextPlain, title / Description / Summary / Concurrence",
             "basis": "Series 2025 and the authorization ceiling are stated; no funded fiscal year or use-of-proceeds term is given.",
             "checkedOn": "2026-11-13",
@@ -248,7 +248,7 @@
             "matchingBasis": "none; event/publication/retrieval years excluded",
             "evidence": [
               {
-                "url": "https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297",
+                "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5",
                 "locator": "MatterTextPlain, Description / Financial Impact",
                 "basis": "Authorizes up to $10m of mixed HOME/NSP/other resources and up to 54 PBVs; no fiscal funding year, fund split or executed agreement term appears.",
                 "checkedOn": "2026-11-13",
@@ -263,7 +263,7 @@
         "explanation": "June 17, 2026 is an adopted authorization date. Capital Improvement Plan budget availability is not a specified grant vintage or active agreement term. A year match identifies a source year label or coverage of an explicitly dated period; it does not prove an award, payment or expenditure in that calendar year.",
         "evidence": [
           {
-            "url": "https://webapi.legistar.com/v1/phoenix/matters/35197/texts/35297",
+            "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5",
             "locator": "MatterTextPlain, Description / Financial Impact",
             "basis": "Authorizes up to $10m of mixed HOME/NSP/other resources and up to 54 PBVs; no fiscal funding year, fund split or executed agreement term appears.",
             "checkedOn": "2026-11-13",
@@ -1412,7 +1412,7 @@
             "matchingBasis": "separately enumerated source-fund year labels; source does not specify fiscal, program or calendar convention",
             "evidence": [
               {
-                "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+                "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
                 "locator": "MatterTextPlain, Financial Impact",
                 "basis": "The report explicitly identifies 2019 and 2020 HOME funds for this CFI. It separately anticipates FY2020–21 loan execution and payments over two years.",
                 "checkedOn": "2026-11-13",
@@ -1426,7 +1426,7 @@
         "explanation": "The Financial Impact paragraph directly supports the source-pool years associated with this authorization. It does not allocate the project amount between vintages. A year match identifies a source year label or coverage of an explicitly dated period; it does not prove an award, payment or expenditure in that calendar year. Unresolved component: Unknown / not established",
         "evidence": [
           {
-            "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+            "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
             "locator": "MatterTextPlain, Financial Impact",
             "basis": "The report explicitly identifies 2019 and 2020 HOME funds for this CFI. It separately anticipates FY2020–21 loan execution and payments over two years.",
             "checkedOn": "2026-11-13",
@@ -1459,7 +1459,7 @@
               "quote": "MatterPassedDate: 2020-04-01T00:00:00; MatterStatusName: Adopted"
             },
             {
-              "url": "https://webapi.legistar.com/v1/phoenix/matters/15733/texts/15838",
+              "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
               "locator": "MatterTextMatterId 15733, title and authorization text",
               "quote": "Loan Federal HOME Funds for The Bell at 25th Apartments Affordable Housing Development (Ordinance S-46492)"
             }
