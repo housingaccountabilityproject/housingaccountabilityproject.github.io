@@ -28,6 +28,7 @@ from site_inspection_preservation import (
     DEC4_AUDIT_BASE, DEC4_AUDIT_PINS, dec4_audit_transition,
     READER_DATES_BASE, READER_DATES_PINS, reader_dates_transition,
     TUCSON_PROJECT_BASE, TUCSON_PROJECT_PINS, tucson_project_transition,
+    ARIZONA_SNAPSHOT_BASE, ARIZONA_SNAPSHOT_PINS, arizona_snapshot_transition,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -177,5 +178,12 @@ with tempfile.TemporaryDirectory() as temporary:
         prior = subprocess.check_output(['git', 'show', TUCSON_PROJECT_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = TUCSON_PROJECT_PINS[name]
+    arizona_snapshot_transition(ROOT)
+    snapshot_search = {'assets/category-search-data.js', 'data/category-search.json'}
+    assert snapshot_search == fixture['content_sha256'].keys() & ARIZONA_SNAPSHOT_PINS.keys()
+    for name in sorted(snapshot_search):
+        prior = subprocess.check_output(['git', 'show', ARIZONA_SNAPSHOT_BASE + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = ARIZONA_SNAPSHOT_PINS[name]
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
