@@ -730,6 +730,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', TONIGHT_SEARCH_OPTIONS_BASE + ':' + name], cwd=root)
     if name in abc_mainstream_transition(root):
         return subprocess.check_output(['git', 'show', ABC_MAINSTREAM_BASE + ':' + name], cwd=root)
+    if name in dec4_audit_transition(root):
+        return subprocess.check_output(['git', 'show', DEC4_AUDIT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -768,7 +770,41 @@ ABC_MAINSTREAM_GUARD_DIGEST = '464217315ae108ee265f075fc942b27b99463a3a220bb5cdd
 @lru_cache(maxsize=1)
 def abc_mainstream_transition(root):
     return pr35_release_transition(root, ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS,
-                                   'ABC_MAINSTREAM_GUARD_DIGEST', ABC_MAINSTREAM_GUARD_DIGEST)
+                                   'ABC_MAINSTREAM_GUARD_DIGEST', ABC_MAINSTREAM_GUARD_DIGEST,
+                                   successor=DEC4_AUDIT_BASE)
+
+
+DEC4_AUDIT_BASE = '7f6edaf676decf19d977f628f2c3d0b5323b5e31'
+DEC4_AUDIT_PINS = {
+    '.github/reader-qa/pr35-current-a4.json': '1882eb6ff3e6fa773a414e7372bd35b571006aaaa5804786338a31363e59a826',
+    '.github/reader-qa/project-cards-q016.py': 'c15ed306d6e4667f75d111b3302e3b227534938d750e5ea4b24abcd06f55ec4b',
+    '.github/reader-qa/project-cards-r5.json': '17abf489744df6cbd6cd78ac7893ca92c5f7709bc8803a7cbe255a71ffee8956',
+    '_data/tucson_weatherization_and_vail_resources.html': '7f729b4d6b5cfda00e5b153c02a128169883139f03d22c584e6fb6e73c226846',
+    'assets/category-search-data.js': '672255ea365602c39506de6dae737d33660befd073cb6900e5a71816aaf9f81b',
+    'assets/search-index.js': '72b51c99721dbc0090813ffebf5c22763f0de436e97a397de338f3ad7e106f38',
+    'assets/search-source-urls.js': '92e4ee5a31155681e67482d189bd0d6ec1ef5fed0bdb94fb6de4de2fcba9b482',
+    'data/category-search.json': 'acfe75f0c1261af257068f977bed1eb670894459d56c36a4a137aeef757f3e70',
+    'data/search-coverage.json': '059a557c5481c82ce0a3d94446d51f65b7376f5d03d40a5081fce008a3fe96c7',
+    'findings.html': '3f7f6a23c085b76339cef7a9ddde942e54255554263ec3db30f40e9f24fb9e5c',
+    'housing-help.html': 'd0bce5aff18ce0c0b849f20b14b4b8107e4321df499e9846c0c832d02695decd',
+    'housing-projects.html': 'e322fcc4c9c1ae5d553f70e8815cec0c915167e1a2b3274f58f54eaf40502631',
+    'privacy.html': '827d5e038fdcf147a284b42350cfd9ff054b24c851b56594e85e32045fdbcc2c',
+    'research-updates-archive.html': 'b6dd53b5def76dbd0ddfcf47189526f5a834157c53d98c73a9ca88219e54b692',
+    'research-updates.html': '047a9fde068f5dc3a2e129957934c408cfa7827d10566eece996b851bf239f06',
+    'scripts/build-research-updates.py': '7519ee4fc106d462c5ad7cffdcaed66d90db589dbf8364fa366d475159751117',
+    'scripts/build-search-source-urls.py': '62828d997a83d7709b16c820585523b8f0f72c2c7a3aa72563536a45a02ca4d8',
+    'scripts/check-regional-editions.py': '399be781e59d045032fb066b33a5dfe082a547992ea4c8b2282ce808651021b9',
+    'scripts/test-category-search.cjs': 'bdcd2fb03b371442752273caa5cb922cc13cf88a689c0dcd5496bcd7516c3b61',
+    'scripts/test-research-updates.mjs': '4d48b19be73bd671a0931a4c76d23e3e81b6ee1c74750036c474dde3bf77af08',
+    'tucson.html': '52d1ffba318f591c88aef2d77b4a2ddf22b4de90bcd1478edc988ca4a50acba9',
+}
+DEC4_AUDIT_GUARD_DIGEST = '5a21f1a75f6dacedf768875c3e69ecf1797f1920a9ea85de34938a0bfc918de6'
+
+
+@lru_cache(maxsize=1)
+def dec4_audit_transition(root):
+    return pr35_release_transition(root, DEC4_AUDIT_BASE, DEC4_AUDIT_PINS,
+                                   'DEC4_AUDIT_GUARD_DIGEST', DEC4_AUDIT_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1455,7 +1491,7 @@ def verify_release(root):
                 pr35_i04_transition(root) |
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
-                abc_mainstream_transition(root))
+                abc_mainstream_transition(root) | dec4_audit_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

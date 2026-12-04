@@ -121,9 +121,12 @@ def verify_inventory(root=ROOT):
     saved = inventory['original_html']
     assert hashlib.sha256(saved.encode()).hexdigest() == inventory['sha256']
     current = original((root / PAGE).read_text())
-    approved_insert = '<p data-feed-exclude="true">Tucson Housing and Community Development lists a public listening session on a potential Community Preference Policy for Wednesday, December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
+    approved_insert = '<p data-feed-exclude="true">Past scheduled session. Tucson Housing and Community Development scheduled a listening session on a potential Community Preference Policy for December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
     assert current.count(approved_insert) == 1, 'Expected exactly one approved listening-session insertion'
     historical = current.replace(approved_insert, '', 1)
+    deadline_note = '<p>December 4, 2026 is the last day for program questions about CDBG public services and ESG proposals. After that date, the City will answer technical questions about submitting an application, including formatting problems, at HCDGrants@tucsonaz.gov.</p><p>Deadline and submission instructions checked December 4, 2026. <a href="https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_dec_1_26-1.pdf">December 1 applicant Q&amp;A</a> · <a href="https://www.tucsonaz.gov/files/sharedassets/public/v/2/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-cdbg-rfp.pdf#page=28">CDBG instructions, page 28</a> · <a href="https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-esg-rfp.pdf#page=34">ESG instructions, page 34</a>.</p>'
+    assert historical.count(deadline_note) == 1, 'Expected the dated CDBG and ESG clarification'
+    historical = historical.replace(deadline_note, '', 1)
     corrections_link = '<a href="mailto:info@housingaccountabilityproject.org">info@housingaccountabilityproject.org</a>'
     assert historical.count(corrections_link) == 1, 'Expected the reviewed corrections address exactly once'
     historical = historical.replace(corrections_link,

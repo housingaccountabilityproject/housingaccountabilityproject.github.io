@@ -25,6 +25,7 @@ from site_inspection_preservation import (
     PR35_I04_PINS, pr35_i04_predecessor,
     PR35_I05_S09_PINS, pr35_i05_s09_predecessor,
     TONIGHT_BUNDLE_PINS, tonight_bundle_predecessor,
+    DEC4_AUDIT_BASE, DEC4_AUDIT_PINS, dec4_audit_transition,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -155,5 +156,11 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = ABC_MAINSTREAM_PINS[name]
     fixture['category_count'] += 1
+    dec4_audit_transition(ROOT)
+    assert reviewed_bundle == fixture['content_sha256'].keys() & DEC4_AUDIT_PINS.keys()
+    for name in sorted(reviewed_bundle):
+        predecessor = subprocess.check_output(['git', 'show', DEC4_AUDIT_BASE + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = DEC4_AUDIT_PINS[name]
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
