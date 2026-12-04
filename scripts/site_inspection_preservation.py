@@ -344,7 +344,7 @@ PR35_S07_DATE_PINS = {
 PR35_S07_DATE_GUARD_DIGEST = '86a55924735e319d6cfa188777b99109bad620b897fdae425cd0f55d69edcecb'
 
 
-def pr35_release_transition(root, base, pins, guard_name, guard_digest, successor=None):
+def pr35_release_transition(root, base, pins, guard_name, guard_digest, successor=None, added=()):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
@@ -357,7 +357,8 @@ def pr35_release_transition(root, base, pins, guard_name, guard_digest, successo
     changed = set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
     assert changed == expected, ('Unexpected PR35 release paths', base, sorted(changed ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
-    assert not git('diff', '--summary', *revisions, '--'), ('Unexpected PR35 release file modes', base)
+    expected_summary = ''.join(f' create mode 100644 {name}\n' for name in sorted(added)).encode()
+    assert git('diff', '--summary', *revisions, '--') == expected_summary, ('Unexpected PR35 release file modes', base)
     for name, expected_digest in (pins | {CONTACT_GUARD: guard_digest}).items():
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
@@ -732,6 +733,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', ABC_MAINSTREAM_BASE + ':' + name], cwd=root)
     if name in dec4_audit_transition(root):
         return subprocess.check_output(['git', 'show', DEC4_AUDIT_BASE + ':' + name], cwd=root)
+    if name != '404.html' and name in reader_recovery_transition(root):
+        return subprocess.check_output(['git', 'show', READER_RECOVERY_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -804,7 +807,30 @@ DEC4_AUDIT_GUARD_DIGEST = '5a21f1a75f6dacedf768875c3e69ecf1797f1920a9ea85de34938
 @lru_cache(maxsize=1)
 def dec4_audit_transition(root):
     return pr35_release_transition(root, DEC4_AUDIT_BASE, DEC4_AUDIT_PINS,
-                                   'DEC4_AUDIT_GUARD_DIGEST', DEC4_AUDIT_GUARD_DIGEST)
+                                   'DEC4_AUDIT_GUARD_DIGEST', DEC4_AUDIT_GUARD_DIGEST,
+                                   successor=READER_RECOVERY_BASE)
+
+
+READER_RECOVERY_BASE = 'ef5b817c149069b77100644ad87899b6204366f0'
+READER_RECOVERY_PINS = {
+    'scripts/organization-browser-test.mjs': 'e1a042099b3df3c9fa45c9a94d82c2b03aff4e24b2e8da6192f30a7aff44bfeb',
+    'scripts/reader-contrast.mjs': 'ab8026e54ba832ba47ed0a6badd9e7c1a6c5dd7db0f5098c78ab6107cd3e0b55',
+    'scripts/test-city-reader-journeys.mjs': 'adac70ad3850622f6c3c84794105d6c3040510d34eb746e0e352edbb6e9a8d9d',
+    '404.html': 'b223cf617f02a4bd78ffd2ac3dca6e861eb52ae474c40b81c6a3b3ee54d6503a',
+    'library.html': '1144f2e0200553074b0c72ead9622694c5f46cc9e4a0581a780427286517a060',
+    'phoenix.html': '1618dc6bfbe7feaac84c722a5de0d5e588178d5fb80daba9540a3b1189700e2d',
+    'scripts/build-regional-editions.py': 'c70adb74050c7f932fee70f8a49dcaa77a4a04f6dd7dc30be548c663f5c5450b',
+    'scripts/check-reader-data.py': 'e730574fb6abe0676bb9997c56488717c18ca730c36f015d348caff2059278e8',
+    'tucson.html': '6ae66d0c4e1cda1dc7a9a916046648cdf3598b033912ccb8d8d1b27562aa8d06',
+}
+READER_RECOVERY_GUARD_DIGEST = '8e0f6a54d2174fc88fa1165c9b49ab4a0b17b81788755108ad48c0787dc2d6e9'
+
+
+@lru_cache(maxsize=1)
+def reader_recovery_transition(root):
+    return pr35_release_transition(root, READER_RECOVERY_BASE, READER_RECOVERY_PINS,
+                                   'READER_RECOVERY_GUARD_DIGEST', READER_RECOVERY_GUARD_DIGEST,
+                                   added=('404.html',))
 
 
 @lru_cache(maxsize=1)
@@ -1491,7 +1517,8 @@ def verify_release(root):
                 pr35_i04_transition(root) |
                 pr35_i05_s09_transition(root) | tonight_bundle_transition(root) |
                 tonight_test_transition(root) | tonight_search_options_transition(root) |
-                abc_mainstream_transition(root) | dec4_audit_transition(root))
+                abc_mainstream_transition(root) | dec4_audit_transition(root) |
+                reader_recovery_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

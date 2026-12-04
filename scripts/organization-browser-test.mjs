@@ -17,8 +17,27 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
   if(zoom!==1)await page.evaluate(z=>document.body.style.zoom=String(z),zoom);
   assert.equal(await page.locator('main h1').count(),1,`${file}: title inside main`);
   assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),`${file}: overflow ${width}/${zoom}`);
-  await page.keyboard.press('Tab');assert(await page.locator('a.skip').evaluate(el=>document.activeElement===el),`${file}: first tab skip link`);
-  await page.keyboard.press('Enter');assert(await page.locator('main').evaluate(el=>document.activeElement===el),`${file}: skip moves focus to main`);
+  if (file === '404.html') {
+    const recovery = page.getByRole('navigation', {name: 'Housing help and research'});
+    const paths = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html', '/phoenix/search.html'];
+    const links = recovery.getByRole('link');
+    assert.equal(await links.count(), paths.length);
+    for (const [index, href] of paths.entries()) {
+      await page.keyboard.press('Tab');
+      const link = links.nth(index);
+      assert.equal(await link.getAttribute('href'), href);
+      assert(await link.evaluate(el => {
+        const style = getComputedStyle(el);
+        return el === document.activeElement && el.matches(':focus-visible') &&
+          style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 3;
+      }), `Visible keyboard focus on ${href}`);
+    }
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.locator(':focus').getAttribute('href'), paths.at(-2));
+  } else {
+    await page.keyboard.press('Tab');assert(await page.locator('a.skip').evaluate(el=>document.activeElement===el),`${file}: first tab skip link`);
+    await page.keyboard.press('Enter');assert(await page.locator('main').evaluate(el=>document.activeElement===el),`${file}: skip moves focus to main`);
+  }
   for(const region of await page.locator('.table-wrap,.table-scroll').all()){
    // Journal articles now open individually. Visit the table's original article
    // before retaining every existing disclosure, focus and scrolling assertion.

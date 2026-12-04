@@ -129,12 +129,32 @@ def home_brand():
 
 
 def shell(region, title, body, page=None):
-    canonical = CANONICAL_ORIGIN + '/' + (page or ((region or 'library') + '.html'))
+    path = page or ((region or 'library') + '.html')
+    canonical = CANONICAL_ORIGIN + '/' + path
+    full_title = escape(title) + ' | Housing Accountability Project'
+    description = 'Published housing research, source records and open questions from the Housing Accountability Project.'
+    share = ''
+    if path in ('tucson.html', 'phoenix.html', 'library.html'):
+        image = CANONICAL_ORIGIN + '/assets/brand/social-preview.png'
+        alt = 'Housing Accountability Project. A magnifying glass frames a house over a research document beside the words “Follow the funding. Understand the outcomes.”'
+        share = f'''<meta property="og:type" content="website">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{full_title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{alt}">'''
     version = hashlib.sha256((ROOT / 'assets/editorial.css').read_bytes()).hexdigest()[:12]
     tabs = link('index.html', 'Arizona') + ''.join(
         '<a href="' + r + '.html"' + (' aria-current="page"' if region == r else '') + '>' + escape(n.replace(' County', '')) + '</a>'
         for r, n in REGIONS.items())
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Housing Accountability Project</title><meta name="description" content="Published housing research, source records and open questions from the Housing Accountability Project."><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="assets/general-page-print-links.css"><script src="assets/general-page-print-links.js" defer></script><script src="assets/editorial.js" defer></script><link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/editorial.css?v={version}"><link rel="alternate" type="application/atom+xml" title="HAP research updates" href="feed.xml"></head><body class="{region or 'arizona'}" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap">{home_brand()}<nav class="switch" aria-label="Regional editions">{tabs}</nav></div></header>{body}<footer class="footer wrap"><nav aria-label="Reader tools">{link('library.html', 'Research Library')} {link('about.html', 'About')} {link('contact.html', 'Contact')} {link('privacy.html', 'Privacy')} {link('feed.xml', 'Updates feed')}</nav><p>Independent public research. Read each finding with its date and source.</p><p>Regional editions organize already-published reporting. Dates and unresolved findings remain attached to the original records.</p></footer><script data-goatcounter="https://housingaccountabilityproject.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full_title}</title><meta name="description" content="{description}"><link rel="canonical" href="{canonical}">{share}<link rel="stylesheet" href="assets/general-page-print-links.css"><script src="assets/general-page-print-links.js" defer></script><script src="assets/editorial.js" defer></script><link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/editorial.css?v={version}"><link rel="alternate" type="application/atom+xml" title="HAP research updates" href="feed.xml"></head><body class="{region or 'arizona'}" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap">{home_brand()}<nav class="switch" aria-label="Regional editions">{tabs}</nav></div></header>{body}<footer class="footer wrap"><nav aria-label="Reader tools">{link('library.html', 'Research Library')} {link('about.html', 'About')} {link('contact.html', 'Contact')} {link('privacy.html', 'Privacy')} {link('feed.xml', 'Updates feed')}</nav><p>Independent public research. Read each finding with its date and source.</p><p>Regional editions organize already-published reporting. Dates and unresolved findings remain attached to the original records.</p></footer><script data-goatcounter="https://housingaccountabilityproject.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 
 
 def illustration(story):
