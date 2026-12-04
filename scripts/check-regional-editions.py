@@ -211,8 +211,8 @@ tep_research = tucson_research.xpath('//*[@id="tep-weatherization-2025"]')
 assert len(tep_research)==1 and len(tep_research[0].xpath('.//a'))==5
 assert 'do not measure new units or HUD spending' in tep_research[0].text_content()
 tucson_help = html.parse(str(ROOT/'housing-help.html'))
-assert tucson_help.xpath('//*[@id="resource-tep-weatherization"]//a[starts-with(@href,"tel:")]/@href')==['tel:15204854985','tel:15207242461']
-assert tucson_help.xpath('//*[@id="resource-greater-vail-meals"]//a[starts-with(@href,"tel:")]/@href')==['tel:15203382610']
+assert tucson_help.xpath('//*[@id="resource-tep-weatherization"]//a[starts-with(@href,"tel:")]/@href')==['tel:+15204854985','tel:+15207242461']
+assert tucson_help.xpath('//*[@id="resource-greater-vail-meals"]//a[starts-with(@href,"tel:")]/@href')==['tel:+15203382610']
 print('PASS next regional research: Tucson routes, Goodyear placement, separate periods, charts and funding source rows.')
 
 # Approved CoC tracker: pin only its own additions and exact changed bytes;

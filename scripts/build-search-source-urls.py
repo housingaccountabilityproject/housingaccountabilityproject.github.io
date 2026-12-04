@@ -27,6 +27,8 @@ for record in data['records']:
         'https://housingaccountabilityproject.org/findings.html',
         'https://housingaccountabilityproject.org/evidence.html',
     } if path == 'reports/tucson-housing-funding-outcomes-2026.html' else set()
+    if path == 'findings.html':
+        report_navigation.add('https://housingaccountabilityproject.org/findings.html#f-012')
     urls=sorted({u for u in node.xpath('.//a/@href') if u.startswith('https://') and u not in report_navigation and
                  not any(host in u for host in ('facebook.com','goatcounter.com','housingaccountabilityproject.github.io'))})
     links[record['url']]=urls

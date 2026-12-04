@@ -76,7 +76,7 @@ try {
   assert.equal(await page.locator('[data-update-summary]:visible').count(), 0);
   checks.push('existing bond article direct link');
 
-  // 3. Current deep link: approved P-CHIP body, deadline, both sources, single search entry.
+  // 3. Current deep link: approved P-CHIP body, deadline, dated and original sources, single search entry.
   await page.goto(base + '/' + source + '#' + current);
   const currentArticle = page.locator('#' + current);
   assert(await currentArticle.isVisible());
@@ -84,7 +84,13 @@ try {
   assert((await currentArticle.innerText()).includes('December 10, 2026, at 11:59 p.m. MST'));
   const inventory = JSON.parse(readFileSync(root + '_data/research_updates_inventory.json'));
   const saved = inventory.entries.find(entry => entry.id === current);
-  assert.deepEqual(await currentArticle.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))), saved.source_links);
+  const deadlineSources = [
+    'https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_dec_1_26-1.pdf',
+    'https://www.tucsonaz.gov/files/sharedassets/public/v/2/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-cdbg-rfp.pdf#page=28',
+    'https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-esg-rfp.pdf#page=34',
+  ];
+  assert.deepEqual(await currentArticle.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))),
+    [...deadlineSources, ...saved.source_links]);
   const index = JSON.parse(readFileSync(root + 'assets/search-index.js', 'utf8').split('window.HAP_SEARCH_INDEX=')[1].replace(/;\s*$/, ''));
   assert.equal(index.records.filter(record => record.url === source + '#' + current).length, 1);
   checks.push('current P-CHIP deep link');

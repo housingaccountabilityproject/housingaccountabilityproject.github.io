@@ -98,5 +98,11 @@ check(JSON.stringify(core.search(records,{...base,category:'updates',query:'PCHI
 check(core.search(records,{...base,category:'funding',query:'PCHIP'}).length===0,'P-CHIP guidance is not a funding result');
 check(core.search(records,{...base,scope:'phoenix',category:'updates',query:'PCHIP'}).length===0,'P-CHIP guidance stays Tucson-only');
 const pchipRecord=records.find(r=>r.key===pchipKey);
-check(pchipRecord.originals.length===2 && pchipRecord.originals[0].url.endsWith('fy28_pchip_hcdgrants_qa_nov_24_26-1.pdf'),'Direct dated City Q&A citation retained');
+check(JSON.stringify(pchipRecord.originals.map(source=>source.url)) === JSON.stringify([
+  "https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_nov_24_26-1.pdf",
+  "https://p-chip.tucsonaz.gov/pages/call-for-projects",
+  "https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_dec_1_26-1.pdf",
+  "https://www.tucsonaz.gov/files/sharedassets/public/v/2/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-cdbg-rfp.pdf#page=28",
+  "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-esg-rfp.pdf#page=34"
+]), 'Both dated City Q&As, the call page and the CDBG/ESG instructions retain their exact destinations');
 check(pchipRecord.caveats.some(s=>s.includes('eligible organizations') && s.includes('Residents seeking housing')),'Organizational grant and resident-help distinction retained');
