@@ -819,6 +819,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', TUCSON_PROJECT_BASE + ':' + name], cwd=root)
     if name in arizona_snapshot_transition(root):
         return subprocess.check_output(['git', 'show', ARIZONA_SNAPSHOT_BASE + ':' + name], cwd=root)
+    if name in phoenix_first_report_transition(root):
+        return subprocess.check_output(['git', 'show', PHOENIX_FIRST_REPORT_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -996,7 +998,22 @@ ARIZONA_SNAPSHOT_GUARD_DIGEST = 'b90318708abb097b730d2e6bbbdc8d706e8842703ac0a5b
 @lru_cache(maxsize=1)
 def arizona_snapshot_transition(root):
     return pr35_release_transition(root, ARIZONA_SNAPSHOT_BASE, ARIZONA_SNAPSHOT_PINS,
-                                   'ARIZONA_SNAPSHOT_GUARD_DIGEST', ARIZONA_SNAPSHOT_GUARD_DIGEST)
+                                   'ARIZONA_SNAPSHOT_GUARD_DIGEST', ARIZONA_SNAPSHOT_GUARD_DIGEST,
+                                   successor=PHOENIX_FIRST_REPORT_BASE)
+
+
+PHOENIX_FIRST_REPORT_BASE = '04a4a60cb67d77b84931419fd0096ec9407e08ba'
+PHOENIX_FIRST_REPORT_PINS = {
+    'phoenix/inaugural-report.html': 'aed2efdb8d615f887ef888a8bb5c68b67552b048dd3ccb20b3023f00e6fb4379',
+    'scripts/city_design.py': '7f1f289e61031660c1dc6626026e0cd474883e80e92b64ce8380456c0a1d1f64',
+}
+PHOENIX_FIRST_REPORT_GUARD_DIGEST = '3630b63674aef8e2e7fb5ece0cb2af58f08c9b7891d8c784d2b2fc53036560b6'
+
+
+@lru_cache(maxsize=1)
+def phoenix_first_report_transition(root):
+    return pr35_release_transition(root, PHOENIX_FIRST_REPORT_BASE, PHOENIX_FIRST_REPORT_PINS,
+                                   'PHOENIX_FIRST_REPORT_GUARD_DIGEST', PHOENIX_FIRST_REPORT_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1687,7 +1704,7 @@ def verify_release(root):
                 abc_mainstream_transition(root) | dec4_audit_transition(root) |
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
-                arizona_snapshot_transition(root))
+                arizona_snapshot_transition(root) | phoenix_first_report_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
