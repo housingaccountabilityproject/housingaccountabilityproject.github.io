@@ -823,6 +823,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', PHOENIX_FIRST_REPORT_BASE + ':' + name], cwd=root)
     if name != '_data/moreland_project_brief.html' and name in moreland_brief_transition(root):
         return subprocess.check_output(['git', 'show', MORELAND_BRIEF_BASE + ':' + name], cwd=root)
+    if name in bell_brief_transition(root):
+        return subprocess.check_output(['git', 'show', BELL_BRIEF_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1035,7 +1037,22 @@ MORELAND_BRIEF_GUARD_DIGEST = '9f3c2a77a479617bed84778288d9135b1da1b78a87d631bf1
 def moreland_brief_transition(root):
     return pr35_release_transition(root, MORELAND_BRIEF_BASE, MORELAND_BRIEF_PINS,
                                    'MORELAND_BRIEF_GUARD_DIGEST', MORELAND_BRIEF_GUARD_DIGEST,
+                                   successor=BELL_BRIEF_BASE,
                                    added=('_data/moreland_project_brief.html',))
+
+
+BELL_BRIEF_BASE = 'b9a1e824db8a56e636681372331c3238c89ceeea'
+BELL_BRIEF_PINS = {
+    'phoenix/projects/25th-at-bell.html': '4bc44c0d358da4da409b780b31cb3e8cea5f018c5402a8e9c69baf17f1e148c9',
+    'scripts/city_layout.py': 'bd16e198994ff105f0d623992c825f6832f9638edae67d20e579921a2ebb8ca1',
+}
+BELL_BRIEF_GUARD_DIGEST = '6fa26f41d628f519d8c40a2b32368c493918b605683c04810d9710eb56cd370d'
+
+
+@lru_cache(maxsize=1)
+def bell_brief_transition(root):
+    return pr35_release_transition(root, BELL_BRIEF_BASE, BELL_BRIEF_PINS,
+                                   'BELL_BRIEF_GUARD_DIGEST', BELL_BRIEF_GUARD_DIGEST)
 
 
 @lru_cache(maxsize=1)
@@ -1727,7 +1744,7 @@ def verify_release(root):
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
-                moreland_brief_transition(root))
+                moreland_brief_transition(root) | bell_brief_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

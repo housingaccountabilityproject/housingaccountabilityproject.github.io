@@ -169,7 +169,7 @@ def apply(output, path):
     if path in ['tucson/index.html','phoenix/index.html']:
         output = overview(output, path, city)
     # This project supplies its own cited brief and timeline inside the shared shell.
-    if path != 'phoenix/projects/moreland.html':
+    if path not in ['phoenix/projects/moreland.html', 'phoenix/projects/25th-at-bell.html']:
         output = reader_guide(output, path)
         output = site_design(output, path)
     output = re.sub(r'<link rel="stylesheet" href="[^"]*assets/city-layout.css(?:\?[^"]*)?">', '', output)
