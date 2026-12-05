@@ -1787,6 +1787,26 @@ def released_source(root, name):
     return subprocess.check_output(['git', 'show', RELEASE_BASE + ':' + name], cwd=root)
 
 
+
+PHOENIX_FUNDING_CANDIDATE = '72854468bae61f635ad6c130a5c981ce9fb4cf57'
+PHOENIX_FUNDING_CANDIDATE_TREE = '300680e68f063970b8525d9b73f43b9ca795f046'
+PHOENIX_FUNDING_GUARD_PATHS = frozenset((
+    '.github/reader-qa/phoenix-funding-scope.mjs',
+    'scripts/fixtures/_nov19-approved-lists.json',
+))
+
+
+@lru_cache(maxsize=1)
+def phoenix_funding_transition(root):
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_FUNDING_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    tree = subprocess.check_output(['git', 'rev-parse', PHOENIX_FUNDING_CANDIDATE + '^{tree}'],
+                                  cwd=root, text=True).strip()
+    assert tree == PHOENIX_FUNDING_CANDIDATE_TREE, 'Phoenix funding candidate tree changed'
+    return set(PHOENIX_FUNDING_GUARD_PATHS)
+
+
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
@@ -1814,7 +1834,7 @@ def verify_release(root):
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
                 moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root) |
-                pr114_library_transition(root))
+                pr114_library_transition(root) | phoenix_funding_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

@@ -147,6 +147,7 @@ def build():
         search = json.dumps(project, ensure_ascii=False) + ' ' + ' '.join(records[rid]['title'] for rid in project['record_ids'])
         cards.append(f'''<article class="project-directory-card" id="project-{escape(project['id'])}" data-connection-entry data-group="{escape(project['kind'])}" data-search="{escape(search, quote=True)}">
 <div class="directory-heading"><span>{kind}</span><a href="#project-{escape(project['id'])}">Direct link</a></div><h2>{escape(project['name'])}</h2><p>{escape(project['description'])}</p>
+{f'<p class="project-year-summary"><strong>Funding year / meaning:</strong> {escape(project["visible_funding_year"])}</p>' if project.get('visible_funding_year') else ''}
 <ul class="project-observations">{observations}</ul><div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project['limits'])}</p></div>
 <details><summary>Connected evidence ({len(project['record_ids'])})</summary>{linked}</details>{questions}
 <a class="record-reading" href="{escape(project['detail_url'], quote=True)}">Read the published context <span aria-hidden="true">→</span></a></article>''')
