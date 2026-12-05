@@ -5,6 +5,7 @@ export const PHOENIX_FUNDING_BASE = '072f2cfd84493b224e48676d4f99eba34c3ba3c3';
 export const PHOENIX_FUNDING_BRANCH = 'release/hap-phx-funding-years-01-candidate-01';
 export const PHOENIX_FUNDING_PATHS = new Set([
   '.github/reader-qa/phoenix-funding-scope.mjs',
+  '.github/reader-qa/project-cards-q016.py',
   '.github/reader-qa/project-cards-r5.json',
   '.github/reader-qa/project-cards-r5.mjs',
   '.github/reader-qa/reader-upgrade-search.mjs',
