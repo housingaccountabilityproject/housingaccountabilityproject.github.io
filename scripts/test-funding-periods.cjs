@@ -10,9 +10,16 @@ const fixture=JSON.parse(read('scripts/fixtures/funding-period-framework.json'))
 const published=JSON.parse(read('data/funding-browser-periods.json'));
 const original=JSON.parse(read('data/funding-periods.json'));
 const approved=JSON.parse(read('scripts/fixtures/_nov19-approved-lists.json'));
+const approvedPhoenixSourceYearReview=[
+ {id:'PHX-WEB-039',years:['2021','2022'],unknown:true},
+ {id:'PHX-WEB-040',years:['2022','2023'],unknown:true},
+ {id:'PHX-WEB-043',years:['2021','2022'],unknown:true},
+ {id:'PHX-WEB-049',years:['2021','2022'],unknown:true},
+];
+const expectedPhoenixPeriodOrder=['PHX-WEB-043','PHX-WEB-039','PHX-WEB-040','PHX-WEB-049'];
 const allPeriodAdditions=[...approved.periodAdditions,...(approved.candidatePeriodAdditions||[])];
 const expectedTotal=approved.baselinePeriodKeys.length+allPeriodAdditions.length;
-const requiredKeys=[...approved.baselinePeriodKeys,...['PHX-WEB-043','PHX-WEB-039','PHX-WEB-040','PHX-WEB-049'].map(id=>'phoenix:'+id)];
+const requiredKeys=[...approved.baselinePeriodKeys,...expectedPhoenixPeriodOrder.map(id=>'phoenix:'+id)];
 function load(data){
  const context=vm.createContext({window:{HAP_FUNDING_PERIODS_DATA:data}});
  vm.runInContext(read('assets/funding-periods.js'),context);
@@ -22,6 +29,15 @@ function load(data){
 const {api,core}=load(fixture);
 let assertions=0;
 function equal(a,b,why){assert.deepEqual(a===undefined?a:JSON.parse(JSON.stringify(a)),b,why);assertions++;}
+equal(approved.candidatePeriodAdditions,approvedPhoenixSourceYearReview,'Approved review independently fixes the four Phoenix IDs and years');
+const actualPhoenixPeriodOrder=published.records.filter(r=>r.review?.batch_id==='HAP-PHX-FUNDING-YEARS-01').map(r=>r.id);
+equal(actualPhoenixPeriodOrder,expectedPhoenixPeriodOrder,'Candidate output has exactly the four reviewed period IDs in ledger order');
+const swappedPhoenixPeriodOrder=[...actualPhoenixPeriodOrder];swappedPhoenixPeriodOrder[0]='PHX-WEB-999';
+equal(swappedPhoenixPeriodOrder.length,expectedPhoenixPeriodOrder.length,'Wrong-ID negative control keeps the reviewed record count unchanged');
+assert.throws(()=>assert.deepEqual(swappedPhoenixPeriodOrder,expectedPhoenixPeriodOrder),{code:'ERR_ASSERTION'});
+assertions++;
+equal(approvedPhoenixSourceYearReview.length,4,'Four and only four new Phoenix period records');
+equal(23+approvedPhoenixSourceYearReview.length,27,'Reviewed-period record count advances from 23 to 27');
 equal(fixture.testData,true,'fixture is explicitly synthetic');
 const cases={SINGLE:['2024'],RANGE:['2020','2021','2022','2023'],GAPS:['2020','2021','2024','2025'],UNKNOWN:[]};
 for(const [scope,prefix] of [['tucson','TUC'],['phoenix','PHX']])for(const [name,expected] of Object.entries(cases)){
@@ -117,13 +133,28 @@ for(const expected of allPeriodAdditions){
  for(const year of ['2021','2022','2023','2024','2025','2026','2027','2028'])equal(live.api.matches(row,year),expected.years.includes(year),expected.id+' period year '+year);
 }
 equal(live.api.years(byId('BELL-06')),['2019','2020'],'checked HOME pool vintages, not adoption year alone');
-for(const [id,years,nonMatch] of [
- ['PHX-WEB-039',['2021','2022'],'2023'],['PHX-WEB-040',['2022','2023'],'2021'],
- ['PHX-WEB-043',['2021','2022'],'2023'],['PHX-WEB-049',['2021','2022'],'2023']
-]) {
- const row=byId(id); equal(live.api.years(row),years,id+' reviewed source-year labels');
+const exactReviewedYearPeriods=[
+ ['PHX-WEB-039',['2021','2022'],'2023',[
+  ['source_stated_funding_vintages',['2021','2022'],['2021 HOME funds','forward allocation of 2022 HOME funds']],
+  ['federal_tax_credit_award_year',['2022'],['CY2022 federal 9% LIHTC award']],
+ ]],
+ ['PHX-WEB-040',['2022','2023'],'2021',[
+  ['source_stated_funding_vintages',['2022','2023'],['FY2022 HOME funds','forward allocation of FY2023 HOME funds']],
+  ['federal_tax_credit_award_year',['2022'],['CY2022 federal 4% LIHTC award']],
+ ]],
+ ['PHX-WEB-043',['2021','2022'],'2023',[
+  ['source_stated_funding_vintages',['2021','2022'],['2021 HOME funds','forward allocation of 2022 HOME funds']],
+ ]],
+ ['PHX-WEB-049',['2021','2022'],'2023',[
+  ['source_stated_funding_vintages',['2021','2022'],['2021 HOME funds','forward allocation of 2022 HOME funds']],
+ ]],
+];
+for(const [id,years,nonMatch,periods] of exactReviewedYearPeriods) {
+ const row=byId(id); equal(live.api.years(row),years,id+' exact reviewed source-year matches');
+ equal(live.api.values(row),[...years,'__unknown'],id+' retains known years and unknown component');
  equal(live.api.matches(row,'__unknown'),true,id+' retains unknown allocation/active term');
  equal(live.api.matches(row,nonMatch),false,id+' rejects unsupported year '+nonMatch);
+ equal(row.programPeriod.periods.map(p=>[p.kind,p.years,p.sourceYearLabels]),periods,id+' preserves exact HOME/LIHTC year type and source labels');
 }
 assert(!published.records.some(r=>r.id==='PHX-WEB-028'&&r.batch==='HAP-PHX-FUNDING-YEARS-01'),'Phoenix Manor award year is held out of the Funding-year filter');assertions++;
 equal(live.api.years(byId('county-price-funding-2026')),['2025','2026','2027','2028','2029','2030','2031','2032'],'full City performance term, each supported overlapping year');

@@ -25,6 +25,7 @@ export const PHOENIX_FUNDING_PATHS = new Set([
   'scripts/build-phoenix-connections.py',
   'scripts/city_reader_guide.py',
   'scripts/fixtures/_nov19-approved-lists.json',
+  'scripts/site_inspection_preservation.py',
   'scripts/test-category-search.cjs',
   'scripts/test-funding-framework.mjs',
   'scripts/test-funding-periods.cjs',
