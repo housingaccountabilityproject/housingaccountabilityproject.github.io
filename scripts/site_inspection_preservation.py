@@ -1043,10 +1043,11 @@ def moreland_brief_transition(root):
 
 BELL_BRIEF_BASE = 'b9a1e824db8a56e636681372331c3238c89ceeea'
 BELL_BRIEF_PINS = {
-    'phoenix/projects/25th-at-bell.html': '4bc44c0d358da4da409b780b31cb3e8cea5f018c5402a8e9c69baf17f1e148c9',
+    'phoenix/projects/25th-at-bell.html': '982cf58354afaa6a8243d7154f9e7e8f3e79f90e8fc7fe38ce96a5d7bc1acd0d',
     'scripts/city_layout.py': 'bd16e198994ff105f0d623992c825f6832f9638edae67d20e579921a2ebb8ca1',
+    'scripts/test-phoenix-index.mjs': 'a62673c6fbde88edb91381ea4e54919dd4517bdc04f37c5b2c2c8084f8878405',
 }
-BELL_BRIEF_GUARD_DIGEST = '6fa26f41d628f519d8c40a2b32368c493918b605683c04810d9710eb56cd370d'
+BELL_BRIEF_GUARD_DIGEST = 'e88d601d7dd3352606649ad07f4bb317bc304057826350b694abeb0074d847aa'
 
 
 @lru_cache(maxsize=1)

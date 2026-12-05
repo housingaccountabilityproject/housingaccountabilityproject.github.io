@@ -29,6 +29,10 @@
 .brief-evidence .claim {margin:.8rem 0;min-width:0}
 .brief-sheet :focus-visible,.brief-evidence :focus-visible {outline:3px solid #a84d13;outline-offset:3px}
 @media(max-width:680px){.brief-pair,.brief-time li{grid-template-columns:1fr}.brief-time li{gap:.2rem}.brief-sheet,.brief-evidence{width:calc(100% - 2rem)}}
+@media screen {
+ .brief-sheet .brief-head .brief-lead {line-height:1.65}
+ .brief-block p:not(.brief-number),.brief-block .brief-gaps li,#sources .project-fact .record-text {font-size:1.0625rem;line-height:1.65}
+}
 @media print {
  .brief-sheet,.brief-evidence,#city-brief-print-output .brief-sheet {width:100%;max-width:none;margin:0;padding:0}
  .brief-head h1,.brief-head .brief-kicker,.brief-tools,.brief-screen {display:none!important}
