@@ -54,7 +54,7 @@ async function pdf(page,name,ids,format='Letter'){
  await page.pdf({path,format,printBackground:false,tagged:true,timeout:90000});
  const text=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,' ');
  assert(text.includes('Funding year / period'),name+' period label in PDF');
- assert(text.includes('Period evidence checked')||text.includes('Funding-period review pending'),name+' period review status in PDF');
+ assert(text.includes('Period evidence checked')||text.includes('funding-period review pending'),name+' period review status in PDF');
  for(const id of ids)assert(text.includes('Record ID: '+id),name+' retains '+id);
  const links=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
  const audit=JSON.parse(execPDF('audit',[path],{encoding:'utf8',maxBuffer:80*1024*1024}));
