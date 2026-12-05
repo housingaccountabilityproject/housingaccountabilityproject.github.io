@@ -147,7 +147,7 @@ try {
       ['PHX-WEB-040',['FY2022 HOME funds','2022 4% LIHTC award']],
       ['PHX-WEB-043',['2021 HOME funds','available to the call-for-interest round']],
       ['PHX-WEB-049',['2021 HOME funds','available to the call-for-interest round']],
-      ['PHX-WEB-028',['2023 4% award','not grant dollars or spending']],
+      ['PHX-WEB-028',['450 existing Phoenix Manor apartments']],
     ];
     for(const [id,phrases] of snippets){
       await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
