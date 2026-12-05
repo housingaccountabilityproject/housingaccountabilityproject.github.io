@@ -1079,8 +1079,27 @@ PHOENIX_QUESTIONS_GUARD_DIGEST = '799cc7cdf41ec8688669ccd22cd89ac513f1999c20414f
 def phoenix_questions_transition(root):
     return pr35_release_transition(root, PHOENIX_QUESTIONS_BASE, PHOENIX_QUESTIONS_PINS,
                                    'PHOENIX_QUESTIONS_GUARD_DIGEST', PHOENIX_QUESTIONS_GUARD_DIGEST,
+                                   successor=PR114_LIBRARY_BASE,
                                    added=('_data/phoenix_question_cards.json', 'assets/phoenix-questions-print.js',
                                           'scripts/_phoenix_question_cards.py'))
+
+
+# Exact #114 Library successor on the post-#116 main baseline. This leaves the
+# Phoenix Questions transition pinned at its deployed #116 result and admits
+# only the reviewed Library output, generator, reader assertions, and guard.
+PR114_LIBRARY_BASE = 'a0f40c6bd4a60a6fa03290b33004800afcafa417'
+PR114_LIBRARY_PINS = {
+    'library.html': 'b69ed75bbc3c843fb197c27c06cb22e264664355cb7edf175fdbd16e8202e8d7',
+    'scripts/build-regional-editions.py': 'cb634ba98485fbcf3da3f60542e1c7303e5012029adb95c192f20aeac498a16b',
+    '.github/reader-qa/reader-upgrade-library.mjs': 'b206aa9c0dcd2cecd112bc09b7f51daf476a3d4d78569b8625debc57f00d312a',
+}
+PR114_LIBRARY_GUARD_DIGEST = '6d940b993d114b2ea8e4ff860ecbf11fd58266bf419da65f6763ca747985fb31'
+
+
+@lru_cache(maxsize=1)
+def pr114_library_transition(root):
+    return pr35_release_transition(root, PR114_LIBRARY_BASE, PR114_LIBRARY_PINS,
+                                   'PR114_LIBRARY_GUARD_DIGEST', PR114_LIBRARY_GUARD_DIGEST)
 
 
 
@@ -1304,6 +1323,8 @@ def dec02_pima_transition(root):
 
 
 def dec02_pima_predecessor(root, name):
+    if name in pr114_library_transition(root):
+        return subprocess.check_output(['git', 'show', DEC02_PIMA_BASE + ':' + name], cwd=root)
     if name in dec02_pima_transition(root):
         return subprocess.check_output(['git', 'show', DEC02_PIMA_BASE + ':' + name], cwd=root)
     return dec02_phx_predecessor(root, name)
@@ -1781,7 +1802,8 @@ def verify_release(root):
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
-                moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root))
+                moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root) |
+                pr114_library_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

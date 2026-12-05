@@ -18,7 +18,7 @@ try {
   const port = String(line).match(/port (\d+)/)?.[1];
   assert(port,String(line));
   const origin = 'http://127.0.0.1:' + port;
-  browser = await chromium.launch();
+  browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined});
   const page = await browser.newPage();
   await page.route('**/*', route => new URL(route.request().url()).origin === origin
     ? route.continue() : route.abort());
@@ -32,25 +32,48 @@ try {
     await check();
     cases[id] = 'PASS';
   };
-  for (const [region, edition, search] of [
-    ['tucson','/tucson.html','/search.html'],
-    ['phoenix','/phoenix.html','/phoenix/search.html'],
+  for (const [region, edition, first, search] of [
+    ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','/search.html'],
+    ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','/phoenix/search.html'],
   ]) {
     await run(region, async () => {
       for (const width of [320,390,1280]) {
         await page.setViewportSize({width,height:850});
-        for (const [index,target] of [edition,search].entries()) {
+        await open('/library.html#'+region);
+        await fits();
+        const card=page.locator('#'+region);
+        const links=card.locator('nav.library-primary-links a');
+        assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+          [edition.slice(1),first.slice(1),search.slice(1)]);
+        assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.querySelector('small')?.textContent.trim())),
+          ['Current Edition','First Report','Search Records']);
+        for (const [index,target] of [edition,first,search].entries()) {
           await open('/library.html#'+region);
           await fits();
-          const links=page.locator('#'+region+' article h3 a');
-          assert.equal(await links.first().getAttribute('href'),edition.slice(1));
-          assert.equal(await links.nth(1).getAttribute('href'),search.slice(1));
+          await links.nth(index).focus();
+          assert(await links.nth(index).evaluate(a=>a.matches(':focus-visible') || a===document.activeElement), 'Primary link has no visible keyboard focus');
           await links.nth(index).press('Enter');
           await page.waitForURL(origin+target);
         }
+        await open('/library.html#'+region);
+        assert.equal(new URL(page.url()).hash,'#'+region);
+        assert.equal(await card.getAttribute('id'),region);
       }
     });
   }
+  await run('javascript-disabled', async () => {
+    const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
+    await noJs.route('**/*', route => new URL(route.request().url()).origin === origin
+      ? route.continue() : route.abort());
+    for (const [region,target] of [['tucson','/reports/tucson-housing-funding-outcomes-2026.html'],['phoenix','/phoenix/inaugural-report.html']]) {
+      const response=await noJs.goto(origin+'/library.html#'+region);
+      assert(response?.ok());
+      assert.equal(new URL(noJs.url()).hash,'#'+region);
+      await noJs.locator('#'+region+' nav.library-primary-links a:nth-child(2)').click();
+      await noJs.waitForURL(origin+target);
+    }
+    await noJs.close();
+  });
 } finally {
   writeFileSync(join(output,'results.json'), JSON.stringify({
     revision: process.env.GITHUB_SHA, chromium: browser?.version(), cases,
