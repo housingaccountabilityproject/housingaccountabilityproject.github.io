@@ -801,6 +801,8 @@ def tonight_test_transition(root):
 
 
 def tonight_test_predecessor(root, name):
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py'):
+        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
     if name in tonight_test_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
     if name in tonight_search_options_transition(root):
@@ -825,8 +827,6 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', MORELAND_BRIEF_BASE + ':' + name], cwd=root)
     if name in bell_brief_transition(root):
         return subprocess.check_output(['git', 'show', BELL_BRIEF_BASE + ':' + name], cwd=root)
-    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py'):
-        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1071,7 +1071,7 @@ PHOENIX_QUESTIONS_PINS = {
     'scripts/build-category-search.py': 'e8ccbd52f00d9ad5689a21bad88c2c99f9f5f61040f6ad9d07d0fa13c3592969',
     'scripts/build-phoenix-connections.py': '20d61425cbf60059ec258cc9bc1bffc75647941eb139a6c74ec99b2efdbc4e11',
 }
-PHOENIX_QUESTIONS_GUARD_DIGEST = '378253b7e415f34c1fb499d3c120c14a28676b5a1766a36ad780f378a32e18c0'
+PHOENIX_QUESTIONS_GUARD_DIGEST = 'ee69e146cfe7167d7afc90082afda14e702268ac0603cbf511d3e9f56c46c3d6'
 
 
 @lru_cache(maxsize=1)
