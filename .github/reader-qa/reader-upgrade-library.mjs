@@ -22,7 +22,11 @@ try {
   const page = await browser.newPage();
   await page.route('**/*', route => new URL(route.request().url()).origin === origin
     ? route.continue() : route.abort());
-  const open = async path => assert((await page.goto(origin + path)).ok(), path);
+  const open = async path => {
+    const response = await page.goto(origin + path);
+    assert(response === null || response.ok(), path);
+    assert.equal(new URL(page.url()).pathname + new URL(page.url()).hash, path, path);
+  };
   const fits = async () => {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
       'Page overflows horizontally');

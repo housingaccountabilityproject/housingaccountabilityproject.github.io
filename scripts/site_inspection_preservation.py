@@ -1091,9 +1091,9 @@ PR114_LIBRARY_BASE = 'a0f40c6bd4a60a6fa03290b33004800afcafa417'
 PR114_LIBRARY_PINS = {
     'library.html': 'b69ed75bbc3c843fb197c27c06cb22e264664355cb7edf175fdbd16e8202e8d7',
     'scripts/build-regional-editions.py': 'cb634ba98485fbcf3da3f60542e1c7303e5012029adb95c192f20aeac498a16b',
-    '.github/reader-qa/reader-upgrade-library.mjs': 'b206aa9c0dcd2cecd112bc09b7f51daf476a3d4d78569b8625debc57f00d312a',
+    '.github/reader-qa/reader-upgrade-library.mjs': 'd3badd3d005b3eaa66edef4ed0d5654f788daec489fa29c5e336f74c0be71f26',
 }
-PR114_LIBRARY_GUARD_DIGEST = '6d940b993d114b2ea8e4ff860ecbf11fd58266bf419da65f6763ca747985fb31'
+PR114_LIBRARY_GUARD_DIGEST = 'eadf1c545ae875ee714f9f39ec9527e5d2731589d778417549975131fe89542f'
 
 
 @lru_cache(maxsize=1)
