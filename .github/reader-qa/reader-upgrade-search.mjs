@@ -5,6 +5,9 @@ import { once } from 'node:events';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
+
+verifyPhoenixFundingScopeInCi();
 
 const [built, output] = process.argv.slice(2);
 assert(built && output);
