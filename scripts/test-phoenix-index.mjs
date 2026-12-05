@@ -285,8 +285,21 @@ try {
         assert(await overviewDate.isVisible(),'overview date is visible before opening the full research');
         await page.locator('.city-evidence-library>summary').click();
       }
-      const reading = await page.locator('.record-text').first().evaluate(el => ({font: parseFloat(getComputedStyle(el).fontSize), line: parseFloat(getComputedStyle(el).lineHeight)}));
-      assert(reading.font >= 17 && reading.line >= reading.font * 1.6, `reading typography ${path}`);
+      const isBell = path === 'projects/25th-at-bell.html';
+      const readingSelectors = isBell
+        ? ['#project .brief-lead', '#home-records > p', '#dated-records li p', '#BELL-01 .record-text']
+        : ['.record-text'];
+      if (isBell) {
+        const appendix = page.locator('#sources > details').filter({has: page.locator('#BELL-01')});
+        await appendix.locator(':scope > summary').focus();
+        await page.keyboard.press('Enter');
+      }
+      for (const selector of readingSelectors) {
+        const paragraph = page.locator(selector).first();
+        assert(await paragraph.isVisible(), `visible reading text ${path} ${selector}`);
+        const reading = await paragraph.evaluate(el => ({font: parseFloat(getComputedStyle(el).fontSize), line: parseFloat(getComputedStyle(el).lineHeight)}));
+        assert(reading.font >= 17 && reading.line >= reading.font * 1.6, `reading typography ${path} ${selector} at ${width}: ${reading.font}/${reading.line}`);
+      }
       assert(await page.locator('.claim-meta').first().isVisible(), 'scope and dates remain visible');
       const identifiers = page.locator('.technical-note').first();
       assert.equal(await identifiers.getAttribute('open'), null);
