@@ -200,22 +200,6 @@ try {
     const projects = page.locator('[data-connection-entry]:visible');
     assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^19 of /);
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `directory overflow ${width}`);
-    const yearCards = [
-      ['project-bell','25th @ Bell','2019 and 2020 HOME funds','do not establish the project draw'],
-      ['project-pueblo','Ascent on Broadway','2021 HOME funds','available to the call-for-interest round'],
-      ['project-garfield-ii','Garfield II','2022 federal tax-credit award','not HOME spending'],
-      ['project-falcon-park','Falcon Park','FY2023 HOME funds','2022 4% tax-credit award'],
-      ['project-phoenix-manor','Phoenix Manor','2023 4% award','$47,056,900'],
-      ['project-la-esperanza-terrace','La Esperanza Terrace','2021 HOME funds','available to the call-for-interest round'],
-    ];
-    for (const [id,query,...phrases] of yearCards) {
-      await page.getByRole('searchbox').fill(query);
-      const card=page.locator('#'+id+':visible'); await card.waitFor({state:'visible'});
-      const text=await card.innerText();
-      for(const phrase of phrases)assert(text.includes(phrase),`${id} visible reviewed year meaning: ${phrase}`);
-      assert(await card.locator('a[href*="records.html#"]').count()>0,`${id} links to indexed evidence`);
-    }
-    await page.getByRole('searchbox').fill('');
     await page.locator('#connection-filter').selectOption('development', {force:true});
     assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^18 of /);
     await page.getByRole('searchbox').fill('Moreland');

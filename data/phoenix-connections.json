@@ -149,7 +149,8 @@
       "question_ids": [
         "question-overview-03"
       ],
-      "detail_url": "index.html#PHX-WEB-002"
+      "detail_url": "index.html#PHX-WEB-002",
+      "visible_funding_year": "The City identified 2021 HOME funds and a forward allocation of 2022 HOME funds as available to the round. The State Auditor separately lists a 2022 federal LIHTC award. Neither proves project HOME use, payment, equity received or spending."
     },
     {
       "id": "falcon-park",
@@ -181,7 +182,8 @@
       "question_ids": [
         "question-overview-03"
       ],
-      "detail_url": "index.html#PHX-WEB-002"
+      "detail_url": "index.html#PHX-WEB-002",
+      "visible_funding_year": "The City identified FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round. The State Auditor separately lists a 2022 4% LIHTC award. Neither proves project HOME use, payment or spending."
     },
     {
       "id": "harmony",

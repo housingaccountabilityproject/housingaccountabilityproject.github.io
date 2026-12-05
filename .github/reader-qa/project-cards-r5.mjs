@@ -70,6 +70,14 @@ try {
     await page.goto(origin+'/'+path);
     assert.deepEqual(await page.locator(sel).evaluateAll(ns=>ns.map(n=>n.id)),spec.order);
     const search=page.locator(phoenix?'#connection-query':'#catalog-search');
+    const phoenixYearCards=[
+     ['project-bell',['2019 and 2020 HOME funds','does not establish the project draw'],'BELL-06'],
+     ['project-pueblo',['2021 HOME funds','2022 HOME funds available to the round','project use or split is not established'],'PHX-WEB-043'],
+     ['project-garfield-ii',['2021 HOME funds and a forward allocation of 2022 HOME funds as available to the round','2022 federal LIHTC award','Neither proves project HOME use, payment, equity received or spending.'],'PHX-WEB-039'],
+     ['project-falcon-park',['FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round','2022 4% LIHTC award','Neither proves project HOME use, payment or spending.'],'PHX-WEB-040'],
+     ['project-phoenix-manor',['2023 LIHTC award','not grant spending','$47,056,900'],'PHX-WEB-028'],
+     ['project-la-esperanza-terrace',['2021 HOME funds','2022 HOME funds available to the round','actual HOME year or split is not established'],'PHX-WEB-049'],
+    ];
     for(const [id,expected] of Object.entries(spec.cards)){
      await page.goto(origin+'/'+path+'#'+id);
      const card=page.locator('#'+id);
@@ -83,6 +91,14 @@ try {
      await search.fill('');
     }
     if(phoenix){
+     for(const [id,phrases,evidenceId] of phoenixYearCards){
+      const card=page.locator('#'+id);
+      await card.waitFor({state:'visible'});
+      assert.equal(await card.locator('details[open]').count(),0,id+' year meaning is visible without opening details');
+      const text=await card.innerText();
+      for(const phrase of phrases)assert(text.includes(phrase),id+' visible program/year qualification: '+phrase);
+      assert(await card.locator('a[href*="records.html#'+evidenceId+'"]').count()>0,id+' links to exact indexed evidence '+evidenceId);
+     }
      for(const term of ['Pueblo','Ascent on Broadway']){
       await search.fill(term);
       assert.deepEqual(await page.locator(sel+':visible').evaluateAll(ns=>ns.map(n=>n.id)),['project-pueblo']);
@@ -137,6 +153,11 @@ try {
      const pdf=join(output,phoenix?'maricopa.pdf':'pima.pdf');
      await page.pdf({path:pdf,format:'Letter',tagged:true,printBackground:true});
      execFileSync('python3',[join(here,'project-cards-pdf.py'),path,title,pdf],{stdio:'inherit'});
+     if(phoenix){
+      const pdfText=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+      for(const [,phrases] of phoenixYearCards)for(const phrase of phrases)
+       assert(pdfText.includes(phrase),'Phoenix catalog PDF preserves '+phrase);
+     }
     }
     assert.deepEqual(errors,[]);
     results.push({path,width,passed:true,cards:Object.keys(spec.cards).length});

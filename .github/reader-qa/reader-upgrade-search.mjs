@@ -103,6 +103,59 @@ try {
       await page.screenshot({path:join(output,`${scope}-search-phone.png`)});
     });
   }
+  await run('phoenix-funding-years', async () => {
+    await page.setViewportSize({width:1280,height:850});
+    await open('/phoenix/search.html');
+    await select('funding').press('Enter');
+    const year=page.locator('#category-filter');
+    const checkYears=async(value,expected)=>{
+      await year.selectOption(value);
+      await page.locator('#query').fill('');
+      await page.locator('#query').press('Enter');
+      assert.equal(await count(),expected.length,'Phoenix Funding year '+value+' result count');
+      assert.deepEqual(await keys(),expected.map(id=>'phoenix:'+id),'Phoenix Funding year '+value+' identities');
+    };
+    await checkYears('2021',['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049']);
+    await checkYears('2022',['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']);
+    await checkYears('2023',['PHX-WEB-040']);
+    await year.selectOption('__unknown');
+    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']){
+      await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
+      assert.equal(await count(),1,id+' retains an Unknown / not established component');
+      assert.deepEqual(await keys(),['phoenix:'+id]);
+    }
+    await page.locator('#query').fill('PHX-WEB-028');await page.locator('#query').press('Enter');
+    assert.equal(await count(),0,'Phoenix Manor remains outside the Funding-year category');
+    await year.selectOption('2022');await page.locator('#query').fill('');await page.locator('#query').press('Enter');
+    await page.locator('#print-record-scope').selectOption('all');
+    await page.locator('#print').press('Enter');
+    const printed=await page.locator('#print-sheet [data-record-key]').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey));
+    assert.deepEqual(printed,['phoenix:PHX-WEB-039','phoenix:PHX-WEB-040','phoenix:PHX-WEB-043','phoenix:PHX-WEB-049']);
+    const pdfPath=join(output,'phoenix-funding-years-2022.pdf');
+    await page.pdf({path:pdfPath,format:'Letter',tagged:true});
+    const pdf=clean(execPDF('pdftotext',[pdfPath,'-'],{encoding:'utf8'}));
+    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049'])assert(pdf.includes('Record ID: '+id),id+' appears in year-filter PDF');
+    assert(pdf.includes('available to the round'),'PDF preserves HOME pool meaning');
+    assert(pdf.includes('Unknown / not established'),'PDF preserves unresolved period qualification');
+    await page.getByRole('button',{name:/Back to search/}).click();
+    await select('all').press('Enter');
+    const snippets=[
+      ['PHX-WEB-039',['2021 HOME funds','2022 federal LIHTC award']],
+      ['PHX-WEB-040',['FY2022 HOME funds','2022 4% LIHTC award']],
+      ['PHX-WEB-043',['2021 HOME funds','available to the call-for-interest round']],
+      ['PHX-WEB-049',['2021 HOME funds','available to the call-for-interest round']],
+      ['PHX-WEB-028',['2023 4% award','not grant dollars or spending']],
+    ];
+    for(const [id,phrases] of snippets){
+      await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
+      assert.equal(await count(),1,id+' exact source-backed result');
+      const row=page.locator(`#results [data-record-key="phoenix:${id}"]`);
+      const text=clean(await row.innerText());
+      for(const phrase of phrases)assert(text.includes(phrase),id+' search snippet preserves '+phrase);
+      assert.equal(await row.locator('.record-id').getAttribute('href'),`https://housingaccountabilityproject.org/phoenix/records.html#${id}`);
+    }
+    cases['phoenix-funding-years-pdf']='PASS';
+  });
   for (const [region, path, queryText, record, target, original] of [
     ['tucson', '/search.html', 'SRC-109', 'tucson:evidence.html#src-109',
       'https://housingaccountabilityproject.org/evidence.html#src-109',

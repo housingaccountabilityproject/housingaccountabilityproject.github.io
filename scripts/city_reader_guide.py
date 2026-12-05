@@ -60,6 +60,8 @@ def learning(spec, path):
 
 def project_facts(project):
     fields = [('Place','place'), ('Stage & date','stage'), ('Homes','homes'), ('Funding record','funding')]
+    if project.get('funding_year'):
+        fields.append(('Funding year / meaning','funding_year'))
     return '<dl class="city-project-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{escape(project[key])}</dd></div>' for label,key in fields) + '</dl>'
 
 
