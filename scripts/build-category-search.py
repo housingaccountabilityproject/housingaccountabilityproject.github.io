@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Reconcile the curated public extract with canonical records, then bundle it."""
-from _phoenix_question_cards import load_cards
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -26,7 +25,6 @@ def bundle(name, variable, value):
 
 data = read('data/category-search.json')
 phoenix = read('data/phoenix-records.json')
-question_cards = load_cards(ROOT)
 metadata = read('data/phoenix-source-metadata.json')
 periods = {row['key']: row for row in read('data/funding-periods.json')['records']}
 source_rows = {row['public_id']: row for row in read('data/source-register.json')['sources']}
@@ -56,12 +54,6 @@ for row in data['records']:
     if row['scope'] == 'phoenix' and row['id'] in record_rows:
         record = record_rows[row['id']]
         row['raw'] = deepcopy(record)
-        if row['id'] in question_cards:
-            card = question_cards[row['id']]
-            row['aliases'] = list(dict.fromkeys([*row['aliases'], card['label']]))
-            tracker_url = 'https://housingaccountabilityproject.org/phoenix/questions.html#need-' + row['id']
-            row['links'] = [link for link in row['links'] if link['url'] != tracker_url]
-            row['links'].append({'title': f"{card['label']} · {card['title']}", 'url': tracker_url})
         row['summary'] = record['summary']
         row['caveats'] = record['limitations']
         row['notes'] = list(dict.fromkeys([*record['context'], *row['notes']]))

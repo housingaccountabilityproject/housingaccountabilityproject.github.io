@@ -801,7 +801,9 @@ def tonight_test_transition(root):
 
 
 def tonight_test_predecessor(root, name):
-    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py'):
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py', CONTACT_GUARD):
+        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py', CONTACT_GUARD):
         return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
     if name in tonight_test_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
@@ -1062,16 +1064,15 @@ def bell_brief_transition(root):
 PHOENIX_QUESTIONS_BASE = '78aaeb7c9da0614030d48b516181e3c2d98172fb'
 PHOENIX_QUESTIONS_PINS = {
     '_data/phoenix_question_cards.json': '4d3d1a177e90b3be3c747816bdc1430b76ced4ae2ee6680e536a3bd225dc4445',
-    'assets/category-search-data.js': '743eb61917fcbc6811b4fb71bca89c4763f3f21f19d0ab4a934bcd5f4c573131',
     'assets/phoenix-connections.css': '96d5dff4859dbe2295a580b1bbe9f3702e26c46659e06b49233776c9e6d2d312',
     'assets/search-print.js': '1dde78b99b82ea81a106f14bd5b4c6d16a4e6d764aabc0e39c4ef6f45c3315d0',
-    'data/category-search.json': '0a954ad8a9990aee765fe1ee039a99f31e1266196a94d5a0d11932c0a50d7a48',
     'phoenix/questions.html': '1d1b81360554c2a6a052a984a97c22a8d35104065eb3e0a24ca3073aa43ec3db',
     'scripts/_phoenix_question_cards.py': 'f6538611f3249be89d4d5a46e471d1d1197ea237c2e369359833bfbb334f33ba',
-    'scripts/build-category-search.py': 'e8ccbd52f00d9ad5689a21bad88c2c99f9f5f61040f6ad9d07d0fa13c3592969',
     'scripts/build-phoenix-connections.py': '20d61425cbf60059ec258cc9bc1bffc75647941eb139a6c74ec99b2efdbc4e11',
+    'scripts/check-org-search.py': '2431a9276f093441eceed72258a6c6d1b91cfd3acee1de259bb86c46f47af562',
+    'scripts/org_search_preservation.py': '82e46e6f94f690f6ba801270173d493a55238a258157d3254edbf4d9045ed4e8',
 }
-PHOENIX_QUESTIONS_GUARD_DIGEST = 'ee69e146cfe7167d7afc90082afda14e702268ac0603cbf511d3e9f56c46c3d6'
+PHOENIX_QUESTIONS_GUARD_DIGEST = 'fe16cd775c403c02fca778425f011d283a93f3c94ea4ed8f8dffedbb9594b548'
 
 
 @lru_cache(maxsize=1)
@@ -1697,7 +1698,13 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', PR35_A4_REPAIR_BASE + ':' + name], cwd=root)
     if name in pr35_q016_wrap_transition(root):
         return subprocess.check_output(['git', 'show', PR35_Q016_WRAP_BASE + ':' + name], cwd=root)
-    return hamc_cutoff_predecessor(root, name)
+    prior = hamc_cutoff_predecessor(root, name)
+    if name in phoenix_questions_transition(root):
+        current = (root / name).read_bytes()
+        if prior == current:
+            return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
+        return prior
+    return prior
 
 
 @lru_cache(maxsize=1)

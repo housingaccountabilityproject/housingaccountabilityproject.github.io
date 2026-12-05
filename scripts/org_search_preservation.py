@@ -3,7 +3,8 @@ import hashlib
 import json
 import re
 import subprocess
-from site_inspection_preservation import RELEASE_BASE, VALIDATION_PATHS, released_source
+from site_inspection_preservation import (PHOENIX_QUESTIONS_BASE, RELEASE_BASE,
+                                          VALIDATION_PATHS, released_source)
 
 BASE = 'f5935cd29716452c9db5691669b9dab13aa69d09'
 OLD_ORIGIN = b'https://housingaccountabilityproject.github.io'
@@ -17,6 +18,14 @@ ADDED = {'_data/canonical_origin.json', 'scripts/org_search_preservation.py',
          'scripts/check-org-search.py'}
 CANONICAL = re.compile(rb'(<link\b(?=[^>]*\brel=["\x27]canonical["\x27])[^>]*\bhref=["\x27])'
                        + re.escape(OLD_ORIGIN) + rb'(?=/)', re.I)
+
+# A later, independently verified Phoenix search-history correction changed
+# two versioned asset references on the questions page. Keep this exact
+# intervening source revision in the chain between the .org snapshot and any
+# subsequent tracker change.
+PHOENIX_QUESTION_HISTORY_COMMIT = '6805c540b8278ad03673bc82dc0cfd83b09bb6bf'
+PHOENIX_QUESTION_HISTORY_BEFORE = '7edeed520a706cbec896a9fcc6622b443197424297f9bcb6f45a139da60097ad'
+PHOENIX_QUESTION_HISTORY_AFTER = '6e54df4735fc7a0f62821456b3c56f9a72911bb1d2138aea013d5f649fc844b3'
 
 
 # Exact proposed homepage wording after the .org release. The original .org
@@ -75,6 +84,22 @@ def guard_successor(content, digest):
     return content
 
 
+def phoenix_question_history_successor(root, before, current):
+    parent = subprocess.check_output(
+        ['git', 'show', PHOENIX_QUESTION_HISTORY_COMMIT + '^:phoenix/questions.html'], cwd=root)
+    successor = subprocess.check_output(
+        ['git', 'show', PHOENIX_QUESTION_HISTORY_COMMIT + ':phoenix/questions.html'], cwd=root)
+    candidate_base = subprocess.check_output(
+        ['git', 'show', PHOENIX_QUESTIONS_BASE + ':phoenix/questions.html'], cwd=root)
+    subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_QUESTION_HISTORY_COMMIT, 'HEAD'],
+                   cwd=root, check=True)
+    assert hashlib.sha256(parent).hexdigest() == PHOENIX_QUESTION_HISTORY_BEFORE
+    assert hashlib.sha256(successor).hexdigest() == PHOENIX_QUESTION_HISTORY_AFTER
+    assert canonical_successor(before) == parent
+    assert current == parent and candidate_base == successor
+    return True
+
+
 def source_adapter_successor(content):
     before = b'def verify_transition(root: Path, digest: str):\n'
     after = (b'def verify_transition(root: Path, digest: str, preserved_bytes=None):\n'
@@ -125,9 +150,14 @@ def verify_transition(root, expected_digest):
         if name == 'index.html':
             current = homepage_wording_predecessor(root, current)
         assert hashlib.sha256(old).hexdigest() == hashes['before'], ('Unverified .org baseline', name)
-        assert hashlib.sha256(current).hexdigest() == hashes['after'], ('Unreviewed .org successor', name)
+        is_phoenix_history_successor = (
+            name == 'phoenix/questions.html' and
+            phoenix_question_history_successor(root, old, current))
+        assert (hashlib.sha256(current).hexdigest() == hashes['after'] or is_phoenix_history_successor), (
+            'Unreviewed .org successor', name)
         if name in canonical_files:
-            assert current == canonical_successor(old), ('Non-canonical HTML change', name)
+            assert (current == canonical_successor(old) or is_phoenix_history_successor), (
+                'Non-canonical HTML change', name)
         elif name in GUARDS:
             assert current == guard_successor(old, expected_digest), ('Historical assertion changed', name)
         elif name in GENERATORS:
