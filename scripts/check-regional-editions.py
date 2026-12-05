@@ -802,7 +802,7 @@ assert Counter(record['key'] for record in api['CATALOG']) == Counter(record['ke
  'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
  'phoenix:PHX-HCV-001', 'tucson:arizona-housing-research-2026-11-14',
  'phoenix:phoenix-home-rental-cfi-fy27-086-09', 'tucson:casitas-on-park-homeownership',
- 'phoenix:abc-mainstream-plan-public-comment']) - Counter(['tucson:evidence.html#source-excerpts']), 'Unreviewed regional record identity change'
+ 'phoenix:abc-mainstream-plan-public-comment', 'phoenix:PHX-WEB-039', 'phoenix:PHX-WEB-040', 'phoenix:PHX-WEB-041', 'phoenix:PHX-WEB-042', 'phoenix:PHX-WEB-043', 'phoenix:PHX-WEB-044', 'phoenix:PHX-WEB-045', 'phoenix:PHX-WEB-046', 'phoenix:PHX-WEB-047', 'phoenix:PHX-WEB-048', 'phoenix:PHX-WEB-049', 'phoenix:PHX-WEB-050', 'phoenix:PHX-WEB-051']) - Counter(['tucson:evidence.html#source-excerpts']), 'Unreviewed regional record identity change'
 current_keys = Counter(record['key'] for record in pchip_previous_catalog)
 assert set(original_keys) <= set(current_keys) and all(count == 1 for count in current_keys.values()), 'Lost or duplicated stable record identity'
 assert set(current_keys) - set(original_keys) == set(research['addedRecordKeys']+review['addedRecordKeys']), 'Unreviewed record addition'

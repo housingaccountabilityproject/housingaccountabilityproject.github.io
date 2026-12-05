@@ -11,6 +11,13 @@ mkdirSync(output, {recursive:true});
 const server = process.env.PHOENIX_FILTER_TEST_BASE_URL ? null : spawn('python3', ['-m','http.server','8769','--bind','127.0.0.1'], {cwd:root, stdio:'ignore'});
 const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
 const batchA=JSON.parse(readFileSync(new URL('./fixtures/phoenix-batch-a-nov20.json',import.meta.url)));
+const insertAfter=(values,after,additions)=>{
+  const result=[...values];
+  const position=result.indexOf(after);
+  assert(position>=0,'Independent source insertion anchor survives');
+  result.splice(position+1,0,...additions);
+  return result;
+};
 const insertBatchASources=(ids)=>{
   const at=ids.indexOf(batchA.sourceInsertionAfter);
   assert(at>=0,'Independent Phoenix source insertion anchor survives');
