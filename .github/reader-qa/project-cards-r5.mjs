@@ -8,6 +8,10 @@ import {chromium} from 'playwright';
 const here=fileURLToPath(new URL('./',import.meta.url));
 const root=realpathSync(join(here,'../..'));
 const bellFundingYearMeaning='The City identified 2019 and 2020 HOME funds for the call for interest; that pool statement does not establish Bell’s project draw or active agreement term.';
+const visibleYearSummaries = {
+ 'project-garfield-ii': 'Funding year / meaning: The City identified 2021 HOME funds and a forward allocation of 2022 HOME funds as available to the round. The State Auditor separately lists a 2022 federal LIHTC award. Neither proves project HOME use, payment, equity received or spending.',
+ 'project-falcon-park': 'Funding year / meaning: The City identified FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round. The State Auditor separately lists a 2022 4% LIHTC award. Neither proves project HOME use, payment or spending.',
+};
 function assertBellFundingYearMeaning(actual){
  assert.equal(actual,bellFundingYearMeaning,'25th @ Bell funding year meaning and draw/agreement qualification');
 }
@@ -44,6 +48,40 @@ async function readCard(article,canonical){
       other:values('details h3,details strong,details span')};
   },canonical);
 }
+// PDF annotations need page coordinates when two records share a page.
+function readFundingPdfSections(pdf,order){
+ const inspect=`
+import json, sys, pymupdf
+pdf, order = sys.argv[1], json.loads(sys.argv[2])
+rows, links, starts = [], [], {}
+with pymupdf.open(pdf) as doc:
+    for page in doc:
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                value = "".join(span["text"] for span in line["spans"]).strip()
+                pos = (page.number, line["bbox"][1])
+                rows.append((pos, value))
+                if value.startswith("Record ID: "):
+                    ident = value.removeprefix("Record ID: ").strip()
+                    if ident in order:
+                        assert ident not in starts, ("duplicate PDF record", ident)
+                        starts[ident] = pos
+        for annotation in page.get_links():
+            if annotation.get("uri"):
+                links.append(((page.number, annotation["from"].y0), annotation["uri"]))
+    end = (len(doc), 0)
+assert list(starts) == order, ("unexpected PDF records or order", list(starts))
+bounds = [starts[key] for key in order] + [end]
+assert bounds == sorted(bounds), "out-of-order PDF record boundaries"
+print(json.dumps({
+    key: {"text": " ".join(v for p,v in rows if lo <= p < hi),
+          "links": [v for p,v in links if lo <= p < hi]}
+    for key,lo,hi in zip(order,bounds,bounds[1:])
+}))
+`;
+ return JSON.parse(execFileSync('python3',['-c',inspect,pdf,JSON.stringify(order)],{encoding:'utf8'}));
+}
+
 try {
  const referencePage=await browser.newPage();
  try {
@@ -83,12 +121,12 @@ try {
     catch(error){independentFailures.push(`catalog order: ${error.stack||error}`);}
     const search=page.locator(phoenix?'#connection-query':'#catalog-search');
     const phoenixYearCards=[
-     ['project-bell',['2019 and 2020 HOME funds','that pool statement does not establish Bell’s project draw or active agreement term.'],'BELL-06'],
-     ['project-pueblo',['2021 HOME funds','2022 HOME funds available to the round','project use or split is not established'],'PHX-WEB-043'],
-     ['project-garfield-ii',['2021 HOME funds and a forward allocation of 2022 HOME funds as available to the round','2022 federal LIHTC award','Neither proves project HOME use, payment, equity received or spending.'],'PHX-WEB-039'],
-     ['project-falcon-park',['FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round','2022 4% LIHTC award','Neither proves project HOME use, payment or spending.'],'PHX-WEB-040'],
-     ['project-phoenix-manor',['2023 LIHTC award','not grant spending','$47,056,900'],'PHX-WEB-028'],
-     ['project-la-esperanza-terrace',['2021 HOME funds','2022 HOME funds available to the round','actual HOME year or split is not established'],'PHX-WEB-049'],
+     ['project-bell',[bellFundingYearMeaning],'BELL-06'],
+     ['project-pueblo',['Council item 44 identifies 2021 HOME funds and a forward allocation of 2022 HOME funds available to the round; project use or split is not established.'],'PHX-WEB-043'],
+     ['project-garfield-ii',[visibleYearSummaries['project-garfield-ii']],'PHX-WEB-039'],
+     ['project-falcon-park',[visibleYearSummaries['project-falcon-park']],'PHX-WEB-040'],
+     ['project-phoenix-manor',['2023 LIHTC award · not grant spending','The State Auditor lists Phoenix Manor / Reliant - Phoenix Manor, LLC for a 2023 4% award: $47,056,900 in tax credits over ten years. This is distinct from R4’s separately reported >$43.5m equity and is not grant dollars or spending.'],'PHX-WEB-028'],
+     ['project-la-esperanza-terrace',['Council item 41 identifies 2021 HOME funds and a forward allocation of 2022 HOME funds available to the round; the project’s actual HOME year or split is not established.'],'PHX-WEB-049'],
     ];
     for(const [id,expected] of Object.entries(spec.cards)){
      try{
@@ -109,9 +147,17 @@ try {
     if(phoenix){
      for(const [id,phrases,evidenceId] of phoenixYearCards){
       try{
+       await page.goto(origin+'/'+path+'#'+id);
        const card=page.locator('#'+id);
        await card.waitFor({state:'visible'});
        assert.equal(await card.locator('details[open]').count(),0,id+' year meaning is visible without opening details');
+       if (Object.hasOwn(visibleYearSummaries, id)) {
+        const summary = card.locator('.project-year-summary');
+        assert.equal(await summary.count(), 1, id+' has one funding summary');
+        assert(await summary.isVisible(), id+' summary is visible with details closed');
+        assert.equal(await summary.innerText(), visibleYearSummaries[id], id+' exact funding summary');
+        assert.equal(await card.locator('a[href="records.html#'+evidenceId+'"]').count(), 3, id+' keeps all three evidence references');
+       }
        const text=await card.innerText();
        for(const phrase of phrases)assert(text.includes(phrase),id+' visible program/year qualification: '+phrase);
        if(id==='project-bell'){
@@ -197,22 +243,20 @@ try {
       try{execFileSync('python3',[join(here,'project-cards-pdf.py'),path,title,pdf],{stdio:'inherit'});}
       catch(error){independentFailures.push(`catalog PDF content/citation audit: ${error.stack||error}`);}
       if(phoenix){
-       let pdfText=null,urls='';
-       try{pdfText=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');}
-       catch(error){independentFailures.push(`Phoenix catalog PDF text extraction: ${error.stack||error}`);}
-       try{urls=execFileSync('pdfinfo',['-url',pdf],{encoding:'utf8'});}
-       catch(error){independentFailures.push(`Phoenix catalog PDF link extraction: ${error.stack||error}`);}
-       if(pdfText)for(const [id,phrases,evidenceId] of phoenixYearCards){
-        for(const phrase of phrases){
-         try{assert(pdfText.includes(phrase),'Phoenix catalog PDF preserves '+phrase);}
-         catch(error){independentFailures.push(`${id} PDF qualification: ${error.message}`);}
+       try{
+        const sections=readFundingPdfSections(pdf,spec.order);
+        for(const [id,phrases,evidenceId] of phoenixYearCards){
+         const section=sections[id];
+         const compact=text=>text.normalize('NFKC').replace(/[\s\u00ad\u200b]/gu,'');
+         for(const phrase of phrases){
+          if(!compact(section.text).includes(compact(phrase)))
+           independentFailures.push(`${id} PDF qualification missing from printed record: ${phrase}`);
+         }
+         const citation=new URL('phoenix/records.html#'+evidenceId,publicOrigin).href;
+         if(!section.links.includes(citation))
+          independentFailures.push(`${id} PDF citation missing from printed record: ${citation}`);
         }
-       }
-       if(urls)for(const [, , evidenceId] of phoenixYearCards){
-        const target=new URL(`phoenix/records.html#${evidenceId}`,publicOrigin).href;
-        try{assert(urls.includes(target),`Phoenix catalog PDF links to ${evidenceId}`);}
-        catch(error){independentFailures.push(`${evidenceId} PDF citation: ${error.message}`);}
-       }
+       }catch(error){independentFailures.push(`Phoenix catalog PDF funding record boundaries: ${error.stack||error}`);}
       }
      }else independentFailures.push(`catalog PDF output missing: ${pdf}`);
     }

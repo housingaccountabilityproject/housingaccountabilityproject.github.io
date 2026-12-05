@@ -239,7 +239,7 @@ try {
           assert.equal(await row.locator('.record-id').getAttribute('href'),expected.href,expected.id+' canonical destination');
           const summary=row.locator('.summary');
           assert(await summary.isVisible(),expected.id+' funding statement is visible without opening details');
-          assert.equal(clean(await summary.innerText()),'Amount & what it represents: '+expected.text,expected.id+' exact reviewed funding-year excerpt and qualification');
+          assert.equal(clean(await summary.innerText()),'Amount & what it represents: A monetary amount is not established in this record. '+expected.text,expected.id+' exact reviewed funding-year excerpt and qualification');
           const geometry=await summary.evaluate(el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
           assert(geometry.scrollHeight<=geometry.clientHeight+1,expected.id+' excerpt is not vertically clipped at '+width+'px');
           assert(geometry.scrollWidth<=geometry.clientWidth+1,expected.id+' excerpt is not horizontally clipped at '+width+'px');
