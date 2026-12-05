@@ -74,8 +74,8 @@ async function primary(width,scope){
  assert.equal(ids.length,phx?expectedPhoenixFunding.length:7);
  if(phx){assert.deepEqual(ids,expectedPhoenixFunding,'Independent approved Funding order');assert.equal(new Set(ids).size,expectedPhoenixFunding.length,'Unique approved Funding IDs');}
  assert.equal(await cards.locator(':scope > .funding-period').count(),ids.length,'period on every Funding record');
- assert.equal(await cards.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),ids.length-reconciliationRecordIds.length);
- for(const id of reconciliationRecordIds){
+ assert.equal(await cards.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),phx ? ids.length-reconciliationRecordIds.length : ids.length);
+ if(phx)for(const id of reconciliationRecordIds){
   const row=page.locator(`#${id} > .funding-period`);
   assert((await row.textContent()).includes('Unknown / not established'),id+' has no inferred active period');
   assert((await row.textContent()).includes('Funding-period review pending'),id+' period annotation remains explicitly pending');
