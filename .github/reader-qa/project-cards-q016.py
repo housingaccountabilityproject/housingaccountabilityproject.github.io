@@ -29,6 +29,7 @@ from site_inspection_preservation import (
     READER_DATES_BASE, READER_DATES_PINS, reader_dates_transition,
     TUCSON_PROJECT_BASE, TUCSON_PROJECT_PINS, tucson_project_transition,
     ARIZONA_SNAPSHOT_BASE, ARIZONA_SNAPSHOT_PINS, arizona_snapshot_transition,
+    PHOENIX_CARDS_BASE, PHOENIX_CARDS_PINS, phoenix_cards_transition,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -185,5 +186,13 @@ with tempfile.TemporaryDirectory() as temporary:
         prior = subprocess.check_output(['git', 'show', ARIZONA_SNAPSHOT_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = ARIZONA_SNAPSHOT_PINS[name]
+    phoenix_cards_transition(ROOT)
+    phoenix_cards_search = {'assets/category-search-data.js', 'data/category-search.json'}
+    assert phoenix_cards_search == fixture['content_sha256'].keys() & PHOENIX_CARDS_PINS.keys()
+    for name in sorted(phoenix_cards_search):
+        prior = subprocess.check_output(['git', 'show', PHOENIX_CARDS_BASE + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = PHOENIX_CARDS_PINS[name]
+    fixture['category_count'] += 13
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)

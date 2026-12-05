@@ -32,11 +32,17 @@ const batchAPhoenixRecordIds=[
 assert.deepEqual(batchAPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
 const masterLeaseInsertion=batchAPhoenixRecordIds.indexOf('source-PHX-N19-07-01');
 assert(masterLeaseInsertion>=0,'October Master Lease source remains an independent anchor');
+const reconciliationInsertion=batchA.addedRecordIds.length;
 const expectedPhoenixRecordIds=[
- ...batchAPhoenixRecordIds.slice(0,masterLeaseInsertion),
+ ...batchAPhoenixRecordIds.slice(0,reconciliationInsertion),
+ ...Array.from({length:13},(_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`),
+ ...batchAPhoenixRecordIds.slice(reconciliationInsertion,masterLeaseInsertion),
  'source-PHX-N24-LEASE',
  ...batchAPhoenixRecordIds.slice(masterLeaseInsertion),
 ];
+const reconciliationSourceInsertion=expectedPhoenixRecordIds.indexOf('source-PHX-N19-03-01');
+assert(reconciliationSourceInsertion>=0,'Treasury source sequence remains an independent anchor');
+expectedPhoenixRecordIds.splice(reconciliationSourceInsertion,0,'source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001');
 const morelandSourceInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-EXT-PROJECT-003');
 assert(morelandSourceInsertion >= 0, 'Moreland Phase I source insertion anchor survives');
 expectedPhoenixRecordIds.splice(morelandSourceInsertion, 0, 'source-PHX-EXT-PROJECT-005');

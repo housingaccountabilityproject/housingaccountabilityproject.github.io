@@ -54,13 +54,21 @@
           "label": "Reported completed",
           "text": "161 apartments in the draft FY2025–26 CAPER.",
           "record_id": "PHX-WEB-002"
+        },
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-125959 reports $1,600,000.00 in cumulative obligations and $1,600,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-043"
         }
       ],
       "limits": "The grouped performance-report finding is not a separate project audit, current occupancy record or verified financing stack.",
       "record_ids": [
-        "PHX-WEB-002"
+        "PHX-WEB-002",
+        "PHX-WEB-043"
       ],
-      "question_ids": [],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "index.html#PHX-WEB-002",
       "catalog": {
         "place": "South Phoenix · 316 W. Broadway Road, near Central Avenue",
@@ -111,13 +119,21 @@
           "label": "Reported completed",
           "text": "60 apartments in the draft FY2025–26 CAPER.",
           "record_id": "PHX-WEB-002"
+        },
+        {
+          "label": "Adopted City HOME loan authority · April 20, 2022",
+          "text": "Phoenix Council adopted Ordinance S-48529, authorizing up to $1 million in federal HOME loan funds for Garfield Veterans Housing II MM LLC’s Garfield II development at 1510 E. Portland St. The Council report describes 60 new apartments, all at or below 60% AMI, including 11 units for elderly and disabled residents.",
+          "record_id": "PHX-WEB-039"
         }
       ],
       "limits": "The reviewed publication does not establish a full project or financing history. Do not combine this count with another Garfield phase without matching its identity.",
       "record_ids": [
-        "PHX-WEB-002"
+        "PHX-WEB-002",
+        "PHX-WEB-039"
       ],
-      "question_ids": [],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "index.html#PHX-WEB-002"
     },
     {
@@ -130,13 +146,21 @@
           "label": "Reported completed",
           "text": "192 apartments in the draft FY2025–26 CAPER.",
           "record_id": "PHX-WEB-002"
+        },
+        {
+          "label": "Adopted City HOME loan authority · June 14, 2023",
+          "text": "Phoenix Council adopted Ordinance S-49820 authorizing up to $1,034,346 in federal HOME loan funds for Residences at Falcon Park, identified at 1220 N. 34th Avenue. The City report describes 192 apartments and five HOME units serving veterans.",
+          "record_id": "PHX-WEB-040"
         }
       ],
       "limits": "This is a draft reported-completion observation, not verified current occupancy or a current availability listing.",
       "record_ids": [
-        "PHX-WEB-002"
+        "PHX-WEB-002",
+        "PHX-WEB-040"
       ],
-      "question_ids": [],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "index.html#PHX-WEB-002"
     },
     {
@@ -184,13 +208,19 @@
           "label": "Phase II · June 17, 2026 authorization",
           "text": "Up to $10 million from mixed funding sources and up to 54 project-based vouchers; execution and fund split remain unverified.",
           "record_id": "PHX-WEB-010"
+        },
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-250644 reports $10,000,000.00 in cumulative obligations and $3,188,970.57 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-042"
         }
       ],
       "limits": "237 is the planned two-phase scope, not completed Phase I apartments. Approval, closing, assistance and payment figures are not interchangeable or additive. The February 2028 forecast reflects the June 2026 report. Current construction status and actual completion remain unverified.",
       "record_ids": [
         "PHX-WEB-007",
         "PHX-WEB-009",
-        "PHX-WEB-010"
+        "PHX-WEB-010",
+        "PHX-WEB-042"
       ],
       "question_ids": [
         "question-overview-03",
@@ -359,9 +389,19 @@
     {
       "id": "alta-vista-ranch",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-126677 reports $2,565,000.00 in cumulative obligations and $2,565,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-045"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-045"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3613",
       "name": "Alta Vista Ranch",
       "catalog": {
@@ -390,9 +430,19 @@
     {
       "id": "the-cascalote",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-126641 reports $9,500,000.00 in cumulative obligations and $9,500,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-046"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-046"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3491",
       "name": "The Cascalote",
       "catalog": {
@@ -433,9 +483,25 @@
     {
       "id": "centerline-on-glendale",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-125960 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-047"
+        },
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-125965 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-048"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-047",
+        "PHX-WEB-048"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219",
       "name": "Centerline on Glendale",
       "catalog": {
@@ -468,9 +534,25 @@
     {
       "id": "solana-villas",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Bond authorization and closing reported separately · 2022",
+          "text": "Arizona IDA adopted Resolution 2022-31 on July 21, 2022, granting final approval for up to $33 million in Solana Villas revenue notes. The IDA’s closed-transaction schedule lists $33 million closed on October 25, 2022.",
+          "record_id": "PHX-WEB-041"
+        },
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-125957 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-044"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-041",
+        "PHX-WEB-044"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215",
       "name": "Solana Villas",
       "catalog": {
@@ -507,9 +589,19 @@
     {
       "id": "suncrest-vista",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-198633 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-050"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-050"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3516",
       "name": "Suncrest Vista at Canyon Trails",
       "catalog": {
@@ -559,9 +651,19 @@
     {
       "id": "cross-winds-three-star-pointe",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-232630 reports $10,583,125.00 in cumulative obligations and $2,811,329.76 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-051"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-051"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://www.maricopa.gov/m/newsflash/home/detail/3147",
       "name": "Cross Winds at Three Star Pointe",
       "catalog": {
@@ -603,9 +705,19 @@
     {
       "id": "la-esperanza-terrace",
       "kind": "development",
-      "observations": [],
-      "record_ids": [],
-      "question_ids": [],
+      "observations": [
+        {
+          "label": "Recipient-reported financial progress · Q1 2026",
+          "text": "Treasury’s Q1 2026 project row TPN-164206 reports $6,000,000.00 in cumulative obligations and $6,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+          "record_id": "PHX-WEB-049"
+        }
+      ],
+      "record_ids": [
+        "PHX-WEB-049"
+      ],
+      "question_ids": [
+        "question-overview-03"
+      ],
       "detail_url": "https://www.phoenix.gov/newsroom/housing-news/innovative-partnership-brings-96-new-affordable-family-housing-u.html",
       "name": "La Esperanza Terrace",
       "catalog": {

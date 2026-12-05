@@ -16,7 +16,9 @@
     "city-tempe": "City of Tempe",
     "molinacares": "MolinaCares (project partner)",
     "national-church-residences": "National Church Residences (operator)",
-    "city-goodyear": "City of Goodyear"
+    "city-goodyear": "City of Goodyear",
+    "us-treasury": "U.S. Department of the Treasury",
+    "arizona-ida": "Arizona Industrial Development Authority"
   },
   "programs": {
     "home": "HOME",
@@ -46,7 +48,7 @@
     "action-metadata": "Council action metadata",
     "status-report": "Project status report",
     "plan": "Annual / five-year plan",
-    "financing-schedule": "Financing schedule",
+    "financing-schedule": "Issuer-reported financing schedule",
     "award-announcement": "Award announcement",
     "survey-data": "Survey data",
     "award-schedule": "Award schedule / workbook",
@@ -63,7 +65,9 @@
     "waitlist-schedule": "Waitlist schedule",
     "public-statement": "Public statement",
     "council-agenda": "Council agenda",
-    "award-notice": "Award notice"
+    "award-notice": "Award notice",
+    "recipient-report": "Recipient-reported quarterly data",
+    "board-minutes": "Executed public board minutes"
   },
   "sources": {
     "PHX-CITY-002": {
@@ -1129,6 +1133,77 @@
       "date_basis": "PDF page 1 identifies December 1, 2026 and dates the four property closures.",
       "date_basis_url": "index.html#MC-HAMC-WEB-001",
       "retrieved_on": "2026-12-03"
+    },
+    "PHX-EXT-PROJECT-116": {
+      "agency": "city-phoenix",
+      "programs": [
+        "home"
+      ],
+      "document_type": "council-report",
+      "reporting_years": [
+        "2022"
+      ],
+      "year_status": "stated",
+      "date_basis": "Council adoption date, not loan execution or payment date.",
+      "date_basis_url": "projects.html#project-garfield-ii",
+      "retrieved_on": "2026-12-05"
+    },
+    "PHX-EXT-PROJECT-117": {
+      "agency": "city-phoenix",
+      "programs": [
+        "home"
+      ],
+      "document_type": "council-minutes",
+      "reporting_years": [
+        "2023"
+      ],
+      "year_status": "stated",
+      "date_basis": "Adopted action date, not agreement execution or payment date.",
+      "date_basis_url": "projects.html#project-falcon-park",
+      "retrieved_on": "2026-12-05"
+    },
+    "PHX-ON-PROJECT-102": {
+      "agency": "arizona-ida",
+      "programs": [
+        "conduit-financing"
+      ],
+      "document_type": "board-minutes",
+      "reporting_years": [
+        "2022"
+      ],
+      "year_status": "stated",
+      "date_basis": "July 21, 2022 board action; authorization ceiling, not signed issuance or project expenditure.",
+      "date_basis_url": "projects.html#project-solana-villas",
+      "retrieved_on": "2026-12-05"
+    },
+    "PHX-ON-US-001": {
+      "agency": "us-treasury",
+      "programs": [
+        "arpa"
+      ],
+      "document_type": "recipient-report",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "reporting-period",
+      "date_basis": "Q1 reporting period ends March 31, 2026; this is not the download date.",
+      "date_basis_url": "projects.html#project-moreland",
+      "retrieved_on": "2026-12-05"
+    },
+    "PHX-ON-PROJECT-103": {
+      "agency": "arizona-ida",
+      "programs": [
+        "conduit-financing"
+      ],
+      "document_type": "financing-schedule",
+      "reporting_years": [
+        "2022",
+        "2023"
+      ],
+      "year_status": "stated",
+      "date_basis": "Register lists October 25, 2022 closing and FY2023 separately.",
+      "date_basis_url": "projects.html#project-solana-villas",
+      "retrieved_on": "2026-12-05"
     }
   },
   "research_snapshot": "2026-11-10"

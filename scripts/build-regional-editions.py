@@ -239,7 +239,11 @@ def watch(stories, region):
 def archive(stories, region):
     highlights = '<div class="news">' + ''.join(teaser(s) for s in picks(stories, region, 'lead', 'reading', 'archive')) + '</div>'
     groups = []
-    for category, label in [('updates', 'Updates & reports'), ('funding', 'Funding records'), ('sources', 'Sources & project evidence'), ('questions', 'Questions & records needed')]:
+    categories = [('updates', 'Updates & reports'), ('funding', 'Funding records')]
+    if region == 'phoenix':
+        categories.append(('findings', 'Project findings & outcomes'))
+    categories.extend([('sources', 'Sources & project evidence'), ('questions', 'Questions & records needed')])
+    for category, label in categories:
         records = [r for r in CATALOG if region in r.get('regionalScopes', [r['scope']]) and r['category'] == category]
         rows = ''.join('<li data-record-key="' + escape(r['key'], quote=True) + '">' + link(r['url'], r['title']) + '<span>' + escape(r['id'] + ' · ' + r['label']) + '</span></li>' for r in records)
         groups.append(f'<details class="archive-group"><summary>{label} ({len(records)})</summary><ul class="archive-choices">{rows}</ul></details>')

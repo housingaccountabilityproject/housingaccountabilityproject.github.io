@@ -23,9 +23,11 @@ const withReviewedSources = ids => {
   const moreland = insertAfter(lease, 'source-PHX-EXT-PROJECT-114', [morelandSource]);
   return insertAfter(moreland, 'source-PHX-HAMC-002', [hamcScheduleSource]);
 };
-const expectedSourceIds = withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds));
-const expectedFundingIds = approvedLists.phoenixFunding.expectedIds;
-const expectedAllIds = [...batchA.addedRecordIds, ...withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds))];
+const reconciliationSourceIds = ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'];
+const expectedSourceIds = insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-MC-PLAN-001', reconciliationSourceIds);
+const reconciliationRecordIds = Array.from({length:13}, (_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
+const expectedFundingIds = [...reconciliationRecordIds, ...approvedLists.phoenixFunding.expectedIds];
+const expectedAllIds = [...batchA.addedRecordIds, ...reconciliationRecordIds, ...insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-MC-PLAN-001', reconciliationSourceIds)];
 assert.equal(new Set(expectedSourceIds).size, expectedSourceIds.length, 'Independent approved source IDs are unique');
 assert.deepEqual(new Set(expectedSourceIds), new Set([
   ...approvedLists.phoenixSources.baselineIds,
@@ -34,6 +36,7 @@ assert.deepEqual(new Set(expectedSourceIds), new Set([
   masterLeaseSource,
   morelandSource,
   hamcScheduleSource,
+  ...reconciliationSourceIds,
 ]), 'Expected sources contain exactly the protected-main references and approved additions');
 const base = process.env.PHOENIX_TEST_BASE_URL || 'http://127.0.0.1:8765';
 const server = process.env.PHOENIX_TEST_BASE_URL ? null : spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});

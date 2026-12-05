@@ -14,7 +14,9 @@
       "city-tempe": "City of Tempe",
       "molinacares": "MolinaCares (project partner)",
       "national-church-residences": "National Church Residences (operator)",
-      "city-goodyear": "City of Goodyear"
+      "city-goodyear": "City of Goodyear",
+      "us-treasury": "U.S. Department of the Treasury",
+      "arizona-ida": "Arizona Industrial Development Authority"
     },
     "programs": {
       "home": "HOME",
@@ -44,7 +46,7 @@
       "action-metadata": "Council action metadata",
       "status-report": "Project status report",
       "plan": "Annual / five-year plan",
-      "financing-schedule": "Financing schedule",
+      "financing-schedule": "Issuer-reported financing schedule",
       "award-announcement": "Award announcement",
       "survey-data": "Survey data",
       "award-schedule": "Award schedule / workbook",
@@ -61,7 +63,9 @@
       "waitlist-schedule": "Waitlist schedule",
       "public-statement": "Public statement",
       "council-agenda": "Council agenda",
-      "award-notice": "Award notice"
+      "award-notice": "Award notice",
+      "recipient-report": "Recipient-reported quarterly data",
+      "board-minutes": "Executed public board minutes"
     },
     "year_policy": "Reporting/coverage, plan, grant and explicitly cited event years only. Publication, training, file-update and retrieval dates are described separately; unresolved and unestablished years remain separate filter choices.",
     "program_policy": "Tags identify the program or subject used in this Phoenix research, not every program covered by a document."
@@ -754,6 +758,112 @@
             "url": "https://www.maricopa.gov/DocumentCenter/View/124683/Public-Notice-2025-29-Consolidated-Plan-Substantial-Amendment"
           }
         ]
+      }
+    },
+    {
+      "id": "PHX-EXT-PROJECT-116",
+      "title": "Garfield II HOME funding: Council file 22-0029 and adopted Ordinance S-48529",
+      "url": "https://phoenix.legistar.com/LegislationDetail.aspx?GUID=F90736A5-8B87-4FAF-B28A-500FE0DE627C&ID=5557781&Options=&Search=",
+      "note": "PHX-EXT-PROJECT-116 · Council file 22-0029; adopted April 20, 2022; report summary identifies Garfield Veterans Housing II MM LLC, 1510 E. Portland St., 60 new units, up to $1m HOME authority, and 11 units for elderly and disabled residents. Authority is not draw or payment.",
+      "page_url": "index.html#source-PHX-EXT-PROJECT-116",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "home"
+        ],
+        "document_type": "council-report",
+        "reporting_years": [
+          "2022"
+        ],
+        "year_status": "stated",
+        "date_basis": "Council adoption date, not loan execution or payment date.",
+        "date_basis_url": "projects.html#project-garfield-ii",
+        "retrieved_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "PHX-EXT-PROJECT-117",
+      "title": "Falcon Park HOME: June 14, 2023 adopted minutes, item 75",
+      "url": "https://webapi.legistar.com/v1/phoenix/matters/25930/texts/26033",
+      "note": "PHX-EXT-PROJECT-117 · PDF page 80, item 75, Ordinance S-49820; up to $1,034,346 HOME; project at 1220 N 34th Avenue; 192 apartments and five veteran-designated HOME units.",
+      "page_url": "index.html#source-PHX-EXT-PROJECT-117",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "home"
+        ],
+        "document_type": "council-minutes",
+        "reporting_years": [
+          "2023"
+        ],
+        "year_status": "stated",
+        "date_basis": "Adopted action date, not agreement execution or payment date.",
+        "date_basis_url": "projects.html#project-falcon-park",
+        "retrieved_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "PHX-ON-PROJECT-102",
+      "title": "Solana Villas authorization: Arizona IDA executed board minutes",
+      "url": "https://arizonaida.com/wp-content/uploads/2022/08/FINAL-7-21-2022-AZIDA-Board-Meeting-Minutes-EXECUTED.pdf",
+      "note": "PHX-ON-PROJECT-102 · July 21, 2022, Resolution 2022-31; PDF pp. 3–4 (agenda items IX.B–C), final approval up to $33 million for Roers Buckeye Downtown LP.",
+      "page_url": "index.html#source-PHX-ON-PROJECT-102",
+      "metadata": {
+        "agency": "arizona-ida",
+        "programs": [
+          "conduit-financing"
+        ],
+        "document_type": "board-minutes",
+        "reporting_years": [
+          "2022"
+        ],
+        "year_status": "stated",
+        "date_basis": "July 21, 2022 board action; authorization ceiling, not signed issuance or project expenditure.",
+        "date_basis_url": "projects.html#project-solana-villas",
+        "retrieved_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "PHX-ON-PROJECT-103",
+      "title": "Solana Villas bond closing: Arizona IDA transaction schedule",
+      "url": "https://arizonaida.com/about/",
+      "note": "PHX-ON-PROJECT-103 · Arizona IDA closed-transactions table lists Roers – Solana Villas, $33,000,000, closing October 25, 2022, FY2023. Closing is not project spending.",
+      "page_url": "index.html#source-PHX-ON-PROJECT-103",
+      "metadata": {
+        "agency": "arizona-ida",
+        "programs": [
+          "conduit-financing"
+        ],
+        "document_type": "financing-schedule",
+        "reporting_years": [
+          "2022",
+          "2023"
+        ],
+        "year_status": "stated",
+        "date_basis": "Register lists October 25, 2022 closing and FY2023 separately.",
+        "date_basis_url": "projects.html#project-solana-villas",
+        "retrieved_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "PHX-ON-US-001",
+      "title": "U.S. Treasury ARPA project data through March 31, 2026 · selected Maricopa County housing rows",
+      "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+      "note": "PHX-ON-US-001 · Original Treasury workbook SHA-256 64cff7a4e0b50ff5b9f4d2862a05d952129ae3586ebd8227863c36aae579020a. Ten verified rows cover nine project cards; Centerline has two phase rows. Amounts are cumulative recipient-reported amounts, not payment proof or final cost.",
+      "page_url": "index.html#source-PHX-ON-US-001",
+      "metadata": {
+        "agency": "us-treasury",
+        "programs": [
+          "arpa"
+        ],
+        "document_type": "recipient-report",
+        "reporting_years": [
+          "2026"
+        ],
+        "year_status": "reporting-period",
+        "date_basis": "Q1 reporting period ends March 31, 2026; this is not the download date.",
+        "date_basis_url": "projects.html#project-moreland",
+        "retrieved_on": "2026-12-05"
       }
     },
     {
@@ -1757,6 +1867,444 @@
         }
       ],
       "page_url": "index.html#PHX-WEB-038"
+    },
+    {
+      "id": "PHX-WEB-039",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "authorization",
+      "title": "Garfield II: City HOME loan authority and project identity",
+      "labels": [
+        "Adopted City HOME loan authority · April 20, 2022"
+      ],
+      "summary": [
+        "Phoenix Council adopted Ordinance S-48529, authorizing up to $1 million in federal HOME loan funds for Garfield Veterans Housing II MM LLC’s Garfield II development at 1510 E. Portland St. The Council report describes 60 new apartments, all at or below 60% AMI, including 11 units for elderly and disabled residents."
+      ],
+      "context": [
+        "Council file 22-0029 identifies the Garfield II borrower and project. This is distinct from Garfield III, which has a different borrower/project entity even though records use the same street address."
+      ],
+      "limitations": [
+        "The action authorizes an agreement and later disbursement; it does not establish the signed agreement, amount drawn or paid, or completion. The separate draft CAPER completion report remains a dated reported milestone."
+      ],
+      "source_ids": [
+        "PHX-EXT-PROJECT-116"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-EXT-PROJECT-116"
+          ],
+          "title": "City Council file 22-0029 · details and report summary",
+          "url": "https://phoenix.legistar.com/LegislationDetail.aspx?GUID=F90736A5-8B87-4FAF-B28A-500FE0DE627C&ID=5557781&Options=&Search=",
+          "locator": "PHX-EXT-PROJECT-116 · PHX-EXT-PROJECT-116 · Council adoption and report summary: borrower, project address, 60 units, HOME ceiling and designations."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-039"
+    },
+    {
+      "id": "PHX-WEB-040",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "authorization",
+      "title": "Residences at Falcon Park: adopted HOME loan ceiling",
+      "labels": [
+        "Adopted City HOME loan authority · June 14, 2023"
+      ],
+      "summary": [
+        "Phoenix Council adopted Ordinance S-49820 authorizing up to $1,034,346 in federal HOME loan funds for Residences at Falcon Park, identified at 1220 N. 34th Avenue. The City report describes 192 apartments and five HOME units serving veterans."
+      ],
+      "context": [
+        "The City action identifies Falcon Park, LLC and project-specific partners. The 192 apartments are the physical development scope; five HOME units are a designation within that total."
+      ],
+      "limitations": [
+        "The action authorizes a loan agreement and potential disbursement over the contract life. It is not a signed agreement, draw/payment receipt, current occupancy count, or evidence resolving a separate state-report address variant."
+      ],
+      "source_ids": [
+        "PHX-EXT-PROJECT-117"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-EXT-PROJECT-117"
+          ],
+          "title": "City Council minutes · June 14, 2023 · item 75, PDF page 80",
+          "url": "https://webapi.legistar.com/v1/phoenix/matters/25930/texts/26033",
+          "locator": "PHX-EXT-PROJECT-117 · PHX-EXT-PROJECT-117 · Adopted Ordinance S-49820; HOME ceiling; borrower/project; address; 192 units; five veteran HOME units."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-040"
+    },
+    {
+      "id": "PHX-WEB-041",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "financing",
+      "title": "Solana Villas: reported bond authorization and closing",
+      "labels": [
+        "Bond authorization and closing reported separately · 2022"
+      ],
+      "summary": [
+        "Arizona IDA adopted Resolution 2022-31 on July 21, 2022, granting final approval for up to $33 million in Solana Villas revenue notes. The IDA closed-transactions schedule lists $33 million closed on October 25, 2022."
+      ],
+      "context": [
+        "Resolution 2022-18 records Arizona Finance Authority review of the same proceedings; it is not an additional $33 million. The County’s $2 million ARPA award and six-unit designation remain separate assistance records."
+      ],
+      "limitations": [
+        "Bond approval and reported closing are financing stages, not project expenditure or payment. Executed bond documents and County draw/payment records are separate evidence."
+      ],
+      "source_ids": [
+        "PHX-ON-PROJECT-102",
+        "PHX-ON-PROJECT-103"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-PROJECT-102"
+          ],
+          "title": "Arizona IDA · July 21, 2022 executed board minutes, Resolution 2022-31",
+          "url": "https://arizonaida.com/wp-content/uploads/2022/08/FINAL-7-21-2022-AZIDA-Board-Meeting-Minutes-EXECUTED.pdf",
+          "locator": "PHX-ON-PROJECT-102 · PDF pp. 3–4 (printed agenda items IX.B–C): final approval up to $33 million for Solana Villas; project borrower Roers Buckeye Downtown LP."
+        },
+        {
+          "source_ids": [
+            "PHX-ON-PROJECT-103"
+          ],
+          "title": "Arizona IDA · closed transactions table · Roers – Solana Villas",
+          "url": "https://arizonaida.com/about/",
+          "locator": "PHX-ON-PROJECT-103 · Closed transactions table: $33,000,000; October 25, 2022 closing; FY2023."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-041"
+    },
+    {
+      "id": "PHX-WEB-042",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "The Moreland Phase I: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-250644 reports $10,000,000.00 in cumulative obligations and $3,188,970.57 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: not shown in this row. Project/phase: The Moreland Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only; 132 planned units (131 affordable plus one manager). Phase II is a separate 105-unit phase."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-250644; County project not shown; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-042"
+    },
+    {
+      "id": "PHX-WEB-043",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Ascent on Broadway / Pueblo Apartments: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-125959 reports $1,600,000.00 in cumulative obligations and $1,600,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH07. Project/phase: Ascent on Broadway / Pueblo Apartments. The original Treasury workbook hash is recorded in the private crosswalk. One row for the 161-unit Ascent/Pueblo development; the ARPA figure is not a count of ARPA units."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-125959; County project 22HDARPH07; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-043"
+    },
+    {
+      "id": "PHX-WEB-044",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Solana Villas: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-125957 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH06. Project/phase: Solana Villas. The original Treasury workbook hash is recorded in the private crosswalk. Six ARPA-assisted homes are a subset of the 200-home community."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-125957; County project 22HDARPH06; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-044"
+    },
+    {
+      "id": "PHX-WEB-045",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Alta Vista Ranch: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-126677 reports $2,565,000.00 in cumulative obligations and $2,565,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH15. Project/phase: Alta Vista Ranch. The original Treasury workbook hash is recorded in the private crosswalk. Homeownership project; this financial row does not establish title transfers or household outcomes."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-126677; County project 22HDARPH15; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-045"
+    },
+    {
+      "id": "PHX-WEB-046",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "The Cascalote: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-126641 reports $9,500,000.00 in cumulative obligations and $9,500,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH10. Project/phase: The Cascalote. The original Treasury workbook hash is recorded in the private crosswalk. Treasury’s older description says 144 units; later County/operator records report 148. Do not infer four added units."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-126641; County project 22HDARPH10; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-046"
+    },
+    {
+      "id": "PHX-WEB-047",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Centerline on Glendale · Phase I: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-125960 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH08. Project/phase: Centerline on Glendale · Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only: 186 total phase homes; County identifies 13 ARPA-assisted units within that scope."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-125960; County project 22HDARPH08; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-047"
+    },
+    {
+      "id": "PHX-WEB-048",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Centerline on Glendale · Phase II: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-125965 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH09. Project/phase: Centerline on Glendale · Phase II. The original Treasury workbook hash is recorded in the private crosswalk. Phase II only: 182 total phase homes; County identifies 12 ARPA-assisted units within that scope."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-125965; County project 22HDARPH09; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-048"
+    },
+    {
+      "id": "PHX-WEB-049",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "La Esperanza Terrace / Bret Tarver Terrace: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-164206 reports $6,000,000.00 in cumulative obligations and $6,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH11. Project/phase: La Esperanza Terrace / Bret Tarver Terrace. The original Treasury workbook hash is recorded in the private crosswalk. County’s $6 million ARPA contribution; its six assisted homes are within the reported 96-home community."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-164206; County project 22HDARPH11; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-049"
+    },
+    {
+      "id": "PHX-WEB-050",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Suncrest Vista at Canyon Trails: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-198633 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH35. Project/phase: Suncrest Vista at Canyon Trails. The original Treasury workbook hash is recorded in the private crosswalk. County/City records identify ten ARPA-assisted homes within the reported senior community."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-198633; County project 22HDARPH35; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-050"
+    },
+    {
+      "id": "PHX-WEB-051",
+      "aliases": [],
+      "topic": "funding",
+      "kind": "reported",
+      "title": "Cross Winds at Three Star Pointe: recipient-reported Treasury amounts through March 31, 2026",
+      "labels": [
+        "Recipient-reported financial progress · Q1 2026"
+      ],
+      "summary": [
+        "Treasury’s Q1 2026 project row TPN-232630 reports $10,583,125.00 in cumulative obligations and $2,811,329.76 in cumulative recipient-reported expenditures through March 31, 2026."
+      ],
+      "context": [
+        "County project ID: 22HDARPH36. Project/phase: Cross Winds at Three Star Pointe. The original Treasury workbook hash is recorded in the private crosswalk. ARPA row only. The separately reported $6,140,196 HOME-ARP amount is not verified paid; the County-hosted signed agreement and reimbursement records remain open."
+      ],
+      "limitations": [
+        "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes."
+      ],
+      "source_ids": [
+        "PHX-ON-US-001"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-ON-US-001"
+          ],
+          "title": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+          "locator": "PHX-ON-US-001 · PHX-ON-US-001 · Treasury project TPN-232630; County project 22HDARPH36; cumulative Q1 2026 obligations and recipient-reported expenditures."
+        }
+      ],
+      "page_url": "index.html#PHX-WEB-051"
     },
     {
       "id": "PHX-WEB-028",

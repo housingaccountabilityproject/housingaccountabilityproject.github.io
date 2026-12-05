@@ -15,7 +15,7 @@ data = json.loads((ROOT / 'data/phoenix-records.json').read_text())
 page = html.parse(str(ROOT / 'phoenix/records.html'))
 records = data['records']
 sources = {s['id']: s for s in data['sources']}
-assert len(sources) == len(data['sources']) == 70
+assert len(sources) == len(data['sources']) == 75
 metadata = json.loads((ROOT / 'data/phoenix-source-metadata.json').read_text())
 assert set(metadata['sources']) == set(sources), 'Every indexed source needs explicit navigation metadata'
 for sid, source in sources.items():
@@ -25,8 +25,8 @@ for sid, source in sources.items():
     assert value['document_type'] in metadata['document_types']
     assert value['programs'] and set(value['programs']) <= set(metadata['programs'])
     assert all(re.fullmatch(r'20\d{2}', year) for year in value['reporting_years'])
-    assert value['year_status'] in ['stated', 'unresolved', 'not-established']
-    assert bool(value['reporting_years']) == (value['year_status'] == 'stated')
+    assert value['year_status'] in ['stated', 'unresolved', 'not-established', 'reporting-period']
+    assert bool(value['reporting_years']) == (value['year_status'] in ['stated', 'reporting-period'])
     if value['retrieved_on']:
         date.fromisoformat(value['retrieved_on'])
     assert value['date_basis'] and value['date_basis_url']
@@ -38,7 +38,7 @@ for sid in ['PHX-CITY-013', 'PHX-CITY-003', 'PHX-EXT-PROJECT-210']:
     assert sources[sid]['metadata']['reporting_years'] == []
 assert sources['PHX-CFP-014']['metadata']['year_status'] == 'not-established'
 assert sources['PHX-EXT-PROJECT-209']['metadata']['retrieved_on'] is None
-assert len({r['id'] for r in records}) == len(records) == 53
+assert len({r['id'] for r in records}) == len(records) == 66
 assert sum(r['kind'] == 'question' for r in records) == 10
 assert sum(r['kind'] == 'needed' for r in records) == 3
 assert {f'PHX-WEB-{n:03}' for n in range(31,37)} <= {r['id'] for r in records}
@@ -46,8 +46,9 @@ original_ids = set()
 for path in data['input_pages']:
     original = html.parse(str(ROOT / path))
     original_ids.update(original.xpath('//article[@id]/@id'))
-assert original_ids == {r['id'] for r in records if r['kind'] not in ['question', 'needed']}
-assert len(original_ids) == 40
+assert original_ids <= {r['id'] for r in records if r['kind'] not in ['question', 'needed']}
+assert len(original_ids) == 53
+assert len({r['id'] for r in records if r['kind'] not in ['question', 'needed']}) == 53
 hamc = next(r for r in records if r['id'] == 'MC-HAMC-WEB-001')
 assert hamc['kind'] == 'notice' and hamc['topic'] == 'waitlists'
 assert hamc['source_ids'] == ['PHX-HAMC-001', 'PHX-HAMC-002', 'PHX-HAMC-003']
@@ -137,11 +138,40 @@ connections = json.loads((ROOT / 'data/phoenix-connections.json').read_text())
 projects = connections['projects']
 questions = connections['question_connections']
 assert len({p['id'] for p in projects}) == len(projects) == 19
+# Reconciliation release contract: each new claim stays source-backed, identifiable and staged.
+all_records_by_id = {record['id']: record for record in records}
+new_findings = {f'PHX-WEB-{n:03}': all_records_by_id.get(f'PHX-WEB-{n:03}') for n in range(39, 52)}
+assert all(record is not None and record['source_ids'] and record['citations'] for record in new_findings.values())
+assert all(all(c['url'] and c['locator'] and c['source_ids'] for c in record['citations']) for record in new_findings.values())
+garfield = new_findings['PHX-WEB-039']
+assert 'Garfield Veterans Housing II MM LLC' in garfield['summary'][0]
+assert 'different borrower/project entity' in garfield['context'][0]
+assert 'does not establish the signed agreement' in garfield['limitations'][0]
+moreland_i = new_findings['PHX-WEB-042']
+assert 'Phase I only' in moreland_i['context'][0] and 'Phase II is a separate' in moreland_i['context'][0]
+center_i, center_ii = new_findings['PHX-WEB-047'], new_findings['PHX-WEB-048']
+assert center_i['id'] != center_ii['id']
+assert center_i['citations'][0]['locator'] != center_ii['citations'][0]['locator']
+for record in [new_findings[f'PHX-WEB-{n:03}'] for n in range(42, 52)]:
+    assert 'recipient-reported expenditures' in record['summary'][0]
+    assert 'not independently verified vendor payments' in record['limitations'][0]
+cascalote = new_findings['PHX-WEB-046']
+assert '144 units' in cascalote['context'][0] and '148' in cascalote['context'][0] and 'Do not infer four added units' in cascalote['context'][0]
+cross_winds = new_findings['PHX-WEB-051']
+assert 'County-hosted signed agreement' in cross_winds['context'][0] and 'not verified paid' in cross_winds['context'][0]
+# Deliberate missing-source negative case: the same contract rejects a source-less finding.
+unsourced = {'source_ids': [], 'citations': []}
+try:
+    assert unsourced['source_ids'] and unsourced['citations']
+except AssertionError:
+    pass
+else:
+    raise AssertionError('A source-less public finding escaped the contract')
 assert sum(p['kind'] == 'development' for p in projects) == 18
 assert sum(p['kind'] == 'planning-area' for p in projects) == 1
 overview = html.parse(str(ROOT / 'phoenix/index.html'))
-assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['123 evidence browser entries']
-assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['40 evidence entries · 70 source IDs · 10 questions · 3 evidence needs.']
+assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['141 evidence browser entries']
+assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['53 evidence entries · 75 source IDs · 10 questions · 3 evidence needs.']
 assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['18 developments + 1 planning area']
 assert {p['id'] for p in projects if 'PHX-WEB-002' in p['record_ids']} == {'bell', 'pueblo', 'garfield-ii', 'falcon-park', 'harmony'}
 record_map = {r['id']: r for r in records}
@@ -210,6 +240,6 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-records.py')],
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-connections.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-project-pages.py')], check=True)
 assert before == [hashlib.sha256(p.read_bytes()).digest() for p in outputs], 'Index is stale or nondeterministic'
-print('PASS: 40 evidence entries, 10 questions, 3 evidence needs, 70 linked source IDs; unique IDs, local destinations and deterministic generation.')
+print('PASS: 53 evidence entries, 10 questions, 3 evidence needs, 75 linked source IDs; unique IDs, local destinations and deterministic generation.')
 print('PASS: 18 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
 print('PASS: 2 dated comparisons preserve published statements, limitations, date meanings and source relationships.')
