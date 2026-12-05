@@ -41,7 +41,11 @@
   if(fundingControl){
     filterGrid.append(fundingControl.box);
     periods.fill(fundingYear,[...fundingRows.values()]);
-    for(const card of fundingCards)periods.decorate(card,fundingRows.get(card));
+    for(const card of fundingCards){
+      const row=fundingRows.get(card);
+      const unreviewed={scope:'phoenix',id:card.id,programPeriod:{years:[],status:'not_established',label:'Unknown / not established',explanation:'No verified active funding period is established for this entry. Its dated authorization, financing action, closing or reporting cutoff remains separately identified in the record and is not an active period.'},review:{status:'awaiting_handoff'}};
+      periods.decorate(card,row||unreviewed);
+    }
   }
   const fundingHelp=document.createElement('p');
   fundingHelp.className='funding-filter-help';fundingHelp.id='funding-year-help';

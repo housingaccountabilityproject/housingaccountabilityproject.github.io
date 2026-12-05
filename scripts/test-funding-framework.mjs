@@ -13,7 +13,8 @@ const server=process.env.FUNDING_TEST_BASE_URL?null:spawn('python3',['-m','http.
 mkdirSync(output,{recursive:true});
 const dataset=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url)));
 const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
-const expectedPhoenixFunding=approvedLists.phoenixFunding.expectedIds;
+const reconciliationRecordIds=Array.from({length:13},(_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
+const expectedPhoenixFunding=[...reconciliationRecordIds,...approvedLists.phoenixFunding.expectedIds];
 const log=[],pdfs=[],errors=[];
 const yearsById={
  'MC-HOME-WEB-001':['2027','2028'],'PHX-WEB-012':['2024'],
@@ -53,7 +54,7 @@ async function pdf(page,name,ids,format='Letter'){
  await page.pdf({path,format,printBackground:false,tagged:true,timeout:90000});
  const text=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,' ');
  assert(text.includes('Funding year / period'),name+' period label in PDF');
- assert(text.includes('Period evidence checked'),name+' review status in PDF');
+ assert(text.includes('Period evidence checked')||text.includes('Funding-period review pending'),name+' period review status in PDF');
  for(const id of ids)assert(text.includes('Record ID: '+id),name+' retains '+id);
  const links=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
  const audit=JSON.parse(execPDF('audit',[path],{encoding:'utf8',maxBuffer:80*1024*1024}));
@@ -73,7 +74,12 @@ async function primary(width,scope){
  assert.equal(ids.length,phx?expectedPhoenixFunding.length:7);
  if(phx){assert.deepEqual(ids,expectedPhoenixFunding,'Independent approved Funding order');assert.equal(new Set(ids).size,expectedPhoenixFunding.length,'Unique approved Funding IDs');}
  assert.equal(await cards.locator(':scope > .funding-period').count(),ids.length,'period on every Funding record');
- assert.equal(await cards.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),ids.length);
+ assert.equal(await cards.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),ids.length-reconciliationRecordIds.length);
+ for(const id of reconciliationRecordIds){
+  const row=page.locator(`#${id} > .funding-period`);
+  assert((await row.textContent()).includes('Unknown / not established'),id+' has no inferred active period');
+  assert((await row.textContent()).includes('Funding-period review pending'),id+' period annotation remains explicitly pending');
+ }
  assert.equal(await select.getAttribute('aria-describedby'),phx?'funding-year-help':'catalog-funding-help');
  const ax=await page.locator(phx?'#record-filters':'.funding-catalog-panel').ariaSnapshot();
  assert.match(ax,/combobox "Funding year \/ period"/);assert.match(ax,/group "Filters"/);
