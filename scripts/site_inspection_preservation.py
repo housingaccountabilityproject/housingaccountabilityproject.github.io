@@ -1066,13 +1066,13 @@ PHOENIX_QUESTIONS_PINS = {
     '_data/phoenix_question_cards.json': '4d3d1a177e90b3be3c747816bdc1430b76ced4ae2ee6680e536a3bd225dc4445',
     'assets/phoenix-connections.css': '96d5dff4859dbe2295a580b1bbe9f3702e26c46659e06b49233776c9e6d2d312',
     'assets/phoenix-questions-print.js': '6b006f041b5c4b1f02718d78928f5119646378f0f30cea4ce6ff125a7acba084',
-    'phoenix/questions.html': '2b8ee17fff20e1b9f03e5cb37da53b8f666947d8e3c940016a7daaafaa6ffe8b',
+    'phoenix/questions.html': '1fc599f75093148428a0e5e2b4697dfc6481fce30b5241f080431c163e226e26',
     'scripts/_phoenix_question_cards.py': 'f6538611f3249be89d4d5a46e471d1d1197ea237c2e369359833bfbb334f33ba',
-    'scripts/build-phoenix-connections.py': 'e6f9ee1c42bc34af8dd9e8e9b807872adb848b9d7b277171032c80cd3791733a',
+    'scripts/build-phoenix-connections.py': 'c4e8981cb9809b36fbedd2c3604592f653970ed8c43f822b650698706fdc2072',
     'scripts/check-org-search.py': '2431a9276f093441eceed72258a6c6d1b91cfd3acee1de259bb86c46f47af562',
     'scripts/org_search_preservation.py': '82e46e6f94f690f6ba801270173d493a55238a258157d3254edbf4d9045ed4e8',
 }
-PHOENIX_QUESTIONS_GUARD_DIGEST = '5e6d2b2940fcee595baf54d560fe5dd326724b5b8e9f9f7f952a2090f52148f9'
+PHOENIX_QUESTIONS_GUARD_DIGEST = '799cc7cdf41ec8688669ccd22cd89ac513f1999c20414fe5c2120f765a7c28d1'
 
 
 @lru_cache(maxsize=1)
