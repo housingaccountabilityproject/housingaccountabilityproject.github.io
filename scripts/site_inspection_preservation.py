@@ -825,6 +825,8 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', MORELAND_BRIEF_BASE + ':' + name], cwd=root)
     if name in bell_brief_transition(root):
         return subprocess.check_output(['git', 'show', BELL_BRIEF_BASE + ':' + name], cwd=root)
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py'):
+        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 
@@ -1053,7 +1055,33 @@ BELL_BRIEF_GUARD_DIGEST = 'e88d601d7dd3352606649ad07f4bb317bc304057826350b694abe
 @lru_cache(maxsize=1)
 def bell_brief_transition(root):
     return pr35_release_transition(root, BELL_BRIEF_BASE, BELL_BRIEF_PINS,
-                                   'BELL_BRIEF_GUARD_DIGEST', BELL_BRIEF_GUARD_DIGEST)
+                                   'BELL_BRIEF_GUARD_DIGEST', BELL_BRIEF_GUARD_DIGEST,
+                                   successor=PHOENIX_QUESTIONS_BASE)
+
+
+PHOENIX_QUESTIONS_BASE = '78aaeb7c9da0614030d48b516181e3c2d98172fb'
+PHOENIX_QUESTIONS_PINS = {
+    '_data/phoenix_question_cards.json': '4d3d1a177e90b3be3c747816bdc1430b76ced4ae2ee6680e536a3bd225dc4445',
+    'assets/category-search-data.js': '743eb61917fcbc6811b4fb71bca89c4763f3f21f19d0ab4a934bcd5f4c573131',
+    'assets/phoenix-connections.css': '96d5dff4859dbe2295a580b1bbe9f3702e26c46659e06b49233776c9e6d2d312',
+    'assets/search-print.js': '1dde78b99b82ea81a106f14bd5b4c6d16a4e6d764aabc0e39c4ef6f45c3315d0',
+    'data/category-search.json': '0a954ad8a9990aee765fe1ee039a99f31e1266196a94d5a0d11932c0a50d7a48',
+    'phoenix/questions.html': '1d1b81360554c2a6a052a984a97c22a8d35104065eb3e0a24ca3073aa43ec3db',
+    'scripts/_phoenix_question_cards.py': 'f6538611f3249be89d4d5a46e471d1d1197ea237c2e369359833bfbb334f33ba',
+    'scripts/build-category-search.py': 'e8ccbd52f00d9ad5689a21bad88c2c99f9f5f61040f6ad9d07d0fa13c3592969',
+    'scripts/build-phoenix-connections.py': '20d61425cbf60059ec258cc9bc1bffc75647941eb139a6c74ec99b2efdbc4e11',
+}
+PHOENIX_QUESTIONS_GUARD_DIGEST = '378253b7e415f34c1fb499d3c120c14a28676b5a1766a36ad780f378a32e18c0'
+
+
+@lru_cache(maxsize=1)
+def phoenix_questions_transition(root):
+    return pr35_release_transition(root, PHOENIX_QUESTIONS_BASE, PHOENIX_QUESTIONS_PINS,
+                                   'PHOENIX_QUESTIONS_GUARD_DIGEST', PHOENIX_QUESTIONS_GUARD_DIGEST,
+                                   added=('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py'))
+
+
+
 
 
 @lru_cache(maxsize=1)
@@ -1745,7 +1773,7 @@ def verify_release(root):
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
-                moreland_brief_transition(root) | bell_brief_transition(root))
+                moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

@@ -57,7 +57,10 @@
           // Keep that small heading together while the evidence still flows.
           for(const node of [...copy.children]){lead.append(node);if(node.tagName==='H2')break;}
           copy.prepend(lead);
-        }else if(entry.id && record)copy.prepend(make('p','Record ID: '+entry.id));
+        }else if(entry.id && record){
+          const label=entry.dataset.publicId ? 'Page bookmark · HTML Record ID: ' : 'Record ID: ';
+          copy.prepend(make('p',label+entry.id));
+        }
         copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
         copy.querySelectorAll('details').forEach(n=>{n.open=true;});
         copy.querySelectorAll('.search-why,.city-project-permalink,.question-permalink').forEach(n=>n.remove());
