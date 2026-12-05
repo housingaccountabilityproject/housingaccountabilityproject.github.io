@@ -18,6 +18,7 @@ const expectedPhoenixFunding=[...reconciliationRecordIds,...approvedLists.phoeni
 const log=[],pdfs=[],errors=[];
 const yearsById={
  'MC-HOME-WEB-001':['2027','2028'],'PHX-WEB-012':['2024'],
+ 'PHX-WEB-039':['2021','2022'],'PHX-WEB-040':['2022','2023'],'PHX-WEB-043':['2021','2022'],'PHX-WEB-049':['2021','2022'],
  'PHX-CFP-WEB-001':['2026'],'PHX-CFP-WEB-002':['2026'],'PHX-CFP-WEB-004':['2025'],'PHX-CFP-WEB-005':['2026'],
  'BELL-06':['2019','2020'],
  'FUND-PUB-001':['2024','2025'],'FUND-PUB-002':['2026','2027'],'FUND-PUB-003':['2024','2025'],
@@ -28,7 +29,7 @@ const yearsById={
 for(const row of approvedLists.periodAdditions)if(row.years.length)yearsById[row.id]=row.years;
 const normalize=id=>id.startsWith('fund-pub-')?id.toUpperCase():id;
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
-function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||['BELL-06','PHX-WEB-012'].includes(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
+function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||['BELL-06','PHX-WEB-012','PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049'].includes(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
 const note=(width,surface,label,matches)=>log.push({width,surface,label,...(matches===undefined?{}:{matches}),passed:true});
 const focus=locator=>locator.evaluate(n=>n===document.activeElement);
 let browser;

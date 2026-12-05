@@ -721,5 +721,39 @@
     "phoenix:BELL-08",
     "phoenix:PHX-WEB-029",
     "phoenix:PHX-WEB-030"
+  ],
+  "candidatePeriodAdditions": [
+    {
+      "id": "PHX-WEB-039",
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "PHX-WEB-040",
+      "years": [
+        "2022",
+        "2023"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "PHX-WEB-043",
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "PHX-WEB-049",
+      "years": [
+        "2021",
+        "2022"
+      ],
+      "unknown": true
+    }
   ]
 }

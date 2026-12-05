@@ -3620,6 +3620,392 @@
         "handoff_status": "verified",
         "unresolved": []
       }
+    },
+    {
+      "key": "phoenix:PHX-WEB-043",
+      "id": "PHX-WEB-043",
+      "scope": "phoenix",
+      "programPeriod": {
+        "label": "Source-stated funding/award year labels; active term or allocation unknown",
+        "kind": "mixed_source_year_labels",
+        "status": "verified",
+        "years": [
+          "2021",
+          "2022"
+        ],
+        "periods": [
+          {
+            "label": "City HOME source pool — years unstated as fiscal or calendar",
+            "kind": "source_stated_funding_vintages",
+            "status": "verified",
+            "years": [
+              "2021",
+              "2022"
+            ],
+            "yearMatches": [
+              {
+                "year": "2021",
+                "basis": "source_year_label"
+              },
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "2021 HOME funds",
+              "forward allocation of 2022 HOME funds"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+                "locator": "Item 44, S-48523, Pueblo Apartments, Financial Impact, printed p. 108",
+                "basis": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish project use, allocation split, draw, payment, or agreement term.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish project use, allocation split, draw, payment, or agreement term."
+          }
+        ],
+        "hasUnknownComponent": true,
+        "explanation": "Supported year labels are retained as stated. Unknown project allocation, active agreement term, or other components remain unknown; a filter match is not proof of draw, payment, or spending.",
+        "evidence": [
+          {
+            "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+            "locator": "Item 44, S-48523, Pueblo Apartments, Financial Impact, printed p. 108",
+            "basis": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish project use, allocation split, draw, payment, or agreement term.",
+            "checkedOn": "2026-12-05"
+          }
+        ],
+        "issues": [
+          "Do not interpret source-pool availability or tax-credit award as project spending or an active funding term."
+        ],
+        "nextSources": [
+          "Executed project agreement and source-allocation/draw ledger, if establishing actual funding term or use."
+        ],
+        "unknownComponents": [
+          "Actual project allocation and active funding term not established."
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-PHX-FUNDING-YEARS-01",
+        "checked_on": "2026-12-05",
+        "source_basis": "Approved private review HAP-PHX-FUNDING-YEARS-01-CANDIDATE-01; existing project and phase crosswalks and original official sources rechecked.",
+        "unresolved": [
+          "Source-pool availability or tax-credit award year does not establish the project agreement term, allocation, draw, payment, or spending."
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    {
+      "key": "phoenix:PHX-WEB-039",
+      "id": "PHX-WEB-039",
+      "scope": "phoenix",
+      "programPeriod": {
+        "label": "Source-stated funding/award year labels; active term or allocation unknown",
+        "kind": "mixed_source_year_labels",
+        "status": "verified",
+        "years": [
+          "2021",
+          "2022"
+        ],
+        "periods": [
+          {
+            "label": "City HOME source pool — years unstated as fiscal or calendar",
+            "kind": "source_stated_funding_vintages",
+            "status": "verified",
+            "years": [
+              "2021",
+              "2022"
+            ],
+            "yearMatches": [
+              {
+                "year": "2021",
+                "basis": "source_year_label"
+              },
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "2021 HOME funds",
+              "forward allocation of 2022 HOME funds"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+                "locator": "Item 45, S-48529, Garfield II, Financial Impact, printed p. 111",
+                "basis": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish Garfield II use, allocation split, draw, payment, or agreement term.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish Garfield II use, allocation split, draw, payment, or agreement term."
+          },
+          {
+            "label": "Federal LIHTC award year",
+            "kind": "federal_tax_credit_award_year",
+            "status": "verified",
+            "years": [
+              "2022"
+            ],
+            "yearMatches": [
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "CY2022 federal 9% LIHTC award"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf",
+                "locator": "Report 26-118, Appendix Table 5, 2022 heading, Garfield II / Garfield Veterans Housing II, LLC, PDF p. 88 / printed a-4",
+                "basis": "The award year is tax-credit context, not HOME grant dollars, equity received, payment, or spending.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "The award year is tax-credit context, not HOME grant dollars, equity received, payment, or spending."
+          }
+        ],
+        "hasUnknownComponent": true,
+        "explanation": "Supported year labels are retained as stated. Unknown project allocation, active agreement term, or other components remain unknown; a filter match is not proof of draw, payment, or spending.",
+        "evidence": [
+          {
+            "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+            "locator": "Item 45, S-48529, Garfield II, Financial Impact, printed p. 111",
+            "basis": "The Council report says these HOME pools were available to the call-for-interest round; it does not establish Garfield II use, allocation split, draw, payment, or agreement term.",
+            "checkedOn": "2026-12-05"
+          },
+          {
+            "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf",
+            "locator": "Report 26-118, Appendix Table 5, 2022 heading, Garfield II / Garfield Veterans Housing II, LLC, PDF p. 88 / printed a-4",
+            "basis": "The award year is tax-credit context, not HOME grant dollars, equity received, payment, or spending.",
+            "checkedOn": "2026-12-05"
+          }
+        ],
+        "issues": [
+          "Do not interpret source-pool availability or tax-credit award as project spending or an active funding term."
+        ],
+        "nextSources": [
+          "Executed project agreement and source-allocation/draw ledger, if establishing actual funding term or use."
+        ],
+        "unknownComponents": [
+          "Actual project allocation and active funding term not established."
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-PHX-FUNDING-YEARS-01",
+        "checked_on": "2026-12-05",
+        "source_basis": "Approved private review HAP-PHX-FUNDING-YEARS-01-CANDIDATE-01; existing project and phase crosswalks and original official sources rechecked.",
+        "unresolved": [
+          "Source-pool availability or tax-credit award year does not establish the project agreement term, allocation, draw, payment, or spending."
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    {
+      "key": "phoenix:PHX-WEB-040",
+      "id": "PHX-WEB-040",
+      "scope": "phoenix",
+      "programPeriod": {
+        "label": "Source-stated funding/award year labels; active term or allocation unknown",
+        "kind": "mixed_source_year_labels",
+        "status": "verified",
+        "years": [
+          "2022",
+          "2023"
+        ],
+        "periods": [
+          {
+            "label": "City HOME source pool — federal fiscal-year labels",
+            "kind": "source_stated_funding_vintages",
+            "status": "verified",
+            "years": [
+              "2022",
+              "2023"
+            ],
+            "yearMatches": [
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              },
+              {
+                "year": "2023",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "FY2022 HOME funds",
+              "forward allocation of FY2023 HOME funds"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D",
+                "locator": "Item 75, S-49820, Financial Impact, printed p. 286",
+                "basis": "The Council report says these pools were available to the round; it does not establish project use, allocation split, draw, payment, or agreement term.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "The Council report says these pools were available to the round; it does not establish project use, allocation split, draw, payment, or agreement term."
+          },
+          {
+            "label": "Federal LIHTC award year",
+            "kind": "federal_tax_credit_award_year",
+            "status": "verified",
+            "years": [
+              "2022"
+            ],
+            "yearMatches": [
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "CY2022 federal 4% LIHTC award"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf",
+                "locator": "Report 26-118, Appendix Table 6, 2022 heading, Residences at Falcon Park / Falon Park, LLC, 192 units, PDF p. 97 / printed a-13",
+                "basis": "The workbook crosswalk identifies project BD-0143-22 and the borrower-name variant. Keep the credit award separate from HOME authority and October 2023 bond close.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "The workbook crosswalk identifies project BD-0143-22 and the borrower-name variant. Keep the credit award separate from HOME authority and October 2023 bond close."
+          }
+        ],
+        "hasUnknownComponent": true,
+        "explanation": "Supported year labels are retained as stated. Unknown project allocation, active agreement term, or other components remain unknown; a filter match is not proof of draw, payment, or spending.",
+        "evidence": [
+          {
+            "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D",
+            "locator": "Item 75, S-49820, Financial Impact, printed p. 286",
+            "basis": "The Council report says these pools were available to the round; it does not establish project use, allocation split, draw, payment, or agreement term.",
+            "checkedOn": "2026-12-05"
+          },
+          {
+            "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf",
+            "locator": "Report 26-118, Appendix Table 6, 2022 heading, Residences at Falcon Park / Falon Park, LLC, 192 units, PDF p. 97 / printed a-13",
+            "basis": "The workbook crosswalk identifies project BD-0143-22 and the borrower-name variant. Keep the credit award separate from HOME authority and October 2023 bond close.",
+            "checkedOn": "2026-12-05"
+          }
+        ],
+        "issues": [
+          "Do not interpret source-pool availability or tax-credit award as project spending or an active funding term."
+        ],
+        "nextSources": [
+          "Executed project agreement and source-allocation/draw ledger, if establishing actual funding term or use."
+        ],
+        "unknownComponents": [
+          "Actual project allocation and active funding term not established."
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-PHX-FUNDING-YEARS-01",
+        "checked_on": "2026-12-05",
+        "source_basis": "Approved private review HAP-PHX-FUNDING-YEARS-01-CANDIDATE-01; existing project and phase crosswalks and original official sources rechecked.",
+        "unresolved": [
+          "Source-pool availability or tax-credit award year does not establish the project agreement term, allocation, draw, payment, or spending."
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    {
+      "key": "phoenix:PHX-WEB-049",
+      "id": "PHX-WEB-049",
+      "scope": "phoenix",
+      "programPeriod": {
+        "label": "Source-stated funding/award year labels; active term or allocation unknown",
+        "kind": "mixed_source_year_labels",
+        "status": "verified",
+        "years": [
+          "2021",
+          "2022"
+        ],
+        "periods": [
+          {
+            "label": "City HOME source pool — years unstated as fiscal or calendar",
+            "kind": "source_stated_funding_vintages",
+            "status": "verified",
+            "years": [
+              "2021",
+              "2022"
+            ],
+            "yearMatches": [
+              {
+                "year": "2021",
+                "basis": "source_year_label"
+              },
+              {
+                "year": "2022",
+                "basis": "source_year_label"
+              }
+            ],
+            "sourceYearLabels": [
+              "2021 HOME funds",
+              "forward allocation of 2022 HOME funds"
+            ],
+            "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
+            "evidence": [
+              {
+                "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+                "locator": "Item 41, S-48528, Bret Tarver Terrace, UMOM Housing 9 LLC, Financial Impact, printed p. 99",
+                "basis": "Match through the existing project/county crosswalk, including County project 22HDARPH11; these pool years do not establish La Esperanza actual HOME vintage, split, draw, payment, or agreement term.",
+                "checkedOn": "2026-12-05"
+              }
+            ],
+            "explanation": "Match through the existing project/county crosswalk, including County project 22HDARPH11; these pool years do not establish La Esperanza actual HOME vintage, split, draw, payment, or agreement term."
+          }
+        ],
+        "hasUnknownComponent": true,
+        "explanation": "Supported year labels are retained as stated. Unknown project allocation, active agreement term, or other components remain unknown; a filter match is not proof of draw, payment, or spending.",
+        "evidence": [
+          {
+            "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf",
+            "locator": "Item 41, S-48528, Bret Tarver Terrace, UMOM Housing 9 LLC, Financial Impact, printed p. 99",
+            "basis": "Match through the existing project/county crosswalk, including County project 22HDARPH11; these pool years do not establish La Esperanza actual HOME vintage, split, draw, payment, or agreement term.",
+            "checkedOn": "2026-12-05"
+          }
+        ],
+        "issues": [
+          "Do not interpret source-pool availability or tax-credit award as project spending or an active funding term."
+        ],
+        "nextSources": [
+          "Executed project agreement and source-allocation/draw ledger, if establishing actual funding term or use."
+        ],
+        "unknownComponents": [
+          "Actual project allocation and active funding term not established."
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-PHX-FUNDING-YEARS-01",
+        "checked_on": "2026-12-05",
+        "source_basis": "Approved private review HAP-PHX-FUNDING-YEARS-01-CANDIDATE-01; existing project and phase crosswalks and original official sources rechecked.",
+        "unresolved": [
+          "Source-pool availability or tax-credit award year does not establish the project agreement term, allocation, draw, payment, or spending."
+        ],
+        "handoff_status": "verified"
+      }
     }
   ],
   "review_state": "Existing ID-reconciled handoff records and browser supplement retained, with four focused legacy Phoenix period annotations. Unknowns, source fiscal-year labels and explicit intervals remain distinct.",
@@ -3653,6 +4039,13 @@
       "scope": "phoenix",
       "checked_on": "2026-11-19",
       "source_basis": "Approved November 19 story citations; pinpoint evidence is retained in each period row."
+    },
+    {
+      "id": "HAP-PHX-FUNDING-YEARS-01",
+      "records": 4,
+      "scope": "phoenix",
+      "checked_on": "2026-12-05",
+      "source_basis": "Private HAP-PHX-FUNDING-YEARS-01 exact reviewed evidence; original City Council and Auditor General records with locators are in each record period."
     }
   ],
   "matching_rule": "Both regions match supported source FY/PY/vintage year labels OR calendar years overlapping an explicitly dated supported period. Each match retains its basis; no calendar coverage is inferred from a fiscal label alone. Unknown components additionally match Unknown; guidance matches Not applicable only.",
@@ -3687,6 +4080,10 @@
     "tucson:funding-explorer.html#coc-request-2026",
     "phoenix:PHX-WEB-029",
     "phoenix:PHX-WEB-030",
-    "phoenix:MC-PLAN-WEB-001"
+    "phoenix:MC-PLAN-WEB-001",
+    "phoenix:PHX-WEB-043",
+    "phoenix:PHX-WEB-039",
+    "phoenix:PHX-WEB-040",
+    "phoenix:PHX-WEB-049"
   ]
 }

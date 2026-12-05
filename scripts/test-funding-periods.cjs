@@ -10,7 +10,9 @@ const fixture=JSON.parse(read('scripts/fixtures/funding-period-framework.json'))
 const published=JSON.parse(read('data/funding-browser-periods.json'));
 const original=JSON.parse(read('data/funding-periods.json'));
 const approved=JSON.parse(read('scripts/fixtures/_nov19-approved-lists.json'));
-const expectedTotal=approved.baselinePeriodKeys.length+approved.periodAdditions.length;
+const allPeriodAdditions=[...approved.periodAdditions,...(approved.candidatePeriodAdditions||[])];
+const expectedTotal=approved.baselinePeriodKeys.length+allPeriodAdditions.length;
+const requiredKeys=[...approved.baselinePeriodKeys,...['PHX-WEB-043','PHX-WEB-039','PHX-WEB-040','PHX-WEB-049'].map(id=>'phoenix:'+id)];
 function load(data){
  const context=vm.createContext({window:{HAP_FUNDING_PERIODS_DATA:data}});
  vm.runInContext(read('assets/funding-periods.js'),context);
@@ -44,7 +46,7 @@ const integrated=load(handoff),old={...fixture.records[0],category:'funding',top
 equal(integrated.core.matches(old,{scope:'tucson',category:'funding',year:'__not_applicable',query:''}),true,'handoff status overrides old status');
 equal(integrated.core.matches(old,{scope:'tucson',category:'funding',year:'__unindexed',query:''}),false,'not-applicable remains distinct from unknown');
 equal(published.records.length,expectedTotal,'existing annotations plus independently reviewed additions');
-equal(published.requiredKeys,approved.baselinePeriodKeys,'required baseline identities are unchanged');
+equal(published.requiredKeys,requiredKeys,'frozen baseline identities retained and reviewed candidate identities added');
 const councilReports = new Map([
  ['phoenix:PHX-WEB-009', ['https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=33449&M=R&N=TextL5',
   'https://webapi.legistar.com/v1/phoenix/matters/33449/texts/33551', 2]],
@@ -69,7 +71,7 @@ for(const [key,hash] of Object.entries(approved.baselinePeriodHashes)){
 const bundle=vm.createContext({window:{}});vm.runInContext(read('assets/funding-periods-data.js'),bundle);
 equal(bundle.window.HAP_FUNDING_PERIODS_DATA,published,'production bundle matches the handoff ledger exactly');
 equal(published.records.filter(r=>r.scope==='tucson').length,12,'Tucson scope retained');
-equal(published.records.filter(r=>r.scope==='phoenix').length,approved.phoenixFunding.expectedIds.length,'Phoenix scope plus reviewed additions');
+equal(published.records.filter(r=>r.scope==='phoenix').length,approved.phoenixFunding.expectedIds.length+(approved.candidatePeriodAdditions||[]).length,'Phoenix scope plus reviewed candidate additions');
 for(const row of published.records){
  assert(!row.id.startsWith('TEST-'),'no synthetic IDs in production');assertions++;
  assert(['awaiting_handoff','accepted_handoff'].includes(row.review.status),row.id+' explicit review state');assertions++;
@@ -102,26 +104,35 @@ for(const scope of ['tucson','phoenix']){
 const live=load(published),byId=id=>published.records.find(r=>r.id===id);
 equal(published.records.filter(r=>r.review.status==='accepted_handoff').length,expectedTotal,'all retained and added annotations have provenance');
 equal(live.api.ready,true,'valid extended annotation set loads');
-const onlyBaseline=structuredClone(published);onlyBaseline.records=onlyBaseline.records.filter(r=>approved.baselinePeriodKeys.includes(r.key));
-equal(load(onlyBaseline).api.ready,true,'baseline identities load without requiring the new total');
+const onlyBaseline=structuredClone(published);onlyBaseline.records=onlyBaseline.records.filter(r=>requiredKeys.includes(r.key));
+equal(load(onlyBaseline).api.ready,true,'required identities load without requiring an unrelated fixed total');
 const missing=structuredClone(published);missing.records.shift();equal(load(missing).api.ready,false,'missing baseline identity rejects readiness');
 const duplicate=structuredClone(published);duplicate.records.push(duplicate.records[0]);equal(load(duplicate).api.ready,false,'duplicate identity rejects readiness');
 const malformed=structuredClone(published);malformed.records.push({key:'phoenix:READINESS-PROBE',scope:'phoenix',id:'READINESS-PROBE'});equal(load(malformed).api.ready,false,'malformed addition rejects readiness');
 const extended=structuredClone(published),probe=structuredClone(published.records.at(-1));probe.id='READINESS-PROBE';probe.key='phoenix:'+probe.id;extended.records.push(probe);
 equal(load(extended).api.ready,true,'a structurally valid further addition has no fixed-total guard');
-for(const expected of approved.periodAdditions){
+for(const expected of allPeriodAdditions){
  const row=byId(expected.id);equal(live.api.years(row),expected.years,expected.id+' independently supported years');
  equal(live.api.matches(row,'__unknown'),expected.unknown,expected.id+' explicit unknown status');
- for(const year of ['2024','2025','2026','2027','2028'])equal(live.api.matches(row,year),expected.years.includes(year),expected.id+' period year '+year);
+ for(const year of ['2021','2022','2023','2024','2025','2026','2027','2028'])equal(live.api.matches(row,year),expected.years.includes(year),expected.id+' period year '+year);
 }
 equal(live.api.years(byId('BELL-06')),['2019','2020'],'checked HOME pool vintages, not adoption year alone');
+for(const [id,years,nonMatch] of [
+ ['PHX-WEB-039',['2021','2022'],'2023'],['PHX-WEB-040',['2022','2023'],'2021'],
+ ['PHX-WEB-043',['2021','2022'],'2023'],['PHX-WEB-049',['2021','2022'],'2023']
+]) {
+ const row=byId(id); equal(live.api.years(row),years,id+' reviewed source-year labels');
+ equal(live.api.matches(row,'__unknown'),true,id+' retains unknown allocation/active term');
+ equal(live.api.matches(row,nonMatch),false,id+' rejects unsupported year '+nonMatch);
+}
+assert(!published.records.some(r=>r.id==='PHX-WEB-028'&&r.batch==='HAP-PHX-FUNDING-YEARS-01'),'Phoenix Manor award year is held out of the Funding-year filter');assertions++;
 equal(live.api.years(byId('county-price-funding-2026')),['2025','2026','2027','2028','2029','2030','2031','2032'],'full City performance term, each supported overlapping year');
 equal(live.api.matches(byId('county-price-funding-2026'),'2033'),false,'no year beyond documented term');
 equal(live.api.years(byId('county-funding-fy27-q1')),['2026','2027'],'quarter interval year and explicit fiscal-label alias');
 const q=byId('county-funding-fy27-q1').programPeriod.periods[0];
 equal(q.yearMatches.find(m=>m.year==='2027').basis,'source_year_label','FY2027 is not calendar-2027 activity');
 equal(q.yearMatches.find(m=>m.year==='2026').basis,'calendar_overlap','quarter calendar overlap is 2026');
-const addedKnown=approved.periodAdditions.filter(r=>r.years.length).length,addedUnknown=approved.periodAdditions.filter(r=>r.unknown).length;
+const addedKnown=allPeriodAdditions.filter(r=>r.years.length).length,addedUnknown=allPeriodAdditions.filter(r=>r.unknown).length;
 for(const [scope,known,unknown,na] of [['tucson',11,1,0],['phoenix',approved.baselinePhoenixPeriodCounts.known+addedKnown,approved.baselinePhoenixPeriodCounts.unknown+addedUnknown,approved.baselinePhoenixPeriodCounts.notApplicable]]){
  const rs=published.records.filter(r=>r.scope===scope);
  equal(rs.filter(r=>live.api.years(r).length>0).length,known,scope+' supported record count');
