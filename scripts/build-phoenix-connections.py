@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 from phoenix_navigation import navigation
+from _phoenix_question_cards import load_cards
 from city_layout import apply as city_layout
 from city_reader_guide import project_facts
 
@@ -39,6 +40,7 @@ def shell(filename, title, intro, body):
     header = header.replace(' aria-current="page"', '').replace('href="#sources"', 'href="index.html#sources"')
     footer = '<footer' + original.split('<footer', 1)[1]
     extra_styles = '<link rel="stylesheet" href="../assets/arizona-cdbg-allocations.css">' if filename == 'projects.html' else ''
+    extra_scripts = '<script src="../assets/phoenix-questions-print.js" defer></script>' if filename == 'questions.html' else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | Housing Accountability Project</title>
@@ -47,7 +49,7 @@ def shell(filename, title, intro, body):
 <link rel="icon" href="../assets/phoenix-review/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/phoenix-review/style.css"><link rel="stylesheet" href="../assets/research-detail.css">
 <link rel="stylesheet" href="../assets/phoenix-records.css"><link rel="stylesheet" href="../assets/search-print.css"><link rel="stylesheet" href="../assets/phoenix-connections.css">
-<link rel="stylesheet" href="../assets/search-text.css"><script src="../assets/search-text.js" defer></script><script src="../assets/search-print.js" defer></script><script src="../assets/phoenix-connections.js" defer></script><link rel="stylesheet" href="../assets/phoenix-reference.css"><script src="../assets/phoenix-reference.js" defer></script>{extra_styles}</head>
+<link rel="stylesheet" href="../assets/search-text.css"><script src="../assets/search-text.js" defer></script><script src="../assets/search-print.js" defer></script>{extra_scripts}<script src="../assets/phoenix-connections.js" defer></script><link rel="stylesheet" href="../assets/phoenix-reference.css"><script src="../assets/phoenix-reference.js" defer></script>{extra_styles}</head>
 <body id="top" class="research-detail"><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" tabindex="-1"><div class="wrap breadcrumbs"><a href="../index.html">Research areas</a> / <a href="index.html">Phoenix</a> / {escape(title)}</div>
 {navigation(filename)}<section class="wrap connections-intro"><span class="eyebrow accent">Phoenix / Connected evidence</span><h1>{escape(title)}</h1><p class="hero-intro">{escape(intro)}</p><p class="connection-snapshot">Original research snapshot: November 8, 2026. Later findings retain their own source dates.</p></section>
@@ -163,23 +165,55 @@ def build():
 </div></section>'''
     (ROOT / 'phoenix/projects.html').write_text(city_layout(shell('projects.html', 'Projects & phases', introduction, note + workspace(controls, cards, len(cards), project_jumps(data['projects']))), 'phoenix/projects.html'))
 
-    cards = []
+    sources = {source['id']: source for source in index['sources']}
+    cards = load_cards(ROOT)
+    if set(cards) != mapped:
+        raise ValueError('Each published Phoenix question and evidence need requires one card.')
+    sections = {'general': 'General Research Questions', 'bell': 'Project Questions', 'capital': 'Capital Fund Records Needed'}
+    grouped = {group: [] for group in sections}
     for entry in data['question_connections']:
-        question = records[entry['question_id']]
-        assert question['kind'] in ['question', 'needed']
-        assert all(rid in records for rid in entry['record_ids'])
-        linked = record_links(entry['record_ids'], records)
-        comparison_links = ''.join(f'<p><a href="comparisons.html#comparison-{escape(c["id"])}">Compare the dated source statements</a></p>' for c in data['comparisons'] if entry['question_id'] in c['question_ids'])
-        query = json.dumps(entry, ensure_ascii=False) + ' ' + question['title'] + ' ' + ' '.join(question['summary'])
-        question_text = ''.join(f'<p>{escape(p)}</p>' for p in question['summary'])
-        cards.append(f'''<article class="evidence-question" id="need-{escape(question['id'])}" data-connection-entry data-group="{escape(entry['group'])}" data-search="{escape(query, quote=True)}">
-<header class="question-heading"><span>{escape(entry['scope'])}</span><h2>{escape(question['title'])}</h2>{question_text}<a href="records.html#{escape(question['id'])}">Read the published question or evidence need</a><a class="question-permalink" href="#need-{escape(question['id'])}">Direct link</a></header>
-<div class="question-evidence"><h3>Evidence needed</h3><p>{escape(entry['evidence_needed'])}</p><details><summary>Relevant published records</summary>{linked}</details></div>
-<div class="question-outcome"><h3>What it would clarify</h3><p>{escape(entry['would_clarify'])}</p>{comparison_links}</div></article>''')
-    introduction = 'See the open question, the records needed to investigate it, and what those records could establish.'
-    note = '''<section class="connections-note"><div class="wrap"><h2>Research gaps, with a path to better evidence.</h2><p>These are 10 published questions and three Capital Fund evidence needs. This is not a log of submitted or received records requests. The answers remain unverified; missing evidence alone is not a finding of misuse. Each related record retains its own project and program scope.</p></div></section>'''
-    controls = filters('Phoenix evidence needs', [('project', 'General project questions'), ('funding', 'General funding questions'), ('bell', '25th @ Bell'), ('capital', 'Public Housing Capital Fund')])
-    (ROOT / 'phoenix/questions.html').write_text(city_layout(shell('questions.html', 'Questions & evidence', introduction, note + workspace(controls, cards, len(cards))), 'phoenix/questions.html'))
+        key = entry['question_id']
+        question = records[key]
+        card = cards[key]
+        group = entry['group'] if entry['group'] in ('capital', 'bell') else 'general'
+        citations = []
+        for record_id in entry['record_ids']:
+            record = records[record_id]
+            links = ''.join(
+                f'<li><a href="{escape(cite["url"], quote=True)}">{escape(cite["title"])}</a> · {escape(cite["locator"])}</li>'
+                for cite in record['citations']
+            )
+            citations.append(f'<li><a href="records.html#{escape(record_id)}">{escape(record["title"])}</a>'
+                             f'<span>{escape(record_id)}</span><ul>{links}</ul></li>')
+        connected_sources = {sid for rid in entry['record_ids'] for sid in records[rid]['source_ids']}
+        for sid in question['source_ids']:
+            if sid not in connected_sources:
+                source = sources[sid]
+                citations.append(f'<li><a href="{escape(source["url"], quote=True)}">{escape(source["title"])}</a>'
+                                 f'<span>{escape(source["note"])}</span></li>')
+        related = ''
+        if card['related']:
+            other = cards[card['related']]
+            related = f'<p><a href="#need-{escape(card["related"])}">{escape(other["title"])}</a></p>'
+        comparisons_html = ''.join(
+            f'<p><a href="comparisons.html#comparison-{escape(c["id"])}">Compare the dated source statements</a></p>'
+            for c in data['comparisons'] if key in c['question_ids']
+        )
+        grouped[group].append(f'''<article class="evidence-question tracker-card" id="need-{escape(key)}" data-public-id="{escape(key)}" data-connection-entry data-group="{group}">
+<header class="question-heading"><span>{escape(entry['scope'])} · {escape(card['status'])}</span><h2>{escape(card['title'])}</h2>
+<p class="tracker-id">Tracker label · <a id="{escape(card['label'])}" href="#need-{escape(key)}">{escape(card['label'])}</a><br>Record ID · <a href="records.html#{escape(key)}">{escape(key)}</a></p></header>
+<div class="question-evidence"><h3>What the evidence supports</h3><p>{escape(card['known'])}</p>
+<h3>What is still unknown</h3><p>{escape(card['unknown'])}</p></div>
+<div class="question-outcome"><h3>Record needed</h3><p>{escape(card['needed'])}</p><h3>What it would clarify</h3><p>{escape(entry['would_clarify'])}</p></div>
+<div class="tracker-sources"><details><summary>Relevant published records</summary><ul class="connection-links">{''.join(citations)}</ul></details>
+<p>Original entry · <a href="records.html#{escape(key)}">{escape(question['title'])}</a></p>{related}{comparisons_html}</div></article>''')
+    section_html = [f'<section class="tracker-section" aria-label="{title}"><h2>{title}</h2>{"".join(grouped[group])}</section>'
+                    for group, title in sections.items()]
+    introduction = 'Find a research question by ID, project or topic. Print the matching entries with their sources.'
+    note = '<section class="connections-note"><div class="wrap"><p>These 10 questions and three Capital Fund evidence needs describe the state of the research. Missing evidence alone is not a finding of misuse. Each source retains its own project, program and date. Records-request correspondence is tracked separately.</p></div></section>'
+    controls = filters('Phoenix questions and records', list(sections.items()))
+    page = shell('questions.html', 'Questions & Records Tracker', introduction, note + workspace(controls, section_html, len(cards)))
+    (ROOT / 'phoenix/questions.html').write_text(city_layout(page, 'phoenix/questions.html'))
     comparisons(data, records)
     print(f'Built connected Phoenix pages: {len(data["projects"])} directory entries and {len(cards)} evidence needs.')
 

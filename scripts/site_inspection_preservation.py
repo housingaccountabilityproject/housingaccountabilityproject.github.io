@@ -801,6 +801,10 @@ def tonight_test_transition(root):
 
 
 def tonight_test_predecessor(root, name):
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py', CONTACT_GUARD):
+        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
+    if name in phoenix_questions_transition(root) and name not in ('_data/phoenix_question_cards.json', 'scripts/_phoenix_question_cards.py', CONTACT_GUARD):
+        return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
     if name in tonight_test_transition(root):
         return subprocess.check_output(['git', 'show', TONIGHT_TEST_BASE + ':' + name], cwd=root)
     if name in tonight_search_options_transition(root):
@@ -1053,7 +1057,33 @@ BELL_BRIEF_GUARD_DIGEST = 'e88d601d7dd3352606649ad07f4bb317bc304057826350b694abe
 @lru_cache(maxsize=1)
 def bell_brief_transition(root):
     return pr35_release_transition(root, BELL_BRIEF_BASE, BELL_BRIEF_PINS,
-                                   'BELL_BRIEF_GUARD_DIGEST', BELL_BRIEF_GUARD_DIGEST)
+                                   'BELL_BRIEF_GUARD_DIGEST', BELL_BRIEF_GUARD_DIGEST,
+                                   successor=PHOENIX_QUESTIONS_BASE)
+
+
+PHOENIX_QUESTIONS_BASE = '78aaeb7c9da0614030d48b516181e3c2d98172fb'
+PHOENIX_QUESTIONS_PINS = {
+    '_data/phoenix_question_cards.json': '4d3d1a177e90b3be3c747816bdc1430b76ced4ae2ee6680e536a3bd225dc4445',
+    'assets/phoenix-connections.css': '96d5dff4859dbe2295a580b1bbe9f3702e26c46659e06b49233776c9e6d2d312',
+    'assets/phoenix-questions-print.js': '6b006f041b5c4b1f02718d78928f5119646378f0f30cea4ce6ff125a7acba084',
+    'phoenix/questions.html': '2b8ee17fff20e1b9f03e5cb37da53b8f666947d8e3c940016a7daaafaa6ffe8b',
+    'scripts/_phoenix_question_cards.py': 'f6538611f3249be89d4d5a46e471d1d1197ea237c2e369359833bfbb334f33ba',
+    'scripts/build-phoenix-connections.py': 'e6f9ee1c42bc34af8dd9e8e9b807872adb848b9d7b277171032c80cd3791733a',
+    'scripts/check-org-search.py': '2431a9276f093441eceed72258a6c6d1b91cfd3acee1de259bb86c46f47af562',
+    'scripts/org_search_preservation.py': '82e46e6f94f690f6ba801270173d493a55238a258157d3254edbf4d9045ed4e8',
+}
+PHOENIX_QUESTIONS_GUARD_DIGEST = '5e6d2b2940fcee595baf54d560fe5dd326724b5b8e9f9f7f952a2090f52148f9'
+
+
+@lru_cache(maxsize=1)
+def phoenix_questions_transition(root):
+    return pr35_release_transition(root, PHOENIX_QUESTIONS_BASE, PHOENIX_QUESTIONS_PINS,
+                                   'PHOENIX_QUESTIONS_GUARD_DIGEST', PHOENIX_QUESTIONS_GUARD_DIGEST,
+                                   added=('_data/phoenix_question_cards.json', 'assets/phoenix-questions-print.js',
+                                          'scripts/_phoenix_question_cards.py'))
+
+
+
 
 
 @lru_cache(maxsize=1)
@@ -1669,7 +1699,13 @@ def predecessor_bytes(root, name):
         return subprocess.check_output(['git', 'show', PR35_A4_REPAIR_BASE + ':' + name], cwd=root)
     if name in pr35_q016_wrap_transition(root):
         return subprocess.check_output(['git', 'show', PR35_Q016_WRAP_BASE + ':' + name], cwd=root)
-    return hamc_cutoff_predecessor(root, name)
+    prior = hamc_cutoff_predecessor(root, name)
+    if name in phoenix_questions_transition(root):
+        current = (root / name).read_bytes()
+        if prior == current:
+            return subprocess.check_output(['git', 'show', PHOENIX_QUESTIONS_BASE + ':' + name], cwd=root)
+        return prior
+    return prior
 
 
 @lru_cache(maxsize=1)
@@ -1745,7 +1781,7 @@ def verify_release(root):
                 reader_recovery_transition(root) | atom_alternate_transition(root) |
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
-                moreland_brief_transition(root) | bell_brief_transition(root))
+                moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

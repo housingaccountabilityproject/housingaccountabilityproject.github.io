@@ -1,0 +1,119 @@
+{
+  "question-overview-01": {
+    "title": "Which apartments are counted by more than one program?",
+    "status": "Overlap not verified",
+    "known": "Published counts come from different programs. They can refer to the same apartments.",
+    "needed": "Redacted unit schedules that match assisted apartments across funders at each property.",
+    "label": "PHX-Q-GEN-01",
+    "related": "question-bell-01",
+    "unknown": "Which designations refer to the same apartments at each property, and how many unique apartments remain after matching them."
+  },
+  "question-overview-02": {
+    "title": "When do project affordability rules end?",
+    "status": "End dates not verified",
+    "known": "Dated authorizations may describe conditions. They do not establish when signed restrictions started or when they end.",
+    "needed": "Signed restrictions and amendments, with the start date and term for each applicable program.",
+    "label": "PHX-Q-GEN-02",
+    "related": "question-bell-02",
+    "unknown": "The start date and end date of each signed restriction, including any change made by amendment."
+  },
+  "question-overview-03": {
+    "title": "How much public money was paid for each project or phase?",
+    "status": "Project payments not verified",
+    "known": "Funding announcements, a reported bond closing and annual totals do not establish amounts paid for an individual project or phase.",
+    "needed": "Project payment records matched to the funder, program, phase and reporting period.",
+    "label": "PHX-Q-GEN-03",
+    "related": "question-bell-05",
+    "unknown": "The amount actually paid for each project or phase in the period being compared."
+  },
+  "question-overview-04": {
+    "title": "What explains differences between published records?",
+    "status": "Differences not reconciled",
+    "known": "Dated sources can use different definitions, cover different periods or report different stages. Both statements remain available.",
+    "needed": "A correction, signed agreement or amendment, transaction explanation or closeout that connects the records.",
+    "label": "PHX-Q-GEN-04",
+    "related": "question-bell-04",
+    "unknown": "Whether the dated statements describe a real change, different reporting periods or different definitions."
+  },
+  "question-bell-01": {
+    "title": "Do City HOME, State HOME and ARPA count the same Bell apartments?",
+    "status": "Overlap not verified",
+    "known": "Published sources list six City HOME and five State HOME apartments. They do not establish 11 separate apartments or show how ARPA overlaps.",
+    "needed": "Redacted City and State HOME schedules and records matching HOME and ARPA set-asides. No resident names.",
+    "label": "PHX-Q-BELL-01",
+    "related": "question-overview-01",
+    "unknown": "Which of the six City HOME and five State HOME designations overlap, and which apartments also carry ARPA set-asides."
+  },
+  "question-bell-02": {
+    "title": "When do Bell’s signed affordability restrictions expire?",
+    "status": "End dates not verified",
+    "known": "The dated ARPA records do not verify the start and end dates of signed restrictions.",
+    "needed": "Signed affordability agreements and amendments that show each applicable start date and term.",
+    "label": "PHX-Q-BELL-02",
+    "related": "question-overview-02",
+    "unknown": "The start date, term and expiry of each signed Bell restriction."
+  },
+  "question-bell-03": {
+    "title": "Who is listed on the current deed for 25th @ Bell?",
+    "status": "Deed not verified",
+    "known": "Program and City file identifiers point to records about the project. The current owner and matching parcel remain unverified.",
+    "needed": "Current deed records matched to the parcel number or legal description.",
+    "label": "PHX-Q-BELL-03",
+    "related": null,
+    "unknown": "The current owner of record and the parcel or legal description covered by the deed."
+  },
+  "question-bell-04": {
+    "title": "Why do Bell’s 2023 and 2025 ARPA records give different terms?",
+    "status": "Difference not reconciled",
+    "known": "The authorization and later performance statement differ on apartment counts and income limits. A signed amendment has not been verified.",
+    "needed": "A signed amendment or another authoritative record explaining the change.",
+    "label": "PHX-Q-BELL-04",
+    "related": "question-overview-04",
+    "unknown": "Why the apartment counts and income limits changed, and which signed terms govern."
+  },
+  "question-bell-05": {
+    "title": "How much did the City pay toward 25th @ Bell?",
+    "status": "City payments not verified",
+    "known": "Reported funding and authorized amounts do not establish City cash payments.",
+    "needed": "Dated City payment and loan-balance records. The complete financing breakdown and total development cost each require separate evidence.",
+    "label": "PHX-Q-BELL-05",
+    "related": "question-overview-03",
+    "unknown": "The City’s actual payments and outstanding loan balance. Total development cost and the complete financing breakdown also remain unverified."
+  },
+  "question-bell-06": {
+    "title": "What do records verify about Bell’s completion and occupancy?",
+    "status": "Current occupancy not verified",
+    "known": "The draft City performance report describes completion. It does not verify current occupancy.",
+    "needed": "A dated occupancy record and, where relevant, a certificate of occupancy. A certificate does not show how many apartments are occupied.",
+    "label": "PHX-Q-BELL-06",
+    "related": null,
+    "unknown": "How many apartments are occupied as of a given date and what an inspected certificate of occupancy covers."
+  },
+  "capital-evidence-needed-01": {
+    "title": "What did HUD approve each Capital Fund grant to pay for?",
+    "status": "Approved uses not verified",
+    "known": "A published award and draft proposed uses do not identify the final approved spending categories.",
+    "needed": "HUD-approved Annual Statements and Budgets for each grant, and the approved five-year plan.",
+    "label": "PHX-Q-CFP-01",
+    "related": null,
+    "unknown": "Which activities and budget lines HUD approved for each grant."
+  },
+  "capital-evidence-needed-02": {
+    "title": "What did Phoenix commit, draw and spend from each Capital Fund grant?",
+    "status": "Grant-level activity not verified",
+    "known": "An award does not establish a commitment, a draw of federal funds or an expenditure. Missing amounts remain unverified.",
+    "needed": "Grant-level Performance and Evaluation Reports or HUD draw-system (LOCCS) reports, matched by grant and activity.",
+    "label": "PHX-Q-CFP-02",
+    "related": null,
+    "unknown": "How much Phoenix obligated, drew and spent for each grant and activity."
+  },
+  "capital-evidence-needed-03": {
+    "title": "Which grants and projects make up the City’s annual Capital Fund spending total?",
+    "status": "Annual total not reconciled",
+    "known": "The City’s annual Schedule of Expenditures of Federal Awards (SEFA) can cover multiple grant years. Subtracting a single award does not establish a remaining balance.",
+    "needed": "Grant and activity records that tie grant years and projects to the City’s reporting year.",
+    "label": "PHX-Q-CFP-03",
+    "related": null,
+    "unknown": "Which grant years, projects and activities make up the amount in the City’s annual schedule."
+  }
+}

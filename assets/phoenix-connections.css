@@ -88,3 +88,16 @@
 }
 
 .comparison-statement .connection-links p { font-size: 13px; line-height: 1.75; color: var(--muted); margin-top: 8px; }
+
+.tracker-section { min-width: 0; }
+.tracker-section > h2 { margin: 1.3em 0 .65em; font-size: clamp(1.4rem, 4vw, 2rem); }
+.tracker-section:not(:has(.tracker-card:not([hidden]))) { display: none; }
+.tracker-card .tracker-id { overflow-wrap: anywhere; }
+.tracker-card .tracker-sources { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--line); }
+.tracker-card .connection-links ul { padding-inline-start: 1.25em; }
+.tracker-card .connection-links li { overflow-wrap: anywhere; }
+@media print {
+  .tracker-card.evidence-question { display: block; break-inside: auto; }
+  .tracker-card h2, .tracker-card h3 { break-after: avoid; }
+  .tracker-card .connection-links li { break-inside: auto; }
+}

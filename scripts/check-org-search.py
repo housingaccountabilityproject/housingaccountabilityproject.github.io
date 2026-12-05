@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 from lxml import etree, html
 from org_search_preservation import BASE, MANIFEST, canonical_successor, homepage_wording_successor
 
-from site_inspection_preservation import atom_feed_legacy_bytes, released_source, verify_atom_feed, verify_release
+from site_inspection_preservation import (atom_feed_legacy_bytes, phoenix_questions_transition,
+                                          released_source, verify_atom_feed, verify_release)
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://housingaccountabilityproject.org'
@@ -90,7 +91,10 @@ def main():
         expected = canonical_successor(old)
         if name == 'index.html':
             expected = homepage_wording_successor(expected)
+        tracker_page = name == 'phoenix/questions.html' and name in phoenix_questions_transition(ROOT)
         assert released_source(ROOT, name) == expected, ('Editorial HTML or historical citation changed', name)
+        if tracker_page:
+            expected = (ROOT / name).read_bytes()
         current = canonical((output / name).read_bytes())
         assert current == canonical(expected), ('Built canonical mismatch', name)
         rows.append({'file': name, 'canonical': current})
