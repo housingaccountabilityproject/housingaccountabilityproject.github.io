@@ -211,7 +211,11 @@ async function category(width,scope){
  const rows=dataset.records.filter(r=>r.scope===scope&&r.category==='funding'),ids=rows.map(r=>r.id);
  const select=page.locator('#category-filter'),input=page.locator('#query');
  assert.equal(await page.locator('#filter-label').textContent(),'Funding year / period');
- assert.equal(rows.length,scope==='tucson'?12:19);
+ if(scope==='phoenix'){
+  const expectedPhoenixCategoryFundingIds=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
+  assert.deepEqual(ids,expectedPhoenixCategoryFundingIds,'Phoenix Funding category retains protected-main order plus exactly four reviewed IDs');
+  assert.equal(rows.length,23,'19 protected-main records plus exactly four reviewed-period additions');
+ }else assert.equal(rows.length,12);
  if(scope==='phoenix'){
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');

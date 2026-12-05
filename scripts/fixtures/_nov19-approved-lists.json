@@ -755,5 +755,26 @@
       ],
       "unknown": true
     }
+  ],
+  "phoenixCategoryFundingBaselineIds": [
+    "MC-HOME-WEB-001",
+    "PHX-WEB-009",
+    "PHX-WEB-010",
+    "PHX-WEB-012",
+    "PHX-CFP-WEB-001",
+    "PHX-CFP-WEB-002",
+    "PHX-CFP-WEB-003",
+    "PHX-CFP-WEB-004",
+    "PHX-CFP-WEB-005",
+    "PHX-CFP-WEB-006",
+    "PHX-CFP-WEB-007",
+    "BELL-03",
+    "BELL-04",
+    "BELL-06",
+    "BELL-07",
+    "BELL-08",
+    "PHX-WEB-029",
+    "PHX-WEB-030",
+    "phoenix-home-rental-cfi-fy27-086-09"
   ]
 }

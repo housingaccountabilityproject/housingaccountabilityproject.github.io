@@ -121,7 +121,7 @@ try {
     await checkYears('2021',['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049']);
     await checkYears('2022',['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']);
     await checkYears('2023',['PHX-WEB-040']);
-    await year.selectOption('__unknown');
+    await year.selectOption('__unindexed');
     for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']){
       await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
       assert.equal(await count(),1,id+' retains an Unknown / not established component');
