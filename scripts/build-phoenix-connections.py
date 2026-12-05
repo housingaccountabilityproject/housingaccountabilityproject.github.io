@@ -135,10 +135,13 @@ def build():
         else:
             questions = '<p class="project-coverage">The publication has no separate project-specific question entry for this development or area. The <a href="questions.html">broader Phoenix questions</a> remain open.</p>'
         if 'catalog' in project:
-            earlier = (f'<details class="city-project-details"><summary>Earlier CAPER and connected evidence (Pueblo Apartments)</summary>'
-                       f'<p>{escape(project["description"])}</p><ul class="project-observations">{observations}</ul>'
-                       f'<div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project["limits"])}</p></div>'
-                       f'<details><summary>Connected evidence ({len(project["record_ids"])})</summary>{linked}</details>{questions}</details>')
+            if project['record_ids'] or project['question_ids']:
+                earlier = (f'<details class="city-project-details"><summary>Connected HAP evidence and questions</summary>'
+                           f'<ul class="project-observations">{observations}</ul>'
+                           f'<div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project.get("limits", project["catalog"]["caution"]))}</p></div>'
+                           f'<details><summary>Connected evidence ({len(project["record_ids"])})</summary>{linked}</details>{questions}</details>')
+            else:
+                earlier = ''
             cards.append(catalog_card(project, earlier))
             continue
         search = json.dumps(project, ensure_ascii=False) + ' ' + ' '.join(records[rid]['title'] for rid in project['record_ids'])

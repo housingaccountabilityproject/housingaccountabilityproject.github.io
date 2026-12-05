@@ -1095,11 +1095,22 @@ PR114_LIBRARY_PINS = {
 }
 PR114_LIBRARY_GUARD_DIGEST = 'eadf1c545ae875ee714f9f39ec9527e5d2731589d778417549975131fe89542f'
 
+PHOENIX_CARDS_BASE = '3af6dd4a4e67b6ca2cd8f2ecc825332a7bbc19b5'
+PHOENIX_CARDS_PINS = {'.github/reader-qa/project-cards-q016.py': '0c9e8a8fdbb68d1e91c1bd0889cb75d8f98695ebfa5cb550fe83c0852766cc03', 'assets/category-search-data.js': '91b5032b182ade76ed4619f9cb3a9d34a13d4fd378d18ef37068f67fb138005f', 'data/category-search.json': '92d6c7cefc2fee6d0e42aa2eef5920e5c0fb472fca7f3df9ac954fa81efd781c', 'data/phoenix-connections.json': 'a0c4aae667200084314531dc1582440742dcbf4f23f2b17316bf250339e3d47f', 'data/phoenix-records.json': '4878aa72bfcafbd244ccc4345b365a127d45e577f5a28d6cfca23fe49f858bab', 'data/phoenix-source-metadata.json': '52f92b7759d9c2ec7e38dbb486a51e7695f30b16a0eb972059aa142e2e99509c', 'phoenix/index.html': 'b843a4fa53e2d115ea9ba1ee39c6b0df1c65c055dfd9e3ded727d36a8723f0e3', 'phoenix/projects.html': '82c208eb50f674a4999958e1bcaacb61183545678876ed31d580dcf6b70b0b92', 'phoenix/records.html': '9df3ba3b63d4d8e3ccf933bf12d1fcceedfc862c10c7284e22b4d8030f7186fd', 'scripts/build-phoenix-connections.py': 'c2c038d2fa40d7ed95ea2171312ca25edecc5ee80ae8901f617b1abd762cccb9', 'scripts/build-phoenix-records.py': 'acd50e312ece6b8093c4466ef885a7964e372a824d2283225f88a9d12649a49f', 'scripts/check-phoenix-records.py': 'e13f7af73dbd1383c486130af117bdd1dbc8305db2ed791731e6d847b891d689', 'scripts/test-category-search.cjs': '40bf123d33963499d3c150b5d59958be40dc6b44d5c5686214a505072f3a19cc', 'scripts/test-phoenix-filters.mjs': '25930f635b372f82a2713ea825737f887f364dc1e9daaccdd330b1e5ee7f5961', 'scripts/test-phoenix-index.mjs': 'c8d6c65656e58dc451e93445d50290d9985182d4f072e26746f993673c673e01'}
+PHOENIX_CARDS_GUARD_DIGEST = '10da1e120862e1aaeaee1d4ccbc58e26e3dce87b57b5b6a983a8a98a6221422e'
+
+
+@lru_cache(maxsize=1)
+def phoenix_cards_transition(root):
+    return pr35_release_transition(root, PHOENIX_CARDS_BASE, PHOENIX_CARDS_PINS,
+                                   'PHOENIX_CARDS_GUARD_DIGEST', PHOENIX_CARDS_GUARD_DIGEST)
+
 
 @lru_cache(maxsize=1)
 def pr114_library_transition(root):
     return pr35_release_transition(root, PR114_LIBRARY_BASE, PR114_LIBRARY_PINS,
-                                   'PR114_LIBRARY_GUARD_DIGEST', PR114_LIBRARY_GUARD_DIGEST)
+                                   'PR114_LIBRARY_GUARD_DIGEST', PR114_LIBRARY_GUARD_DIGEST,
+                                   successor=PHOENIX_CARDS_BASE)
 
 
 
