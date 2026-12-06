@@ -265,6 +265,11 @@
           "label": "Construction progress · October 26, 2026",
           "text": "Phase I: 82% complete. Phase II: 79% complete. Early-2027 move-ins were forecast; Phase III construction was forecast for Q1 2027 and move-ins for 2028.",
           "record_id": "PHX-WEB-020"
+        },
+        {
+          "label": "Girasol Three (Phase III) · 2026 bond authorization",
+          "text": "On October 15, 2026, the Phoenix IDA Board gave final approval of issuance of multifamily housing revenue bonds for Girasol Three, with aggregate principal not to exceed $25,000,000, for Sidney P Osborn Three, LLC. City Council adopted File 26-2285 on November 4, 2026 for the same project and borrower. The filing describes an expected facility of approximately 140 rental units. These are authorization proceedings; they do not establish issuance, closing, spending, or delivered homes. No closing record has been verified. This Phase III action is separate from the Phase I and Phase II progress and forecasts above.",
+          "record_id": "PHX-WEB-020"
         }
       ],
       "limits": "These are Girasol subphases, not Harmony phases. Gross redevelopment units are not net additions; construction percentages and forecasts are not occupied apartments.",
@@ -272,7 +277,18 @@
         "PHX-WEB-020"
       ],
       "question_ids": [],
-      "detail_url": "index.html#PHX-WEB-020"
+      "detail_url": "index.html#PHX-WEB-020",
+      "visible_funding_year": "2026 Phoenix IDA multifamily housing revenue bond authorization · Girasol Three (Phase III); up to $25,000,000 authorized, not verified issued or closed.",
+      "source_links": [
+        [
+          "Phoenix IDA · October 15, 2026 Board results · PDF p. 2, item 6",
+          "https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2"
+        ],
+        [
+          "Phoenix City Council · File 26-2285 · adopted November 4, 2026",
+          "https://phoenix.legistar.com/LegislationDetail.aspx?GUID=C44EEDC4-2596-4064-8ABF-B665D196B115&ID=8304691"
+        ]
+      ]
     },
     {
       "id": "marcos-grant-park",
@@ -334,6 +350,11 @@
           "label": "Dated opening reports",
           "text": "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening.",
           "record_id": "PHX-WEB-029"
+        },
+        {
+          "label": "2023 LIHTC award rows · nominal tax credits",
+          "text": "Arizona Auditor General Report 26-118 lists the 2023 9% La Victoria Commons, LP row as 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89). The separate 4% La Victoria Commons 4% LIHTC, LP row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit totals, not equity, cash received, or spending. Preserve the audit row counts as printed; do not add 104 + 52 to claim 156 unique rentals.",
+          "record_id": "PHX-WEB-029"
         }
       ],
       "limits": "The 2026–27 Tempe housing agency plan summary lists 109 rental units. The final count has not been independently reconciled. Current rental vacancies and completion or sales of the 19 townhomes are not independently confirmed. The 2024 agenda identifies proposed ground leases, not executed leases or a financing close. Its meeting date and the 2026 opening reports do not establish an active funding period or disbursement.",
@@ -343,7 +364,18 @@
       "question_ids": [
         "question-overview-01"
       ],
-      "detail_url": "index.html#PHX-WEB-029"
+      "detail_url": "index.html#PHX-WEB-029",
+      "visible_funding_year": "2023 federal Low-Income Housing Tax Credit (LIHTC) awards · 9% and 4% rows; nominal tax-credit totals over 10 years, not equity, cash received, or spending.",
+      "source_links": [
+        [
+          "Arizona Auditor General Report 26-118 · Table 5 · PDF p. 89 / printed a-5",
+          "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89"
+        ],
+        [
+          "Arizona Auditor General Report 26-118 · Table 6 · PDF p. 99 / printed a-15",
+          "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99"
+        ]
+      ]
     },
     {
       "id": "salvation-army-shelter",

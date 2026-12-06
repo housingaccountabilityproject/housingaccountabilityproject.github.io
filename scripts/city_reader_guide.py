@@ -153,7 +153,9 @@ def project_summaries(output, path, all_data):
         heading = card.xpath('./h2|./h3')[0]
         title = html.tostring(heading,encoding='unicode',with_tail=False)
         visible_year = ''
-        if path == 'phoenix/projects.html' and key in {'project-garfield-ii', 'project-falcon-park'}:
+        visible_observation = ''
+        visible_source_links = ''
+        if path == 'phoenix/projects.html' and key in {'project-garfield-ii', 'project-falcon-park', 'project-girasol'}:
             # Keep the existing year and its qualification together when the details are closed.
             summaries = card.find_class('project-year-summary')
             if len(summaries) != 1:
@@ -161,8 +163,29 @@ def project_summaries(output, path, all_data):
             summary = summaries[0]
             visible_year = html.tostring(summary, encoding='unicode', with_tail=False)
             summary.getparent().remove(summary)
-        if card.xpath('./details[contains(@class,"city-project-details")]'):
-            details = html.tostring(card.xpath('./details[contains(@class,"city-project-details")]')[0],encoding='unicode',with_tail=False)
+        details_nodes = card.xpath('./details[contains(@class,"city-project-details")]')
+        details_node = details_nodes[0] if details_nodes else card
+        if path == 'phoenix/projects.html' and key == 'project-girasol':
+            observations = details_node.xpath('.//ul[contains(concat(" ",normalize-space(@class)," ")," project-observations ")]/li[.//h3[contains(text(),"Girasol Three (Phase III)")]]')
+            if len(observations) != 1:
+                raise ValueError(f'{key}: expected one Phase III funding observation, found {len(observations)}')
+            phase_three = observations[0]
+            visible_observation = '<ul class="project-observations">' + html.tostring(phase_three, encoding='unicode', with_tail=False) + '</ul>'
+            phase_three.getparent().remove(phase_three)
+            source_lists = details_node.xpath('.//ul[contains(concat(" ",normalize-space(@class)," ")," project-source-links ")]')
+            if len(source_lists) != 1:
+                raise ValueError(f'{key}: expected one official source list, found {len(source_lists)}')
+            source_list = source_lists[0]
+            expected_sources = [
+                'https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2',
+                'https://phoenix.legistar.com/LegislationDetail.aspx?GUID=C44EEDC4-2596-4064-8ABF-B665D196B115&ID=8304691',
+            ]
+            if source_list.xpath('./li/a/@href') != expected_sources:
+                raise ValueError(f'{key}: official source links changed unexpectedly')
+            visible_source_links = html.tostring(source_list, encoding='unicode', with_tail=False)
+            source_list.getparent().remove(source_list)
+        if details_nodes:
+            details = html.tostring(details_node,encoding='unicode',with_tail=False)
         else:
             body = ''.join(html.tostring(child,encoding='unicode') for child in card if child is not heading and 'directory-heading' not in child.get('class','') and 'record-reading' not in child.get('class',''))
             details = f'<details class="city-project-details"><summary>Dates, funding &amp; sources</summary>{body}</details>'
@@ -170,7 +193,7 @@ def project_summaries(output, path, all_data):
         target = project.get('finding_href',project['href'])
         label = 'Read the finding' if city == 'tucson' else 'Read the published context'
         permalink = f'<a class="city-project-permalink" href="#{key}">Direct link</a>'
-        new = f'<article{attrs}>{permalink}{title}{project_facts(project)}{visible_year}<p class="city-project-caution">{escape(project["caution"])}</p><a class="record-reading city-text-link" href="{href(target,path)}">{label} →</a>{details}</article>'
+        new = f'<article{attrs}>{permalink}{title}{project_facts(project)}{visible_year}{visible_observation}{visible_source_links}<p class="city-project-caution">{escape(project["caution"])}</p><a class="record-reading city-text-link" href="{href(target,path)}">{label} →</a>{details}</article>'
         output = replace(output,'article',r'id="'+re.escape(key)+r'"',new)
     return output
 

@@ -11,6 +11,18 @@ const bellFundingYearMeaning='The City identified 2019 and 2020 HOME funds for t
 const visibleYearSummaries = {
  'project-garfield-ii': 'Funding year / meaning: The City identified 2021 HOME funds and a forward allocation of 2022 HOME funds as available to the round. The State Auditor separately lists a 2022 federal LIHTC award. Neither proves project HOME use, payment, equity received or spending.',
  'project-falcon-park': 'Funding year / meaning: The City identified FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round. The State Auditor separately lists a 2022 4% LIHTC award. Neither proves project HOME use, payment or spending.',
+ 'project-girasol': 'Funding year / meaning: 2026 Phoenix IDA multifamily housing revenue bond authorization · Girasol Three (Phase III); up to $25,000,000 authorized, not verified issued or closed.',
+ 'project-la-victoria-commons': 'Funding year / meaning: 2023 federal Low-Income Housing Tax Credit (LIHTC) awards · 9% and 4% rows; nominal tax-credit totals over 10 years, not equity, cash received, or spending.',
+};
+const fundingSources = {
+ 'project-girasol': [
+  'https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2',
+  'https://phoenix.legistar.com/LegislationDetail.aspx?GUID=C44EEDC4-2596-4064-8ABF-B665D196B115&ID=8304691',
+ ],
+ 'project-la-victoria-commons': [
+  'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89',
+  'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99',
+ ],
 };
 function assertBellFundingYearMeaning(actual){
  assert.equal(actual,bellFundingYearMeaning,'25th @ Bell funding year meaning and draw/agreement qualification');
@@ -111,7 +123,7 @@ try {
   const prefix=phoenix?'connections':'catalog', group=phoenix?'#connection-filter':'#catalog-filter';
   const title=phoenix?'Phoenix Projects & phases — search results':'Tucson & Pima County Housing Projects & Outcomes records';
   const canonical=new URL(path,publicOrigin).href;
-  for(const width of [390,1280]){
+  for(const width of [320,390,1280]){
    const context=await browser.newContext({viewport:{width,height:900}});
    try {
     const page=await context.newPage(),errors=[],independentFailures=[];
@@ -126,6 +138,20 @@ try {
      ['project-pueblo',['Council item 44 identifies 2021 HOME funds and a forward allocation of 2022 HOME funds available to the round; project use or split is not established.'],'PHX-WEB-043'],
      ['project-garfield-ii',[visibleYearSummaries['project-garfield-ii']],'PHX-WEB-039'],
      ['project-falcon-park',[visibleYearSummaries['project-falcon-park']],'PHX-WEB-040'],
+     ['project-girasol',[
+      visibleYearSummaries['project-girasol'],
+      'On October 15, 2026, the Phoenix IDA Board gave final approval of issuance of multifamily housing revenue bonds for Girasol Three, with aggregate principal not to exceed $25,000,000, for Sidney P Osborn Three, LLC.',
+      'City Council adopted File 26-2285 on November 4, 2026 for the same project and borrower.',
+      'These are authorization proceedings; they do not establish issuance, closing, spending, or delivered homes. No closing record has been verified.',
+      'This Phase III action is separate from the Phase I and Phase II progress and forecasts above.'
+     ],'PHX-WEB-020',fundingSources['project-girasol']],
+     ['project-la-victoria-commons',[
+      visibleYearSummaries['project-la-victoria-commons'],
+      '2023 9% La Victoria Commons, LP row as 104 LIHTC units and $25,000,000 in total tax credits over 10 years',
+      'separate 4% La Victoria Commons 4% LIHTC, LP row lists 52 LIHTC units and $6,959,200 over 10 years',
+      'nominal tax-credit totals, not equity, cash received, or spending',
+      'do not add 104 + 52 to claim 156 unique rentals'
+     ],'PHX-WEB-029',fundingSources['project-la-victoria-commons']],
      ['project-phoenix-manor',['2023 LIHTC award · not grant spending','The State Auditor lists Phoenix Manor / Reliant - Phoenix Manor, LLC for a 2023 4% award: $47,056,900 in tax credits over ten years. This is distinct from R4’s separately reported >$43.5m equity and is not grant dollars or spending.'],'PHX-WEB-028'],
      ['project-la-esperanza-terrace',['Council item 41 identifies 2021 HOME funds and a forward allocation of 2022 HOME funds available to the round; the project’s actual HOME year or split is not established.'],'PHX-WEB-049'],
     ];
@@ -157,10 +183,14 @@ try {
         assert.equal(await summary.count(), 1, id+' has one funding summary');
         assert(await summary.isVisible(), id+' summary is visible with details closed');
         assert.equal(await summary.innerText(), visibleYearSummaries[id], id+' exact funding summary');
-        assert.equal(await card.locator('a[href="records.html#'+evidenceId+'"]').count(), 3, id+' keeps all three evidence references');
+        assert.equal(await card.locator('a[href="records.html#'+evidenceId+'"]').count(), fundingSources[id] ? 4 : 3, id+' keeps all expected evidence references');
        }
        const text=await card.innerText();
        for(const phrase of phrases)assert(text.includes(phrase),id+' visible program/year qualification: '+phrase);
+       if(fundingSources[id]){
+        const actualSources=await card.locator('.project-source-links a').evaluateAll(ns=>ns.map(a=>a.href));
+        assert.deepEqual(actualSources,fundingSources[id],id+' direct official evidence links are visible on the card');
+       }
        if(id==='project-bell'){
         const actual=await card.locator('.city-project-facts > div').evaluateAll(rows=>{
          const row=rows.find(item=>item.querySelector('dt')?.textContent.trim()==='Funding year / meaning');
@@ -246,7 +276,7 @@ try {
       if(phoenix){
        try{
         const sections=readFundingPdfSections(pdf,spec.order);
-        for(const [id,phrases,evidenceId] of phoenixYearCards){
+        for(const [id,phrases,evidenceId,sourceUrls] of phoenixYearCards){
          const section=sections[id];
          const compact=text=>text.normalize('NFKC').replace(/[\s\u00ad\u200b]/gu,'');
          for(const phrase of phrases){
@@ -256,6 +286,10 @@ try {
          const citation=new URL('phoenix/records.html#'+evidenceId,publicOrigin).href;
          if(!section.links.includes(citation))
           independentFailures.push(`${id} PDF citation missing from printed record: ${citation}`);
+         for(const sourceUrl of sourceUrls||[]){
+          if(!section.links.includes(sourceUrl))
+           independentFailures.push(`${id} PDF evidence link missing from printed record: ${sourceUrl}`);
+         }
         }
        }catch(error){independentFailures.push(`Phoenix catalog PDF funding record boundaries: ${error.stack||error}`);}
       }
