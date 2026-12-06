@@ -1885,8 +1885,17 @@ def tucson_project_fixture_delta(before, after):
     milagro = new_t['additional_cases']['project-pub-003']
     exact_claim = ('The Arizona Auditor General lists $20,736,770 in federal 9% low-income housing tax credits '
                    'over ten years for 63 LIHTC units in its 2022 table.')
+    exact_paragraph = (
+        exact_claim + ' ( Report 26-118, Table 5, PDF p. 88 ). '
+        'The City’s August 15, 2025 announcement separately identifies HOME-ARP and State and Local Fiscal '
+        'Recovery Funds (SLFRF) as City loan sources. It reports $20.7 million total development cost, '
+        'primarily financed by $18.2 million in LIHTC, and does not state project-specific HOME-ARP or SLFRF '
+        'loan amounts or draws. These distinct measures do not establish a verified spending total. The Auditor '
+        'General’s 63 LIHTC-unit count does not resolve the separate 63/66 apartment-count difference. · City '
+        'funding and project-cost report'
+    )
     assert milagro['fields'][7].startswith(exact_claim + ' The City separately identifies HOME-ARP'), 'Milagro funding passage changed unexpectedly'
-    assert milagro['paragraphs'][3].startswith(exact_claim + ' ('), 'Milagro source passage changed unexpectedly'
+    assert milagro['paragraphs'][3] == exact_paragraph, 'Milagro source passage changed unexpectedly'
     assert 'Report 26-118, Table 5, PDF p. 88' in milagro['paragraphs'][3]
     assert '$2.5 million' not in json.dumps(milagro, ensure_ascii=False), 'Disputed Milagro figure remains'
     assert '$20,736,770' in json.dumps(milagro, ensure_ascii=False)
