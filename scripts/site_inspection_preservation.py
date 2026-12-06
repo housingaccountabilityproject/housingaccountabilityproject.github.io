@@ -1,4 +1,5 @@
 """Verify the exact approved Amazon Flats and search-label release."""
+import json
 import hashlib
 import subprocess
 from functools import lru_cache
@@ -1809,6 +1810,271 @@ PHOENIX_FUNDING_Q016_REPAIR = {
     'scripts/test-category-search.mjs',
 }
 
+# The two-region Phoenix funding audit shares search outputs with the Tucson
+# card catalog. Admit only the exact reviewed Tucson card transition and its
+# narrowly bounded Report 26-118 clarification successor.
+TUCSON_CARDS_BASE = '4b69a76564f979ece067477073eedaf030a8f9f9'
+TUCSON_CARDS_CANDIDATE = '90be58192c08b4ad71d302db62b3e6eb77c4e2a2'
+TUCSON_CARDS_TREE = 'f4e09f9b409723139b7d7e4e0456bd383ab16ee1'
+TUCSON_CARDS_APPROVED_HEAD = 'a290b18da5bd5b102d4d0d7055e77844787afc58'
+TUCSON_CARDS_Q016_SEARCH_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+TUCSON_CARDS_Q016_PATH = '.github/reader-qa/project-cards-q016.py'
+TUCSON_CARDS_Q016_REVIEWED_BLOB = '9612c25b37a7e3d1536d1f5ebcbc88e0d9010d3a'
+TUCSON_CARDS_Q016_FINAL_SHA256 = '238a5dbfdf05464aef110c3fbca691751947025d3eeb7f65fc78da189df7adbb'
+TUCSON_CARDS_CRAYCROFT_FIXTURE = '.github/reader-qa/pr35-current-a4.json'
+TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+TUCSON_CARDS_CRAYCROFT_OLD_PINS = {
+    'assets/search-index.js': '2a87ddce5f38a67301cb148b50a8d3b63f858c64d1c6e050b2604da1e523f72c',
+    'assets/search-source-urls.js': 'd194b8107d817cab7bdb974ca7df3f09a392990696db5bab294addcad671208e',
+}
+TUCSON_CARDS_PATHS = frozenset((
+    '.github/reader-qa/project-cards-r5.json',
+    '.github/reader-qa/project-cards-r5.mjs',
+    'assets/search-index.js',
+    'assets/search-source-urls.js',
+    'data/search-coverage.json',
+    'housing-projects.html',
+))
+TUCSON_CARDS_CONTENT_PATHS = frozenset((
+    '.github/reader-qa/project-cards-r5.json',
+    'assets/search-index.js',
+    'assets/search-source-urls.js',
+    'housing-projects.html',
+))
+TUCSON_CARDS_GUARD_PATHS = frozenset((
+    '.github/reader-qa/project-cards-q016.py',
+    TUCSON_CARDS_CRAYCROFT_FIXTURE,
+    'scripts/site_inspection_preservation.py',
+    'scripts/test-tucson-card-preservation.py',
+))
+TUCSON_CARDS_REFINEMENT_PATHS = TUCSON_CARDS_CONTENT_PATHS | TUCSON_CARDS_GUARD_PATHS
+TUCSON_CARDS_SEARCH_IDS = frozenset((
+    'housing-projects.html#project-pub-003',
+    'housing-projects.html#sugar-hill-on-stone',
+))
+TUCSON_CARDS_SOURCE_KEYS = frozenset((
+    'housing-projects.html',
+    'housing-projects.html#catalog-title',
+    'housing-projects.html#project-pub-003',
+    'housing-projects.html#search-scope',
+    'housing-projects.html#sugar-hill-on-stone',
+))
+TUCSON_CARDS_REPORT_URL = 'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=88'
+TUCSON_CARDS_CITY_AWARD_URL = ('https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/'
+                               'HCD-News/El-Rinc%C3%B3n-Awarded-2.5-Million-in-Low-Income-Housing-Tax-Credits')
+
+
+def tucson_search_record_delta(before, after, expected=TUCSON_CARDS_SEARCH_IDS):
+    """Require shared search to change exactly the two Tucson card IDs."""
+    def records(content):
+        rows = json.loads(content.decode('utf-8').split('=', 1)[1].rstrip(';\n'))['records']
+        # Historical entries may reuse anchors; include title and history in identity.
+        result = {(row['url'], row['title'], row.get('historical', False)): row for row in rows}
+        assert len(result) == len(rows), 'Duplicate shared search identity'
+        return result
+    old, new = records(before), records(after)
+    assert old.keys() == new.keys(), 'Shared search IDs added or removed'
+    changed = frozenset(key[0] for key in old if old[key] != new[key])
+    assert changed == expected, (
+        'Unexpected shared search record changes', sorted(changed ^ expected))
+    return changed
+
+
+def tucson_project_fixture_delta(before, after):
+    """Allow only the reviewed Sugar Hill card and exact Milagro wording update."""
+    from copy import deepcopy
+    old, new = json.loads(before), json.loads(after)
+    assert old.keys() == new.keys(), 'Project-card regions added or removed'
+    assert old['phoenix/projects.html'] == new['phoenix/projects.html'], 'Phoenix fixture changed'
+    old_t, new_t = old['housing-projects.html'], new['housing-projects.html']
+    assert old_t['order'] == new_t['order'], 'Tucson card IDs added, removed or reordered'
+    changed_filters = frozenset(k for k in old_t['filters'] if old_t['filters'][k] != new_t['filters'][k])
+    assert changed_filters == frozenset(('sugar-hill-on-stone',)), (
+        'Unexpected Tucson filter changes', sorted(changed_filters ^ frozenset(('sugar-hill-on-stone',))))
+    changed_cards = frozenset(k for k in old_t['cards'] if old_t['cards'][k] != new_t['cards'][k])
+    assert changed_cards == frozenset(('sugar-hill-on-stone',)), (
+        'Unexpected Tucson card changes', sorted(changed_cards ^ frozenset(('sugar-hill-on-stone',))))
+    assert set(new_t.get('additional_cases', {})) == {'project-pub-003'}, 'Unexpected Tucson additional case'
+    milagro = new_t['additional_cases']['project-pub-003']
+    exact_claim = ('The Arizona Auditor General lists $20,736,770 in federal 9% low-income housing tax credits '
+                   'over ten years for 63 LIHTC units in its 2022 table.')
+    exact_paragraph = (
+        exact_claim + ' ( Report 26-118, Table 5, PDF p. 88 ). '
+        'The City’s August 15, 2025 announcement separately identifies HOME-ARP and State and Local Fiscal '
+        'Recovery Funds (SLFRF) as City loan sources. It reports $20.7 million total development cost, '
+        'primarily financed by $18.2 million in LIHTC, and does not state project-specific HOME-ARP or SLFRF '
+        'loan amounts or draws. These distinct measures do not establish a verified spending total. The Auditor '
+        'General’s 63 LIHTC-unit count does not resolve the separate 63/66 apartment-count difference. · City '
+        'funding and project-cost report'
+    )
+    assert milagro['fields'][7].startswith(exact_claim + ' The City separately identifies HOME-ARP'), 'Milagro funding passage changed unexpectedly'
+    assert milagro['paragraphs'][3] == exact_paragraph, 'Milagro source passage changed unexpectedly'
+    assert 'Report 26-118, Table 5, PDF p. 88' in milagro['paragraphs'][3]
+    assert '$2.5 million' not in json.dumps(milagro, ensure_ascii=False), 'Disputed Milagro figure remains'
+    assert '$20,736,770' in json.dumps(milagro, ensure_ascii=False)
+    assert 'State 9%' not in json.dumps(milagro, ensure_ascii=False) and 'State tax credits' not in json.dumps(milagro, ensure_ascii=False), 'Separate State-credit claim remains'
+    assert ['Report 26-118, Table 5, PDF p. 88', TUCSON_CARDS_REPORT_URL] in milagro['links']
+    assert not any(row[1] == TUCSON_CARDS_CITY_AWARD_URL for row in milagro['links']), (
+        'Disputed City award source remains on Milagro card')
+    return frozenset(('sugar-hill-on-stone', 'project-pub-003'))
+
+
+def tucson_craycroft_fixture_delta(before, after):
+    """Permit only the approved shared-search outputs in the Craycroft QA fixture."""
+    old, new = json.loads(before), json.loads(after)
+    assert old.keys() == new.keys(), 'Craycroft fixture structure changed'
+    for key in old.keys() - {'publicPins'}:
+        assert old[key] == new[key], ('Craycroft records, links or query changed', key)
+    old_pins, new_pins = old['publicPins'], new['publicPins']
+    assert old_pins.keys() | {'data/search-coverage.json'} == new_pins.keys(), (
+        'Craycroft public pin set changed unexpectedly')
+    changed = frozenset(k for k in old_pins if old_pins[k] != new_pins.get(k))
+    assert changed == frozenset(TUCSON_CARDS_CRAYCROFT_OLD_PINS), (
+        'Unexpected Craycroft public pins changed', sorted(changed ^ frozenset(TUCSON_CARDS_CRAYCROFT_OLD_PINS)))
+    assert all(old_pins[k] == digest for k, digest in TUCSON_CARDS_CRAYCROFT_OLD_PINS.items()), (
+        'Craycroft baseline pins changed')
+    expected_pins = {**old_pins, **TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS}
+    assert new_pins == expected_pins, 'Craycroft fixture does not pin only the exact approved search outputs'
+    return frozenset(TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS)
+
+
+def verify_tucson_cards_candidate(root):
+    """Pin the reviewed Tucson candidate and its exact Milagro-only refinement."""
+    from copy import deepcopy
+    from lxml import etree, html
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+    assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^').decode().strip() == TUCSON_CARDS_BASE
+    assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
+    git('merge-base', '--is-ancestor', TUCSON_CARDS_CANDIDATE, 'HEAD')
+    git('merge-base', '--is-ancestor', TUCSON_CARDS_APPROVED_HEAD, 'HEAD')
+    assert git('rev-parse', TUCSON_CARDS_APPROVED_HEAD + ':' + TUCSON_CARDS_Q016_PATH).decode().strip() == TUCSON_CARDS_Q016_REVIEWED_BLOB
+    q016_bytes = (root / TUCSON_CARDS_Q016_PATH).read_bytes()
+    assert hashlib.sha256(q016_bytes).hexdigest() == TUCSON_CARDS_Q016_FINAL_SHA256, 'Unreviewed Q-016 bridge update'
+    reviewed_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE,
+                                   TUCSON_CARDS_CANDIDATE, '--').decode().splitlines())
+    assert reviewed_paths == TUCSON_CARDS_PATHS, ('Unexpected reviewed Tucson paths', sorted(reviewed_paths ^ TUCSON_CARDS_PATHS))
+    refinement = frozenset(git('diff', '--name-only', TUCSON_CARDS_CANDIDATE, 'HEAD', '--').decode().splitlines())
+    assert refinement == TUCSON_CARDS_REFINEMENT_PATHS, (
+        'Unexpected Tucson correction paths', sorted(refinement ^ TUCSON_CARDS_REFINEMENT_PATHS))
+    expected_release = TUCSON_CARDS_PATHS | TUCSON_CARDS_GUARD_PATHS
+    final_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE, 'HEAD', '--').decode().splitlines())
+    assert final_paths == expected_release, ('Unexpected release candidate paths', sorted(final_paths ^ expected_release))
+    summary = git('diff', '--summary', TUCSON_CARDS_CANDIDATE, 'HEAD', '--').decode().splitlines()
+    assert not any(' mode change ' in line for line in summary), 'Unexpected Tucson candidate mode change'
+    assert git('ls-files', '--stage', '--', 'scripts/test-tucson-card-preservation.py').startswith(
+        b'100644 '), 'Wrong Tucson preservation-test file mode'
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    for name in expected_release:
+        assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Working tree differs from candidate', name)
+    for name in TUCSON_CARDS_PATHS - TUCSON_CARDS_CONTENT_PATHS:
+        assert (root / name).read_bytes() == git('show', TUCSON_CARDS_CANDIDATE + ':' + name), (
+            'Unchanged reviewed file drifted', name)
+
+    craycroft_before = git('show', TUCSON_CARDS_APPROVED_HEAD + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    craycroft_after = (root / TUCSON_CARDS_CRAYCROFT_FIXTURE).read_bytes()
+    tucson_craycroft_fixture_delta(craycroft_before, craycroft_after)
+
+    before_index = git('show', TUCSON_CARDS_BASE + ':assets/search-index.js')
+    reviewed_index = git('show', TUCSON_CARDS_CANDIDATE + ':assets/search-index.js')
+    after_index = (root / 'assets/search-index.js').read_bytes()
+    tucson_search_record_delta(before_index, after_index)
+    tucson_search_record_delta(reviewed_index, after_index, frozenset((
+        'housing-projects.html#project-pub-003',)))
+    data = json.loads(after_index.decode('utf-8').split('=', 1)[1].rstrip(';\n'))
+    milagro_search = next(r for r in data['records'] if r['url'] == 'housing-projects.html#project-pub-003')
+    sugar_search = next(r for r in data['records'] if r['url'] == 'housing-projects.html#sugar-hill-on-stone')
+    prior_data = json.loads(reviewed_index.decode('utf-8').split('=', 1)[1].rstrip(';\n'))
+    prior_sugar = next(r for r in prior_data['records'] if r['url'] == 'housing-projects.html#sugar-hill-on-stone')
+    assert sugar_search == prior_sugar, 'Sugar Hill search text changed in Milagro correction'
+    exact_claim = ('The Arizona Auditor General lists $20,736,770 in federal 9% low-income housing tax credits '
+                   'over ten years for 63 LIHTC units in its 2022 table.')
+    assert exact_claim in milagro_search['text'], 'Milagro claim missing from generated search'
+    assert '$20,736,770' in milagro_search['text']
+    assert '$2.5 million' not in milagro_search['text'], 'Disputed amount remains in generated search'
+    assert 'State 9%' not in milagro_search['text'] and 'State tax credits' not in milagro_search['text'], 'Separate State-credit claim remains in generated search'
+
+    def parse_js(revision, path):
+        return json.loads(git('show', revision + ':' + path).decode('utf-8').split('=', 1)[1].rstrip(';\n'))
+    old_urls = parse_js(TUCSON_CARDS_BASE, 'assets/search-source-urls.js')
+    new_urls = json.loads((root / 'assets/search-source-urls.js').read_text().split('=', 1)[1].rstrip(';\n'))
+    changed_keys = frozenset(k for k in old_urls if old_urls[k] != new_urls[k])
+    assert changed_keys == TUCSON_CARDS_SOURCE_KEYS, ('Unexpected source-map keys', sorted(changed_keys ^ TUCSON_CARDS_SOURCE_KEYS))
+    reviewed_urls = parse_js(TUCSON_CARDS_CANDIDATE, 'assets/search-source-urls.js')
+    assert set(reviewed_urls['housing-projects.html#project-pub-003']) - set(
+        new_urls['housing-projects.html#project-pub-003']) == {TUCSON_CARDS_CITY_AWARD_URL}
+    assert set(new_urls['housing-projects.html#project-pub-003']) - set(
+        reviewed_urls['housing-projects.html#project-pub-003']) == {TUCSON_CARDS_REPORT_URL}
+    assert TUCSON_CARDS_REPORT_URL in new_urls['housing-projects.html']
+
+    old_coverage = json.loads(git('show', TUCSON_CARDS_BASE + ':data/search-coverage.json'))
+    reviewed_coverage = git('show', TUCSON_CARDS_CANDIDATE + ':data/search-coverage.json')
+    current_coverage = (root / 'data/search-coverage.json').read_bytes()
+    assert current_coverage == reviewed_coverage, 'Unexpected coverage change in wording correction'
+    new_coverage = json.loads(current_coverage)
+    changes = [(a, b) for a, b in zip(old_coverage, new_coverage) if a != b]
+    assert len(old_coverage) == len(new_coverage) and changes == [(
+        {'page': 'housing-projects.html', 'records': 38, 'text_nodes': 620},
+        {'page': 'housing-projects.html', 'records': 38, 'text_nodes': 626},
+    )], 'Unexpected search coverage drift'
+
+    old_page = html.fromstring(git('show', TUCSON_CARDS_BASE + ':housing-projects.html'))
+    reviewed_page = html.fromstring(git('show', TUCSON_CARDS_CANDIDATE + ':housing-projects.html'))
+    final_page = html.fromstring((root / 'housing-projects.html').read_bytes())
+    def cards(doc):
+        rows = doc.xpath('//*[@data-catalog-entry]')
+        mapping = {row.get('id'): row for row in rows}
+        assert len(mapping) == len(rows), 'Duplicate rendered card ID'
+        return [row.get('id') for row in rows], mapping
+    old_order, old_cards = cards(old_page)
+    final_order, final_cards = cards(final_page)
+    assert old_order == final_order, 'Rendered Tucson card IDs added, removed or reordered'
+    changed = frozenset(k for k in old_cards if etree.tostring(old_cards[k], method='html') !=
+                        etree.tostring(final_cards[k], method='html'))
+    assert changed == frozenset(('project-pub-003', 'sugar-hill-on-stone')), (
+        'Unexpected rendered Tucson cards', sorted(changed ^ frozenset(('project-pub-003', 'sugar-hill-on-stone'))))
+    _, reviewed_cards = cards(reviewed_page)
+    assert etree.tostring(reviewed_cards['sugar-hill-on-stone'], method='html') == etree.tostring(
+        final_cards['sugar-hill-on-stone'], method='html'), 'Sugar Hill rendered card changed'
+    old_card = reviewed_cards['project-pub-003']
+    final_card = deepcopy(final_cards['project-pub-003'])
+    old_funding = old_card.xpath('.//dl[contains(@class,"city-project-facts")]/div[dt="Funding record"]/dd')
+    new_funding = final_card.xpath('.//dl[contains(@class,"city-project-facts")]/div[dt="Funding record"]/dd')
+    assert len(old_funding) == len(new_funding) == 1
+    new_funding[0].text = old_funding[0].text
+    old_city_p = old_card.xpath('.//p[contains(.,"City 2022 LIHTC award reference")]')
+    new_oag_p = final_card.xpath('.//p[contains(.,"Report 26-118, Table 5") and .//a[contains(@href,"26-118_Report.pdf")]]')
+    assert len(old_city_p) == len(new_oag_p) == 1
+    new_oag_p[0].getparent().replace(new_oag_p[0], deepcopy(old_city_p[0]))
+    assert etree.tostring(old_card, method='html') == etree.tostring(final_card, method='html'), (
+        'Milagro rendered card changed beyond the two funding passages and citation')
+
+    old_fixture = git('show', TUCSON_CARDS_BASE + ':.github/reader-qa/project-cards-r5.json')
+    reviewed_fixture = json.loads(git('show', TUCSON_CARDS_CANDIDATE + ':.github/reader-qa/project-cards-r5.json'))
+    final_fixture_bytes = (root / '.github/reader-qa/project-cards-r5.json').read_bytes()
+    tucson_project_fixture_delta(old_fixture, final_fixture_bytes)
+    final_fixture = json.loads(final_fixture_bytes)
+    reviewed_sugar = reviewed_fixture['housing-projects.html']['cards']['sugar-hill-on-stone']
+    final_sugar = final_fixture['housing-projects.html']['cards']['sugar-hill-on-stone']
+    assert final_sugar == reviewed_sugar, 'Sugar Hill fixture changed in Milagro correction'
+    reviewed_milagro = reviewed_fixture['housing-projects.html']['additional_cases']['project-pub-003']
+    final_milagro = final_fixture['housing-projects.html']['additional_cases']['project-pub-003']
+    normalized = deepcopy(final_milagro)
+    normalized['fields'][7] = reviewed_milagro['fields'][7]
+    normalized['paragraphs'][3] = reviewed_milagro['paragraphs'][3]
+    normalized['links'] = [reviewed_milagro['links'][i] if 'Report 26-118' in row[0] else row
+                           for i, row in enumerate(normalized['links'])]
+    assert normalized == reviewed_milagro, 'Milagro fixture changed beyond exact passages and citation'
+    return set(TUCSON_CARDS_PATHS)
+
 
 def has_reviewed_phoenix_funding(root):
     return subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_FUNDING_REVIEWED, 'HEAD'],
@@ -1836,16 +2102,23 @@ def verify_reviewed_phoenix_funding(root):
     def changed_paths(*revisions):
         return set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
 
-    # Start with the immutable reviewed tree, then require the complete, explicit test repair.
-    expected = changed_paths(PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED) | PHOENIX_FUNDING_Q016_REPAIR
+    # Start with the immutable reviewed tree, then require the exact test repair
+    # and the record-level verified Tucson card successor on shared search files.
+    tucson_paths = verify_tucson_cards_candidate(root)
+    expected = (changed_paths(PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED) |
+                PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS | tucson_paths)
     changed = changed_paths(PHOENIX_FUNDING_BASE)
     assert changed == expected, ('Phoenix funding paths differ', sorted(expected - changed), sorted(changed - expected))
     for name, digest in PHOENIX_FUNDING_SEARCH_PINS.items():
         assert hashlib.sha256(git('show', PHOENIX_FUNDING_REVIEWED + ':' + name)).hexdigest() == digest, name
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Phoenix search bytes', name)
     repair = changed_paths(PHOENIX_FUNDING_REVIEWED)
-    assert repair == PHOENIX_FUNDING_Q016_REPAIR, ('Unexpected Phoenix funding repair paths', sorted(repair ^ PHOENIX_FUNDING_Q016_REPAIR))
-    assert not git('diff', '--summary', PHOENIX_FUNDING_REVIEWED, '--'), 'Unexpected Phoenix funding repair modes'
+    expected_repair = PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS | tucson_paths
+    assert repair == expected_repair, ('Unexpected Phoenix funding repair paths', sorted(repair ^ expected_repair))
+    summary = git('diff', '--summary', PHOENIX_FUNDING_REVIEWED, '--').decode().splitlines()
+    assert not any(' mode change ' in line for line in summary), 'Unexpected Phoenix funding repair mode change'
+    assert git('ls-files', '--stage', '--', 'scripts/test-tucson-card-preservation.py').startswith(
+        b'100644 '), 'Wrong Tucson preservation-test file mode'
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
     return changed
 
