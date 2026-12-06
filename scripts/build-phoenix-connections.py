@@ -130,6 +130,12 @@ def build():
         )
         linked = record_links(project['record_ids'], records)
         questions = record_links(project['question_ids'], records)
+        source_links = ''.join(
+            f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>'
+            for label, url in project.get('source_links', [])
+        )
+        source_links = (f'<ul class="connection-links project-source-links">{source_links}</ul>'
+                        if source_links else '')
         if project['question_ids']:
             questions = f'<details><summary>Related published questions</summary>{questions}</details>'
         else:
@@ -148,7 +154,7 @@ def build():
         cards.append(f'''<article class="project-directory-card" id="project-{escape(project['id'])}" data-connection-entry data-group="{escape(project['kind'])}" data-search="{escape(search, quote=True)}">
 <div class="directory-heading"><span>{kind}</span><a href="#project-{escape(project['id'])}">Direct link</a></div><h2>{escape(project['name'])}</h2><p>{escape(project['description'])}</p>
 {f'<p class="project-year-summary"><strong>Funding year / meaning:</strong> {escape(project["visible_funding_year"])}</p>' if project.get('visible_funding_year') else ''}
-<ul class="project-observations">{observations}</ul><div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project['limits'])}</p></div>
+<ul class="project-observations">{observations}</ul>{source_links}<div class="connection-limit"><strong>Keep in mind</strong><p>{escape(project['limits'])}</p></div>
 <details><summary>Connected evidence ({len(project['record_ids'])})</summary>{linked}</details>{questions}
 <a class="record-reading" href="{escape(project['detail_url'], quote=True)}">Read the published context <span aria-hidden="true">→</span></a></article>''')
     introduction = 'Follow a development across phases, funding records and reported results. Each observation keeps its own date and evidence status.'
