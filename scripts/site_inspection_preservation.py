@@ -1816,6 +1816,15 @@ PHOENIX_FUNDING_Q016_REPAIR = {
 TUCSON_CARDS_BASE = '4b69a76564f979ece067477073eedaf030a8f9f9'
 TUCSON_CARDS_CANDIDATE = '90be58192c08b4ad71d302db62b3e6eb77c4e2a2'
 TUCSON_CARDS_TREE = 'f4e09f9b409723139b7d7e4e0456bd383ab16ee1'
+TUCSON_CARDS_APPROVED_HEAD = 'a290b18da5bd5b102d4d0d7055e77844787afc58'
+TUCSON_CARDS_Q016_SEARCH_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+TUCSON_CARDS_Q016_PATH = '.github/reader-qa/project-cards-q016.py'
+TUCSON_CARDS_Q016_REVIEWED_BLOB = '9612c25b37a7e3d1536d1f5ebcbc88e0d9010d3a'
+TUCSON_CARDS_Q016_FINAL_SHA256 = '238a5dbfdf05464aef110c3fbca691751947025d3eeb7f65fc78da189df7adbb'
 TUCSON_CARDS_PATHS = frozenset((
     '.github/reader-qa/project-cards-r5.json',
     '.github/reader-qa/project-cards-r5.mjs',
@@ -1831,6 +1840,7 @@ TUCSON_CARDS_CONTENT_PATHS = frozenset((
     'housing-projects.html',
 ))
 TUCSON_CARDS_GUARD_PATHS = frozenset((
+    '.github/reader-qa/project-cards-q016.py',
     'scripts/site_inspection_preservation.py',
     'scripts/test-tucson-card-preservation.py',
 ))
@@ -1915,6 +1925,10 @@ def verify_tucson_cards_candidate(root):
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^').decode().strip() == TUCSON_CARDS_BASE
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
     git('merge-base', '--is-ancestor', TUCSON_CARDS_CANDIDATE, 'HEAD')
+    git('merge-base', '--is-ancestor', TUCSON_CARDS_APPROVED_HEAD, 'HEAD')
+    assert git('rev-parse', TUCSON_CARDS_APPROVED_HEAD + ':' + TUCSON_CARDS_Q016_PATH).decode().strip() == TUCSON_CARDS_Q016_REVIEWED_BLOB
+    q016_bytes = (root / TUCSON_CARDS_Q016_PATH).read_bytes()
+    assert hashlib.sha256(q016_bytes).hexdigest() == TUCSON_CARDS_Q016_FINAL_SHA256, 'Unreviewed Q-016 bridge update'
     reviewed_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE,
                                    TUCSON_CARDS_CANDIDATE, '--').decode().splitlines())
     assert reviewed_paths == TUCSON_CARDS_PATHS, ('Unexpected reviewed Tucson paths', sorted(reviewed_paths ^ TUCSON_CARDS_PATHS))

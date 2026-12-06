@@ -31,6 +31,7 @@ from site_inspection_preservation import (
     ARIZONA_SNAPSHOT_BASE, ARIZONA_SNAPSHOT_PINS, arizona_snapshot_transition,
     PHOENIX_CARDS_BASE, PHOENIX_CARDS_PINS, phoenix_cards_transition,
     PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_SEARCH_PINS, verify_reviewed_phoenix_funding,
+    TUCSON_CARDS_APPROVED_HEAD, TUCSON_CARDS_Q016_SEARCH_PINS, verify_tucson_cards_candidate,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
 )
 
@@ -201,6 +202,13 @@ with tempfile.TemporaryDirectory() as temporary:
     for name, digest in PHOENIX_FUNDING_SEARCH_PINS.items():
         prior = subprocess.check_output(['git', 'show', PHOENIX_FUNDING_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
+        fixture['content_sha256'][name] = digest
+    verify_tucson_cards_candidate(ROOT)
+    assert set(TUCSON_CARDS_Q016_SEARCH_PINS) <= fixture['content_sha256'].keys()
+    for name, digest in TUCSON_CARDS_Q016_SEARCH_PINS.items():
+        reviewed = subprocess.check_output(
+            ['git', 'show', TUCSON_CARDS_APPROVED_HEAD + ':' + name], cwd=ROOT)
+        assert hashlib.sha256(reviewed).hexdigest() == digest, name
         fixture['content_sha256'][name] = digest
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
