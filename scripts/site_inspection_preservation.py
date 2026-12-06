@@ -1825,6 +1825,16 @@ TUCSON_CARDS_Q016_SEARCH_PINS = {
 TUCSON_CARDS_Q016_PATH = '.github/reader-qa/project-cards-q016.py'
 TUCSON_CARDS_Q016_REVIEWED_BLOB = '9612c25b37a7e3d1536d1f5ebcbc88e0d9010d3a'
 TUCSON_CARDS_Q016_FINAL_SHA256 = '238a5dbfdf05464aef110c3fbca691751947025d3eeb7f65fc78da189df7adbb'
+TUCSON_CARDS_CRAYCROFT_FIXTURE = '.github/reader-qa/pr35-current-a4.json'
+TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+TUCSON_CARDS_CRAYCROFT_OLD_PINS = {
+    'assets/search-index.js': '2a87ddce5f38a67301cb148b50a8d3b63f858c64d1c6e050b2604da1e523f72c',
+    'assets/search-source-urls.js': 'd194b8107d817cab7bdb974ca7df3f09a392990696db5bab294addcad671208e',
+}
 TUCSON_CARDS_PATHS = frozenset((
     '.github/reader-qa/project-cards-r5.json',
     '.github/reader-qa/project-cards-r5.mjs',
@@ -1841,6 +1851,7 @@ TUCSON_CARDS_CONTENT_PATHS = frozenset((
 ))
 TUCSON_CARDS_GUARD_PATHS = frozenset((
     '.github/reader-qa/project-cards-q016.py',
+    TUCSON_CARDS_CRAYCROFT_FIXTURE,
     'scripts/site_inspection_preservation.py',
     'scripts/test-tucson-card-preservation.py',
 ))
@@ -1916,6 +1927,25 @@ def tucson_project_fixture_delta(before, after):
     return frozenset(('sugar-hill-on-stone', 'project-pub-003'))
 
 
+def tucson_craycroft_fixture_delta(before, after):
+    """Permit only the approved shared-search outputs in the Craycroft QA fixture."""
+    old, new = json.loads(before), json.loads(after)
+    assert old.keys() == new.keys(), 'Craycroft fixture structure changed'
+    for key in old.keys() - {'publicPins'}:
+        assert old[key] == new[key], ('Craycroft records, links or query changed', key)
+    old_pins, new_pins = old['publicPins'], new['publicPins']
+    assert old_pins.keys() | {'data/search-coverage.json'} == new_pins.keys(), (
+        'Craycroft public pin set changed unexpectedly')
+    changed = frozenset(k for k in old_pins if old_pins[k] != new_pins.get(k))
+    assert changed == frozenset(TUCSON_CARDS_CRAYCROFT_OLD_PINS), (
+        'Unexpected Craycroft public pins changed', sorted(changed ^ frozenset(TUCSON_CARDS_CRAYCROFT_OLD_PINS)))
+    assert all(old_pins[k] == digest for k, digest in TUCSON_CARDS_CRAYCROFT_OLD_PINS.items()), (
+        'Craycroft baseline pins changed')
+    expected_pins = {**old_pins, **TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS}
+    assert new_pins == expected_pins, 'Craycroft fixture does not pin only the exact approved search outputs'
+    return frozenset(TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS)
+
+
 def verify_tucson_cards_candidate(root):
     """Pin the reviewed Tucson candidate and its exact Milagro-only refinement."""
     from copy import deepcopy
@@ -1948,6 +1978,10 @@ def verify_tucson_cards_candidate(root):
     for name in TUCSON_CARDS_PATHS - TUCSON_CARDS_CONTENT_PATHS:
         assert (root / name).read_bytes() == git('show', TUCSON_CARDS_CANDIDATE + ':' + name), (
             'Unchanged reviewed file drifted', name)
+
+    craycroft_before = git('show', TUCSON_CARDS_APPROVED_HEAD + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    craycroft_after = (root / TUCSON_CARDS_CRAYCROFT_FIXTURE).read_bytes()
+    tucson_craycroft_fixture_delta(craycroft_before, craycroft_after)
 
     before_index = git('show', TUCSON_CARDS_BASE + ':assets/search-index.js')
     reviewed_index = git('show', TUCSON_CARDS_CANDIDATE + ':assets/search-index.js')
