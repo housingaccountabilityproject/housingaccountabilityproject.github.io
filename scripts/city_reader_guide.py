@@ -153,7 +153,7 @@ def project_summaries(output, path, all_data):
         heading = card.xpath('./h2|./h3')[0]
         title = html.tostring(heading,encoding='unicode',with_tail=False)
         visible_year = ''
-        if path == 'phoenix/projects.html' and key in {'project-garfield-ii', 'project-falcon-park'}:
+        if path == 'phoenix/projects.html' and key in {'project-garfield-ii', 'project-falcon-park', 'project-girasol'}:
             # Keep the existing year and its qualification together when the details are closed.
             summaries = card.find_class('project-year-summary')
             if len(summaries) != 1:
