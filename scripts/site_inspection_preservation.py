@@ -1856,6 +1856,19 @@ TUCSON_CARDS_GUARD_PATHS = frozenset((
     'scripts/test-tucson-card-preservation.py',
 ))
 TUCSON_CARDS_REFINEMENT_PATHS = TUCSON_CARDS_CONTENT_PATHS | TUCSON_CARDS_GUARD_PATHS
+
+# A separate, already-reviewed Phoenix card candidate was prepared directly
+# after the deployed Tucson merge. Allow only that exact commit and its exact
+# four-file tree as an additive follow-up to the Tucson preservation chain.
+PHOENIX_CARDS_REVIEWED_BASE = 'f6dbf74cb833b817653efe168b0b044a66cdfc88'
+PHOENIX_CARDS_REVIEWED_CANDIDATE = '150bdefa03a5ffd2db5a5722fe7ea17674e54c81'
+PHOENIX_CARDS_REVIEWED_TREE = '70b4ef8b2dc4458f841bd048bd9806863d239aa1'
+PHOENIX_CARDS_REVIEWED_PATHS = frozenset((
+    '.github/reader-qa/project-cards-r5.mjs',
+    'data/phoenix-connections.json',
+    'phoenix/projects.html',
+    'scripts/build-phoenix-connections.py',
+))
 TUCSON_CARDS_SEARCH_IDS = frozenset((
     'housing-projects.html#project-pub-003',
     'housing-projects.html#sugar-hill-on-stone',
@@ -1946,6 +1959,24 @@ def tucson_craycroft_fixture_delta(before, after):
     return frozenset(TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS)
 
 
+def verify_reviewed_phoenix_cards(root):
+    """Admit only the exact reviewed Phoenix card commit as a follow-up."""
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    assert git('rev-parse', PHOENIX_CARDS_REVIEWED_CANDIDATE + '^').decode().strip() == PHOENIX_CARDS_REVIEWED_BASE
+    assert git('rev-parse', PHOENIX_CARDS_REVIEWED_CANDIDATE + '^{tree}').decode().strip() == PHOENIX_CARDS_REVIEWED_TREE
+    git('merge-base', '--is-ancestor', PHOENIX_CARDS_REVIEWED_CANDIDATE, 'HEAD')
+    changed = frozenset(git('diff', '--no-renames', '--name-only', PHOENIX_CARDS_REVIEWED_BASE,
+                            PHOENIX_CARDS_REVIEWED_CANDIDATE, '--').decode().splitlines())
+    assert changed == PHOENIX_CARDS_REVIEWED_PATHS, (
+        'Unexpected reviewed Phoenix card paths', sorted(changed ^ PHOENIX_CARDS_REVIEWED_PATHS))
+    for name in PHOENIX_CARDS_REVIEWED_PATHS:
+        assert (root / name).read_bytes() == git('show', PHOENIX_CARDS_REVIEWED_CANDIDATE + ':' + name), (
+            'Reviewed Phoenix card bytes changed', name)
+    return PHOENIX_CARDS_REVIEWED_PATHS
+
+
 def verify_tucson_cards_candidate(root):
     """Pin the reviewed Tucson candidate and its exact Milagro-only refinement."""
     from copy import deepcopy
@@ -1962,10 +1993,12 @@ def verify_tucson_cards_candidate(root):
     reviewed_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE,
                                    TUCSON_CARDS_CANDIDATE, '--').decode().splitlines())
     assert reviewed_paths == TUCSON_CARDS_PATHS, ('Unexpected reviewed Tucson paths', sorted(reviewed_paths ^ TUCSON_CARDS_PATHS))
+    phoenix_paths = verify_reviewed_phoenix_cards(root)
     refinement = frozenset(git('diff', '--name-only', TUCSON_CARDS_CANDIDATE, 'HEAD', '--').decode().splitlines())
-    assert refinement == TUCSON_CARDS_REFINEMENT_PATHS, (
-        'Unexpected Tucson correction paths', sorted(refinement ^ TUCSON_CARDS_REFINEMENT_PATHS))
-    expected_release = TUCSON_CARDS_PATHS | TUCSON_CARDS_GUARD_PATHS
+    expected_refinement = TUCSON_CARDS_REFINEMENT_PATHS | phoenix_paths
+    assert refinement == expected_refinement, (
+        'Unexpected Tucson correction paths', sorted(refinement ^ expected_refinement))
+    expected_release = TUCSON_CARDS_PATHS | TUCSON_CARDS_GUARD_PATHS | phoenix_paths
     final_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE, 'HEAD', '--').decode().splitlines())
     assert final_paths == expected_release, ('Unexpected release candidate paths', sorted(final_paths ^ expected_release))
     summary = git('diff', '--summary', TUCSON_CARDS_CANDIDATE, 'HEAD', '--').decode().splitlines()
@@ -1975,7 +2008,7 @@ def verify_tucson_cards_candidate(root):
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
     for name in expected_release:
         assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Working tree differs from candidate', name)
-    for name in TUCSON_CARDS_PATHS - TUCSON_CARDS_CONTENT_PATHS:
+    for name in TUCSON_CARDS_PATHS - TUCSON_CARDS_CONTENT_PATHS - phoenix_paths:
         assert (root / name).read_bytes() == git('show', TUCSON_CARDS_CANDIDATE + ':' + name), (
             'Unchanged reviewed file drifted', name)
 
@@ -2145,6 +2178,14 @@ def phoenix_funding_transition(root):
     return set(PHOENIX_FUNDING_GUARD_PATHS)
 
 
+def phoenix_girasol_la_victoria_transition(root):
+    """Recognize only the separately reviewed Girasol/La Victoria candidate."""
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_CARDS_REVIEWED_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    return set(verify_reviewed_phoenix_cards(root))
+
+
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
@@ -2172,7 +2213,8 @@ def verify_release(root):
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
                 moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root) |
-                pr114_library_transition(root) | phoenix_funding_transition(root))
+                pr114_library_transition(root) | phoenix_funding_transition(root) |
+                phoenix_girasol_la_victoria_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (
