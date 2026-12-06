@@ -30,7 +30,9 @@ export const PHOENIX_FUNDING_PATHS = new Set([
   'scripts/test-category-search.cjs',
   'scripts/test-funding-framework.mjs',
   'scripts/test-funding-periods.cjs',
+  'scripts/test-search-options.mjs',
 ]);
+const REVIEWED_SEARCH_OPTIONS_BLOB = '2f1d888ccff49eec0c82cdeca3c8d2de4cef0fbb';
 
 export function verifyPhoenixFundingScope({base = PHOENIX_FUNDING_BASE, head = 'HEAD', cwd = process.cwd()} = {}) {
   assert.equal(base, PHOENIX_FUNDING_BASE, 'Protected main moved; reconcile the candidate before release');
@@ -38,6 +40,15 @@ export function verifyPhoenixFundingScope({base = PHOENIX_FUNDING_BASE, head = '
     {cwd, encoding:'utf8'}).trim().split('\n').filter(Boolean));
   assert.deepEqual([...actual].sort(), [...PHOENIX_FUNDING_PATHS].sort(),
     'Candidate contains paths outside the approved six-card and focused-test scope');
+  const reviewed = execFileSync('git', ['rev-parse', 'b893a605aaad7c74a63534c287dca92aa63adf64:scripts/test-search-options.mjs'],
+    {cwd, encoding:'utf8'}).trim();
+  const committed = execFileSync('git', ['rev-parse', `${head}:scripts/test-search-options.mjs`],
+    {cwd, encoding:'utf8'}).trim();
+  const working = execFileSync('git', ['hash-object', 'scripts/test-search-options.mjs'],
+    {cwd, encoding:'utf8'}).trim();
+  assert.equal(reviewed, REVIEWED_SEARCH_OPTIONS_BLOB, 'Reviewed Phoenix search-options test blob changed');
+  assert.equal(committed, REVIEWED_SEARCH_OPTIONS_BLOB, 'Unreviewed Phoenix search-options test commit');
+  assert.equal(working, REVIEWED_SEARCH_OPTIONS_BLOB, 'Unreviewed Phoenix search-options test bytes');
   return actual;
 }
 

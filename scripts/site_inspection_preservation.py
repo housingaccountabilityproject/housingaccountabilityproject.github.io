@@ -1793,6 +1793,8 @@ def released_source(root, name):
 PHOENIX_FUNDING_BASE = '072f2cfd84493b224e48676d4f99eba34c3ba3c3'
 PHOENIX_FUNDING_REVIEWED = '5b0dd19aeb621b6a23f079c20b5f2c27b48282a1'
 PHOENIX_FUNDING_REVIEWED_TREE = '6365c64cdec72ee38970ceb1aae465c040a43ed2'
+PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED = 'b893a605aaad7c74a63534c287dca92aa63adf64'
+PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB = '2f1d888ccff49eec0c82cdeca3c8d2de4cef0fbb'
 PHOENIX_FUNDING_SEARCH_PINS = {
     'assets/category-search-data.js': '6c0bd2c08998469c2e9797ef6e79dc0eca4808fc3856a9828b4703f3f427c2ce',
     'data/category-search.json': 'b85b003915e5de34e5e473d3725efb282540f8f305a867163b85b1e7217aade3',
@@ -1801,6 +1803,7 @@ PHOENIX_FUNDING_Q016_REPAIR = {
     '.github/reader-qa/phoenix-funding-scope.mjs',
     '.github/reader-qa/project-cards-q016.py',
     'scripts/site_inspection_preservation.py',
+    'scripts/test-search-options.mjs',
 }
 
 
@@ -1816,6 +1819,11 @@ def verify_reviewed_phoenix_funding(root):
     assert has_reviewed_phoenix_funding(root), 'Missing reviewed Phoenix funding commit'
     assert git('rev-parse', PHOENIX_FUNDING_REVIEWED + '^{tree}').decode().strip() == PHOENIX_FUNDING_REVIEWED_TREE
     git('merge-base', '--is-ancestor', PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED)
+    git('merge-base', '--is-ancestor', PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED, 'HEAD')
+    name = 'scripts/test-search-options.mjs'
+    assert git('rev-parse', PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED + ':' + name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
+    assert git('rev-parse', 'HEAD:' + name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
+    assert git('hash-object', name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
 
     def changed_paths(*revisions):
         return set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
