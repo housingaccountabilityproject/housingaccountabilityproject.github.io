@@ -8,6 +8,15 @@ import {chromium} from 'playwright';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = 'http://127.0.0.1:8768';
 const output = '/tmp/hap-category-search';
+// Reviewed Phoenix funding ledger: eleven unknown-only records plus six
+// records with a supported year and an unresolved component.
+const phoenixUnknownIds = [
+  'PHX-WEB-009', 'PHX-WEB-010', 'PHX-WEB-012', 'PHX-CFP-WEB-003',
+  'PHX-CFP-WEB-007', 'BELL-03', 'BELL-04', 'BELL-06', 'BELL-07',
+  'BELL-08', 'PHX-WEB-029', 'PHX-WEB-030',
+  'phoenix-home-rental-cfi-fy27-086-09',
+  'PHX-WEB-039', 'PHX-WEB-040', 'PHX-WEB-043', 'PHX-WEB-049'
+];
 mkdirSync(output, {recursive:true});
 const server = spawn('python3', ['-m','http.server','8768','--bind','127.0.0.1'], {cwd:root,stdio:'ignore'});
 let browser;
@@ -49,7 +58,7 @@ try {
   }
   for (const [scope,category,query,filter,total] of [
     ['tucson','sources','HUD','Other source records',10],
-    ['phoenix','funding','year:unknown','__unindexed',13]
+    ['phoenix','funding','year:unknown','__unindexed',phoenixUnknownIds.length]
   ]) {
     const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
     await page.goto(base+path); await page.waitForLoadState('networkidle');
@@ -71,6 +80,12 @@ try {
       assert(!header.includes('Search:'),'Typed terms omitted from default print');
       assert(header.includes('MST (UTC−7)'),'Print preparation time is MST even in a Tokyo browser');
       assert.equal(await page.locator('.print-record').count(),total);
+      if(scope==='phoenix') {
+        const ids=await page.locator('.print-record').evaluateAll(nodes=>nodes.map(node=>
+          node.dataset.recordKey?.split(':').slice(1).join(':')));
+        assert.equal(new Set(ids).size,phoenixUnknownIds.length,'No duplicate Phoenix unknown-period records');
+        assert.deepEqual(ids.sort(),[...phoenixUnknownIds].sort(),'Exact reviewed Phoenix unknown and mixed records');
+      }
       assert(header.includes('Research snapshot: '+(scope==='phoenix'?'2026-11-10':'2026-11-08')+' (historical baseline)'));
       assert(header.includes('this is not a last-updated date.'));
       const pdf=await inspectPDF('privacy-'+scope+'-'+mode);

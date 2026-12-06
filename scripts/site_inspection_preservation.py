@@ -1102,8 +1102,10 @@ PHOENIX_CARDS_GUARD_DIGEST = '9affe407b0aeb6b80d4f5757802e59ea199d45b54e0314acce
 
 @lru_cache(maxsize=1)
 def phoenix_cards_transition(root):
+    successor = PHOENIX_FUNDING_BASE if has_reviewed_phoenix_funding(root) else None
     return pr35_release_transition(root, PHOENIX_CARDS_BASE, PHOENIX_CARDS_PINS,
-                                   'PHOENIX_CARDS_GUARD_DIGEST', PHOENIX_CARDS_GUARD_DIGEST)
+                                   'PHOENIX_CARDS_GUARD_DIGEST', PHOENIX_CARDS_GUARD_DIGEST,
+                                   successor=successor)
 
 
 @lru_cache(maxsize=1)
@@ -1787,6 +1789,89 @@ def released_source(root, name):
     return subprocess.check_output(['git', 'show', RELEASE_BASE + ':' + name], cwd=root)
 
 
+
+PHOENIX_FUNDING_BASE = '072f2cfd84493b224e48676d4f99eba34c3ba3c3'
+PHOENIX_FUNDING_REVIEWED = '5b0dd19aeb621b6a23f079c20b5f2c27b48282a1'
+PHOENIX_FUNDING_REVIEWED_TREE = '6365c64cdec72ee38970ceb1aae465c040a43ed2'
+PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED = 'b893a605aaad7c74a63534c287dca92aa63adf64'
+PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB = '2f1d888ccff49eec0c82cdeca3c8d2de4cef0fbb'
+PHOENIX_FUNDING_CATEGORY_SEARCH_REVIEWED = 'f3eb5a29207070f9b46991a3acc63210cfeb0320'
+PHOENIX_FUNDING_CATEGORY_SEARCH_BLOB = '4ee9d27199a47fcac306f7e8613f64a9d4077472'
+PHOENIX_FUNDING_SEARCH_PINS = {
+    'assets/category-search-data.js': '6c0bd2c08998469c2e9797ef6e79dc0eca4808fc3856a9828b4703f3f427c2ce',
+    'data/category-search.json': 'b85b003915e5de34e5e473d3725efb282540f8f305a867163b85b1e7217aade3',
+}
+PHOENIX_FUNDING_Q016_REPAIR = {
+    '.github/reader-qa/phoenix-funding-scope.mjs',
+    '.github/reader-qa/project-cards-q016.py',
+    'scripts/site_inspection_preservation.py',
+    'scripts/test-search-options.mjs',
+    'scripts/test-category-search.mjs',
+}
+
+
+def has_reviewed_phoenix_funding(root):
+    return subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_FUNDING_REVIEWED, 'HEAD'],
+                          cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+
+def verify_reviewed_phoenix_funding(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root)
+
+    assert has_reviewed_phoenix_funding(root), 'Missing reviewed Phoenix funding commit'
+    assert git('rev-parse', PHOENIX_FUNDING_REVIEWED + '^{tree}').decode().strip() == PHOENIX_FUNDING_REVIEWED_TREE
+    git('merge-base', '--is-ancestor', PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED)
+    git('merge-base', '--is-ancestor', PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED, 'HEAD')
+    name = 'scripts/test-search-options.mjs'
+    assert git('rev-parse', PHOENIX_FUNDING_SEARCH_OPTIONS_REVIEWED + ':' + name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
+    assert git('rev-parse', 'HEAD:' + name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
+    assert git('hash-object', name).decode().strip() == PHOENIX_FUNDING_SEARCH_OPTIONS_BLOB, name
+    git('merge-base', '--is-ancestor', PHOENIX_FUNDING_CATEGORY_SEARCH_REVIEWED, 'HEAD')
+    name = 'scripts/test-category-search.mjs'
+    assert git('rev-parse', PHOENIX_FUNDING_CATEGORY_SEARCH_REVIEWED + ':' + name).decode().strip() == PHOENIX_FUNDING_CATEGORY_SEARCH_BLOB, name
+    assert git('rev-parse', 'HEAD:' + name).decode().strip() == PHOENIX_FUNDING_CATEGORY_SEARCH_BLOB, name
+    assert git('hash-object', name).decode().strip() == PHOENIX_FUNDING_CATEGORY_SEARCH_BLOB, name
+
+    def changed_paths(*revisions):
+        return set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
+
+    # Start with the immutable reviewed tree, then require the complete, explicit test repair.
+    expected = changed_paths(PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED) | PHOENIX_FUNDING_Q016_REPAIR
+    changed = changed_paths(PHOENIX_FUNDING_BASE)
+    assert changed == expected, ('Phoenix funding paths differ', sorted(expected - changed), sorted(changed - expected))
+    for name, digest in PHOENIX_FUNDING_SEARCH_PINS.items():
+        assert hashlib.sha256(git('show', PHOENIX_FUNDING_REVIEWED + ':' + name)).hexdigest() == digest, name
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Phoenix search bytes', name)
+    repair = changed_paths(PHOENIX_FUNDING_REVIEWED)
+    assert repair == PHOENIX_FUNDING_Q016_REPAIR, ('Unexpected Phoenix funding repair paths', sorted(repair ^ PHOENIX_FUNDING_Q016_REPAIR))
+    assert not git('diff', '--summary', PHOENIX_FUNDING_REVIEWED, '--'), 'Unexpected Phoenix funding repair modes'
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    return changed
+
+
+PHOENIX_FUNDING_CANDIDATE = '72854468bae61f635ad6c130a5c981ce9fb4cf57'
+PHOENIX_FUNDING_CANDIDATE_TREE = '300680e68f063970b8525d9b73f43b9ca795f046'
+PHOENIX_FUNDING_GUARD_PATHS = frozenset((
+    '.github/reader-qa/phoenix-funding-scope.mjs',
+    'scripts/fixtures/_nov19-approved-lists.json',
+))
+
+
+@lru_cache(maxsize=1)
+def phoenix_funding_transition(root):
+    if has_reviewed_phoenix_funding(root):
+        phoenix_cards_transition(root)
+        return verify_reviewed_phoenix_funding(root)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_FUNDING_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    tree = subprocess.check_output(['git', 'rev-parse', PHOENIX_FUNDING_CANDIDATE + '^{tree}'],
+                                  cwd=root, text=True).strip()
+    assert tree == PHOENIX_FUNDING_CANDIDATE_TREE, 'Phoenix funding candidate tree changed'
+    return set(PHOENIX_FUNDING_GUARD_PATHS)
+
+
 def verify_release(root):
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
@@ -1814,7 +1899,7 @@ def verify_release(root):
                 reader_dates_transition(root) | tucson_project_transition(root) |
                 arizona_snapshot_transition(root) | phoenix_first_report_transition(root) |
                 moreland_brief_transition(root) | bell_brief_transition(root) | phoenix_questions_transition(root) |
-                pr114_library_transition(root))
+                pr114_library_transition(root) | phoenix_funding_transition(root))
     assert changed == expected, ('Unexpected inspection release paths', sorted(changed ^ expected))
     for name, digest in VALIDATION_HASHES.items():
         assert hashlib.sha256(predecessor_bytes(root, name)).hexdigest() == digest, (

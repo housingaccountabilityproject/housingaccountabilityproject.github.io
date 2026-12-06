@@ -60,6 +60,8 @@ def learning(spec, path):
 
 def project_facts(project):
     fields = [('Place','place'), ('Stage & date','stage'), ('Homes','homes'), ('Funding record','funding')]
+    if project.get('funding_year'):
+        fields.append(('Funding year / meaning','funding_year'))
     return '<dl class="city-project-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{escape(project[key])}</dd></div>' for label,key in fields) + '</dl>'
 
 
@@ -150,6 +152,15 @@ def project_summaries(output, path, all_data):
             continue
         heading = card.xpath('./h2|./h3')[0]
         title = html.tostring(heading,encoding='unicode',with_tail=False)
+        visible_year = ''
+        if path == 'phoenix/projects.html' and key in {'project-garfield-ii', 'project-falcon-park'}:
+            # Keep the existing year and its qualification together when the details are closed.
+            summaries = card.find_class('project-year-summary')
+            if len(summaries) != 1:
+                raise ValueError(f'{key}: expected one funding year summary, found {len(summaries)}')
+            summary = summaries[0]
+            visible_year = html.tostring(summary, encoding='unicode', with_tail=False)
+            summary.getparent().remove(summary)
         if card.xpath('./details[contains(@class,"city-project-details")]'):
             details = html.tostring(card.xpath('./details[contains(@class,"city-project-details")]')[0],encoding='unicode',with_tail=False)
         else:
@@ -159,7 +170,7 @@ def project_summaries(output, path, all_data):
         target = project.get('finding_href',project['href'])
         label = 'Read the finding' if city == 'tucson' else 'Read the published context'
         permalink = f'<a class="city-project-permalink" href="#{key}">Direct link</a>'
-        new = f'<article{attrs}>{permalink}{title}{project_facts(project)}<p class="city-project-caution">{escape(project["caution"])}</p><a class="record-reading city-text-link" href="{href(target,path)}">{label} →</a>{details}</article>'
+        new = f'<article{attrs}>{permalink}{title}{project_facts(project)}{visible_year}<p class="city-project-caution">{escape(project["caution"])}</p><a class="record-reading city-text-link" href="{href(target,path)}">{label} →</a>{details}</article>'
         output = replace(output,'article',r'id="'+re.escape(key)+r'"',new)
     return output
 

@@ -5,6 +5,56 @@ import { once } from 'node:events';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
+
+const manorDestination = 'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-028';
+const expectedManorMatches = [
+  {key:'phoenix:PHX-WEB-028', destination:manorDestination, crossReference:false},
+  {key:'phoenix:source-PHX-R4-001', destination:'https://housingaccountabilityproject.org/phoenix/records.html#source-PHX-R4-001', crossReference:true},
+  {key:'phoenix:source-PHX-R4-002', destination:'https://housingaccountabilityproject.org/phoenix/records.html#source-PHX-R4-002', crossReference:true},
+  {key:'phoenix:project-counts-and-shelter-funding', destination:'https://housingaccountabilityproject.org/phoenix/index.html#project-counts-and-shelter-funding', crossReference:true},
+];
+const phoenixFundingYearExcerpts = [
+  {id:'PHX-WEB-039', text:'Council report: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round; Garfield II’s HOME year/draw is unestablished. Auditor General lists a separate 2022 federal LIHTC award; not HOME spending or equity received.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-039'},
+  {id:'PHX-WEB-040', text:'Council: FY2022 HOME funds and a forward allocation of FY2023 HOME funds were available to the round; Falcon Park’s actual HOME year, draw and agreement term remain unestablished. Auditor General lists a separate 2022 4% LIHTC award; not project spending.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-040'},
+  {id:'PHX-WEB-043', text:'Council item 44: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round; this does not establish which pool funded Ascent/Pueblo or its draw, split, or payment.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-043'},
+  {id:'PHX-WEB-049', text:'Council item 41: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round for Bret Tarver Terrace / UMOM Housing 9 LLC. Crosswalk ties it to La Esperanza Terrace; actual use, draw, split, and payment remain unestablished.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-049'},
+];
+
+function assertPhoenixManorMatches(rows) {
+  assert.equal(rows.length, expectedManorMatches.length, 'PHX-WEB-028 query has four distinct canonical or cross-reference results');
+  const keys = rows.map(row => row.key);
+  assert.equal(new Set(keys).size, expectedManorMatches.length, 'PHX-WEB-028 results have unique record keys');
+  assert.deepEqual([...keys].sort(), expectedManorMatches.map(row => row.key).sort(), 'PHX-WEB-028 returns the approved canonical record and three linked cross-references');
+  const canonical = rows.filter(row => row.key === 'phoenix:PHX-WEB-028');
+  assert.equal(canonical.length, 1, 'exactly one canonical Manor result');
+  assert.equal(canonical[0].destination, manorDestination, 'canonical Manor result destination');
+  for (const expected of expectedManorMatches) {
+    const row = rows.find(item => item.key === expected.key);
+    assert.equal(row.destination, expected.destination, `${expected.key} canonical result destination`);
+    if (expected.crossReference)
+      assert(row.links.includes(manorDestination), `${expected.key} is a linked cross-reference to the canonical Manor finding`);
+  }
+}
+
+if (process.argv[2] === '--assertion-self-test') {
+  const valid = expectedManorMatches.map(row => ({
+    key:row.key,
+    destination:row.destination,
+    links:row.crossReference ? [manorDestination] : [],
+  }));
+  assert.doesNotThrow(() => assertPhoenixManorMatches(valid));
+  const wrongDestination = structuredClone(valid);
+  wrongDestination.find(row => row.key === 'phoenix:PHX-WEB-028').destination = 'https://housingaccountabilityproject.org/phoenix/records.html#wrong';
+  assert.throws(() => assertPhoenixManorMatches(wrongDestination), /canonical Manor result destination/);
+  const duplicate = structuredClone(valid);
+  duplicate[1] = structuredClone(duplicate[0]);
+  assert.throws(() => assertPhoenixManorMatches(duplicate), /unique record keys/);
+  console.log('Phoenix Manor exact-key, destination, cross-reference and duplicate controls passed.');
+  process.exit(0);
+}
+
+verifyPhoenixFundingScopeInCi();
 
 const [built, output] = process.argv.slice(2);
 assert(built && output);
@@ -101,6 +151,103 @@ try {
         await fits();
       }
       await page.screenshot({path:join(output,`${scope}-search-phone.png`)});
+    });
+  }
+  await run('phoenix-funding-year-filter', async () => {
+    await page.setViewportSize({width:1280,height:850});
+    await open('/phoenix/search.html');
+    await select('funding').press('Enter');
+    const year=page.locator('#category-filter');
+    const checkYears=async(value,expected)=>{
+      await year.selectOption(value);
+      await page.locator('#query').fill('');
+      await page.locator('#query').press('Enter');
+      assert.equal(await count(),expected.length,'Phoenix Funding year '+value+' result count');
+      assert.deepEqual(await keys(),expected.map(id=>'phoenix:'+id),'Phoenix Funding year '+value+' identities');
+    };
+    await checkYears('2021',['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049']);
+    await checkYears('2022',['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']);
+    await checkYears('2023',['PHX-WEB-040']);
+    await year.selectOption('__unindexed');
+    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']){
+      await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
+      assert.equal(await count(),1,id+' retains an Unknown / not established component');
+      assert.deepEqual(await keys(),['phoenix:'+id]);
+    }
+  });
+  await run('phoenix-manor-funding-year-exclusion', async () => {
+    await page.setViewportSize({width:1280,height:850});
+    await open('/phoenix/search.html');
+    await select('funding').press('Enter');
+    await page.locator('#category-filter').selectOption('2023');
+    await page.locator('#query').fill('PHX-WEB-028');await page.locator('#query').press('Enter');
+    assert.equal(await count(),0,'Phoenix Manor remains outside Funding-year results');
+    assert.deepEqual(await keys(),[],'Phoenix Manor card-only year has no Funding-year result');
+  });
+  await run('phoenix-manor-search', async () => {
+    await page.setViewportSize({width:1280,height:850});
+    await open('/phoenix/search.html');
+    await select('all').press('Enter');
+    await page.locator('#query').fill('PHX-WEB-028');await page.locator('#query').press('Enter');
+    assert.equal(await count(),4,'Manor query returns the canonical finding and three valid cross-references');
+    const matches=await page.locator('#results article').evaluateAll(rows=>rows.map(row=>({
+      key:row.dataset.recordKey,
+      destination:row.querySelector('.record-id')?.href,
+      links:[...row.querySelectorAll('a[href]')].map(link=>link.href),
+    })));
+    assertPhoenixManorMatches(matches);
+  });
+  await run('phoenix-funding-year-2022-pdf', async () => {
+    await page.setViewportSize({width:1280,height:850});
+    await open('/phoenix/search.html');
+    await select('funding').press('Enter');
+    const year=page.locator('#category-filter');
+    await year.selectOption('2022');await page.locator('#query').fill('');await page.locator('#query').press('Enter');
+    await page.locator('#print-record-scope').selectOption('all');
+    await page.locator('#print').press('Enter');
+    const printed=await page.locator('#print-sheet [data-record-key]').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey));
+    assert.deepEqual(printed,['phoenix:PHX-WEB-039','phoenix:PHX-WEB-040','phoenix:PHX-WEB-043','phoenix:PHX-WEB-049']);
+    const pdfPath=join(output,'phoenix-funding-years-2022.pdf');
+    await page.pdf({path:pdfPath,format:'Letter',tagged:true});
+    const pdf=clean(execPDF('pdftotext',[pdfPath,'-'],{encoding:'utf8'}));
+    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049'])assert(pdf.includes('Record ID: '+id),id+' appears in year-filter PDF');
+    assert(pdf.includes('available to the round'),'PDF preserves HOME pool meaning');
+    assert(pdf.includes('Unknown / not established'),'PDF preserves unresolved period qualification');
+    const urls=execPDF('pdfinfo',['-url',pdfPath],{encoding:'utf8'});
+    for(const row of phoenixFundingYearExcerpts){
+      assert(pdf.includes('Record ID: '+row.id),row.id+' appears in year-filter PDF');
+      assert(urls.includes(row.href),row.id+' canonical record citation survives in year-filter PDF');
+    }
+    for(const source of [
+      'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf',
+      'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf',
+      'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D',
+    ]) assert(urls.includes(source),'year-filter PDF retains reviewed citation '+source);
+  });
+  for(const width of [320,390]){
+    await run(`phoenix-funding-year-excerpts-${width}`,async()=>{
+      await page.setViewportSize({width,height:850});
+      await open('/phoenix/search.html');
+      await select('all').press('Enter');
+      const failures=[];
+      for(const expected of phoenixFundingYearExcerpts){
+        try{
+          await page.locator('#query').fill(expected.id);await page.locator('#query').press('Enter');
+          assert.equal(await count(),1,expected.id+' exact source-backed result');
+          assert.deepEqual(await keys(),['phoenix:'+expected.id],expected.id+' unique search identity');
+          const row=page.locator(`#results [data-record-key="phoenix:${expected.id}"]`);
+          assert.equal(await row.locator('.record-id').getAttribute('href'),expected.href,expected.id+' canonical destination');
+          const summary=row.locator('.summary');
+          assert(await summary.isVisible(),expected.id+' funding statement is visible without opening details');
+          assert.equal(clean(await summary.innerText()),'Amount & what it represents: A monetary amount is not established in this record. '+expected.text,expected.id+' exact reviewed funding-year excerpt and qualification');
+          const geometry=await summary.evaluate(el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+          assert(geometry.scrollHeight<=geometry.clientHeight+1,expected.id+' excerpt is not vertically clipped at '+width+'px');
+          assert(geometry.scrollWidth<=geometry.clientWidth+1,expected.id+' excerpt is not horizontally clipped at '+width+'px');
+          assert.equal(await row.locator('details[open]').count(),0,expected.id+' qualification does not require opening details');
+          await fits();
+        }catch(error){failures.push(`${expected.id}: ${error.stack||error}`);}
+      }
+      assert.deepEqual(failures,[],`all four reviewed excerpts at ${width}px`);
     });
   }
   for (const [region, path, queryText, record, target, original] of [

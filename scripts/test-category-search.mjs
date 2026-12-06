@@ -38,6 +38,7 @@ const printSearches={
   'PHX-WEB-009','PHX-WEB-010','PHX-WEB-012','PHX-CFP-WEB-003','PHX-CFP-WEB-007',
   'BELL-03','BELL-04','BELL-06','BELL-07','BELL-08','PHX-WEB-029','PHX-WEB-030',
   homeSolicitationId,
+  'PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049',
  ]},
 };
 function pdfText(path){
