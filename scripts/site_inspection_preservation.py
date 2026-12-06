@@ -1876,6 +1876,13 @@ PHOENIX_GIRASOL_VISIBILITY_PATHS = frozenset((
     'phoenix/projects.html',
     'scripts/city_reader_guide.py',
 ))
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_BASE = 'f5afce1d58c17501ef67cc6711997619c3080f55'
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE = 'fece8908fe26b9307bd90e7b775565d1d9bd80ff'
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_TREE = 'bac1a83a8ede8e8a431bae00e1ea3e0ee4a493cf'
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_PATHS = frozenset((
+    'phoenix/projects.html',
+    'scripts/city_reader_guide.py',
+))
 TUCSON_CARDS_SEARCH_IDS = frozenset((
     'housing-projects.html#project-pub-003',
     'housing-projects.html#sugar-hill-on-stone',
@@ -1986,7 +1993,22 @@ def verify_reviewed_phoenix_cards(root):
         assert visibility_paths == PHOENIX_GIRASOL_VISIBILITY_PATHS, (
             'Unexpected Girasol visibility follow-up paths',
             sorted(visibility_paths ^ PHOENIX_GIRASOL_VISIBILITY_PATHS))
+        visibility_paths |= PHOENIX_GIRASOL_VISIBILITY_PATHS
         reviewed_revision = PHOENIX_GIRASOL_VISIBILITY_CANDIDATE
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        assert git('rev-parse', PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE + '^').decode().strip() == PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_BASE
+        assert git('rev-parse', PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE + '^{tree}').decode().strip() == PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_TREE
+        git('merge-base', '--is-ancestor', PHOENIX_GIRASOL_VISIBILITY_CANDIDATE,
+            PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE)
+        followup_paths = frozenset(git('diff', '--no-renames', '--name-only',
+                                       PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_BASE,
+                                       PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE, '--').decode().splitlines())
+        assert followup_paths == PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_PATHS, (
+            'Unexpected Girasol visibility correction paths',
+            sorted(followup_paths ^ PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_PATHS))
+        visibility_paths |= followup_paths
+        reviewed_revision = PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE
     changed = frozenset(git('diff', '--no-renames', '--name-only', PHOENIX_CARDS_REVIEWED_BASE,
                             PHOENIX_CARDS_REVIEWED_CANDIDATE, '--').decode().splitlines())
     assert changed == PHOENIX_CARDS_REVIEWED_PATHS, (
