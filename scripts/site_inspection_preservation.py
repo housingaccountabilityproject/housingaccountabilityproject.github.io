@@ -1891,7 +1891,7 @@ def tucson_project_fixture_delta(before, after):
     assert '$2.5 million' not in json.dumps(milagro, ensure_ascii=False), 'Disputed Milagro figure remains'
     assert '$20,736,770' in json.dumps(milagro, ensure_ascii=False)
     assert 'State 9%' not in json.dumps(milagro, ensure_ascii=False) and 'State tax credits' not in json.dumps(milagro, ensure_ascii=False), 'Separate State-credit claim remains'
-    assert ['Arizona Auditor General Report 26-118, Table 5 (PDF p. 88)', TUCSON_CARDS_REPORT_URL] in milagro['links']
+    assert ['Report 26-118, Table 5, PDF p. 88', TUCSON_CARDS_REPORT_URL] in milagro['links']
     assert not any(row[1] == TUCSON_CARDS_CITY_AWARD_URL for row in milagro['links']), (
         'Disputed City award source remains on Milagro card')
     return frozenset(('sugar-hill-on-stone', 'project-pub-003'))
