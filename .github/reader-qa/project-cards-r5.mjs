@@ -106,6 +106,7 @@ try {
   writeFileSync(join(output,'internal-destinations.json'),JSON.stringify(internal,null,2));
  } finally {await referencePage.close();}
  for(const [path,spec] of Object.entries(specs)){
+  const cardCases={...spec.cards,...(spec.additional_cases||{})};
   const phoenix=path.startsWith('phoenix/'), sel=phoenix?'[data-connection-entry]':'[data-catalog-entry]';
   const prefix=phoenix?'connections':'catalog', group=phoenix?'#connection-filter':'#catalog-filter';
   const title=phoenix?'Phoenix Projects & phases — search results':'Tucson & Pima County Housing Projects & Outcomes records';
@@ -128,7 +129,7 @@ try {
      ['project-phoenix-manor',['2023 LIHTC award · not grant spending','The State Auditor lists Phoenix Manor / Reliant - Phoenix Manor, LLC for a 2023 4% award: $47,056,900 in tax credits over ten years. This is distinct from R4’s separately reported >$43.5m equity and is not grant dollars or spending.'],'PHX-WEB-028'],
      ['project-la-esperanza-terrace',['Council item 41 identifies 2021 HOME funds and a forward allocation of 2022 HOME funds available to the round; the project’s actual HOME year or split is not established.'],'PHX-WEB-049'],
     ];
-    for(const [id,expected] of Object.entries(spec.cards)){
+    for(const [id,expected] of Object.entries(cardCases)){
      try{
       await page.goto(origin+'/'+path+'#'+id);
       const card=page.locator('#'+id);
@@ -205,7 +206,7 @@ try {
      try{await choose('');}catch(error){independentFailures.push(`${control} filter reset: ${error.stack||error}`);}
     }
     try{
-     const focusId=Object.keys(spec.cards).at(-1);
+     const focusId=Object.keys(cardCases).at(-1);
      await page.goto('about:blank');
      await page.goto(origin+'/'+path+'#'+focusId);
      await page.waitForFunction(id=>document.activeElement.id===id,focusId);
@@ -227,7 +228,7 @@ try {
       assert.deepEqual(await report.locator('[data-print-record-id]').evaluateAll(ns=>ns.map(n=>n.dataset.printRecordId)),spec.order);
      }catch(error){independentFailures.push(`print preview list: ${error.stack||error}`);}
      const report=page.locator('#search-print-output');
-     for(const [id,expected] of Object.entries(spec.cards)){
+     for(const [id,expected] of Object.entries(cardCases)){
       try{
        const record=report.locator('[data-print-record-id="'+id+'"]');
        const links=await record.locator('a').evaluateAll(ns=>ns.map(a=>a.href));
