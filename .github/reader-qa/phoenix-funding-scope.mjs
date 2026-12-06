@@ -28,11 +28,13 @@ export const PHOENIX_FUNDING_PATHS = new Set([
   'scripts/fixtures/_nov19-approved-lists.json',
   'scripts/site_inspection_preservation.py',
   'scripts/test-category-search.cjs',
+  'scripts/test-category-search.mjs',
   'scripts/test-funding-framework.mjs',
   'scripts/test-funding-periods.cjs',
   'scripts/test-search-options.mjs',
 ]);
 const REVIEWED_SEARCH_OPTIONS_BLOB = '2f1d888ccff49eec0c82cdeca3c8d2de4cef0fbb';
+const REVIEWED_CATEGORY_SEARCH_BLOB = '4ee9d27199a47fcac306f7e8613f64a9d4077472';
 
 export function verifyPhoenixFundingScope({base = PHOENIX_FUNDING_BASE, head = 'HEAD', cwd = process.cwd()} = {}) {
   assert.equal(base, PHOENIX_FUNDING_BASE, 'Protected main moved; reconcile the candidate before release');
@@ -49,6 +51,13 @@ export function verifyPhoenixFundingScope({base = PHOENIX_FUNDING_BASE, head = '
   assert.equal(reviewed, REVIEWED_SEARCH_OPTIONS_BLOB, 'Reviewed Phoenix search-options test blob changed');
   assert.equal(committed, REVIEWED_SEARCH_OPTIONS_BLOB, 'Unreviewed Phoenix search-options test commit');
   assert.equal(working, REVIEWED_SEARCH_OPTIONS_BLOB, 'Unreviewed Phoenix search-options test bytes');
+  const category = 'scripts/test-category-search.mjs';
+  assert.equal(execFileSync('git', ['rev-parse', `f3eb5a29207070f9b46991a3acc63210cfeb0320:${category}`],
+    {cwd, encoding:'utf8'}).trim(), REVIEWED_CATEGORY_SEARCH_BLOB, 'Reviewed Phoenix category-search test blob changed');
+  assert.equal(execFileSync('git', ['rev-parse', `${head}:${category}`],
+    {cwd, encoding:'utf8'}).trim(), REVIEWED_CATEGORY_SEARCH_BLOB, 'Unreviewed Phoenix category-search test commit');
+  assert.equal(execFileSync('git', ['hash-object', category],
+    {cwd, encoding:'utf8'}).trim(), REVIEWED_CATEGORY_SEARCH_BLOB, 'Unreviewed Phoenix category-search test bytes');
   return actual;
 }
 
