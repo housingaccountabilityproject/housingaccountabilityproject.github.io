@@ -1869,6 +1869,13 @@ PHOENIX_CARDS_REVIEWED_PATHS = frozenset((
     'phoenix/projects.html',
     'scripts/build-phoenix-connections.py',
 ))
+PHOENIX_GIRASOL_VISIBILITY_BASE = 'e65045ed6856ddd73c755a2d6d5a76ad079df771'
+PHOENIX_GIRASOL_VISIBILITY_CANDIDATE = 'ee6b2b694f92ce3afbcc436b65345227691696e4'
+PHOENIX_GIRASOL_VISIBILITY_TREE = '2f24d7c0d72f05aac2510e1f31bd9158ca98e619'
+PHOENIX_GIRASOL_VISIBILITY_PATHS = frozenset((
+    'phoenix/projects.html',
+    'scripts/city_reader_guide.py',
+))
 TUCSON_CARDS_SEARCH_IDS = frozenset((
     'housing-projects.html#project-pub-003',
     'housing-projects.html#sugar-hill-on-stone',
@@ -1960,21 +1967,37 @@ def tucson_craycroft_fixture_delta(before, after):
 
 
 def verify_reviewed_phoenix_cards(root):
-    """Admit only the exact reviewed Phoenix card commit as a follow-up."""
+    """Admit the exact reviewed cards and pinned Girasol visibility follow-up."""
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
     assert git('rev-parse', PHOENIX_CARDS_REVIEWED_CANDIDATE + '^').decode().strip() == PHOENIX_CARDS_REVIEWED_BASE
     assert git('rev-parse', PHOENIX_CARDS_REVIEWED_CANDIDATE + '^{tree}').decode().strip() == PHOENIX_CARDS_REVIEWED_TREE
     git('merge-base', '--is-ancestor', PHOENIX_CARDS_REVIEWED_CANDIDATE, 'HEAD')
+    visibility_paths = frozenset()
+    reviewed_revision = PHOENIX_CARDS_REVIEWED_CANDIDATE
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', PHOENIX_GIRASOL_VISIBILITY_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        assert git('rev-parse', PHOENIX_GIRASOL_VISIBILITY_CANDIDATE + '^').decode().strip() == PHOENIX_GIRASOL_VISIBILITY_BASE
+        assert git('rev-parse', PHOENIX_GIRASOL_VISIBILITY_CANDIDATE + '^{tree}').decode().strip() == PHOENIX_GIRASOL_VISIBILITY_TREE
+        visibility_paths = frozenset(git('diff', '--no-renames', '--name-only',
+                                         PHOENIX_GIRASOL_VISIBILITY_BASE,
+                                         PHOENIX_GIRASOL_VISIBILITY_CANDIDATE, '--').decode().splitlines())
+        assert visibility_paths == PHOENIX_GIRASOL_VISIBILITY_PATHS, (
+            'Unexpected Girasol visibility follow-up paths',
+            sorted(visibility_paths ^ PHOENIX_GIRASOL_VISIBILITY_PATHS))
+        reviewed_revision = PHOENIX_GIRASOL_VISIBILITY_CANDIDATE
     changed = frozenset(git('diff', '--no-renames', '--name-only', PHOENIX_CARDS_REVIEWED_BASE,
                             PHOENIX_CARDS_REVIEWED_CANDIDATE, '--').decode().splitlines())
     assert changed == PHOENIX_CARDS_REVIEWED_PATHS, (
         'Unexpected reviewed Phoenix card paths', sorted(changed ^ PHOENIX_CARDS_REVIEWED_PATHS))
     for name in PHOENIX_CARDS_REVIEWED_PATHS:
-        assert (root / name).read_bytes() == git('show', PHOENIX_CARDS_REVIEWED_CANDIDATE + ':' + name), (
+        assert (root / name).read_bytes() == git('show', reviewed_revision + ':' + name), (
             'Reviewed Phoenix card bytes changed', name)
-    return PHOENIX_CARDS_REVIEWED_PATHS
+    for name in visibility_paths:
+        assert (root / name).read_bytes() == git('show', reviewed_revision + ':' + name), (
+            'Reviewed Girasol visibility bytes changed', name)
+    return PHOENIX_CARDS_REVIEWED_PATHS | visibility_paths
 
 
 def verify_tucson_cards_candidate(root):
