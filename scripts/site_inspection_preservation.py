@@ -2135,8 +2135,8 @@ def verify_reviewed_phoenix_funding(root):
     def changed_paths(*revisions):
         return set(git('diff', '--no-renames', '--name-only', *revisions, '--').decode().splitlines())
 
-    # Start with the immutable reviewed tree, then require the exact test repair
-    # and the record-level verified Tucson card successor on shared search files.
+    # Start with the immutable reviewed tree, then require the exact test repair,
+    # Tucson card successor, and separately pinned Phoenix card follow-up.
     tucson_paths = verify_tucson_cards_candidate(root)
     expected = (changed_paths(PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED) |
                 PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS | tucson_paths)
@@ -2146,7 +2146,8 @@ def verify_reviewed_phoenix_funding(root):
         assert hashlib.sha256(git('show', PHOENIX_FUNDING_REVIEWED + ':' + name)).hexdigest() == digest, name
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Phoenix search bytes', name)
     repair = changed_paths(PHOENIX_FUNDING_REVIEWED)
-    expected_repair = PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS | tucson_paths
+    expected_repair = (PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS |
+                       tucson_paths | verify_reviewed_phoenix_cards(root))
     assert repair == expected_repair, ('Unexpected Phoenix funding repair paths', sorted(repair ^ expected_repair))
     summary = git('diff', '--summary', PHOENIX_FUNDING_REVIEWED, '--').decode().splitlines()
     assert not any(' mode change ' in line for line in summary), 'Unexpected Phoenix funding repair mode change'
