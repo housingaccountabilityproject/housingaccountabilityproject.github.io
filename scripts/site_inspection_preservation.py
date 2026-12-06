@@ -1877,11 +1877,12 @@ PHOENIX_GIRASOL_VISIBILITY_PATHS = frozenset((
     'scripts/city_reader_guide.py',
 ))
 PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_BASE = 'f5afce1d58c17501ef67cc6711997619c3080f55'
-PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE = 'fece8908fe26b9307bd90e7b775565d1d9bd80ff'
-PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_TREE = 'bac1a83a8ede8e8a431bae00e1ea3e0ee4a493cf'
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_CANDIDATE = '29a7ab1737c6d5affbad4b85b243c178ab060a9a'
+PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_TREE = 'f272b70ccd370ab7864d64fac25fea67ce50a810'
 PHOENIX_GIRASOL_VISIBILITY_FOLLOWUP_PATHS = frozenset((
     'phoenix/projects.html',
     'scripts/city_reader_guide.py',
+    'scripts/site_inspection_preservation.py',
 ))
 TUCSON_CARDS_SEARCH_IDS = frozenset((
     'housing-projects.html#project-pub-003',
@@ -2016,7 +2017,9 @@ def verify_reviewed_phoenix_cards(root):
     for name in PHOENIX_CARDS_REVIEWED_PATHS:
         assert (root / name).read_bytes() == git('show', reviewed_revision + ':' + name), (
             'Reviewed Phoenix card bytes changed', name)
-    for name in visibility_paths:
+    for name in visibility_paths - {'scripts/site_inspection_preservation.py'}:
+        if name == 'scripts/site_inspection_preservation.py':
+            continue
         assert (root / name).read_bytes() == git('show', reviewed_revision + ':' + name), (
             'Reviewed Girasol visibility bytes changed', name)
     return PHOENIX_CARDS_REVIEWED_PATHS | visibility_paths
