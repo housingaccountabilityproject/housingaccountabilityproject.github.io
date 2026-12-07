@@ -1281,6 +1281,8 @@ def dec02_phx_transition(root):
 
 
 def dec02_phx_predecessor(root, name):
+    if hud_dec4_candidate(root) and name in HUD_DEC4_PINS:
+        return subprocess.check_output(['git', 'show', HUD_DEC4_BASE + ':' + name], cwd=root)
     if name in dec02_phx_transition(root):
         return subprocess.check_output(['git', 'show', DEC02_PHX_BASE + ':' + name], cwd=root)
     return audit_search_predecessor(root, name)
@@ -2293,7 +2295,68 @@ def phoenix_girasol_la_victoria_transition(root):
     return set(verify_reviewed_phoenix_cards(root))
 
 
+HUD_DEC4_BASE = 'c4ede85f8235261c9e7509d257585c2d989952df'
+HUD_DEC4_CONTENT_COMMIT = '511471b122d2570ed84becdc1295abd4c881ec3e'
+HUD_DEC4_PINS = {
+    'hud-coc-funding-court-tracker.html': '664a7bdb22d9394442a2eb3339053ce77175a3a728a49f4e8ac3b41616f7d735',
+    '.github/reader-qa/reader-upgrade-tracker.mjs': 'c08a1a0bf1eb1f3458b1fecda608c33f957cd85776d1661306fa59054f1abb0d',
+}
+HUD_DEC4_GUARD_DIGEST = '15c8957decbbcec650b608939cf757a5ed7dfebd50c78c74b560bcdf00c2800b'
+
+
+def hud_dec4_candidate(root):
+    return subprocess.run(
+        ['git', 'merge-base', '--is-ancestor', HUD_DEC4_CONTENT_COMMIT, 'HEAD'],
+        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    ).returncode == 0
+
+
+def hud_dec4_transition(root):
+    """Admit only the saved Dec. 4 tracker update on current protected main."""
+    if not hud_dec4_candidate(root):
+        return set()
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    paths = set(HUD_DEC4_PINS)
+    content_paths = set(git('diff', '--no-renames', '--name-only',
+                            HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').decode().splitlines())
+    assert content_paths == paths, ('Unexpected HUD content paths', sorted(content_paths ^ paths))
+    assert not git('diff', '--summary', HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').strip(), 'HUD content mode change'
+    for name, digest in HUD_DEC4_PINS.items():
+        assert hashlib.sha256(git('show', HUD_DEC4_CONTENT_COMMIT + ':' + name)).hexdigest() == digest, name
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('HUD working tree drift', name)
+    guard = (root / CONTACT_GUARD).read_bytes()
+    literal = f"HUD_DEC4_GUARD_DIGEST = '{HUD_DEC4_GUARD_DIGEST}'".encode()
+    assert guard.count(literal) == 1, 'HUD guard self-pin missing'
+    normalized = guard.replace(literal, b"HUD_DEC4_GUARD_DIGEST = '<reviewed>'")
+    assert hashlib.sha256(normalized).hexdigest() == HUD_DEC4_GUARD_DIGEST, 'Unreviewed HUD preservation guard'
+    downstream = set(git('diff', '--name-only', HUD_DEC4_CONTENT_COMMIT, 'HEAD', '--').decode().splitlines())
+    assert downstream == {CONTACT_GUARD}, ('Unexpected test-only downstream paths', sorted(downstream ^ {CONTACT_GUARD}))
+    all_paths = set(git('diff', '--name-only', HUD_DEC4_BASE, 'HEAD', '--').decode().splitlines())
+    expected = paths | {CONTACT_GUARD}
+    assert all_paths == expected, ('Unexpected HUD release paths', sorted(all_paths ^ expected))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
+    assert subprocess.run(['git', 'diff', '--quiet'], cwd=root).returncode == 0, 'Uncommitted tracked-file changes'
+    assert subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=root).returncode == 0, 'Unreviewed staged changes'
+    return expected
+
+
 def verify_release(root):
+    if hud_dec4_candidate(root):
+        # Audit the exact current main as the predecessor, then admit only the
+        # two pinned HUD files and their preservation guard.
+        import tempfile
+        from pathlib import Path
+        hud = hud_dec4_transition(root)
+        with tempfile.TemporaryDirectory(prefix='hap-hud-dec4-history-') as directory:
+            prior = Path(directory) / 'main'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), HUD_DEC4_BASE],
+                           cwd=root, check=True, stdout=subprocess.DEVNULL)
+            try:
+                historical = verify_release(prior)
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
+        return set(historical) | hud
     opinion = verify_opinion_successor(root)
     if opinion:
         # Run the complete historical chain on the immutable predecessor tree.
@@ -2394,6 +2457,7 @@ LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
 # Exact post-#123 Lariat successor: admit the reviewed card and generated search
 # outputs while keeping the opinion/release path guard closed to other edits.
 LARIAT_PR122_BASE = '2981a08374492fb67bca37d4272ebb36a1c0f333'
+LARIAT_PR122_SUCCESSOR = 'c4ede85f8235261c9e7509d257585c2d989952df'
 LARIAT_PR122_PATHS = frozenset((
     '.github/reader-qa/project-cards-q016.py',
     '.github/reader-qa/project-cards-r5.json',
@@ -2424,16 +2488,16 @@ def verify_lariat_pr122_successor(root):
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()
-    changed = set(git('diff', '--name-only', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines())
+    changed = set(git('diff', '--name-only', LARIAT_PR122_BASE, LARIAT_PR122_SUCCESSOR, '--').decode().splitlines())
     assert changed == LARIAT_PR122_PATHS, ('Unexpected Lariat successor paths', sorted(changed ^ LARIAT_PR122_PATHS))
     for name, blob in LARIAT_PR122_BLOBS.items():
-        assert git('rev-parse', 'HEAD:' + name).decode().strip() == blob, ('Unreviewed Lariat content', name)
+        assert git('rev-parse', LARIAT_PR122_SUCCESSOR + ':' + name).decode().strip() == blob, ('Unreviewed Lariat content', name)
         assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Lariat working tree drift', name)
     fixture_before = git('show', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
     assert git('rev-parse', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE).decode().strip() == LARIAT_CRAYCROFT_FIXTURE_BASE_BLOB
-    fixture_after = git('show', 'HEAD:' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    fixture_after = git('show', LARIAT_PR122_SUCCESSOR + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
     assert lariat_craycroft_fixture_delta(fixture_before, fixture_after) == frozenset(LARIAT_CRAYCROFT_FIXTURE_PINS)
-    summary = git('diff', '--summary', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines()
+    summary = git('diff', '--summary', LARIAT_PR122_BASE, LARIAT_PR122_SUCCESSOR, '--').decode().splitlines()
     assert not any(' mode change ' in line for line in summary), 'Unexpected Lariat file mode change'
     return set(LARIAT_PR122_PATHS)
 

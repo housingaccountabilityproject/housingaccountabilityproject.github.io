@@ -13,6 +13,7 @@ const title = 'HUD funding timeline: What happened and when';
 const intro = 'This timeline separates what the courts ordered, what the parties asked for, what HUD announced, and what records show about local submissions. Neither a request to the court nor a scheduled award date shows that HUD actually awarded funding.';
 const notice = 'HAP independently verified in the Rhode Island district court’s docket that the defendants filed a notice of appeal in State of Washington v. HUD on November 30 (No. 1:26-cv-00439, ECF 65). The notice was a filing, not an appellate ruling.';
 const order = 'HAP independently verified the district court’s November 30 text order in the Washington case docket. Pending a ruling on the defendants’ stay motion, the order paused the December 1 deadline for Tier 1 awards and the December 1 close of Tier 2 resubmissions. It did not prevent HUD from making Tier 1 awards on or after December 1. The order set December 2 for the plaintiffs’ response and December 4 for the defendants’ reply. The order did not announce any awards or set new dates for those two deadlines.';
+const dec4 = 'The U.S. District Court for the District of Rhode Island denied HUD’s motion to stay its November 20 order. It directed HUD to make Tier 1 awards by December 11 without applying any vacated provision, and only to projects their local Continuums of Care ranked in Tier 1. Any remaining funds are to be awarded through a new Tier 2 competition. HUD must file a Tier 1 compliance report by December 8 describing the steps taken and attaching written guidance or instructions issued to staff. HUD must publish the new Tier 2 competition terms by January 5, 2027, after which Continuums of Care have 60 days to submit applications. The order set no fixed date for Tier 2 awards. HUD must file status reports every 30 days until those awards, including a projected award date, and a final compliance report within 30 days after making them.';
 const gov = 'https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_26-cv-00439/pdf/USCOURTS-rid-1_26-cv-00439-1.pdf';
 const recap = n => `https://storage.courtlistener.com/recap/gov.uscourts.rid.62569/gov.uscourts.rid.62569.${n}.0.pdf`;
 const motion = 'https://content.govdelivery.com/attachments/USHUDOPA/2026/12/01/file_attachments/3877057/NAEH%20v.%20HUD%20%26%20Wash.%20v.%20HUD%20%28CA1%29%20-%20HUD%20Emergency%20Stay%20Motion%20%28FILED%2026-2354%29.pdf';
@@ -27,6 +28,7 @@ const entries = [
   ['nov30-washington-appeal','November 30, 2026 | Washington case: Notice of appeal filed.',['https://ecf.rid.uscourts.gov/doc1/16112589407?caseid=62592&de_seq_num=243']],
   ['nov30-text-order','November 30, 2026 | District court temporarily paused two deadlines.',['https://ecf.rid.uscourts.gov/']],
   ['dec1-first-circuit-motion','December 1, 2026 | HUD asked the First Circuit for a stay.',[motion+'#page=1',motion+'#page=11']],
+  ['dec4-order','December 4, 2026 | District court denied HUD’s stay request and revised the funding schedule.',['https://cases.justia.com/federal/district-courts/rhode-island/ridce/1%3A2026cv00439/62592/70/0.pdf']],
 ];
 const oldAnchors = ['main','what-happened','sources','latest-record-check','latest-record-check-heading','timeline','nov23-orders','nov25-stay-request','funding-process','funding-set-aside','arguments','arizona','next','tucson-pima','phoenix-maricopa'];
 const path = '/hud-coc-funding-court-tracker.html';
@@ -68,6 +70,10 @@ try {
       assert.equal(await page.locator('#nov30-washington-appeal > p').first().innerText(),notice);
       assert.equal(await page.locator('#nov30-text-order > p').first().innerText(),order);
       assert.equal(await page.locator('#nov30-text-order a').innerText(),'Find the docket entry in PACER');
+      assert.equal(await page.locator('#latest-record-check-heading').innerText(),'Latest record check · December 7, 2026');
+      assert.match(await page.locator('#latest-record-check').innerText(),/December 4 schedule/);
+      assert.equal(await page.locator('#dec4-order > p').first().innerText(),dec4);
+      assert.equal(await page.locator('#dec4-order a').getAttribute('href'),entries.at(-1)[2][0]);
       assert.equal(await page.locator('#nov29-research-note').getAttribute('data-timeline-kind'),'research-note');
       assert.match(await page.locator('#nov20-ruling').innerText(),/Historical November 20 schedule/);
       assert.match(await page.locator('#dec1-first-circuit-motion').innerText(),/has not independently verified a later First Circuit ruling/);
@@ -99,7 +105,7 @@ try {
     for (const [,heading] of entries) assert(text.includes(heading),heading);
     assert(text.includes(notice)); assert(text.includes(order)); assert(text.includes(intro));
     const annotations=execPDF('pdfinfo',['-url',pdf],{encoding:'utf8'});
-    for (const url of [recap(54)+'#page=2',recap(58)+'#page=1','https://ecf.rid.uscourts.gov/']) assert(annotations.includes(url),url);
+    for (const url of [recap(54)+'#page=2',recap(58)+'#page=1','https://ecf.rid.uscourts.gov/','https://cases.justia.com/federal/district-courts/rhode-island/ridce/1%3A2026cv00439/62592/70/0.pdf']) assert(annotations.includes(url),url);
   });
 } finally {
   writeFileSync(join(output,'results.json'),JSON.stringify({revision:process.env.GITHUB_SHA,chromium:browser?.version(),cases},null,2));
