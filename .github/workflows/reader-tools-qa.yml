@@ -159,6 +159,8 @@ jobs:
           if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs
+      - name: Verify Daily Star opinion placements on narrow screens
+        run: node scripts/test-opinion-placements.mjs
       - run: node scripts/test-portable-print.mjs
       - run: node scripts/test-review-print.mjs
       - run: node scripts/test-fragment-navigation.mjs

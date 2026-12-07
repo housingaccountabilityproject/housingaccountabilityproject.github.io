@@ -35,6 +35,17 @@ for rel in TUCSON_PAGES:
  p=ROOT/('tucson/index.html' if rel=='index.html' else rel)
  if p.name.startswith('google') or p.name=='search.html':continue
  doc=html.parse(str(p)); main=doc.xpath('//main')[0]; title=clean(' '.join(doc.xpath('//h1//text()')))
+ # The guest opinion is a related link, not a new research/search record.
+ if rel == 'research-updates.html':
+  article=main.xpath('//*[@id="desert-cove-approvals-2026-11-19"]')[0]
+  for node in list(article)[-4:]:
+   if node.tag != 'p': raise AssertionError('Unexpected Desert Cove related-opinion placement')
+   node.drop_tree()
+ if rel == 'about.html':
+  card=main.xpath('//aside[contains(concat(" ",normalize-space(@class)," ")," card ")][.//h3[normalize-space()="William Connell"]]')[0]
+  node=card[-1]
+  if node.tag != 'p' or 'Published writing' not in node.text_content(): raise AssertionError('Unexpected founder writing placement')
+  node.drop_tree()
  # Index rendered public content only, never repository notes or personal records.
  for unwanted in list(main.iterdescendants()):
   if is_search_ui(unwanted) and unwanted.getparent() is not None:unwanted.drop_tree()
