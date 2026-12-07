@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -33,7 +34,23 @@ from site_inspection_preservation import (
     PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_SEARCH_PINS, verify_reviewed_phoenix_funding,
     TUCSON_CARDS_APPROVED_HEAD, TUCSON_CARDS_Q016_SEARCH_PINS, verify_tucson_cards_candidate,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
+    OPINION_BASE, verify_release,
 )
+
+
+@contextmanager
+def verified_q016_history():
+    # The current test merge must first pass the complete successor audit.
+    verify_release(ROOT)
+    with tempfile.TemporaryDirectory(prefix='hap-q016-predecessor-') as temporary:
+        prior = Path(temporary) / 'prior'
+        subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
+                       cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        try:
+            yield prior
+        finally:
+            subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
 HERE = Path(__file__).resolve().parent
 PINS = {'assets/search-index.js': '35552b78e0b384061c7b3e081e45dd7f95828323ee82994e198270410f35ae3e', 'assets/search-source-urls.js': '433c43ef37f48c0522bc3e31628d4490c2abbdb0a2580772e5ee375ff3e4a836', 'data/search-coverage.json': '9c4b6be04b1b2a40d768e60138fe5132ec1fad48990521370470103cf0635b8e'}
@@ -196,14 +213,16 @@ with tempfile.TemporaryDirectory() as temporary:
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = PHOENIX_CARDS_PINS[name]
     fixture['category_count'] += 13
-    verify_reviewed_phoenix_funding(ROOT)
+    with verified_q016_history() as prior:
+        verify_reviewed_phoenix_funding(prior)
     assert fixture['category_count'] == 256
     assert phoenix_cards_search == PHOENIX_FUNDING_SEARCH_PINS.keys()
     for name, digest in PHOENIX_FUNDING_SEARCH_PINS.items():
         prior = subprocess.check_output(['git', 'show', PHOENIX_FUNDING_BASE + ':' + name], cwd=ROOT)
         assert hashlib.sha256(prior).hexdigest() == fixture['content_sha256'][name], name
         fixture['content_sha256'][name] = digest
-    verify_tucson_cards_candidate(ROOT)
+    with verified_q016_history() as prior:
+        verify_tucson_cards_candidate(prior)
     assert set(TUCSON_CARDS_Q016_SEARCH_PINS) <= fixture['content_sha256'].keys()
     for name, digest in TUCSON_CARDS_Q016_SEARCH_PINS.items():
         reviewed = subprocess.check_output(

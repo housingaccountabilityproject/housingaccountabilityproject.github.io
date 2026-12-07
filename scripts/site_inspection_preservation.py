@@ -2304,6 +2304,7 @@ OPINION_APPROVED_PATHS = frozenset((
 ))
 OPINION_CORRECTION_PATHS = frozenset((
     'scripts/site_inspection_preservation.py', 'scripts/test-opinion-placements.mjs',
+    '.github/reader-qa/project-cards-q016.py',
 ))
 
 
