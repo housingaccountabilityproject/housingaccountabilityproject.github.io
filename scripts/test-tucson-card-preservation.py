@@ -3,12 +3,17 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
+import tempfile
 
 from site_inspection_preservation import (
+    LARIAT_PR122_BASE,
+    OPINION_BASE,
     TUCSON_CARDS_BASE,
     tucson_craycroft_fixture_delta,
     tucson_project_fixture_delta,
     tucson_search_record_delta,
+    verify_lariat_pr122_successor,
     verify_tucson_cards_candidate,
 )
 
@@ -38,6 +43,21 @@ def rejected(call, label):
 
 
 def main():
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        verify_lariat_pr122_successor(ROOT)
+        with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-test-') as directory:
+            prior = Path(directory) / 'main'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            try:
+                subprocess.run([sys.executable, str(prior / 'scripts/test-tucson-card-preservation.py')],
+                               cwd=prior, check=True)
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        print('PASS exact Lariat successor plus historical Tucson preservation suite')
+        return
     verify_tucson_cards_candidate(ROOT)
     before = git('show', TUCSON_CARDS_BASE + ':assets/search-index.js')
     after = git('show', 'HEAD:assets/search-index.js')

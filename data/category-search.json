@@ -27329,7 +27329,8 @@
       "label": "April 2024 financing proposal · February / March 2026 opening reports · count differs in City plan",
       "summary": [
         "Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component.",
-        "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening."
+        "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening.",
+        "Arizona Auditor General Report 26-118 lists two separate 2023 Low-Income Housing Tax Credit awards for La Victoria Commons: the 9% row lists 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89); the 4% row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit amounts, not equity, cash received, or spending. Preserve the row counts as printed; do not add them to claim 156 unique rentals. The awards do not resolve the 104-versus-109 rental discrepancy, establish executed ground leases or current availability, or change the 19 ownership homes into rentals."
       ],
       "caveats": [
         "The 2026–27 Tempe housing agency plan summary lists 109 rental units. The final count has not been independently reconciled. Current rental vacancies and completion or sales of the 19 townhomes are not independently confirmed.",
@@ -27358,6 +27359,14 @@
         {
           "title": "Tempe 2026–27 housing agency plan summary",
           "url": "https://www.tempe.gov/home/showpublisheddocument/117462/639120226724370000"
+        },
+        {
+          "title": "Auditor Report 26-118, Table 5, PDF p. 89 / printed a-5",
+          "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89"
+        },
+        {
+          "title": "Auditor Report 26-118, Table 6, PDF p. 99 / printed a-15",
+          "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99"
         }
       ],
       "links": [
@@ -27370,7 +27379,8 @@
         "PHX-TEMPE-001",
         "PHX-TEMPE-002",
         "PHX-TEMPE-003",
-        "PHX-TEMPE-004"
+        "PHX-TEMPE-004",
+        "PHX-AZ-003"
       ],
       "aliases": [],
       "raw": {
@@ -27384,7 +27394,8 @@
         ],
         "summary": [
           "Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component.",
-          "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening."
+          "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening.",
+          "Arizona Auditor General Report 26-118 lists two separate 2023 Low-Income Housing Tax Credit awards for La Victoria Commons: the 9% row lists 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89); the 4% row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit amounts, not equity, cash received, or spending. Preserve the row counts as printed; do not add them to claim 156 unique rentals. The awards do not resolve the 104-versus-109 rental discrepancy, establish executed ground leases or current availability, or change the 19 ownership homes into rentals."
         ],
         "context": [
           "Scope Tempe, Maricopa County · La Victoria Commons Time period April 25, 2024 Council agenda; February 26, 2026 grand opening; March 2, 2026 City announcement; 2026–27 housing plan summary; active financing period unverified",
@@ -27398,7 +27409,8 @@
           "PHX-TEMPE-001",
           "PHX-TEMPE-002",
           "PHX-TEMPE-003",
-          "PHX-TEMPE-004"
+          "PHX-TEMPE-004",
+          "PHX-AZ-003"
         ],
         "citations": [
           {
@@ -27431,6 +27443,22 @@
             ],
             "title": "Tempe 2026–27 housing agency plan summary",
             "url": "https://www.tempe.gov/home/showpublisheddocument/117462/639120226724370000",
+            "locator": ""
+          },
+          {
+            "source_ids": [
+              "PHX-AZ-003"
+            ],
+            "title": "Auditor Report 26-118, Table 5, PDF p. 89 / printed a-5",
+            "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89",
+            "locator": ""
+          },
+          {
+            "source_ids": [
+              "PHX-AZ-003"
+            ],
+            "title": "Auditor Report 26-118, Table 6, PDF p. 99 / printed a-15",
+            "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99",
             "locator": ""
           }
         ],
@@ -27466,7 +27494,7 @@
         }
       ],
       "periodLeads": [],
-      "searchText": "phoenix:PHX-WEB-029 PHX-WEB-029 PHX-WEB-029 phoenix funding La Victoria Commons: rental opening reported; counts differ Proposed ground leases Project funding City of Tempe (ground leases) Low-Income Housing Tax Credit (LIHTC) Tempe, Maricopa County · La Victoria Commons 2024 April 2024 financing proposal · February / March 2026 opening reports · count differs in City plan Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component. Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening. The 2026–27 Tempe housing agency plan summary lists 109 rental units. The final count has not been independently reconciled. Current rental vacancies and completion or sales of the 19 townhomes are not independently confirmed. The 2024 agenda identifies proposed ground leases, not executed leases or a financing close. Its meeting date and the 2026 opening reports do not establish an active funding period or disbursement. Scope Tempe, Maricopa County · La Victoria Commons Time period April 25, 2024 Council agenda; February 26, 2026 grand opening; March 2, 2026 City announcement; 2026–27 housing plan summary; active financing period unverified PHX-WEB-029 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-029 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-029 Tempe April 25, 2024 Council agenda https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe March 2, 2026 opening announcement https://www.tempe.gov/Home/Components/News/News/18749/1414 MolinaCares La Victoria Commons opening report https://molinacares.com/la-victoria-commons-opens-with-on-site-integrated-health-services/ Tempe 2026–27 housing agency plan summary https://www.tempe.gov/home/showpublisheddocument/117462/639120226724370000 Project and evidence connections https://housingaccountabilityproject.github.io/phoenix/projects.html#project-la-victoria-commons PHX-TEMPE-001 PHX-TEMPE-002 PHX-TEMPE-003 PHX-TEMPE-004 Dated Council financing agenda April 25, 2024 is the date of the Council agenda. A fiscal or active program period is unverified. https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe April 25, 2024 Council agenda Source passages checked November 10, 2026 (MST). Active period: not yet verified documented_actions_only not_established April 25, 2024 is the date of the Council agenda. A fiscal or active program period is unverified. April 25, 2024 Tempe Council agenda and proposed ground leases https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe April 25, 2024 Council agenda"
+      "searchText": "phoenix:PHX-WEB-029 PHX-WEB-029 PHX-WEB-029 phoenix funding La Victoria Commons: rental opening reported; counts differ Proposed ground leases Project funding City of Tempe (ground leases) Low-Income Housing Tax Credit (LIHTC) Tempe, Maricopa County · La Victoria Commons 2024 April 2024 financing proposal · February / March 2026 opening reports · count differs in City plan Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component. Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening. Arizona Auditor General Report 26-118 lists two separate 2023 Low-Income Housing Tax Credit awards for La Victoria Commons: the 9% row lists 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89); the 4% row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit amounts, not equity, cash received, or spending. Preserve the row counts as printed; do not add them to claim 156 unique rentals. The awards do not resolve the 104-versus-109 rental discrepancy, establish executed ground leases or current availability, or change the 19 ownership homes into rentals. The 2026–27 Tempe housing agency plan summary lists 109 rental units. The final count has not been independently reconciled. Current rental vacancies and completion or sales of the 19 townhomes are not independently confirmed. The 2024 agenda identifies proposed ground leases, not executed leases or a financing close. Its meeting date and the 2026 opening reports do not establish an active funding period or disbursement. Scope Tempe, Maricopa County · La Victoria Commons Time period April 25, 2024 Council agenda; February 26, 2026 grand opening; March 2, 2026 City announcement; 2026–27 housing plan summary; active financing period unverified PHX-WEB-029 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-029 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-029 Tempe April 25, 2024 Council agenda https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe March 2, 2026 opening announcement https://www.tempe.gov/Home/Components/News/News/18749/1414 MolinaCares La Victoria Commons opening report https://molinacares.com/la-victoria-commons-opens-with-on-site-integrated-health-services/ Tempe 2026–27 housing agency plan summary https://www.tempe.gov/home/showpublisheddocument/117462/639120226724370000 Auditor Report 26-118, Table 5, PDF p. 89 / printed a-5 https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89 Auditor Report 26-118, Table 6, PDF p. 99 / printed a-15 https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99 Project and evidence connections https://housingaccountabilityproject.github.io/phoenix/projects.html#project-la-victoria-commons PHX-TEMPE-001 PHX-TEMPE-002 PHX-TEMPE-003 PHX-TEMPE-004 PHX-AZ-003 Dated Council financing agenda April 25, 2024 is the date of the Council agenda. A fiscal or active program period is unverified. https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe April 25, 2024 Council agenda Source passages checked November 10, 2026 (MST). Active period: not yet verified documented_actions_only not_established April 25, 2024 is the date of the Council agenda. A fiscal or active program period is unverified. April 25, 2024 Tempe Council agenda and proposed ground leases https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2 Tempe April 25, 2024 Council agenda"
     },
     {
       "key": "phoenix:PHX-WEB-030",

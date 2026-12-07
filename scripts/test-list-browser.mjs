@@ -40,6 +40,9 @@ const expectedPhoenixRecordIds=[
  'source-PHX-N24-LEASE',
  ...batchAPhoenixRecordIds.slice(masterLeaseInsertion),
 ];
+const laVictoriaSourceInsertion=expectedPhoenixRecordIds.indexOf('source-PHX-TEMPE-004');
+assert(laVictoriaSourceInsertion>=0,'La Victoria’s prior source set remains an independent insertion anchor');
+expectedPhoenixRecordIds.splice(laVictoriaSourceInsertion+1,0,'source-PHX-AZ-003');
 const reconciliationSourceInsertion=expectedPhoenixRecordIds.indexOf('source-PHX-N19-03-01');
 assert(reconciliationSourceInsertion>=0,'Treasury source sequence remains an independent anchor');
 expectedPhoenixRecordIds.splice(reconciliationSourceInsertion,0,'source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001');

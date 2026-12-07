@@ -15,9 +15,10 @@ data = json.loads((ROOT / 'data/phoenix-records.json').read_text())
 page = html.parse(str(ROOT / 'phoenix/records.html'))
 records = data['records']
 sources = {s['id']: s for s in data['sources']}
-assert len(sources) == len(data['sources']) == 75
+assert len(sources) == len(data['sources']) == 76
 metadata = json.loads((ROOT / 'data/phoenix-source-metadata.json').read_text())
 assert set(metadata['sources']) == set(sources), 'Every indexed source needs explicit navigation metadata'
+assert metadata['source_record_scopes'] == {'PHX-AZ-003': ['PHX-WEB-029']}, 'Auditor report source is scoped to the approved La Victoria finding only'
 for sid, source in sources.items():
     value = source['metadata']
     assert value == metadata['sources'][sid]
@@ -81,7 +82,7 @@ assert all(term in ' '.join(master_lease['limitations'])
                         'program payments', 'completed move-ins', 'remain unverified'])
 for rid, expected_sources, phrases in [
     ('PHX-WEB-028', ['PHX-R4-001','PHX-R4-002'], ['450 existing', 'preservation', 'Occupancy, household outcomes']),
-    ('PHX-WEB-029', ['PHX-TEMPE-001', 'PHX-TEMPE-002', 'PHX-TEMPE-003', 'PHX-TEMPE-004'], ['two 52-apartment', '104 apartments', '19 townhomes', 'opened and were leasing', '109 rental units', 'not been independently reconciled', 'Current rental vacancies', 'active funding period or disbursement']),
+    ('PHX-WEB-029', ['PHX-TEMPE-001', 'PHX-TEMPE-002', 'PHX-TEMPE-003', 'PHX-TEMPE-004', 'PHX-AZ-003'], ['two 52-apartment', '104 apartments', '19 townhomes', 'opened and were leasing', '2023 Low-Income Housing Tax Credit awards', 'Table 5, PDF p. 89', 'Table 6, PDF p. 99', '$25,000,000', '$6,959,200', 'nominal tax-credit amounts', 'not equity, cash received, or spending', 'do not add them to claim 156 unique rentals', '109 rental units', 'not been independently reconciled', 'Current rental vacancies', 'active funding period or disbursement']),
     ('PHX-WEB-030', ['PHX-SHELTER-001','PHX-SHELTER-002','PHX-SHELTER-003'], ['$6 million', '$2 million', '$8 million', 'future construction', 'cash paid', 'people served']),
 ]:
     record = findings[rid]
@@ -89,6 +90,15 @@ for rid, expected_sources, phrases in [
     assert all(phrase in ' '.join(record['summary'] + record['limitations']) for phrase in phrases), rid
 assert sources['PHX-R4-001']['metadata']['reporting_years'] == []
 assert sources['PHX-SHELTER-001']['url'].endswith('#page=89')
+la_victoria = findings['PHX-WEB-029']
+assert sources['PHX-AZ-003']['url'] == 'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf'
+assert sources['PHX-AZ-003']['metadata']['agency'] == 'arizona-auditor'
+assert sources['PHX-AZ-003']['metadata']['reporting_years'] == ['2023']
+assert [citation['url'] for citation in la_victoria['citations'] if citation['source_ids'] == ['PHX-AZ-003']] == [
+    'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89',
+    'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99',
+]
+assert 'do not sum row units as unique rentals' in sources['PHX-AZ-003']['note']
 assert '7761610' in sources['PHX-SHELTER-002']['url']
 # The two new reader aids retain their distinct measures and limitations.
 aap = findings['PHX-WEB-037']
@@ -170,8 +180,8 @@ else:
 assert sum(p['kind'] == 'development' for p in projects) == 18
 assert sum(p['kind'] == 'planning-area' for p in projects) == 1
 overview = html.parse(str(ROOT / 'phoenix/index.html'))
-assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['141 evidence browser entries']
-assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['53 evidence entries · 75 source IDs · 10 questions · 3 evidence needs.']
+assert overview.xpath('//*[@data-phoenix-index-total]/text()') == ['142 evidence browser entries']
+assert overview.xpath('//*[@data-phoenix-index-counts]/text()') == ['53 evidence entries · 76 source IDs · 10 questions · 3 evidence needs.']
 assert overview.xpath('//*[@data-phoenix-project-counts]/text()') == ['18 developments + 1 planning area']
 assert {p['id'] for p in projects if 'PHX-WEB-002' in p['record_ids']} == {'bell', 'pueblo', 'garfield-ii', 'falcon-park', 'harmony'}
 record_map = {r['id']: r for r in records}
@@ -240,6 +250,6 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-records.py')],
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-connections.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-project-pages.py')], check=True)
 assert before == [hashlib.sha256(p.read_bytes()).digest() for p in outputs], 'Index is stale or nondeterministic'
-print('PASS: 53 evidence entries, 10 questions, 3 evidence needs, 75 linked source IDs; unique IDs, local destinations and deterministic generation.')
+print('PASS: 53 evidence entries, 10 questions, 3 evidence needs, 76 linked source IDs; unique IDs, local destinations and deterministic generation.')
 print('PASS: 18 development connections, separate planning area, 13 mapped evidence needs and complete local navigation.')
 print('PASS: 2 dated comparisons preserve published statements, limitations, date meanings and source relationships.')
