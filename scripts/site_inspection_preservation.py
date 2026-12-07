@@ -2338,7 +2338,7 @@ OPINION_CORRECTION_PATHS = frozenset((
 ))
 LA_VICTORIA_RECORDS_CANDIDATE = '83186e3c2f37a5618aa381a6da3b5c306ad129b3'
 LA_VICTORIA_RECORDS_TREE = '34b8b1a3a73afb5d3ff2c5272ea1f11fcdad6d24'
-LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256 = '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5'
+LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256 = '0e830ef3835d70ddef02f8ecf69a8b66f8bc443d91bf546b06fe79287230a38a'
 LA_VICTORIA_RECORDS_Q016_SEARCH_BEFORE = {
     'assets/category-search-data.js': '6c0bd2c08998469c2e9797ef6e79dc0eca4808fc3856a9828b4703f3f427c2ce',
     'data/category-search.json': 'b85b003915e5de34e5e473d3725efb282540f8f305a867163b85b1e7217aade3',
@@ -2358,7 +2358,7 @@ LA_VICTORIA_RECORDS_PATHS = frozenset((
 LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
     'scripts/test-phoenix-index.mjs': '2f8d3334ed4849a6636aac256bb452f44d1625c70f644bcd2ba56ce89310ee58',
     'scripts/test-phoenix-filters.mjs': '2065774b0b9fb58ecbaa2b5b5e361891f0601b4160e327b6872ea91bff64733a',
-    '.github/reader-qa/project-cards-q016.py': '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5',
+    '.github/reader-qa/project-cards-q016.py': '0e830ef3835d70ddef02f8ecf69a8b66f8bc443d91bf546b06fe79287230a38a',
     'scripts/test-list-browser.mjs': 'eb9a297c320dd57911ad6d666784a82a4b547a8be2ad847b07cdf1a98a792b23',
 }
 
@@ -2366,6 +2366,7 @@ LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
 # outputs while keeping the opinion/release path guard closed to other edits.
 LARIAT_PR122_BASE = '2981a08374492fb67bca37d4272ebb36a1c0f333'
 LARIAT_PR122_PATHS = frozenset((
+    '.github/reader-qa/project-cards-q016.py',
     '.github/reader-qa/project-cards-r5.json',
     'assets/search-index.js',
     'assets/search-source-urls.js',
@@ -2375,6 +2376,7 @@ LARIAT_PR122_PATHS = frozenset((
     'scripts/test-tucson-card-preservation.py',
 ))
 LARIAT_PR122_BLOBS = {
+    '.github/reader-qa/project-cards-q016.py': 'edc96cad6267d507a8ca80395ede9fea50978db1',
     '.github/reader-qa/project-cards-r5.json': '969fc85aa86a07b11bfe50937b104c148bc15e96',
     'assets/search-index.js': '2c0b743a628fcb2d447b6f632c09831eefd162e8',
     'assets/search-source-urls.js': 'ff3bc25d152072a630c7c90fd054751e99c11053',
