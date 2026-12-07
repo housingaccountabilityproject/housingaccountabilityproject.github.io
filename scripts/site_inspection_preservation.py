@@ -2032,11 +2032,28 @@ def verify_reviewed_phoenix_cards(root):
 
 
 def verify_tucson_cards_candidate(root):
-    """Pin the reviewed Tucson candidate and its exact Milagro-only refinement."""
+    """Verify the Tucson candidate at its last matching historical main."""
     from copy import deepcopy
     from lxml import etree, html
+    from pathlib import Path
+    import tempfile
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
+    # Later approved releases added paths after the Tucson follow-up was
+    # reviewed. Validate that historical chain at OPINION_BASE, then validate
+    # the current Lariat delta separately against its exact current-main base.
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        verify_lariat_pr122_successor(root)
+        with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-history-') as directory:
+            prior = Path(directory) / 'main'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
+                           cwd=root, check=True, stdout=subprocess.DEVNULL)
+            try:
+                return verify_tucson_cards_candidate(prior)
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^').decode().strip() == TUCSON_CARDS_BASE
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
     git('merge-base', '--is-ancestor', TUCSON_CARDS_CANDIDATE, 'HEAD')
@@ -2355,6 +2372,7 @@ LARIAT_PR122_PATHS = frozenset((
     'data/search-coverage.json',
     'housing-projects.html',
     'scripts/site_inspection_preservation.py',
+    'scripts/test-tucson-card-preservation.py',
 ))
 LARIAT_PR122_BLOBS = {
     '.github/reader-qa/project-cards-r5.json': '969fc85aa86a07b11bfe50937b104c148bc15e96',
@@ -2362,6 +2380,7 @@ LARIAT_PR122_BLOBS = {
     'assets/search-source-urls.js': 'ff3bc25d152072a630c7c90fd054751e99c11053',
     'data/search-coverage.json': '13829f9f130696e8b435fef7617b15dab80d68aa',
     'housing-projects.html': '5895ec4685f8fb850492686b389cee72edaeb246',
+    'scripts/test-tucson-card-preservation.py': '8804944d1ff69abd29a55e3eff34d3e8e9dd9c72',
 }
 
 
