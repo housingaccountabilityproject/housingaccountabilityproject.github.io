@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {existsSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
+import {existsSync, realpathSync} from 'node:fs';
+import {join} from 'node:path';
 import {chromium} from 'playwright';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+assert(process.env.RUNNER_TEMP, 'RUNNER_TEMP is required for the audited Pages build');
+const root = realpathSync(join(process.env.RUNNER_TEMP, 'hap-q016-pages-output'));
+assert(existsSync(join(root, 'research-updates.html')) && existsSync(join(root, 'about.html')));
+assert(existsSync('/tmp/hap-release-audit/production-privacy.json'), 'Production audit must finish before browser QA');
 const base = 'http://127.0.0.1:8798';
 const url = 'https://tucson.com/opinion/column/article_23b038c4-d708-449e-bf8e-afdaec6548ba.html';
 const server = spawn('python3', ['-m', 'http.server', '8798', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});
