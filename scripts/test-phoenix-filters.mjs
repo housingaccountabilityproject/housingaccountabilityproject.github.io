@@ -39,7 +39,7 @@ const batchAAll=[...batchA.addedRecordIds,...insertBatchASources(approvedLists.p
 assert.deepEqual(batchAAll,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
 const reconciliationRecordIds=Array.from({length:13}, (_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
 const approvedIds={
-  all:insertReviewedSources(insertAfter([...batchA.addedRecordIds,...reconciliationRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)], 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
+  all:insertReviewedSources(insertAfter(insertAfter([...batchA.addedRecordIds,...reconciliationRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)], 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   funding:[...reconciliationRecordIds,...approvedLists.phoenixFunding.expectedIds],
   source:insertReviewedSources(insertAfter(insertAfter(insertBatchASources(approvedLists.phoenixSources.expectedIds), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   question:approvedLists.phoenixQuestions.expectedIds,
