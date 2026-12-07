@@ -41,7 +41,7 @@ const reconciliationRecordIds=Array.from({length:13}, (_,i)=>`PHX-WEB-${String(3
 const approvedIds={
   all:insertReviewedSources(insertAfter([...batchA.addedRecordIds,...reconciliationRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)], 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   funding:[...reconciliationRecordIds,...approvedLists.phoenixFunding.expectedIds],
-  source:insertReviewedSources(insertAfter(insertBatchASources(approvedLists.phoenixSources.expectedIds), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
+  source:insertReviewedSources(insertAfter(insertAfter(insertBatchASources(approvedLists.phoenixSources.expectedIds), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   question:approvedLists.phoenixQuestions.expectedIds,
 };
 const views = [['all','All entries'], ['funding','Funding'], ['source','Sources'], ['question','Questions']].map(([view,name])=>[view,name,approvedIds[view].length]);

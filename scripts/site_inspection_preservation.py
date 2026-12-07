@@ -2310,6 +2310,7 @@ OPINION_CORRECTION_PATHS = frozenset((
     'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
     'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
     'scripts/test-category-search.cjs', 'scripts/test-phoenix-index.mjs',
+    'scripts/test-phoenix-filters.mjs',
     'scripts/test-search-print.mjs',
 ))
 LA_VICTORIA_RECORDS_CANDIDATE = '83186e3c2f37a5618aa381a6da3b5c306ad129b3'
@@ -2319,9 +2320,13 @@ LA_VICTORIA_RECORDS_PATHS = frozenset((
     'data/phoenix-records.json', 'data/phoenix-source-metadata.json',
     'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
     'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
-    'scripts/test-category-search.cjs', 'scripts/test-phoenix-index.mjs',
+    'scripts/test-category-search.cjs',
     'scripts/test-search-print.mjs',
 ))
+LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
+    'scripts/test-phoenix-index.mjs': '2f8d3334ed4849a6636aac256bb452f44d1625c70f644bcd2ba56ce89310ee58',
+    'scripts/test-phoenix-filters.mjs': '95aa1616b28f1b16f0517553e18b0a05cf0d474c469f0bcb7d24d6ee268fa60c',
+}
 
 
 @lru_cache(maxsize=1)
@@ -2343,6 +2348,9 @@ def verify_opinion_successor(root):
         for name in LA_VICTORIA_RECORDS_PATHS:
             assert git('show', 'HEAD:' + name) == git('show', LA_VICTORIA_RECORDS_CANDIDATE + ':' + name), (
                 'La Victoria Records candidate content changed', name)
+        for name, digest in LA_VICTORIA_RECORDS_CORRECTION_HASHES.items():
+            assert hashlib.sha256(git('show', 'HEAD:' + name)).hexdigest() == digest, (
+                'La Victoria Records assertion changed', name)
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
     assert not git('diff', '--summary', OPINION_APPROVED, 'HEAD', '--').strip(), 'Opinion correction mode change'
     for name in expected:
