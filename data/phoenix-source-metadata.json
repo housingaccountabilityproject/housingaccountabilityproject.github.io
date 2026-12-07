@@ -18,7 +18,8 @@
     "national-church-residences": "National Church Residences (operator)",
     "city-goodyear": "City of Goodyear",
     "us-treasury": "U.S. Department of the Treasury",
-    "arizona-ida": "Arizona Industrial Development Authority"
+    "arizona-ida": "Arizona Industrial Development Authority",
+    "arizona-auditor": "Arizona Auditor General"
   },
   "programs": {
     "home": "HOME",
@@ -1204,7 +1205,26 @@
       "date_basis": "Register lists October 25, 2022 closing and FY2023 separately.",
       "date_basis_url": "projects.html#project-solana-villas",
       "retrieved_on": "2026-12-05"
+    },
+    "PHX-AZ-003": {
+      "agency": "arizona-auditor",
+      "programs": [
+        "lihtc"
+      ],
+      "document_type": "audit",
+      "reporting_years": [
+        "2023"
+      ],
+      "year_status": "stated",
+      "date_basis": "Appendix Tables 5 and 6 identify 2023 as the tax-credit award year; it does not establish equity, cash received, or spending.",
+      "date_basis_url": "index.html#PHX-WEB-029",
+      "retrieved_on": "2026-12-05"
     }
   },
-  "research_snapshot": "2026-11-10"
+  "research_snapshot": "2026-11-10",
+  "source_record_scopes": {
+    "PHX-AZ-003": [
+      "PHX-WEB-029"
+    ]
+  }
 }

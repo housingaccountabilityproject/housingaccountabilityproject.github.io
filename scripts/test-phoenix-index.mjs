@@ -24,10 +24,10 @@ const withReviewedSources = ids => {
   return insertAfter(moreland, 'source-PHX-HAMC-002', [hamcScheduleSource]);
 };
 const reconciliationSourceIds = ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'];
-const expectedSourceIds = insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-MC-PLAN-001', reconciliationSourceIds);
+const expectedSourceIds = insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds);
 const reconciliationRecordIds = Array.from({length:13}, (_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
 const expectedFundingIds = [...reconciliationRecordIds, ...approvedLists.phoenixFunding.expectedIds];
-const expectedAllIds = [...batchA.addedRecordIds, ...reconciliationRecordIds, ...insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-MC-PLAN-001', reconciliationSourceIds)];
+const expectedAllIds = [...batchA.addedRecordIds, ...reconciliationRecordIds, ...insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds)];
 assert.equal(new Set(expectedSourceIds).size, expectedSourceIds.length, 'Independent approved source IDs are unique');
 assert.deepEqual(new Set(expectedSourceIds), new Set([
   ...approvedLists.phoenixSources.baselineIds,

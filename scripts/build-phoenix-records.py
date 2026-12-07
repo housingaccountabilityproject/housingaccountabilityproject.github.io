@@ -101,6 +101,9 @@ def build():
    else:
     sources[sid] = entry
  assert set(metadata['sources']) == set(sources), 'Classify every Phoenix source explicitly'
+ source_record_scopes = metadata.get('source_record_scopes', {})
+ assert set(source_record_scopes) <= set(sources), 'Scope only indexed Phoenix sources'
+ assert all(ids and set(ids) <= set(META) for ids in source_record_scopes.values()), 'Source record scopes name reviewed Phoenix findings'
  for sid, source in sources.items():
   source['metadata'] = metadata['sources'][sid]
  for path, doc in documents.items():
@@ -120,7 +123,7 @@ def build():
    if rid == 'HOME-dataset-vintage':
     limitations += ['The exact data-refresh date has not been independently established.']
    hrefs = article.xpath('.//a/@href')
-   source_ids = [sid for sid, source in sources.items() if urldefrag(source['url'])[0] in [urldefrag(h)[0] for h in hrefs]]
+   source_ids = [sid for sid, source in sources.items() if urldefrag(source['url'])[0] in [urldefrag(h)[0] for h in hrefs] and (sid not in source_record_scopes or rid in source_record_scopes[sid])]
    assert source_ids, ('no source', rid)
    citations = []
    for link in article.xpath('.//a[starts-with(@href,"https://")]'):

@@ -16,7 +16,8 @@
       "national-church-residences": "National Church Residences (operator)",
       "city-goodyear": "City of Goodyear",
       "us-treasury": "U.S. Department of the Treasury",
-      "arizona-ida": "Arizona Industrial Development Authority"
+      "arizona-ida": "Arizona Industrial Development Authority",
+      "arizona-auditor": "Arizona Auditor General"
     },
     "programs": {
       "home": "HOME",
@@ -630,6 +631,27 @@
         "date_basis": "2026–27 is the housing agency plan coverage; the supplemental narrative is not a funding or occupancy period.",
         "date_basis_url": "index.html#PHX-WEB-029",
         "retrieved_on": "2026-11-14"
+      }
+    },
+    {
+      "id": "PHX-AZ-003",
+      "title": "Arizona Auditor General Report 26-118, Appendix Tables 5 and 6",
+      "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf",
+      "note": "PHX-AZ-003 · Table 5, 2023 9% La Victoria Commons, LP row: 104 units and $25,000,000 total ten-year credits, PDF p. 89 / printed a-5; Table 6, 2023 4% La Victoria Commons 4% LIHTC, LP row: 52 units and $6,959,200 total ten-year credits, PDF p. 99 / printed a-15. Nominal tax credits, not equity, cash received or spending; do not sum row units as unique rentals.",
+      "page_url": "index.html#source-PHX-AZ-003",
+      "metadata": {
+        "agency": "arizona-auditor",
+        "programs": [
+          "lihtc"
+        ],
+        "document_type": "audit",
+        "reporting_years": [
+          "2023"
+        ],
+        "year_status": "stated",
+        "date_basis": "Appendix Tables 5 and 6 identify 2023 as the tax-credit award year; it does not establish equity, cash received, or spending.",
+        "date_basis_url": "index.html#PHX-WEB-029",
+        "retrieved_on": "2026-12-05"
       }
     },
     {
@@ -2365,7 +2387,8 @@
       ],
       "summary": [
         "Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component.",
-        "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening."
+        "Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening.",
+        "Arizona Auditor General Report 26-118 lists two separate 2023 Low-Income Housing Tax Credit awards for La Victoria Commons: the 9% row lists 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89); the 4% row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit amounts, not equity, cash received, or spending. Preserve the row counts as printed; do not add them to claim 156 unique rentals. The awards do not resolve the 104-versus-109 rental discrepancy, establish executed ground leases or current availability, or change the 19 ownership homes into rentals."
       ],
       "context": [
         "Scope Tempe, Maricopa County · La Victoria Commons Time period April 25, 2024 Council agenda; February 26, 2026 grand opening; March 2, 2026 City announcement; 2026–27 housing plan summary; active financing period unverified",
@@ -2379,7 +2402,8 @@
         "PHX-TEMPE-001",
         "PHX-TEMPE-002",
         "PHX-TEMPE-003",
-        "PHX-TEMPE-004"
+        "PHX-TEMPE-004",
+        "PHX-AZ-003"
       ],
       "citations": [
         {
@@ -2412,6 +2436,22 @@
           ],
           "title": "Tempe 2026–27 housing agency plan summary",
           "url": "https://www.tempe.gov/home/showpublisheddocument/117462/639120226724370000",
+          "locator": ""
+        },
+        {
+          "source_ids": [
+            "PHX-AZ-003"
+          ],
+          "title": "Auditor Report 26-118, Table 5, PDF p. 89 / printed a-5",
+          "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89",
+          "locator": ""
+        },
+        {
+          "source_ids": [
+            "PHX-AZ-003"
+          ],
+          "title": "Auditor Report 26-118, Table 6, PDF p. 99 / printed a-15",
+          "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=99",
           "locator": ""
         }
       ],
