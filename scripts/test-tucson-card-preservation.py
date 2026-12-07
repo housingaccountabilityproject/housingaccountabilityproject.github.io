@@ -8,9 +8,11 @@ import tempfile
 
 from site_inspection_preservation import (
     LARIAT_PR122_BASE,
+    LARIAT_CRAYCROFT_FIXTURE_BASE,
     OPINION_BASE,
     TUCSON_CARDS_BASE,
     tucson_craycroft_fixture_delta,
+    lariat_craycroft_fixture_delta,
     tucson_project_fixture_delta,
     tucson_search_record_delta,
     verify_lariat_pr122_successor,
@@ -45,7 +47,50 @@ def rejected(call, label):
 def main():
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        craycroft_path = '.github/reader-qa/pr35-current-a4.json'
+        craycroft_before = git('show', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + craycroft_path)
+        craycroft_after = git('show', 'HEAD:' + craycroft_path)
+        assert lariat_craycroft_fixture_delta(craycroft_before, craycroft_after) == frozenset((
+            'assets/search-index.js', 'assets/search-source-urls.js', 'data/search-coverage.json'))
+        print('PASS accepted exactly the three current Lariat search pins in Craycroft A4')
+
+        bad_record = json.loads(craycroft_after)
+        bad_record['records'][0]['url'] += '#unrelated'
+        rejected(lambda: lariat_craycroft_fixture_delta(
+            craycroft_before, json.dumps(bad_record, ensure_ascii=False).encode()),
+            'protected Craycroft record/link edit')
+        bad_pin = json.loads(craycroft_after)
+        bad_pin['publicPins']['assets/search-print.js'] = '0' * 64
+        rejected(lambda: lariat_craycroft_fixture_delta(
+            craycroft_before, json.dumps(bad_pin, ensure_ascii=False).encode()),
+            'unrelated Craycroft search pin edit')
+
         verify_lariat_pr122_successor(ROOT)
+        with tempfile.TemporaryDirectory(prefix='hap-lariat-preservation-negative-') as directory:
+            protected = Path(directory) / 'protected'
+            unrelated = Path(directory) / 'unrelated'
+            for worktree in (protected, unrelated):
+                subprocess.run(['git', 'worktree', 'add', '--detach', str(worktree), 'HEAD'],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            try:
+                page = protected / 'housing-projects.html'
+                page.write_bytes(page.read_bytes() + b'<!-- unrelated protected edit -->\n')
+                rejected(lambda: verify_lariat_pr122_successor(protected),
+                         'protected public card edit')
+
+                extra = unrelated / 'phoenix' / 'records.html'
+                extra.write_bytes(extra.read_bytes() + b'<!-- unrelated Phoenix edit -->\n')
+                subprocess.run(['git', 'add', 'phoenix/records.html'], cwd=unrelated, check=True)
+                subprocess.run(['git', '-c', 'user.name=HAP private test', '-c',
+                                'user.email=hap-private-test@example.invalid', 'commit', '-m',
+                                'test unrelated preservation rejection'], cwd=unrelated, check=True,
+                               stdout=subprocess.DEVNULL)
+                rejected(lambda: verify_lariat_pr122_successor(unrelated),
+                         'unrelated Phoenix path edit')
+            finally:
+                for worktree in (protected, unrelated):
+                    subprocess.run(['git', 'worktree', 'remove', '--force', str(worktree)],
+                                   cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-test-') as directory:
             prior = Path(directory) / 'main'
             subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],

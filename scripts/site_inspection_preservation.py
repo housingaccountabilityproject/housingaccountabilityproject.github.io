@@ -1980,6 +1980,35 @@ def tucson_craycroft_fixture_delta(before, after):
     return frozenset(TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS)
 
 
+LARIAT_CRAYCROFT_FIXTURE_BASE = '3ac520ee9d0b111d90a28282b0bf19b7c4a07b65'
+LARIAT_CRAYCROFT_FIXTURE_BASE_BLOB = '2850d51b9b104121962bc09b67edf069532eca4c'
+LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+LARIAT_CRAYCROFT_FIXTURE_PINS = {
+    'assets/search-index.js': '730b17afc76fa6bf10bda9dc976aeef5de2c90b6190420f52e1c8a68363a5f79',
+    'assets/search-source-urls.js': 'aaae5a984bbdf2cc6e08d4ff0e1ed4f7a9b64ff7cca89da81b96b717f6b00285',
+    'data/search-coverage.json': '32576285e59c3b8709a2c41a4f44513618ccb4ae4bd9779dec7bf2fac8422d8a',
+}
+
+
+def lariat_craycroft_fixture_delta(before, after):
+    """Permit exactly the three current Lariat search-output pins in A4."""
+    old, new = json.loads(before), json.loads(after)
+    assert old.keys() == new.keys(), 'Craycroft fixture structure changed'
+    for key in old.keys() - {'publicPins'}:
+        assert old[key] == new[key], ('Protected Craycroft fixture content changed', key)
+    old_pins, new_pins = old['publicPins'], new['publicPins']
+    assert old_pins.keys() == new_pins.keys(), 'Craycroft pin set changed'
+    assert {key: old_pins[key] for key in LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS} == (
+        LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS), 'Craycroft predecessor pins changed'
+    expected = {**old_pins, **LARIAT_CRAYCROFT_FIXTURE_PINS}
+    assert new_pins == expected, 'Craycroft fixture does not pin only the exact Lariat outputs'
+    return frozenset(LARIAT_CRAYCROFT_FIXTURE_PINS)
+
+
 def verify_reviewed_phoenix_cards(root):
     """Admit the exact reviewed cards and pinned Girasol visibility follow-up."""
     def git(*args):
@@ -2368,6 +2397,7 @@ LARIAT_PR122_BASE = '2981a08374492fb67bca37d4272ebb36a1c0f333'
 LARIAT_PR122_PATHS = frozenset((
     '.github/reader-qa/project-cards-q016.py',
     '.github/reader-qa/project-cards-r5.json',
+    '.github/reader-qa/pr35-current-a4.json',
     'assets/search-index.js',
     'assets/search-source-urls.js',
     'data/search-coverage.json',
@@ -2382,7 +2412,8 @@ LARIAT_PR122_BLOBS = {
     'assets/search-source-urls.js': 'ff3bc25d152072a630c7c90fd054751e99c11053',
     'data/search-coverage.json': '13829f9f130696e8b435fef7617b15dab80d68aa',
     'housing-projects.html': '5895ec4685f8fb850492686b389cee72edaeb246',
-    'scripts/test-tucson-card-preservation.py': '8804944d1ff69abd29a55e3eff34d3e8e9dd9c72',
+    '.github/reader-qa/pr35-current-a4.json': 'ce700a8c3c0227fa53613da3cbf0b1269c9ab4f1',
+    'scripts/test-tucson-card-preservation.py': '3982517fda06508ec79fdb6b42ce620b3fa092d1',
 }
 
 
@@ -2398,6 +2429,10 @@ def verify_lariat_pr122_successor(root):
     for name, blob in LARIAT_PR122_BLOBS.items():
         assert git('rev-parse', 'HEAD:' + name).decode().strip() == blob, ('Unreviewed Lariat content', name)
         assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Lariat working tree drift', name)
+    fixture_before = git('show', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    assert git('rev-parse', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE).decode().strip() == LARIAT_CRAYCROFT_FIXTURE_BASE_BLOB
+    fixture_after = git('show', 'HEAD:' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    assert lariat_craycroft_fixture_delta(fixture_before, fixture_after) == frozenset(LARIAT_CRAYCROFT_FIXTURE_PINS)
     summary = git('diff', '--summary', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines()
     assert not any(' mode change ' in line for line in summary), 'Unexpected Lariat file mode change'
     return set(LARIAT_PR122_PATHS)
