@@ -29,7 +29,7 @@ for record in data['records']:
     } if path == 'reports/tucson-housing-funding-outcomes-2026.html' else set()
     if path == 'findings.html':
         report_navigation.add('https://housingaccountabilityproject.org/findings.html#f-012')
-    urls=sorted({u for u in node.xpath('.//a/@href') if u.startswith('https://') and u not in report_navigation and
+    urls=sorted({u for u in node.xpath('.//a/@href') if u.startswith('https://') and u != 'https://tucson.com/opinion/column/article_23b038c4-d708-449e-bf8e-afdaec6548ba.html' and u not in report_navigation and
                  not any(host in u for host in ('facebook.com','goatcounter.com','housingaccountabilityproject.github.io'))})
     links[record['url']]=urls
 serialized=json.dumps(links,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')

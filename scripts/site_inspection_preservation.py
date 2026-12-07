@@ -1164,6 +1164,12 @@ def help80_transition(root):
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
         content = pr35_s07_predecessor(root, name)
+        if name == '.github/workflows/reader-tools-qa.yml':
+            opinion_step = (b'      - name: Verify Daily Star opinion placements on narrow screens\n'
+                            b'        run: node scripts/test-opinion-placements.mjs\n')
+            if opinion_step in content:
+                assert content.count(opinion_step) == 1
+                content = content.replace(opinion_step, b'', 1)
         if name == CONTACT_GUARD:
             literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -2236,6 +2242,22 @@ def phoenix_girasol_la_victoria_transition(root):
 
 
 def verify_release(root):
+    opinion = verify_opinion_successor(root)
+    if opinion:
+        # Run the complete historical chain on the immutable predecessor tree.
+        # The successor itself is checked byte-for-byte below, including output.
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(prefix='hap-opinion-history-') as directory:
+            prior = Path(directory) / 'main'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
+                           cwd=root, check=True, stdout=subprocess.DEVNULL)
+            try:
+                historical = verify_release(prior)
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
+        return set(historical) | opinion
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
     expected = (q016_transition(root) | project_card_transition(root) |
@@ -2270,4 +2292,39 @@ def verify_release(root):
             "Unreviewed validation change", name)
     for name in REVIEWED:
         released_source(root, name)
+    return expected
+
+
+OPINION_BASE = '98eeaa973571a30be801603133cd7030a754be87'
+OPINION_APPROVED = '400e17a220a2a57c84d516ba4cd17fa05dd0d2e2'
+OPINION_APPROVED_PATHS = frozenset((
+    '.github/workflows/reader-tools-qa.yml', 'about.html', 'research-updates.html',
+    'scripts/build-reader-data.py', 'scripts/build-research-updates.py',
+    'scripts/build-search-source-urls.py', 'scripts/test-opinion-placements.mjs',
+))
+OPINION_CORRECTION_PATHS = frozenset((
+    'scripts/site_inspection_preservation.py', 'scripts/test-opinion-placements.mjs',
+    '.github/reader-qa/project-cards-q016.py',
+))
+
+
+@lru_cache(maxsize=1)
+def verify_opinion_successor(root):
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    assert git('rev-parse', OPINION_APPROVED + '^').decode().strip() == '3cc11056f0dc06f96b10261c5a85be5e3873ff27'
+    changed = set(git('diff', '--name-only', OPINION_BASE, 'HEAD', '--').decode().splitlines())
+    expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+    assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
+    correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
+    assert correction == OPINION_CORRECTION_PATHS, ('Unapproved opinion correction paths', sorted(correction ^ OPINION_CORRECTION_PATHS))
+    assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
+    assert not git('diff', '--summary', OPINION_APPROVED, 'HEAD', '--').strip(), 'Opinion correction mode change'
+    for name in expected:
+        assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Working tree differs from opinion successor', name)
+    for name in OPINION_APPROVED_PATHS - OPINION_CORRECTION_PATHS:
+        assert git('show', 'HEAD:' + name) == git('show', OPINION_APPROVED + ':' + name), (
+            'Approved opinion wording or scope changed', name)
     return expected

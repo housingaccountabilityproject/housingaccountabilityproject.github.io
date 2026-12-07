@@ -24,6 +24,8 @@ START = '<!-- BEGIN UPDATE BROWSER -->'
 END = '<!-- END UPDATE BROWSER -->'
 SOURCE_START = '<!-- BEGIN UPDATE SOURCE --><div class="updates-content">'
 SOURCE_END = '</div><!-- END UPDATE SOURCE -->'
+OPINION_ID = 'desert-cove-approvals-2026-11-19'
+OPINION_URL = 'https://tucson.com/opinion/column/article_23b038c4-d708-449e-bf8e-afdaec6548ba.html'
 ASSETS_START = '<!-- UPDATE BROWSER ASSETS -->'
 ASSETS_END = '<!-- END UPDATE BROWSER ASSETS -->'
 
@@ -143,7 +145,21 @@ def verify_inventory(root=ROOT):
         historical = historical.replace(reviewed_topic, historic_topic, 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
-        assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
+        if entry['id'] == OPINION_ID:
+            current, = doc.xpath('//*[@id=$id]', id=OPINION_ID)
+            assert [child.tag for child in current][-4:] == ['p', 'p', 'p', 'p']
+            meta, title, summary, link = list(current)[-4:]
+            assert meta.get('class') == 'meta' and meta.text_content() == 'Related opinion · Arizona Daily Star · December 6, 2026'
+            assert meta.xpath('./time/@datetime') == ['2026-12-06']
+            assert title.text_content() == 'Tucson approved shelter funding. Now taxpayers deserve to see the results'
+            assert summary.text_content() == ('HAP founder William Connell asks Tucson and Pima County to show what was paid under the Desert Cove agreement and what the shelter delivered, including how many people moved into permanent housing.')
+            assert link.xpath('./a/@href') == [OPINION_URL]
+            assert link.text_content() == 'Read William Connell’s guest opinion at the Arizona Daily Star'
+            for child in (meta, title, summary, link):
+                current.remove(child)
+            assert html.tostring(current, encoding='unicode', with_tail=False) == entry['exact_html']
+        else:
+            assert historical.count(entry['exact_html']) == 1, ('Changed or duplicated full entry', entry['id'])
         assert hashlib.sha256(entry['exact_html'].encode()).hexdigest() == entry['sha256']
         node = doc.xpath('//*[@id=$id]', id=entry['id'])
         assert len(node) == 1, entry['id']
