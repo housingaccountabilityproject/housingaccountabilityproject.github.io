@@ -1281,6 +1281,8 @@ def dec02_phx_transition(root):
 
 
 def dec02_phx_predecessor(root, name):
+    if hud_dec4_candidate(root) and name in HUD_DEC4_PINS:
+        return subprocess.check_output(['git', 'show', HUD_DEC4_BASE + ':' + name], cwd=root)
     if name in dec02_phx_transition(root):
         return subprocess.check_output(['git', 'show', DEC02_PHX_BASE + ':' + name], cwd=root)
     return audit_search_predecessor(root, name)
@@ -2299,7 +2301,7 @@ HUD_DEC4_PINS = {
     'hud-coc-funding-court-tracker.html': '664a7bdb22d9394442a2eb3339053ce77175a3a728a49f4e8ac3b41616f7d735',
     '.github/reader-qa/reader-upgrade-tracker.mjs': 'c08a1a0bf1eb1f3458b1fecda608c33f957cd85776d1661306fa59054f1abb0d',
 }
-HUD_DEC4_GUARD_DIGEST = 'd99555363b3737296e286137e30c3d54ba8e3bfd466de65c598358bd59cea248'
+HUD_DEC4_GUARD_DIGEST = '0fb18655f93490ef7255d06cda8af44e22b16df6c6ff4b30f56905624703c168'
 
 
 def hud_dec4_candidate(root):
