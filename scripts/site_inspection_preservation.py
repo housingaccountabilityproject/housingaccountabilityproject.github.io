@@ -2345,19 +2345,56 @@ LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
     'scripts/test-list-browser.mjs': 'eb9a297c320dd57911ad6d666784a82a4b547a8be2ad847b07cdf1a98a792b23',
 }
 
+# Exact post-#123 Lariat successor: admit the reviewed card and generated search
+# outputs while keeping the opinion/release path guard closed to other edits.
+LARIAT_PR122_BASE = '2981a08374492fb67bca37d4272ebb36a1c0f333'
+LARIAT_PR122_PATHS = frozenset((
+    '.github/reader-qa/project-cards-r5.json',
+    'assets/search-index.js',
+    'assets/search-source-urls.js',
+    'data/search-coverage.json',
+    'housing-projects.html',
+    'scripts/site_inspection_preservation.py',
+))
+LARIAT_PR122_BLOBS = {
+    '.github/reader-qa/project-cards-r5.json': '969fc85aa86a07b11bfe50937b104c148bc15e96',
+    'assets/search-index.js': '2c0b743a628fcb2d447b6f632c09831eefd162e8',
+    'assets/search-source-urls.js': 'ff3bc25d152072a630c7c90fd054751e99c11053',
+    'data/search-coverage.json': '13829f9f130696e8b435fef7617b15dab80d68aa',
+    'housing-projects.html': '5895ec4685f8fb850492686b389cee72edaeb246',
+}
+
 
 @lru_cache(maxsize=1)
+def verify_lariat_pr122_successor(root):
+    """Admit only the exact reviewed Lariat card and generated search tree."""
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    changed = set(git('diff', '--name-only', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines())
+    assert changed == LARIAT_PR122_PATHS, ('Unexpected Lariat successor paths', sorted(changed ^ LARIAT_PR122_PATHS))
+    for name, blob in LARIAT_PR122_BLOBS.items():
+        assert git('rev-parse', 'HEAD:' + name).decode().strip() == blob, ('Unreviewed Lariat content', name)
+        assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Lariat working tree drift', name)
+    summary = git('diff', '--summary', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines()
+    assert not any(' mode change ' in line for line in summary), 'Unexpected Lariat file mode change'
+    return set(LARIAT_PR122_PATHS)
+
+
 def verify_opinion_successor(root):
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
     if subprocess.run(['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()
     assert git('rev-parse', OPINION_APPROVED + '^').decode().strip() == '3cc11056f0dc06f96b10261c5a85be5e3873ff27'
+    lariat = verify_lariat_pr122_successor(root)
     changed = set(git('diff', '--name-only', OPINION_BASE, 'HEAD', '--').decode().splitlines())
-    expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+    expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS | lariat
     assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
     correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
-    assert correction == OPINION_CORRECTION_PATHS, ('Unapproved opinion correction paths', sorted(correction ^ OPINION_CORRECTION_PATHS))
+    expected_correction = OPINION_CORRECTION_PATHS | lariat
+    assert correction == expected_correction, ('Unapproved opinion correction paths', sorted(correction ^ expected_correction))
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         candidate_tree = git('rev-parse', LA_VICTORIA_RECORDS_CANDIDATE + '^{tree}').decode().strip()
