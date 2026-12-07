@@ -1980,6 +1980,35 @@ def tucson_craycroft_fixture_delta(before, after):
     return frozenset(TUCSON_CARDS_CRAYCROFT_OUTPUT_PINS)
 
 
+LARIAT_CRAYCROFT_FIXTURE_BASE = '3ac520ee9d0b111d90a28282b0bf19b7c4a07b65'
+LARIAT_CRAYCROFT_FIXTURE_BASE_BLOB = '2850d51b9b104121962bc09b67edf069532eca4c'
+LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS = {
+    'assets/search-index.js': '35b2c6eebb2de6c41d9216f3bcb53522588edfc4a205c1e1647b103f5ce30d65',
+    'assets/search-source-urls.js': '6902c1745a2289bb89f16034fba6d6b33dfd52bca3fd041dc4942a71c566635d',
+    'data/search-coverage.json': 'c1b65b38b14292a13a9f0fde6c9db8c39baa95024c1057c75d01b5d38daa9cf1',
+}
+LARIAT_CRAYCROFT_FIXTURE_PINS = {
+    'assets/search-index.js': '730b17afc76fa6bf10bda9dc976aeef5de2c90b6190420f52e1c8a68363a5f79',
+    'assets/search-source-urls.js': 'aaae5a984bbdf2cc6e08d4ff0e1ed4f7a9b64ff7cca89da81b96b717f6b00285',
+    'data/search-coverage.json': '32576285e59c3b8709a2c41a4f44513618ccb4ae4bd9779dec7bf2fac8422d8a',
+}
+
+
+def lariat_craycroft_fixture_delta(before, after):
+    """Permit exactly the three current Lariat search-output pins in A4."""
+    old, new = json.loads(before), json.loads(after)
+    assert old.keys() == new.keys(), 'Craycroft fixture structure changed'
+    for key in old.keys() - {'publicPins'}:
+        assert old[key] == new[key], ('Protected Craycroft fixture content changed', key)
+    old_pins, new_pins = old['publicPins'], new['publicPins']
+    assert old_pins.keys() == new_pins.keys(), 'Craycroft pin set changed'
+    assert {key: old_pins[key] for key in LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS} == (
+        LARIAT_CRAYCROFT_FIXTURE_PREVIOUS_PINS), 'Craycroft predecessor pins changed'
+    expected = {**old_pins, **LARIAT_CRAYCROFT_FIXTURE_PINS}
+    assert new_pins == expected, 'Craycroft fixture does not pin only the exact Lariat outputs'
+    return frozenset(LARIAT_CRAYCROFT_FIXTURE_PINS)
+
+
 def verify_reviewed_phoenix_cards(root):
     """Admit the exact reviewed cards and pinned Girasol visibility follow-up."""
     def git(*args):
@@ -2032,11 +2061,28 @@ def verify_reviewed_phoenix_cards(root):
 
 
 def verify_tucson_cards_candidate(root):
-    """Pin the reviewed Tucson candidate and its exact Milagro-only refinement."""
+    """Verify the Tucson candidate at its last matching historical main."""
     from copy import deepcopy
     from lxml import etree, html
+    from pathlib import Path
+    import tempfile
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
+    # Later approved releases added paths after the Tucson follow-up was
+    # reviewed. Validate that historical chain at OPINION_BASE, then validate
+    # the current Lariat delta separately against its exact current-main base.
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        verify_lariat_pr122_successor(root)
+        with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-history-') as directory:
+            prior = Path(directory) / 'main'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
+                           cwd=root, check=True, stdout=subprocess.DEVNULL)
+            try:
+                return verify_tucson_cards_candidate(prior)
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^').decode().strip() == TUCSON_CARDS_BASE
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
     git('merge-base', '--is-ancestor', TUCSON_CARDS_CANDIDATE, 'HEAD')
@@ -2321,7 +2367,7 @@ OPINION_CORRECTION_PATHS = frozenset((
 ))
 LA_VICTORIA_RECORDS_CANDIDATE = '83186e3c2f37a5618aa381a6da3b5c306ad129b3'
 LA_VICTORIA_RECORDS_TREE = '34b8b1a3a73afb5d3ff2c5272ea1f11fcdad6d24'
-LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256 = '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5'
+LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256 = '0e830ef3835d70ddef02f8ecf69a8b66f8bc443d91bf546b06fe79287230a38a'
 LA_VICTORIA_RECORDS_Q016_SEARCH_BEFORE = {
     'assets/category-search-data.js': '6c0bd2c08998469c2e9797ef6e79dc0eca4808fc3856a9828b4703f3f427c2ce',
     'data/category-search.json': 'b85b003915e5de34e5e473d3725efb282540f8f305a867163b85b1e7217aade3',
@@ -2341,23 +2387,77 @@ LA_VICTORIA_RECORDS_PATHS = frozenset((
 LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
     'scripts/test-phoenix-index.mjs': '2f8d3334ed4849a6636aac256bb452f44d1625c70f644bcd2ba56ce89310ee58',
     'scripts/test-phoenix-filters.mjs': '2065774b0b9fb58ecbaa2b5b5e361891f0601b4160e327b6872ea91bff64733a',
-    '.github/reader-qa/project-cards-q016.py': '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5',
+    '.github/reader-qa/project-cards-q016.py': '0e830ef3835d70ddef02f8ecf69a8b66f8bc443d91bf546b06fe79287230a38a',
     'scripts/test-list-browser.mjs': 'eb9a297c320dd57911ad6d666784a82a4b547a8be2ad847b07cdf1a98a792b23',
+}
+
+# Exact post-#123 Lariat successor: admit the reviewed card and generated search
+# outputs while keeping the opinion/release path guard closed to other edits.
+LARIAT_PR122_BASE = '2981a08374492fb67bca37d4272ebb36a1c0f333'
+LARIAT_PR122_PATHS = frozenset((
+    '.github/reader-qa/project-cards-q016.py',
+    '.github/reader-qa/project-cards-r5.json',
+    '.github/reader-qa/pr35-current-a4.json',
+    'assets/search-index.js',
+    'assets/search-source-urls.js',
+    'data/search-coverage.json',
+    'housing-projects.html',
+    'scripts/site_inspection_preservation.py',
+    'scripts/test-tucson-card-preservation.py',
+))
+LARIAT_PR122_BLOBS = {
+    '.github/reader-qa/project-cards-q016.py': 'edc96cad6267d507a8ca80395ede9fea50978db1',
+    '.github/reader-qa/project-cards-r5.json': '969fc85aa86a07b11bfe50937b104c148bc15e96',
+    'assets/search-index.js': '2c0b743a628fcb2d447b6f632c09831eefd162e8',
+    'assets/search-source-urls.js': 'ff3bc25d152072a630c7c90fd054751e99c11053',
+    'data/search-coverage.json': '13829f9f130696e8b435fef7617b15dab80d68aa',
+    'housing-projects.html': '5895ec4685f8fb850492686b389cee72edaeb246',
+    '.github/reader-qa/pr35-current-a4.json': 'ce700a8c3c0227fa53613da3cbf0b1269c9ab4f1',
+    'scripts/test-tucson-card-preservation.py': '3982517fda06508ec79fdb6b42ce620b3fa092d1',
 }
 
 
 @lru_cache(maxsize=1)
+def verify_lariat_pr122_successor(root):
+    """Admit only the exact reviewed Lariat card and generated search tree."""
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return set()
+    changed = set(git('diff', '--name-only', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines())
+    assert changed == LARIAT_PR122_PATHS, ('Unexpected Lariat successor paths', sorted(changed ^ LARIAT_PR122_PATHS))
+    for name, blob in LARIAT_PR122_BLOBS.items():
+        assert git('rev-parse', 'HEAD:' + name).decode().strip() == blob, ('Unreviewed Lariat content', name)
+        assert (root / name).read_bytes() == git('show', 'HEAD:' + name), ('Lariat working tree drift', name)
+    fixture_before = git('show', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    assert git('rev-parse', LARIAT_CRAYCROFT_FIXTURE_BASE + ':' + TUCSON_CARDS_CRAYCROFT_FIXTURE).decode().strip() == LARIAT_CRAYCROFT_FIXTURE_BASE_BLOB
+    fixture_after = git('show', 'HEAD:' + TUCSON_CARDS_CRAYCROFT_FIXTURE)
+    assert lariat_craycroft_fixture_delta(fixture_before, fixture_after) == frozenset(LARIAT_CRAYCROFT_FIXTURE_PINS)
+    summary = git('diff', '--summary', LARIAT_PR122_BASE, 'HEAD', '--').decode().splitlines()
+    assert not any(' mode change ' in line for line in summary), 'Unexpected Lariat file mode change'
+    return set(LARIAT_PR122_PATHS)
+
+
 def verify_opinion_successor(root):
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
     if subprocess.run(['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()
     assert git('rev-parse', OPINION_APPROVED + '^').decode().strip() == '3cc11056f0dc06f96b10261c5a85be5e3873ff27'
+    # Keep the original opinion scope test anchored to its historical main
+    # revision; validate the later Lariat release as a separate exact delta.
+    historical = set(git('diff', '--name-only', OPINION_BASE, LARIAT_PR122_BASE, '--').decode().splitlines())
+    historical_expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+    assert historical == historical_expected, ('Unapproved historical opinion paths', sorted(historical ^ historical_expected))
+    historical_correction = set(git('diff', '--name-only', OPINION_APPROVED, LARIAT_PR122_BASE, '--').decode().splitlines())
+    assert historical_correction == OPINION_CORRECTION_PATHS, ('Unapproved historical opinion correction paths', sorted(historical_correction ^ OPINION_CORRECTION_PATHS))
+    lariat = verify_lariat_pr122_successor(root)
     changed = set(git('diff', '--name-only', OPINION_BASE, 'HEAD', '--').decode().splitlines())
-    expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+    expected = historical_expected | lariat
     assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
     correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
-    assert correction == OPINION_CORRECTION_PATHS, ('Unapproved opinion correction paths', sorted(correction ^ OPINION_CORRECTION_PATHS))
+    expected_correction = OPINION_CORRECTION_PATHS | lariat
+    assert correction == expected_correction, ('Unapproved opinion correction paths', sorted(correction ^ expected_correction))
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         candidate_tree = git('rev-parse', LA_VICTORIA_RECORDS_CANDIDATE + '^{tree}').decode().strip()

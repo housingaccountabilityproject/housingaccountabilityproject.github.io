@@ -35,6 +35,7 @@ from site_inspection_preservation import (
     TUCSON_CARDS_APPROVED_HEAD, TUCSON_CARDS_Q016_SEARCH_PINS, verify_tucson_cards_candidate,
     LA_VICTORIA_RECORDS_Q016_SEARCH_BEFORE, LA_VICTORIA_RECORDS_Q016_SEARCH_PINS,
     LA_VICTORIA_RECORDS_CANDIDATE, la_victoria_records_q016_search_transition,
+    LARIAT_PR122_BASE, LARIAT_PR122_BLOBS, verify_lariat_pr122_successor,
     ABC_MAINSTREAM_BASE, ABC_MAINSTREAM_PINS, abc_mainstream_transition,
     OPINION_BASE, verify_release,
 )
@@ -239,5 +240,16 @@ with tempfile.TemporaryDirectory() as temporary:
                 ['git', 'show', LA_VICTORIA_RECORDS_CANDIDATE + '^:' + name], cwd=ROOT)
             assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
             fixture['content_sha256'][name] = digest
+    lariat_search = verify_lariat_pr122_successor(ROOT)
+    if lariat_search:
+        generated_search = set(LARIAT_PR122_BLOBS) & fixture['content_sha256'].keys()
+        assert generated_search == {
+            'assets/search-index.js', 'assets/search-source-urls.js', 'data/search-coverage.json'
+        }
+        for name in sorted(generated_search):
+            predecessor = subprocess.check_output(
+                ['git', 'show', LARIAT_PR122_BASE + ':' + name], cwd=ROOT)
+            assert hashlib.sha256(predecessor).hexdigest() == fixture['content_sha256'][name], name
+            fixture['content_sha256'][name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     (target / 'expectations-q016.json').write_text(json.dumps(fixture))
     subprocess.run(['node', str(target / 'q016.mjs'), *sys.argv[1:]], check=True)
