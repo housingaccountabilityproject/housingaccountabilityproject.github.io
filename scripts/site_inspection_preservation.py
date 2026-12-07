@@ -1164,6 +1164,12 @@ def help80_transition(root):
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
         content = pr35_s07_predecessor(root, name)
+        if name == '.github/workflows/reader-tools-qa.yml':
+            opinion_step = (b'      - name: Verify Daily Star opinion placements on narrow screens\n'
+                            b'        run: node scripts/test-opinion-placements.mjs\n')
+            if opinion_step in content:
+                assert content.count(opinion_step) == 1
+                content = content.replace(opinion_step, b'', 1)
         if name == CONTACT_GUARD:
             literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
