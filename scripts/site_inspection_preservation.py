@@ -2305,6 +2305,22 @@ OPINION_APPROVED_PATHS = frozenset((
 OPINION_CORRECTION_PATHS = frozenset((
     'scripts/site_inspection_preservation.py', 'scripts/test-opinion-placements.mjs',
     '.github/reader-qa/project-cards-q016.py',
+    'assets/category-search-data.js', 'data/category-search.json',
+    'data/phoenix-records.json', 'data/phoenix-source-metadata.json',
+    'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
+    'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
+    'scripts/test-category-search.cjs', 'scripts/test-phoenix-index.mjs',
+    'scripts/test-search-print.mjs',
+))
+LA_VICTORIA_RECORDS_CANDIDATE = '83186e3c2f37a5618aa381a6da3b5c306ad129b3'
+LA_VICTORIA_RECORDS_TREE = '34b8b1a3a73afb5d3ff2c5272ea1f11fcdad6d24'
+LA_VICTORIA_RECORDS_PATHS = frozenset((
+    'assets/category-search-data.js', 'data/category-search.json',
+    'data/phoenix-records.json', 'data/phoenix-source-metadata.json',
+    'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
+    'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
+    'scripts/test-category-search.cjs', 'scripts/test-phoenix-index.mjs',
+    'scripts/test-search-print.mjs',
 ))
 
 
@@ -2320,6 +2336,13 @@ def verify_opinion_successor(root):
     assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
     correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
     assert correction == OPINION_CORRECTION_PATHS, ('Unapproved opinion correction paths', sorted(correction ^ OPINION_CORRECTION_PATHS))
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        candidate_tree = git('rev-parse', LA_VICTORIA_RECORDS_CANDIDATE + '^{tree}').decode().strip()
+        assert candidate_tree == LA_VICTORIA_RECORDS_TREE, 'La Victoria Records candidate tree changed'
+        for name in LA_VICTORIA_RECORDS_PATHS:
+            assert git('show', 'HEAD:' + name) == git('show', LA_VICTORIA_RECORDS_CANDIDATE + ':' + name), (
+                'La Victoria Records candidate content changed', name)
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
     assert not git('diff', '--summary', OPINION_APPROVED, 'HEAD', '--').strip(), 'Opinion correction mode change'
     for name in expected:
