@@ -71,7 +71,9 @@ for(const [id,count,limit] of [['PHX-WEB-028','450 existing','household outcomes
  const r=indexed.get(id);check(standard.summary(r).includes(count)&&r.caveats.join(' ').includes(limit),'New Phoenix scope and qualification '+id);
 }
 for(const id of ['PHX-WEB-029','PHX-WEB-030'])check(core.searchYears(indexed.get(id)).length===0,'Council action is not an active program period');
-check(standard.summary(indexed.get('PHX-WEB-029')).includes('opened and were leasing')&&indexed.get('PHX-WEB-029').caveats.join(' ').includes('Current rental vacancies')&&indexed.get('PHX-WEB-029').originals.length===4,'La Victoria retains reported opening, source conflict and four dated references');
+const laVictoria=indexed.get('PHX-WEB-029');
+check(standard.summary(laVictoria).includes('opened and were leasing')&&laVictoria.caveats.join(' ').includes('Current rental vacancies')&&laVictoria.sourceIds.includes('PHX-AZ-003')&&laVictoria.originals.length===6,'La Victoria retains opening, count conflict and six dated citations');
+check(standard.summary(laVictoria).includes('2023 Low-Income Housing Tax Credit awards')&&standard.summary(laVictoria).includes('$25,000,000')&&standard.summary(laVictoria).includes('$6,959,200')&&standard.summary(laVictoria).includes('nominal tax-credit amounts')&&laVictoria.originals.some(x=>x.url.endsWith('26-118_Report.pdf#page=89'))&&laVictoria.originals.some(x=>x.url.endsWith('26-118_Report.pdf#page=99')),'La Victoria search carries both 2023 award rows, nominal-credit caveat and exact PDF links');
 check(standard.documentDate(indexed.get('PHX-TEMPE-001'))==='April 25, 2024','Verified agenda date');
 check(standard.documentDate(indexed.get('PHX-R4-001'))==='Not established in this index','Undated profile stays undated');
 for(const id of ['src-100-citation-correction','project-counts-and-shelter-funding']){

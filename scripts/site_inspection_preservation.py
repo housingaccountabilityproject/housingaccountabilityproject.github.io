@@ -2043,7 +2043,13 @@ def verify_tucson_cards_candidate(root):
     git('merge-base', '--is-ancestor', TUCSON_CARDS_APPROVED_HEAD, 'HEAD')
     assert git('rev-parse', TUCSON_CARDS_APPROVED_HEAD + ':' + TUCSON_CARDS_Q016_PATH).decode().strip() == TUCSON_CARDS_Q016_REVIEWED_BLOB
     q016_bytes = (root / TUCSON_CARDS_Q016_PATH).read_bytes()
-    assert hashlib.sha256(q016_bytes).hexdigest() == TUCSON_CARDS_Q016_FINAL_SHA256, 'Unreviewed Q-016 bridge update'
+    q016_hash = hashlib.sha256(q016_bytes).hexdigest()
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        expected_q016_hash = LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256
+    else:
+        expected_q016_hash = TUCSON_CARDS_Q016_FINAL_SHA256
+    assert q016_hash == expected_q016_hash, 'Unreviewed Q-016 bridge update'
     reviewed_paths = frozenset(git('diff', '--name-only', TUCSON_CARDS_BASE,
                                    TUCSON_CARDS_CANDIDATE, '--').decode().splitlines())
     assert reviewed_paths == TUCSON_CARDS_PATHS, ('Unexpected reviewed Tucson paths', sorted(reviewed_paths ^ TUCSON_CARDS_PATHS))
@@ -2305,7 +2311,39 @@ OPINION_APPROVED_PATHS = frozenset((
 OPINION_CORRECTION_PATHS = frozenset((
     'scripts/site_inspection_preservation.py', 'scripts/test-opinion-placements.mjs',
     '.github/reader-qa/project-cards-q016.py',
+    'assets/category-search-data.js', 'data/category-search.json',
+    'data/phoenix-records.json', 'data/phoenix-source-metadata.json',
+    'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
+    'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
+    'scripts/test-category-search.cjs', 'scripts/test-phoenix-index.mjs',
+    'scripts/test-phoenix-filters.mjs',
+    'scripts/test-search-print.mjs', 'scripts/test-list-browser.mjs',
 ))
+LA_VICTORIA_RECORDS_CANDIDATE = '83186e3c2f37a5618aa381a6da3b5c306ad129b3'
+LA_VICTORIA_RECORDS_TREE = '34b8b1a3a73afb5d3ff2c5272ea1f11fcdad6d24'
+LA_VICTORIA_RECORDS_Q016_WRAPPER_SHA256 = '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5'
+LA_VICTORIA_RECORDS_Q016_SEARCH_BEFORE = {
+    'assets/category-search-data.js': '6c0bd2c08998469c2e9797ef6e79dc0eca4808fc3856a9828b4703f3f427c2ce',
+    'data/category-search.json': 'b85b003915e5de34e5e473d3725efb282540f8f305a867163b85b1e7217aade3',
+}
+LA_VICTORIA_RECORDS_Q016_SEARCH_PINS = {
+    'assets/category-search-data.js': 'd43e665044d1c6e94ea1e065279b8ff5423a4c299a7de6f227ac976be6197d78',
+    'data/category-search.json': 'a05452fcf26dc283f3320a2de41906f0c74cbf696b288bb97306fae46d5a211a',
+}
+LA_VICTORIA_RECORDS_PATHS = frozenset((
+    'assets/category-search-data.js', 'data/category-search.json',
+    'data/phoenix-records.json', 'data/phoenix-source-metadata.json',
+    'phoenix/index.html', 'phoenix/questions.html', 'phoenix/records.html',
+    'scripts/build-phoenix-records.py', 'scripts/check-phoenix-records.py',
+    'scripts/test-category-search.cjs',
+    'scripts/test-search-print.mjs',
+))
+LA_VICTORIA_RECORDS_CORRECTION_HASHES = {
+    'scripts/test-phoenix-index.mjs': '2f8d3334ed4849a6636aac256bb452f44d1625c70f644bcd2ba56ce89310ee58',
+    'scripts/test-phoenix-filters.mjs': '2065774b0b9fb58ecbaa2b5b5e361891f0601b4160e327b6872ea91bff64733a',
+    '.github/reader-qa/project-cards-q016.py': '96712aeeecd3e4f3a13133af8574de5150c26996c2c9eafad7e71d6ec58165c5',
+    'scripts/test-list-browser.mjs': 'eb9a297c320dd57911ad6d666784a82a4b547a8be2ad847b07cdf1a98a792b23',
+}
 
 
 @lru_cache(maxsize=1)
@@ -2320,6 +2358,16 @@ def verify_opinion_successor(root):
     assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
     correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
     assert correction == OPINION_CORRECTION_PATHS, ('Unapproved opinion correction paths', sorted(correction ^ OPINION_CORRECTION_PATHS))
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        candidate_tree = git('rev-parse', LA_VICTORIA_RECORDS_CANDIDATE + '^{tree}').decode().strip()
+        assert candidate_tree == LA_VICTORIA_RECORDS_TREE, 'La Victoria Records candidate tree changed'
+        for name in LA_VICTORIA_RECORDS_PATHS:
+            assert git('show', 'HEAD:' + name) == git('show', LA_VICTORIA_RECORDS_CANDIDATE + ':' + name), (
+                'La Victoria Records candidate content changed', name)
+        for name, digest in LA_VICTORIA_RECORDS_CORRECTION_HASHES.items():
+            assert hashlib.sha256(git('show', 'HEAD:' + name)).hexdigest() == digest, (
+                'La Victoria Records assertion changed', name)
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked file'
     assert not git('diff', '--summary', OPINION_APPROVED, 'HEAD', '--').strip(), 'Opinion correction mode change'
     for name in expected:
@@ -2328,3 +2376,19 @@ def verify_opinion_successor(root):
         assert git('show', 'HEAD:' + name) == git('show', OPINION_APPROVED + ':' + name), (
             'Approved opinion wording or scope changed', name)
     return expected
+
+
+def la_victoria_records_q016_search_transition(root):
+    """Admit only the exact Phoenix category-search data generated by the reviewed record."""
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', LA_VICTORIA_RECORDS_CANDIDATE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        return {}
+    assert git('rev-parse', LA_VICTORIA_RECORDS_CANDIDATE + '^{tree}').decode().strip() == LA_VICTORIA_RECORDS_TREE
+    for name, before in LA_VICTORIA_RECORDS_Q016_SEARCH_BEFORE.items():
+        prior = git('show', LA_VICTORIA_RECORDS_CANDIDATE + '^:' + name)
+        current = git('show', 'HEAD:' + name)
+        assert hashlib.sha256(prior).hexdigest() == before, ('Unexpected La Victoria search predecessor', name)
+        assert hashlib.sha256(current).hexdigest() == LA_VICTORIA_RECORDS_Q016_SEARCH_PINS[name], (
+            'Unexpected La Victoria search output', name)
+    return dict(LA_VICTORIA_RECORDS_Q016_SEARCH_PINS)
