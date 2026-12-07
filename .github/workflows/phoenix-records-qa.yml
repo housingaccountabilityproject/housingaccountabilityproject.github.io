@@ -5,7 +5,6 @@ on:
       - 'CNAME'
       - '_config.yml'
       - 'feed.xml'
-      - 'housing-projects.html'
       - 'assets/search-index.js'
       - 'phoenix/**'
       - 'data/phoenix-*.json'
