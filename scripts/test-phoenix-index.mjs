@@ -36,6 +36,7 @@ assert.deepEqual(new Set(expectedSourceIds), new Set([
   masterLeaseSource,
   morelandSource,
   hamcScheduleSource,
+  'source-PHX-AZ-003',
   ...reconciliationSourceIds,
 ]), 'Expected sources contain exactly the protected-main references and approved additions');
 const base = process.env.PHOENIX_TEST_BASE_URL || 'http://127.0.0.1:8765';
