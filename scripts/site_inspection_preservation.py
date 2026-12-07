@@ -2388,9 +2388,16 @@ def verify_opinion_successor(root):
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()
     assert git('rev-parse', OPINION_APPROVED + '^').decode().strip() == '3cc11056f0dc06f96b10261c5a85be5e3873ff27'
+    # Keep the original opinion scope test anchored to its historical main
+    # revision; validate the later Lariat release as a separate exact delta.
+    historical = set(git('diff', '--name-only', OPINION_BASE, LARIAT_PR122_BASE, '--').decode().splitlines())
+    historical_expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+    assert historical == historical_expected, ('Unapproved historical opinion paths', sorted(historical ^ historical_expected))
+    historical_correction = set(git('diff', '--name-only', OPINION_APPROVED, LARIAT_PR122_BASE, '--').decode().splitlines())
+    assert historical_correction == OPINION_CORRECTION_PATHS, ('Unapproved historical opinion correction paths', sorted(historical_correction ^ OPINION_CORRECTION_PATHS))
     lariat = verify_lariat_pr122_successor(root)
     changed = set(git('diff', '--name-only', OPINION_BASE, 'HEAD', '--').decode().splitlines())
-    expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS | lariat
+    expected = historical_expected | lariat
     assert changed == expected, ('Unapproved opinion successor paths', sorted(changed ^ expected))
     correction = set(git('diff', '--name-only', OPINION_APPROVED, 'HEAD', '--').decode().splitlines())
     expected_correction = OPINION_CORRECTION_PATHS | lariat
