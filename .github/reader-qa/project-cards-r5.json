@@ -62,7 +62,7 @@
       ],
       "lariat-village": [
         "construction",
-        "planned work"
+        "planned work reported"
       ],
       "shasta-apartments": [
         "construction",
@@ -401,22 +401,22 @@
       "lariat-village": {
         "title": "Lariat Village",
         "group": "construction",
-        "stages": "planned work",
+        "stages": "planned work reported",
         "fields": [
           "Place",
           "860 E. Irvington Road · Tucson",
           "Stage & date",
-          "Groundbreaking in April 2026; contractor lists active",
+          "Pima County lists Lariat Village as completed in 2026. The City permit record TC-COM-0225-00403 shows “Needs resubmittal” for Revision 3 and describes a new four-story, 120-unit multifamily building. The permit status does not itself establish completion or occupancy.",
           "Homes",
-          "120 new income-restricted rental apartments. The Arizona Department of Housing reported 26 project-based vouchers within that scope.",
+          "120 income-restricted rental apartments in the project scope. The Arizona Department of Housing reported 26 project-based vouchers within that scope; active assistance remains unverified.",
           "Funding record",
-          "$673,000 in County gap funding; Tucson IDA reported issuing $27.5 million in tax-exempt multifamily revenue bonds. A bond issuance is not an expenditure."
+          "Pima County approved a $673,000 gap-funding contract; disbursement is unverified. Arizona’s volume-cap record CC250106006 lists a $27.5 million bond issue price and a June 27, 2025 closing; $2.5 million of the $30 million allocation expired. Bond issuance does not establish project expenditures."
         ],
         "paragraphs": [
-          "Groundbreaking, financing and voucher commitments do not verify completion, lease-up or activated rental assistance.",
+          "Pima County’s “Completed 2026” entry is a County-reported milestone. The records reviewed do not establish a site-wide certificate of occupancy, how many homes are ready, lease-up, move-ins, occupied households, vacancies or active voucher assistance. Do not describe 120 as a verified completed or occupied count.",
           "Pima County approved the gap-funding contract with Lariat Village Propco, L.P. on September 16, 2025. Impact Residential Development is the developer listed in the County inventory.",
-          "The Arizona Department of Housing reported the April 10, 2026 groundbreaking and the 20-year assistance term. General contractor Tofel Dent lists the project as active.",
-          "The City pre-application lists both 860 E. Irvington Road and 4940 S. Park Ave. for the 120-unit scope. It mentions a possible later phase, which is not counted here. The County’s 2027 year field is not a confirmed opening date."
+          "The Arizona Department of Housing reported the April 10, 2026 groundbreaking and the 20-year assistance term. Pima County’s approved-project inventory now lists Lariat Village as Completed 2026. The City permit record remains at “Needs resubmittal” for Revision 3; neither record gives a site-wide certificate of occupancy or an occupied-unit count.",
+          "The City pre-application lists both 860 E. Irvington Road and 4940 S. Park Ave. for the 120-unit scope. It mentions a possible later phase, which is not counted here."
         ],
         "summaries": [
           "Dates, funding & sources"
@@ -427,8 +427,8 @@
             "https://housingaccountabilityproject.org/housing-projects.html#lariat-village"
           ],
           [
-            "Read the source →",
-            "https://www.pima.gov/content/news/pima-county-approves-contracts-for-three-affordable-housing-projects"
+            "Read the County source →",
+            "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
           ],
           [
             "County September 2025 contract announcement",
@@ -447,8 +447,16 @@
             "https://pro.tucsonaz.gov/plandetails/TP-PRE-0824-00186/"
           ],
           [
-            "General contractor · active project roster",
-            "https://tofeldent.com/completed/active/"
+            "City commercial permit TC-COM-0225-00403",
+            "https://pro.tucsonaz.gov/permitdetails/TC-COM-0225-00403/"
+          ],
+          [
+            "Arizona OEO volume-cap record CC250106006",
+            "https://oeo.az.gov/sites/default/files/users/user21/2025%20Volume%20Cap%20Tracking%2012.5.2025.pdf"
+          ],
+          [
+            "Pima County contract record · File 19219",
+            "https://pima.legistar.com/LegislationDetail.aspx?GUID=2715CC06-0531-4928-B68E-7801F36469AD&ID=7655180&Options=&Search="
           ],
           [
             "County approved-project inventory",
