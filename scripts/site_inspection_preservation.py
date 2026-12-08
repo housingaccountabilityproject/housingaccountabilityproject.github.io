@@ -1138,7 +1138,7 @@ HELP80_PINS = {
     '.github/reader-qa/pr35-current-a4.json': 'bd0075206557249cab4e54cc6215c8cd9028467bfc05578d86074098a173d416',
     '.github/reader-qa/project-cards-q016.py': 'b69cb14fc85f170a8a09d814e7e1ce0ae3887be966e9720dd48db5e3049236f9',
     '.github/reader-qa/reader-upgrade-help.mjs': 'e8500b8e99f1b8fd0446cb37b61f739f199540c0d28e039f28ca8cd34b9d1efd',
-    '.github/workflows/reader-tools-qa.yml': 'f3d1b624940f70f9547e88553b30db629bf219b7bc1cc0cb8dc95b190c3cd0c6',
+    '.github/workflows/reader-tools-qa.yml': READER_UPGRADE_PINS['.github/workflows/reader-tools-qa.yml'],
     'assets/search-index.js': 'db97f3e2a95f53542c465c18deb8d0a52b6d81ea553229d3b96f4a2e4ef33ca7',
     'data/search-coverage.json': '2b6d19e2e72d4ff26770c5e3164425613baccdba9dfa99d048c43bcb45c9fe84',
     'housing-help.html': 'cc88cd09e0c791bf4db6a58d027218b93f900821451e02e30d76ceec3239b903',
@@ -1163,13 +1163,11 @@ def help80_transition(root):
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = pr35_s07_predecessor(root, name)
-        if name == '.github/workflows/reader-tools-qa.yml':
-            opinion_step = (b'      - name: Verify Daily Star opinion placements on narrow screens\n'
-                            b'        run: node scripts/test-opinion-placements.mjs\n')
-            if opinion_step in content:
-                assert content.count(opinion_step) == 1
-                content = content.replace(opinion_step, b'', 1)
+        # Verify the historical workflow from the commit that introduced the
+        # Housing Help proof. Later Reader Tools edits belong to their own PRs.
+        content = (git('show', HELP80_BASE + ':' + name)
+                   if name == '.github/workflows/reader-tools-qa.yml'
+                   else pr35_s07_predecessor(root, name))
         if name == CONTACT_GUARD:
             literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
@@ -2297,6 +2295,7 @@ def phoenix_girasol_la_victoria_transition(root):
 
 HUD_DEC4_BASE = 'c4ede85f8235261c9e7509d257585c2d989952df'
 HUD_DEC4_CONTENT_COMMIT = '511471b122d2570ed84becdc1295abd4c881ec3e'
+HUD_DEC4_MERGE = '3b1280d500387fbf4ee7eec960d2dfdfeff3531b'  # Protected merge of PR #124.
 HUD_DEC4_PINS = {
     'hud-coc-funding-court-tracker.html': '664a7bdb22d9394442a2eb3339053ce77175a3a728a49f4e8ac3b41616f7d735',
     '.github/reader-qa/reader-upgrade-tracker.mjs': 'c08a1a0bf1eb1f3458b1fecda608c33f957cd85776d1661306fa59054f1abb0d',
@@ -2312,10 +2311,11 @@ def hud_dec4_candidate(root):
 
 
 def hud_dec4_transition(root):
-    """Admit only the saved Dec. 4 tracker update on current protected main."""
+    """Verify the Dec. 4 tracker release as merged in PR #124."""
     if not hud_dec4_candidate(root):
         return set()
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    git('merge-base', '--is-ancestor', HUD_DEC4_MERGE, 'HEAD')
     paths = set(HUD_DEC4_PINS)
     content_paths = set(git('diff', '--no-renames', '--name-only',
                             HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').decode().splitlines())
@@ -2323,15 +2323,16 @@ def hud_dec4_transition(root):
     assert not git('diff', '--summary', HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').strip(), 'HUD content mode change'
     for name, digest in HUD_DEC4_PINS.items():
         assert hashlib.sha256(git('show', HUD_DEC4_CONTENT_COMMIT + ':' + name)).hexdigest() == digest, name
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('HUD working tree drift', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(git('show', HUD_DEC4_MERGE + ':' + name)).hexdigest() == digest, ('HUD release drift', name)
+    guard = git('show', HUD_DEC4_MERGE + ':' + CONTACT_GUARD)
     literal = f"HUD_DEC4_GUARD_DIGEST = '{HUD_DEC4_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1, 'HUD guard self-pin missing'
     normalized = guard.replace(literal, b"HUD_DEC4_GUARD_DIGEST = '<reviewed>'")
     assert hashlib.sha256(normalized).hexdigest() == HUD_DEC4_GUARD_DIGEST, 'Unreviewed HUD preservation guard'
-    downstream = set(git('diff', '--name-only', HUD_DEC4_CONTENT_COMMIT, 'HEAD', '--').decode().splitlines())
+    downstream = set(git('diff', '--no-renames', '--name-only', HUD_DEC4_CONTENT_COMMIT, HUD_DEC4_MERGE, '--').decode().splitlines())
     assert downstream == {CONTACT_GUARD}, ('Unexpected test-only downstream paths', sorted(downstream ^ {CONTACT_GUARD}))
-    all_paths = set(git('diff', '--name-only', HUD_DEC4_BASE, 'HEAD', '--').decode().splitlines())
+    assert not git('diff', '--summary', HUD_DEC4_CONTENT_COMMIT, HUD_DEC4_MERGE, '--').strip(), 'HUD guard mode change'
+    all_paths = set(git('diff', '--no-renames', '--name-only', HUD_DEC4_BASE, HUD_DEC4_MERGE, '--').decode().splitlines())
     expected = paths | {CONTACT_GUARD}
     assert all_paths == expected, ('Unexpected HUD release paths', sorted(all_paths ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
@@ -2342,8 +2343,7 @@ def hud_dec4_transition(root):
 
 def verify_release(root):
     if hud_dec4_candidate(root):
-        # Audit the exact current main as the predecessor, then admit only the
-        # two pinned HUD files and their preservation guard.
+        # Combine the verified release history before PR #124 with its three files.
         import tempfile
         from pathlib import Path
         hud = hud_dec4_transition(root)
