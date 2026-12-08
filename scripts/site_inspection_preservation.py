@@ -1138,7 +1138,7 @@ HELP80_PINS = {
     '.github/reader-qa/pr35-current-a4.json': 'bd0075206557249cab4e54cc6215c8cd9028467bfc05578d86074098a173d416',
     '.github/reader-qa/project-cards-q016.py': 'b69cb14fc85f170a8a09d814e7e1ce0ae3887be966e9720dd48db5e3049236f9',
     '.github/reader-qa/reader-upgrade-help.mjs': 'e8500b8e99f1b8fd0446cb37b61f739f199540c0d28e039f28ca8cd34b9d1efd',
-    '.github/workflows/reader-tools-qa.yml': 'f3d1b624940f70f9547e88553b30db629bf219b7bc1cc0cb8dc95b190c3cd0c6',
+    '.github/workflows/reader-tools-qa.yml': READER_UPGRADE_PINS['.github/workflows/reader-tools-qa.yml'],
     'assets/search-index.js': 'db97f3e2a95f53542c465c18deb8d0a52b6d81ea553229d3b96f4a2e4ef33ca7',
     'data/search-coverage.json': '2b6d19e2e72d4ff26770c5e3164425613baccdba9dfa99d048c43bcb45c9fe84',
     'housing-help.html': 'cc88cd09e0c791bf4db6a58d027218b93f900821451e02e30d76ceec3239b903',
@@ -1163,13 +1163,11 @@ def help80_transition(root):
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = pr35_s07_predecessor(root, name)
-        if name == '.github/workflows/reader-tools-qa.yml':
-            opinion_step = (b'      - name: Verify Daily Star opinion placements on narrow screens\n'
-                            b'        run: node scripts/test-opinion-placements.mjs\n')
-            if opinion_step in content:
-                assert content.count(opinion_step) == 1
-                content = content.replace(opinion_step, b'', 1)
+        # Verify the historical workflow from the commit that introduced the
+        # Housing Help proof. Later Reader Tools edits belong to their own PRs.
+        content = (git('show', HELP80_BASE + ':' + name)
+                   if name == '.github/workflows/reader-tools-qa.yml'
+                   else pr35_s07_predecessor(root, name))
         if name == CONTACT_GUARD:
             literal = f"HELP80_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
