@@ -1201,7 +1201,10 @@ def atom_feed_transition(root):
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = help80_predecessor(root, name)
+        # The restart receipt records the workflow shipped in that release.
+        content = (git('show', HELP80_BASE + ':' + name)
+                   if name == '.github/workflows/phoenix-records-qa.yml'
+                   else help80_predecessor(root, name))
         if name == CONTACT_GUARD:
             literal = f"ATOM_FEED_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1, name
