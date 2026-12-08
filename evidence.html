@@ -29,6 +29,8 @@ header strong{letter-spacing:.3px;font-size:14px}nav{display:flex;gap:16px;flex-
 .controls .filter{flex:1 1 175px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.evidence-tag{color:#000}tr{break-inside:avoid}a:after{content:none}}
+/* Remove the screen layout’s trailing space from the complete PDF. */
+@media print{body.printing-complete-index .main-content{padding-block-end:0}}
 
 .page-jump{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 6%;background:#edf5f2;border-bottom:1px solid #d7e5e2;font-size:14px}
 .page-jump a{color:#075f69}

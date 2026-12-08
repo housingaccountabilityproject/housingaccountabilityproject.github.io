@@ -75,7 +75,7 @@ for(const width of [390,768,1280]) {
   assert.equal(await page.locator('.source-row:visible').count(),1);
  }
  await page.getByRole('button',{name:'Clear',exact:false}).click();
- const crosswalk=page.locator('#source-id-crosswalk details');
+ const crosswalk=page.locator('#source-id-crosswalk details').filter({has:page.locator('table')});
  await crosswalk.locator('summary').click();
  assert.equal(await crosswalk.locator('tbody tr').count(),69);
  assert(await crosswalk.locator('table').isVisible());
