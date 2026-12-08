@@ -1,6 +1,7 @@
 /* Local, city-scoped search. Ordinary searching stays in memory. Search links require an explicit sharing action. */
 (() => {
   const form = document.querySelector('#record-filters');
+  const defaultEvidenceHeading = document.querySelector('.records-intro h1')?.textContent;
   if (!form) return;
   if (!window.HAPSearchOptions) {
     const status = document.getElementById('record-count');
@@ -140,7 +141,7 @@
     const primer=document.getElementById('city-funding-primer');
     if(primer)primer.hidden=view!=='funding';
     const title=document.querySelector('.records-intro h1');
-    if(title)title.textContent=view==='funding'?'Understand Phoenix and Maricopa County funding':view==='source'?'Phoenix and Maricopa County source index':view==='question'?'Phoenix and Maricopa County research questions':'Phoenix & Maricopa County evidence browser';
+    if(title)title.textContent=view==='funding'?'Understand Phoenix and Maricopa County funding':view==='source'?'Phoenix and Maricopa County source index':view==='question'?'Phoenix and Maricopa County research questions':defaultEvidenceHeading || 'Browse the evidence';
     if (sourceControls) sourceControls.hidden = view !== 'source';
     generalControls.hidden = view === 'source';
     form.dataset.fundingView=String(view==='funding');
