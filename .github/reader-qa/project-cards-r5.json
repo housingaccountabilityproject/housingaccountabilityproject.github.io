@@ -74,7 +74,7 @@
       ],
       "rincon-manor-phase-i": [
         "construction",
-        "planned work"
+        "planned work reported"
       ],
       "drexel-commons": [
         "construction",
@@ -597,7 +597,7 @@
       "rincon-manor-phase-i": {
         "title": "Rincon Manor Phase I",
         "group": "construction",
-        "stages": "planned work",
+        "stages": "planned work reported",
         "fields": [
           "Place",
           "6675 S. 12th Ave. · Tucson (City occupancy record)",
