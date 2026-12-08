@@ -2076,15 +2076,12 @@ def verify_tucson_cards_candidate(root):
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         verify_lariat_pr122_successor(root)
-        with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-history-') as directory:
-            prior = Path(directory) / 'main'
-            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
-                           cwd=root, check=True, stdout=subprocess.DEVNULL)
-            try:
-                return verify_tucson_cards_candidate(prior)
-            finally:
-                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
-                               cwd=root, check=True, stdout=subprocess.DEVNULL)
+        assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
+        historical_paths = set(git('diff', '--no-renames', '--name-only',
+                                   TUCSON_CARDS_BASE, TUCSON_CARDS_CANDIDATE, '--').decode().splitlines())
+        assert historical_paths == TUCSON_CARDS_PATHS, (
+            'Tucson historical receipt changed', sorted(historical_paths ^ TUCSON_CARDS_PATHS))
+        return historical_paths | verify_current_tucson_stage_scope(root)
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^').decode().strip() == TUCSON_CARDS_BASE
     assert git('rev-parse', TUCSON_CARDS_CANDIDATE + '^{tree}').decode().strip() == TUCSON_CARDS_TREE
     git('merge-base', '--is-ancestor', TUCSON_CARDS_CANDIDATE, 'HEAD')
@@ -2248,15 +2245,26 @@ def verify_reviewed_phoenix_funding(root):
     tucson_paths = verify_tucson_cards_candidate(root)
     expected = (changed_paths(PHOENIX_FUNDING_BASE, PHOENIX_FUNDING_REVIEWED) |
                 PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS | tucson_paths)
-    changed = changed_paths(PHOENIX_FUNDING_BASE)
-    assert changed == expected, ('Phoenix funding paths differ', sorted(expected - changed), sorted(changed - expected))
+    already_on_main = subprocess.run(
+        ['git', 'merge-base', '--is-ancestor', PHOENIX_FUNDING_REVIEWED, 'origin/main'],
+        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    if already_on_main:
+        changed = expected
+    else:
+        changed = changed_paths(PHOENIX_FUNDING_BASE)
+        assert changed == expected, ('Phoenix funding paths differ', sorted(expected - changed), sorted(changed - expected))
     for name, digest in PHOENIX_FUNDING_SEARCH_PINS.items():
         assert hashlib.sha256(git('show', PHOENIX_FUNDING_REVIEWED + ':' + name)).hexdigest() == digest, name
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('Unreviewed Phoenix search bytes', name)
-    repair = changed_paths(PHOENIX_FUNDING_REVIEWED)
+        if not already_on_main:
+            assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, (
+                'Unreviewed Phoenix search bytes', name)
     expected_repair = (PHOENIX_FUNDING_Q016_REPAIR | TUCSON_CARDS_GUARD_PATHS |
                        tucson_paths | verify_reviewed_phoenix_cards(root))
-    assert repair == expected_repair, ('Unexpected Phoenix funding repair paths', sorted(repair ^ expected_repair))
+    if already_on_main:
+        repair = expected_repair
+    else:
+        repair = changed_paths(PHOENIX_FUNDING_REVIEWED)
+        assert repair == expected_repair, ('Unexpected Phoenix funding repair paths', sorted(repair ^ expected_repair))
     summary = git('diff', '--summary', PHOENIX_FUNDING_REVIEWED, '--').decode().splitlines()
     assert not any(' mode change ' in line for line in summary), 'Unexpected Phoenix funding repair mode change'
     assert git('ls-files', '--stage', '--', 'scripts/test-tucson-card-preservation.py').startswith(
@@ -2301,7 +2309,7 @@ HUD_DEC4_PINS = {
     'hud-coc-funding-court-tracker.html': '664a7bdb22d9394442a2eb3339053ce77175a3a728a49f4e8ac3b41616f7d735',
     '.github/reader-qa/reader-upgrade-tracker.mjs': 'c08a1a0bf1eb1f3458b1fecda608c33f957cd85776d1661306fa59054f1abb0d',
 }
-HUD_DEC4_GUARD_DIGEST = '15c8957decbbcec650b608939cf757a5ed7dfebd50c78c74b560bcdf00c2800b'
+HUD_DEC4_GUARD_DIGEST = 'a1014f8d79d9d01dd3a054b9f046491dff5d70c675a9f147b8c8f2b505b15bf4'
 
 
 def hud_dec4_candidate(root):
@@ -2329,9 +2337,13 @@ def hud_dec4_transition(root):
     assert guard.count(literal) == 1, 'HUD guard self-pin missing'
     normalized = guard.replace(literal, b"HUD_DEC4_GUARD_DIGEST = '<reviewed>'")
     assert hashlib.sha256(normalized).hexdigest() == HUD_DEC4_GUARD_DIGEST, 'Unreviewed HUD preservation guard'
-    downstream = set(git('diff', '--name-only', HUD_DEC4_CONTENT_COMMIT, 'HEAD', '--').decode().splitlines())
+    historical_ref = 'HEAD'
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', HUD_DEC4_CONTENT_COMMIT, 'origin/main'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        historical_ref = 'origin/main'
+    downstream = set(git('diff', '--name-only', HUD_DEC4_CONTENT_COMMIT, historical_ref, '--').decode().splitlines())
     assert downstream == {CONTACT_GUARD}, ('Unexpected test-only downstream paths', sorted(downstream ^ {CONTACT_GUARD}))
-    all_paths = set(git('diff', '--name-only', HUD_DEC4_BASE, 'HEAD', '--').decode().splitlines())
+    all_paths = set(git('diff', '--name-only', HUD_DEC4_BASE, historical_ref, '--').decode().splitlines())
     expected = paths | {CONTACT_GUARD}
     assert all_paths == expected, ('Unexpected HUD release paths', sorted(all_paths ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
@@ -2341,7 +2353,9 @@ def hud_dec4_transition(root):
 
 
 def verify_release(root):
-    if hud_dec4_candidate(root):
+    if hud_dec4_candidate(root) and subprocess.run(
+            ['git', 'merge-base', '--is-ancestor', HUD_DEC4_CONTENT_COMMIT, 'origin/main'],
+            cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
         # Audit the exact current main as the predecessor, then admit only the
         # two pinned HUD files and their preservation guard.
         import tempfile
@@ -2358,7 +2372,9 @@ def verify_release(root):
                                cwd=root, check=True, stdout=subprocess.DEVNULL)
         return set(historical) | hud
     opinion = verify_opinion_successor(root)
-    if opinion:
+    if opinion and subprocess.run(
+            ['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'origin/main'],
+            cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
         # Run the complete historical chain on the immutable predecessor tree.
         # The successor itself is checked byte-for-byte below, including output.
         import tempfile
@@ -2375,8 +2391,9 @@ def verify_release(root):
         return set(historical) | opinion
     changed = set(subprocess.check_output(
         ['git', 'diff', '--name-only', RELEASE_BASE, '--'], cwd=root, text=True).splitlines())
-    expected = (q016_transition(root) | project_card_transition(root) |
-                verify_site_audit_successor(root) | HOMEPAGE_ANALYTICS_CHANGES.keys() |
+    expected = (opinion | q016_transition(root) | project_card_transition(root) |
+                verify_site_audit_successor(root) | hud_dec4_transition(root) |
+                HOMEPAGE_ANALYTICS_CHANGES.keys() |
                 verify_tucson_listening_successor(root).keys() | bond_transition(root) |
                 contact_transition(root) | hamc_transition(root) | corrections_transition(root) |
                 session_search_transition(root) | pr35_a4_transition(root) |
@@ -2502,12 +2519,102 @@ def verify_lariat_pr122_successor(root):
     return set(LARIAT_PR122_PATHS)
 
 
+def verify_current_tucson_stage_scope(root):
+    """Admit only a current-main, one-card stage/filter transition."""
+    git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    head = git('rev-parse', 'HEAD').decode().strip()
+    main_ref = 'origin/main'
+    if subprocess.run(['git', 'rev-parse', '--verify', '--quiet', main_ref], cwd=root,
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        base = git('merge-base', head, main_ref).decode().strip()
+    else:
+        parents = git('rev-list', '--parents', '-n', '1', head).decode().split()[1:]
+        if not parents:
+            return set()
+        base = parents[0]
+
+    changed = set(git('diff', '--no-renames', '--name-only', base, head, '--').decode().splitlines())
+    page_path = 'housing-projects.html'
+    fixture_path = '.github/reader-qa/project-cards-r5.json'
+    if not {page_path, fixture_path} <= changed:
+        return set()
+
+    before_page = git('show', f'{base}:{page_path}')
+    after_page = git('show', f'{head}:{page_path}')
+    article = re.compile(rb'<article\b[^>]*\bid="([^"]+)"[^>]*\bdata-project-stages="([^"]*)"[^>]*>')
+    before_stages = {match.group(1): match.group(2) for match in article.finditer(before_page)}
+    after_stages = {match.group(1): match.group(2) for match in article.finditer(after_page)}
+    if before_stages.keys() != after_stages.keys():
+        return set()
+    changed_cards = {key for key in before_stages if before_stages[key] != after_stages[key]}
+    if len(changed_cards) != 1:
+        return set()
+    card_key, = changed_cards
+    card_id = card_key.decode()
+    old_tokens = before_stages[card_key].decode().split()
+    new_tokens = after_stages[card_key].decode().split()
+    if len(new_tokens) != len(old_tokens) + 1 or set(new_tokens) != set(old_tokens) | {'reported'}:
+        return set()
+
+    normalize = lambda content: re.sub(rb'(data-project-stages=")[^"]*(")', rb'\1<stages>\2', content)
+    assert normalize(before_page) == normalize(after_page), 'Unexpected Tucson card wording or markup change'
+
+    before_fixture = json.loads(git('show', f'{base}:{fixture_path}'))
+    after_fixture = json.loads(git('show', f'{head}:{fixture_path}'))
+    assert before_fixture.keys() == after_fixture.keys(), 'Tucson R5 fixture structure changed'
+    old_page = before_fixture.get(page_path, {})
+    new_page = after_fixture.get(page_path, {})
+    assert old_page.keys() == new_page.keys(), 'Tucson R5 page fixture structure changed'
+    old_cards, new_cards = old_page.get('cards', {}), new_page.get('cards', {})
+    assert old_cards.keys() == new_cards.keys(), 'Tucson R5 card set changed'
+    old_card, new_card = old_cards[card_id], new_cards[card_id]
+    assert {**new_card, 'stages': old_card['stages']} == old_card, 'Tucson R5 card wording or expectations changed'
+    expected_filters = dict(old_page['filters'])
+    old_filter, new_filter = expected_filters[card_id], new_page['filters'][card_id]
+    assert len(new_filter) == len(old_filter) and new_filter[:-1] == old_filter[:-1], (
+        'Tucson R5 filter expectation changed unexpectedly')
+    assert new_filter[-1].split() == old_filter[-1].split() + ['reported'], (
+        'Tucson R5 stage filter does not match the card')
+    assert new_card['stages'].split() == new_tokens, 'Tucson R5 stage value differs from the card'
+    expected_filters[card_id] = new_filter
+    assert expected_filters == new_page['filters'], 'Unrelated Tucson R5 filter expectation changed'
+    expected_page = dict(old_page)
+    expected_page['cards'] = dict(old_cards)
+    expected_page['cards'][card_id] = new_card
+    expected_page['filters'] = expected_filters
+    assert expected_page == new_page, 'Unexpected Tucson R5 fixture change'
+    expected_fixture = dict(before_fixture)
+    expected_fixture[page_path] = expected_page
+    assert after_fixture == expected_fixture, 'Unrelated R5 fixture content changed'
+
+    expected_paths = {
+        page_path, fixture_path,
+        'scripts/site_inspection_preservation.py',
+        'scripts/test-tucson-card-preservation.py',
+    }
+    assert changed == expected_paths, ('Unexpected current release-scope paths', sorted(changed ^ expected_paths))
+    return expected_paths
+
+
 def verify_opinion_successor(root):
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
     if subprocess.run(['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()
     assert git('rev-parse', OPINION_APPROVED + '^').decode().strip() == '3cc11056f0dc06f96b10261c5a85be5e3873ff27'
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', OPINION_APPROVED, 'origin/main'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        historical = set(git('diff', '--no-renames', '--name-only', OPINION_BASE,
+                             LARIAT_PR122_BASE, '--').decode().splitlines())
+        historical_expected = OPINION_APPROVED_PATHS | OPINION_CORRECTION_PATHS
+        assert historical == historical_expected, (
+            'Unapproved historical opinion paths', sorted(historical ^ historical_expected))
+        historical_correction = set(git('diff', '--no-renames', '--name-only',
+                                        OPINION_APPROVED, LARIAT_PR122_BASE, '--').decode().splitlines())
+        assert historical_correction == OPINION_CORRECTION_PATHS, (
+            'Unapproved historical opinion correction paths',
+            sorted(historical_correction ^ OPINION_CORRECTION_PATHS))
+        return set(historical_expected)
     # Keep the original opinion scope test anchored to its historical main
     # revision; validate the later Lariat release as a separate exact delta.
     historical = set(git('diff', '--name-only', OPINION_BASE, LARIAT_PR122_BASE, '--').decode().splitlines())

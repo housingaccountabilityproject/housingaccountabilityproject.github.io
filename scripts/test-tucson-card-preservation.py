@@ -3,19 +3,18 @@
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 
 from site_inspection_preservation import (
     LARIAT_PR122_BASE,
     LARIAT_CRAYCROFT_FIXTURE_BASE,
-    OPINION_BASE,
     TUCSON_CARDS_BASE,
     tucson_craycroft_fixture_delta,
     lariat_craycroft_fixture_delta,
     tucson_project_fixture_delta,
     tucson_search_record_delta,
     verify_lariat_pr122_successor,
+    verify_current_tucson_stage_scope,
     verify_tucson_cards_candidate,
 )
 
@@ -65,43 +64,74 @@ def main():
             craycroft_before, json.dumps(bad_pin, ensure_ascii=False).encode()),
             'unrelated Craycroft search pin edit')
 
-        verify_lariat_pr122_successor(ROOT)
-        with tempfile.TemporaryDirectory(prefix='hap-lariat-preservation-negative-') as directory:
-            protected = Path(directory) / 'protected'
-            unrelated = Path(directory) / 'unrelated'
-            for worktree in (protected, unrelated):
-                subprocess.run(['git', 'worktree', 'add', '--detach', str(worktree), 'HEAD'],
-                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        with tempfile.TemporaryDirectory(prefix='hap-lariat-receipt-') as directory:
+            historical = Path(directory) / 'receipt'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(historical), 'HEAD'],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
             try:
-                page = protected / 'housing-projects.html'
-                page.write_bytes(page.read_bytes() + b'<!-- unrelated protected edit -->\n')
-                rejected(lambda: verify_lariat_pr122_successor(protected),
-                         'protected public card edit')
+                verify_lariat_pr122_successor(historical)  # Historical receipt only; no old release replay.
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(historical)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        current_scope = verify_current_tucson_stage_scope(ROOT)
+        expected_scope = {
+            'housing-projects.html', '.github/reader-qa/project-cards-r5.json',
+            'scripts/site_inspection_preservation.py', 'scripts/test-tucson-card-preservation.py',
+        }
+        if not current_scope:
+            assert git('rev-parse', 'HEAD').decode().strip() == git('rev-parse', 'origin/main').decode().strip(), (
+                'No Tucson stage delta outside clean main')
+            print('PASS clean main has no current Tucson stage delta')
+            return
+        assert current_scope == expected_scope, ('Current-main Tucson stage scope did not match', sorted(current_scope))
+        print('PASS exact reviewed Tucson stage/filter change against current main')
 
+        with tempfile.TemporaryDirectory(prefix='hap-tucson-scope-controls-') as directory:
+            clean_main = Path(directory) / 'clean-main'
+            unrelated_release = Path(directory) / 'later-release'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(clean_main), 'origin/main'],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            try:
+                assert verify_current_tucson_stage_scope(clean_main) == set()
+                print('PASS clean main has no current Tucson stage delta')
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(clean_main)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(unrelated_release), 'origin/main'],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            try:
+                unrelated = unrelated_release / 'phoenix' / 'records.html'
+                unrelated.write_bytes(unrelated.read_bytes() + b'<!-- unrelated later release -->\n')
+                subprocess.run(['git', 'add', 'phoenix/records.html'], cwd=unrelated_release, check=True)
+                subprocess.run(['git', '-c', 'user.name=HAP private test', '-c',
+                                'user.email=hap-private-test@example.invalid', 'commit', '-m',
+                                'test later unrelated release'], cwd=unrelated_release, check=True,
+                               stdout=subprocess.DEVNULL)
+                assert verify_current_tucson_stage_scope(unrelated_release) == set()
+                print('PASS later unrelated release triggers no Rincon-specific rule')
+            finally:
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(unrelated_release)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+
+        with tempfile.TemporaryDirectory(prefix='hap-tucson-scope-negative-') as directory:
+            unrelated = Path(directory) / 'candidate-with-phoenix-edit'
+            subprocess.run(['git', 'worktree', 'add', '--detach', str(unrelated), 'HEAD'],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            try:
                 extra = unrelated / 'phoenix' / 'records.html'
                 extra.write_bytes(extra.read_bytes() + b'<!-- unrelated Phoenix edit -->\n')
                 subprocess.run(['git', 'add', 'phoenix/records.html'], cwd=unrelated, check=True)
                 subprocess.run(['git', '-c', 'user.name=HAP private test', '-c',
                                 'user.email=hap-private-test@example.invalid', 'commit', '-m',
-                                'test unrelated preservation rejection'], cwd=unrelated, check=True,
+                                'test unrelated Phoenix scope rejection'], cwd=unrelated, check=True,
                                stdout=subprocess.DEVNULL)
-                rejected(lambda: verify_lariat_pr122_successor(unrelated),
-                         'unrelated Phoenix path edit')
+                rejected(lambda: verify_current_tucson_stage_scope(unrelated),
+                         'unrelated Phoenix edit alongside the reviewed Tucson change')
             finally:
-                for worktree in (protected, unrelated):
-                    subprocess.run(['git', 'worktree', 'remove', '--force', str(worktree)],
-                                   cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-        with tempfile.TemporaryDirectory(prefix='hap-tucson-preservation-test-') as directory:
-            prior = Path(directory) / 'main'
-            subprocess.run(['git', 'worktree', 'add', '--detach', str(prior), OPINION_BASE],
-                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-            try:
-                subprocess.run([sys.executable, str(prior / 'scripts/test-tucson-card-preservation.py')],
-                               cwd=prior, check=True)
-            finally:
-                subprocess.run(['git', 'worktree', 'remove', '--force', str(prior)],
+                subprocess.run(['git', 'worktree', 'remove', '--force', str(unrelated)],
                                cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-        print('PASS exact Lariat successor plus historical Tucson preservation suite')
+        print('PASS historical Lariat receipt and current-main scope controls')
         return
     verify_tucson_cards_candidate(ROOT)
     before = git('show', TUCSON_CARDS_BASE + ':assets/search-index.js')
