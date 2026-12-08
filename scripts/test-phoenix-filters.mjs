@@ -103,7 +103,7 @@ try {
       if(sharedLayout)assert.deepEqual(layout,sharedLayout,name+' shared search row and filter-label styling');
       else sharedLayout=layout;
       const ax = await page.locator('#record-filters').ariaSnapshot();
-      assert.match(ax,/searchbox "Search Phoenix and Maricopa County research"/);
+      assert.match(ax,/searchbox "Search the evidence"/);
       assert.match(ax,/group "Filters"/);
       writeFileSync(`${output}/ax-${width}-${view}.txt`,ax);
       // Complete pagination retains every original record, in the same order.

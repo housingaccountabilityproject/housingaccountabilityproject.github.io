@@ -15,9 +15,7 @@
   const completed=document.createElement('time');completed.dateTime=deploymentCompletedAt;completed.textContent=format(deploymentCompletedAt);
   paragraph.append('Earlier displayed page-label time: ',recorded,'. The associated deployment job completed ',completed,'. These records do not establish the first instant the page was public. Individual research publication dates remain attached to their entries.');
   const source=document.createElement('a');source.href='https://github.com/housingaccountabilityproject/housingaccountabilityproject.github.io/actions/runs/42549105075/job/128940594631';source.textContent='Deployment evidence';
-  details.append(summary,paragraph,source);
-  const notes=publicationHeading.closest('.records-intro')?.querySelector('.index-method');
-  if(notes)notes.append(details);else publicationHeading.after(details);
+  details.append(summary,paragraph,source);publicationHeading.after(details);
  }
  // Promote existing native filters into visible buttons, preserving their values and behavior.
  for(const id of ['record-topic','record-kind','connection-filter']){

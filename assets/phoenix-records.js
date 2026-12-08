@@ -2,6 +2,13 @@
 (() => {
   const form = document.querySelector('#record-filters');
   const defaultEvidenceHeading = document.querySelector('.records-intro h1')?.textContent;
+
+  // The shared reference script creates this note after this deferred script.
+  document.addEventListener('DOMContentLoaded', () => {
+    const notes = document.querySelector('.records-intro .index-method');
+    const publication = document.getElementById('research-publication-time');
+    if (notes && publication) notes.append(publication);
+  }, {once: true});
   if (!form) return;
   if (!window.HAPSearchOptions) {
     const status = document.getElementById('record-count');
