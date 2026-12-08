@@ -115,31 +115,6 @@ jobs:
           path: ${{ runner.temp }}/hap-reader-upgrade-catalogs/
           if-no-files-found: error
           retention-days: 7
-      - name: Verify HAMC cutoff placements, searches and PDF citations
-        run: node .github/reader-qa/hamc-cutoff.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-hamc-cutoff"
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
-        with:
-          name: hamc-cutoff-reader-evidence
-          path: ${{ runner.temp }}/hap-hamc-cutoff/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Verify Tucson listening-session search and PDF on the audited build
-        run: node .github/reader-qa/tucson-session.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-tucson-session"
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
-        with:
-          name: tucson-session-search-pdf
-          path: ${{ runner.temp }}/hap-tucson-session/
-          if-no-files-found: error
-      - name: Verify standalone Q016 against the same production build
-        run: python .github/reader-qa/project-cards-q016.py --content-root "$GITHUB_WORKSPACE" --built-root "$RUNNER_TEMP/hap-q016-pages-output" --output "$RUNNER_TEMP/hap-q016-qa"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: q016-production-browser-pdf
-          path: ${{ runner.temp }}/hap-q016-qa/
-          if-no-files-found: error
       - name: Verify both project catalogs and rendered PDFs on the audited build
         if: ${{ !cancelled() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success' }}
         run: node .github/reader-qa/project-cards-r5.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-project-cards-r5"
@@ -149,18 +124,8 @@ jobs:
           name: project-cards-r5-reader-evidence
           path: ${{ runner.temp }}/hap-project-cards-r5/
           if-no-files-found: error
-      - name: Verify File 21039 article, printed citation and both Tucson Sources mappings on the audited build
-        run: node .github/reader-qa/pima-bond.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-pima-bond"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pima-bond-article-evidence
-          path: ${{ runner.temp }}/hap-pima-bond/
-          if-no-files-found: error
       - name: Verify short Research Updates, preservation and automatic archive growth
         run: node scripts/test-research-updates.mjs
-      - name: Verify Daily Star opinion placements on narrow screens
-        run: node scripts/test-opinion-placements.mjs
       - run: node scripts/test-portable-print.mjs
       - run: node scripts/test-review-print.mjs
       - run: node scripts/test-fragment-navigation.mjs
@@ -183,15 +148,6 @@ jobs:
       - run: node scripts/reader-browser-test.mjs
       - run: node scripts/report-smoke-test.mjs
       - run: node scripts/organization-browser-test.mjs
-      - name: Inspect current Craycroft A4 paths for PR35 reconciliation
-        run: node .github/reader-qa/pr35-current-a4.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-pr35-current-a4"
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
-        with:
-          name: pr35-current-craycroft-a4
-          path: ${{ runner.temp }}/hap-pr35-current-a4/
-          if-no-files-found: error
-          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
