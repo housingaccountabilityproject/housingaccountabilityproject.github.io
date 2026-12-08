@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 from lxml import etree, html
 from org_search_preservation import BASE, MANIFEST, canonical_successor, homepage_wording_successor
 
-from site_inspection_preservation import (atom_feed_legacy_bytes, phoenix_questions_transition,
+from site_inspection_preservation import (HUD_DEC4_MERGE, RELEASE_BASE, atom_feed_legacy_bytes,
+                                          hud_dec4_candidate, phoenix_questions_transition,
                                           released_source, verify_atom_feed, verify_release)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,9 +50,8 @@ def verified_homepage_release_paths():
     # Keep the original migration inventory exact and separately constrain the
     # later homepage release to its reviewed HTML and preservation-validation files.
     changed = set(subprocess.check_output(
-        ['git', 'diff', '--name-only', HOMEPAGE_RELEASE_BASE, '--'], cwd=ROOT
+        ['git', 'diff', '--no-renames', '--name-only', HOMEPAGE_RELEASE_BASE, RELEASE_BASE, '--'], cwd=ROOT
     ).decode().splitlines())
-    changed -= set(verify_release(ROOT)) - HOMEPAGE_RELEASE_PATHS
     assert changed == HOMEPAGE_RELEASE_PATHS, ('Unexpected homepage release diff',
                                               sorted(changed ^ HOMEPAGE_RELEASE_PATHS))
     return HOMEPAGE_RELEASE_PATHS
@@ -125,7 +125,12 @@ def main():
             assert (output / name).read_bytes() == original(name), ('Protected output changed', name)
     allowed = (set(transition['files']) | set(transition['added']) | {MANIFEST} |
                verified_test_expectation_paths() | verified_homepage_release_paths() | release_paths)
-    changed = set(subprocess.check_output(['git', 'diff', '--name-only', BASE, '--'], cwd=ROOT).decode().splitlines())
+    # verify_release verified history through the HUD merge for its descendants.
+    # Compare that same range here, including paths changed in earlier releases.
+    history_end = HUD_DEC4_MERGE if hud_dec4_candidate(ROOT) else 'HEAD'
+    changed = set(subprocess.check_output(
+        ['git', 'diff', '--no-renames', '--name-only', BASE, history_end, '--'], cwd=ROOT
+    ).decode().splitlines())
     assert changed == allowed, ('Unexpected migration diff', sorted(changed ^ allowed))
     report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': 38, 'canonicalCount': 46,
               'pathInventoryUnchanged': True, 'duplicates': 0, 'canonicalPages': rows,

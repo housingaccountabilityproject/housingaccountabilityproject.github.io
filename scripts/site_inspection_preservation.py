@@ -2295,6 +2295,7 @@ def phoenix_girasol_la_victoria_transition(root):
 
 HUD_DEC4_BASE = 'c4ede85f8235261c9e7509d257585c2d989952df'
 HUD_DEC4_CONTENT_COMMIT = '511471b122d2570ed84becdc1295abd4c881ec3e'
+HUD_DEC4_MERGE = '3b1280d500387fbf4ee7eec960d2dfdfeff3531b'  # Protected merge of PR #124.
 HUD_DEC4_PINS = {
     'hud-coc-funding-court-tracker.html': '664a7bdb22d9394442a2eb3339053ce77175a3a728a49f4e8ac3b41616f7d735',
     '.github/reader-qa/reader-upgrade-tracker.mjs': 'c08a1a0bf1eb1f3458b1fecda608c33f957cd85776d1661306fa59054f1abb0d',
@@ -2310,10 +2311,11 @@ def hud_dec4_candidate(root):
 
 
 def hud_dec4_transition(root):
-    """Admit only the saved Dec. 4 tracker update on current protected main."""
+    """Verify the Dec. 4 tracker release as merged in PR #124."""
     if not hud_dec4_candidate(root):
         return set()
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    git('merge-base', '--is-ancestor', HUD_DEC4_MERGE, 'HEAD')
     paths = set(HUD_DEC4_PINS)
     content_paths = set(git('diff', '--no-renames', '--name-only',
                             HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').decode().splitlines())
@@ -2321,15 +2323,16 @@ def hud_dec4_transition(root):
     assert not git('diff', '--summary', HUD_DEC4_BASE, HUD_DEC4_CONTENT_COMMIT, '--').strip(), 'HUD content mode change'
     for name, digest in HUD_DEC4_PINS.items():
         assert hashlib.sha256(git('show', HUD_DEC4_CONTENT_COMMIT + ':' + name)).hexdigest() == digest, name
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, ('HUD working tree drift', name)
-    guard = (root / CONTACT_GUARD).read_bytes()
+        assert hashlib.sha256(git('show', HUD_DEC4_MERGE + ':' + name)).hexdigest() == digest, ('HUD release drift', name)
+    guard = git('show', HUD_DEC4_MERGE + ':' + CONTACT_GUARD)
     literal = f"HUD_DEC4_GUARD_DIGEST = '{HUD_DEC4_GUARD_DIGEST}'".encode()
     assert guard.count(literal) == 1, 'HUD guard self-pin missing'
     normalized = guard.replace(literal, b"HUD_DEC4_GUARD_DIGEST = '<reviewed>'")
     assert hashlib.sha256(normalized).hexdigest() == HUD_DEC4_GUARD_DIGEST, 'Unreviewed HUD preservation guard'
-    downstream = set(git('diff', '--name-only', HUD_DEC4_CONTENT_COMMIT, 'HEAD', '--').decode().splitlines())
+    downstream = set(git('diff', '--no-renames', '--name-only', HUD_DEC4_CONTENT_COMMIT, HUD_DEC4_MERGE, '--').decode().splitlines())
     assert downstream == {CONTACT_GUARD}, ('Unexpected test-only downstream paths', sorted(downstream ^ {CONTACT_GUARD}))
-    all_paths = set(git('diff', '--name-only', HUD_DEC4_BASE, 'HEAD', '--').decode().splitlines())
+    assert not git('diff', '--summary', HUD_DEC4_CONTENT_COMMIT, HUD_DEC4_MERGE, '--').strip(), 'HUD guard mode change'
+    all_paths = set(git('diff', '--no-renames', '--name-only', HUD_DEC4_BASE, HUD_DEC4_MERGE, '--').decode().splitlines())
     expected = paths | {CONTACT_GUARD}
     assert all_paths == expected, ('Unexpected HUD release paths', sorted(all_paths ^ expected))
     assert not git('ls-files', '--others', '--exclude-standard'), 'Unreviewed untracked files'
@@ -2340,8 +2343,7 @@ def hud_dec4_transition(root):
 
 def verify_release(root):
     if hud_dec4_candidate(root):
-        # Audit the exact current main as the predecessor, then admit only the
-        # two pinned HUD files and their preservation guard.
+        # Combine the verified release history before PR #124 with its three files.
         import tempfile
         from pathlib import Path
         hud = hud_dec4_transition(root)
