@@ -1,0 +1,9 @@
+/* Side-by-side amount and stage; no changes to the original evidence. */
+.hap-funding-stage {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .65rem;margin:0}
+.hap-funding-stage > :first-child {font-size:clamp(1.2rem,5vw,1.7rem);color:#163b32}
+.hap-funding-stage > :last-child {color:#163b32;background:#e7f1eb;padding:.13rem .48rem;border-radius:.4rem;font-size:.9rem;font-weight:700}
+.hap-payment-status {margin:.45rem 0 0}
+.hap-funding-summary {margin-block:1rem;padding:1rem;background:#f7faf8;border:1px solid #afc6bd;border-radius:.6rem;color:#173a30}
+.hap-funding-summary p + p {margin:.3rem 0 0}
+.updates-content > .hap-desert-funding:not(:has(:target)) {display:none!important}
+.updates-content .hap-desert-funding > article {scroll-margin-top:19rem}
