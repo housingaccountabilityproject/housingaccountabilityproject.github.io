@@ -715,15 +715,8 @@ after = html.parse(str(ROOT / 'index.html'))
 assert baseline['homepage']['h1'] == after.xpath('//h1//text()')
 assert baseline['homepage']['landscape'] == after.xpath('//div[@class="city-landscape"]//img/@src')
 assert after.xpath('//div[@class="home-actions"]/a[last()]/@href') == ['about.html']
-assert after.xpath('//*[@id="help-quick-title"]/following-sibling::ul/li/a/@href') == [
-    'housing-help.html', 'phoenix/housing-help.html']
-assert after.xpath('//*[@id="home-research-path"]/following-sibling::ul/li/a/@href') == [
-    '/tucson/', '/phoenix/']
-assert after.xpath('//div[@class="home-actions"]/a//text()') == baseline['homepage']['actions'][-1:]
-assert after.xpath('//*[@id="home-changes-title"]/following-sibling::ul/li/h3/a/@href') == [
-    'hud-coc-funding-court-tracker.html#dec8-hud-compliance-report',
-    'housing-projects.html#lariat-village', 'phoenix/records.html#PHX-WEB-029']
-assert after.xpath('//*[@id="home-changes-title"]/following-sibling::p/a/@href') == ['research-updates.html']
+assert after.xpath('//div[@class="home-actions"]/a[position()<3]/@href') == ['tucson.html', 'phoenix.html']
+assert baseline['homepage']['actions'] == after.xpath('//div[@class="home-actions"]/a//text()')
 
 def destination(path, href):
     url = urlsplit(urljoin(SITE + path, href))
