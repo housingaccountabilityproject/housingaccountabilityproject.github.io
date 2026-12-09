@@ -30,10 +30,12 @@ for(const width of [390,768,1280]) {
  await page.goto(localPageUrl('research-updates.html')+'#current-research-status');await page.screenshot({path:`reader-qa-screenshots/status-${width}.png`});
  const closed=page.locator('.topic-status details').filter({has:page.getByText('Allocations and Final Reporting',{exact:true})});await closed.locator('summary').click();assert(await closed.getAttribute('open')!==null);await closed.locator('summary').click();assert.equal(await closed.getAttribute('open'),null);
  await page.goto(localPageUrl('tucson/index.html'));
- assert(await page.locator('.city-landscape img').isVisible());
- const overviewDate=page.locator('.city-overview-hero .city-hero-date').filter({has:page.locator('time')});
+ const overviewDate=page.locator('[data-overview-snapshot]').filter({has:page.locator('time')});
  assert.equal(await overviewDate.count(),1,'one overview snapshot date block');
  assert(await overviewDate.isVisible());
+ const archive=page.locator('.mockgroup').filter({has:page.locator('.city-about')});
+ await archive.locator(':scope > summary').click();
+ assert(await page.locator('.city-landscape img').isVisible());
  await page.locator('.city-about > summary').click();
  const slogan=page.locator('.city-about .hero-slogan');
  assert.equal(await slogan.textContent(),'Public Funding Deserves Public Understanding');
@@ -43,7 +45,7 @@ for(const width of [390,768,1280]) {
  assert(sloganBox.x>=0&&sloganBox.x+sloganBox.width<=width,`scope notes stay in viewport at ${width}`);
  await page.locator('.city-about > summary').click();
  await page.screenshot({path:`reader-qa-screenshots/home-nov7-${width}.png`,fullPage:true});
- await page.locator('.city-evidence-library > summary').click();
+ await page.getByRole('button',{name:'Show all research',exact:true}).click();
  const homeAnchors=await page.locator('.page-jump a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
  assert(homeAnchors.every(href=>href.startsWith('#')));
  assert.equal(await page.locator('#latest-updates > ol > li').count(),6);
@@ -51,7 +53,7 @@ for(const width of [390,768,1280]) {
  for(const href of homeAnchors){await page.locator(`.page-jump a[href="${href}"]`).click();assert(page.url().endsWith(href));assert.equal(await page.locator(href).count(),1);}
  await page.goto(localPageUrl('tucson/index.html'));
 
- await page.locator('.city-evidence-library > summary').click();
+ await page.getByRole('button',{name:'Show all research',exact:true}).click();
  await page.locator('#latest-updates > ol > li').first().getByRole('link').click();
  assert(page.url().endsWith('#craycroft-council-vote-2026-11-09'));
  assert(await page.locator('#craycroft-council-vote-2026-11-09').isVisible());
@@ -105,7 +107,7 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:1280,zoom:1},{width:1280,zo
  });
  assert(!metrics.overflow,`Home overflow at ${width}, zoom ${zoom}`);
  assert(!metrics.clipped,`Heading clipped at ${width}, zoom ${zoom}`);
- assert(metrics.font>=34);assert.equal(metrics.color,'rgb(24, 56, 60)');
+ assert(metrics.font>=34);assert.equal(metrics.color,'rgb(255, 255, 255)');await assertReaderContrast(page,'compact Tucson overview at '+width+' / '+zoom);
  if(width===1280&&zoom===1)assert(metrics.lines>=1&&metrics.lines<=3,'City heading fits the overview');
  await page.screenshot({path:`reader-qa-screenshots/home-heading-${width}-zoom-${zoom}.png`,fullPage:true});
  await openNavigation(page);
@@ -126,7 +128,7 @@ for(const width of [390,1280]) {
  assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));
  await page.screenshot({path:`reader-qa-screenshots/approved-home-${width}.png`,fullPage:true});
  for(const [file,id,label] of [['phoenix/index.html','MC-HAMC-WEB-001','hamc-overview'],['phoenix/housing-help.html','hamc-waitlist-notice','hamc-help']]) {
-  await page.goto(localPageUrl(file));const notice=page.locator('#'+id);
+  await page.goto(localPageUrl(file)+(label==='hamc-overview'?'#'+id:''));const notice=page.locator('#'+id);
   assert(await notice.isVisible());const content=await notice.textContent();
   assert(content.includes('December 1, 2026'));
   if (label==='hamc-help') {

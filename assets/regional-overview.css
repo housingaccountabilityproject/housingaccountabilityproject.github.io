@@ -4,7 +4,7 @@ body.hap-compact-ready{background:#f9f4eb;color:#173834;font:16px/1.55 system-ui
 .mockbrand{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
 .mockbrand img{width:29px;height:29px;background:#fcf4e4;border-radius:50%;padding:3px}
 .mockmain h1,.mockmain h2,.mockmain h3{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.025em;text-transform:none}
-.mockhero h1{font-size:clamp(1.9rem,5vw,3.6rem);margin:.6em 0 .2em;color:white}
+.mockhero h1{font-size:clamp(2.125rem,5vw,3.6rem);margin:.6em 0 .2em;color:white}
 .mockhero p{margin:.25em 0 1em;color:#f3eadc}
 .mockhero nav{display:flex;flex-wrap:wrap;gap:.45rem}
 .mockhero nav a{color:white;border:1px solid #9db3a7;border-radius:6px;text-decoration:none;padding:.45rem .62rem;min-height:44px;display:inline-flex;align-items:center;font-size:.92rem}
@@ -41,3 +41,8 @@ body.hap-compact-ready{background:#f9f4eb;color:#173834;font:16px/1.55 system-ui
   margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 42px);
 }
+
+.mockhero [data-overview-snapshot]{margin:.75rem 0 0;font-size:.88rem;line-height:1.55;color:#fff4df}
+.mockhero [data-overview-snapshot] a{color:#fff4df;text-underline-offset:.17em}
+/* Override the legacy city headline colors without changing non-overview pages. */
+.city-site.hap-compact-ready #main .mockhero h1 {color:#fff;font-size:clamp(2.125rem,5vw,3.6rem)}
