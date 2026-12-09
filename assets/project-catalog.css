@@ -1,0 +1,16 @@
+/* Only the two regional project catalogs load this layer. */
+.project-record-summary {margin: .7rem 0 1rem; padding: .85rem 1rem; border-inline-start: .25rem solid #157166; background: #eaf6f1; color: #15372e; border-radius: .35rem; overflow-wrap: anywhere}
+.city-site main .project-record-summary p {margin: 0 0 .35rem; color: #15372e; line-height: 1.45}
+.city-site main .project-record-summary p:last-child {margin-bottom: 0}
+.city-site main .project-record-summary .project-record-label {font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .045em}
+.city-site main .project-record-summary .project-record-status {font-weight: 750}
+.city-site main .project-record-summary .project-record-source,
+.city-site main .project-record-summary .project-record-place,
+.city-site main .project-record-summary .project-record-limit {font-size: .9rem}
+.city-site main .project-record-cta {display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 .55rem; padding: .35rem .8rem; border-radius: .35rem; background: #145d53; color: #fff; font-weight: 700}
+.city-site main .project-record-cta:hover {background: #10483f; color: #fff}
+.city-site main .project-record-cta:focus-visible {outline: 3px solid #0e4c43; outline-offset: 3px}
+@media print {
+ .project-record-summary {background: transparent; border-color: #555}
+ .city-site main .project-record-cta {min-height: 0; padding: 0; background: transparent; color: #111; text-decoration: underline}
+}
