@@ -17,7 +17,7 @@ body.hap-compact-ready{background:#f9f4eb;color:#173834;font:16px/1.55 system-ui
 .mockcards a,.mockcontent a{color:#125349;text-underline-offset:.17em;font-weight:650}
 .mockrow{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
 .mockintro{margin:0 0 1rem}.mockrow button,.mockprimary{border:1px solid #285b52;background:#e8efe7;color:#153f37;padding:.57em .85em;border-radius:6px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
-.mockprimary{display:inline-flex;align-items:center;background:#1c5147;color:white;text-decoration:none}
+.city-site.hap-compact-ready .mocksources a.mockprimary{display:inline-flex;align-items:center;background:#1c5147;color:#fff;text-decoration:none}
 .mockgroup{background:#fffdf8;margin:.6rem 0;border:1px solid #ded6c6;border-radius:10px;color:#173834;max-width:100%}
 .mockgroup>summary{min-height:44px;padding:.75rem 1rem;cursor:pointer}
 .mockgroup>summary span{display:block;font-size:.88rem;color:#455f59;margin:.15rem 0 0 1.1rem}
