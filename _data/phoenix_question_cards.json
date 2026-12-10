@@ -83,11 +83,11 @@
   "question-bell-06": {
     "title": "What do records verify about Bell’s completion and occupancy?",
     "status": "Current occupancy not verified",
-    "known": "The draft City performance report describes completion. It does not verify current occupancy.",
-    "needed": "A dated occupancy record and, where relevant, a certificate of occupancy. A certificate does not show how many apartments are occupied.",
+    "known": "The draft City performance report describes completion. Phoenix issued two certificates of occupancy on Dec. 9, 2025, covering 29 apartments in [Building 1](https://apps-secure.phoenix.gov/PDD/Search/Reports/PDDReport?PID=2898963&ReportType=COFO) and 24 in [Building 2](https://apps-secure.phoenix.gov/PDD/Search/Reports/PDDReport?PID=2898964&ReportType=COFO). They do not show how many apartments are occupied.",
+    "needed": "A dated occupancy record for both buildings.",
     "label": "PHX-Q-BELL-06",
     "related": null,
-    "unknown": "How many apartments are occupied as of a given date and what an inspected certificate of occupancy covers."
+    "unknown": "How many apartments are occupied as of a given date."
   },
   "capital-evidence-needed-01": {
     "title": "What did HUD approve each Capital Fund grant to pay for?",
