@@ -88,7 +88,7 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
  }
  // The three entry journeys and housing-help route remain explicit and usable.
  for(const destination of ['funding-explorer.html','housing-projects.html','questions-records.html']){
-  await page.goto(url('tucson/index.html'));await page.locator(`.question-paths a[href$="${destination}"]`).click();assert(page.url().endsWith('/'+destination));await page.goBack();assert(page.url().endsWith('/index.html'));
+  await page.goto(url('tucson/index.html'));await page.locator(`.mockhero nav a[href$="${destination}"]`).click();assert(page.url().endsWith('/'+destination));await page.goBack();assert(page.url().endsWith('/index.html'));
  }
  await page.locator('.reader-tools a[href$="housing-help.html"]').click();assert(page.url().endsWith('/housing-help.html'));
  assert.deepEqual(errors,[]);await page.close();console.log('PASS organization browser',JSON.stringify({width,zoom,pages:pages.length}));
@@ -99,13 +99,15 @@ await preview.goto(url('organization-qa-screenshots/HAP-organization-review.html
 const embedded=preview.frameLocator('#site-preview');await embedded.locator('h1').waitFor();
 await preview.locator('[data-page="questions-records.html"]').click();await embedded.locator('#catalog-search').fill('no-record-983489');assert(await embedded.locator('#catalog-empty').isVisible());await embedded.locator('#catalog-search').fill('');
 await preview.locator('[data-page="search.html"]').click();await embedded.getByLabel('Search these records',{exact:true}).fill('SRC-100');await embedded.getByRole('button',{name:'Search',exact:true}).click();await embedded.locator('#results article').first().waitFor();assert((await embedded.locator('#results article').count())>0);
-await preview.locator('[data-page="tucson/index.html"]').click();await embedded.locator('.question-paths a[href$="housing-projects.html"]').click();await embedded.locator('#catalog-search').waitFor();assert((await preview.locator('#current-page').textContent()).includes('housing-projects.html'));
+await preview.locator('[data-page="tucson/index.html"]').click();await embedded.locator('.mockhero nav a[href$="housing-projects.html"]').click();await embedded.locator('#catalog-search').waitFor();assert((await preview.locator('#current-page').textContent()).includes('housing-projects.html'));
 await preview.locator('[data-page="phoenix/index.html"]').click();
-const fullResearch=embedded.locator('.city-evidence-library');
-const fullResearchLink=embedded.locator('.city-source-actions a[href="#full-research"]');
-await fullResearchLink.click();assert.notEqual(await fullResearch.getAttribute('open'),null);
-await fullResearch.locator(':scope > summary').click();assert.equal(await fullResearch.getAttribute('open'),null);
-await fullResearchLink.click();assert.notEqual(await fullResearch.getAttribute('open'),null,'repeated library links work in the offline preview too');
+const archivedResearch=embedded.locator('.mockgroup');
+assert.equal(await embedded.locator('.mockgroup[open]').count(),0);
+await embedded.getByRole('button',{name:'Show all research',exact:true}).click();
+assert.equal(await embedded.locator('.mockgroup[open]').count(),await archivedResearch.count());
+assert(await embedded.locator('#PHX-WEB-009').isVisible());
+await embedded.getByRole('button',{name:'Collapse all research',exact:true}).click();
+assert(await embedded.locator('#PHX-WEB-009').isHidden());
 await preview.locator('[data-width="390"]').click();assert.equal(Math.round((await preview.locator('#site-preview').boundingBox()).width),390);
 await preview.screenshot({path:'organization-qa-screenshots/review-artifact-390.png'});assert.deepEqual(previewErrors,[]);await preview.close();console.log('PASS: offline preview navigation, filters, search and mobile-width controls.');
 }finally{await browser.close();}

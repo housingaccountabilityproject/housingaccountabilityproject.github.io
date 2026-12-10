@@ -77,6 +77,7 @@ try {
     for(const path of ['index.html','tucson/index.html','phoenix/index.html']) {
       await page.goto(base+'/'+path);
       const image=page.locator('.city-landscape img');
+      if(path!=='index.html')await page.locator('.mockgroup').filter({has:image}).locator(':scope > summary').click();
       assert(await image.isVisible(),`${path}: visible landscape`);
       assert(await image.evaluate(node=>node.complete&&node.naturalWidth===1983),`${path}: landscape loaded`);
       assert.equal(await image.evaluate(node=>getComputedStyle(node).opacity),'1');
@@ -87,12 +88,12 @@ try {
       await page.goto(base+'/'+path);
       appearance.push(await page.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,font:getComputedStyle(document.body).fontFamily,heading:getComputedStyle(document.querySelector('h1')).fontFamily,nav:getComputedStyle(document.querySelector('.city-header')).backgroundColor})));
       assert.equal(await page.locator('.city-learning-grid>a').count(),4);
-      assert.equal(await page.locator('.city-hero-copy>.hero-intro').count(),1);
-      const overviewDate=page.locator('.city-overview-hero .city-hero-date').filter({has:page.locator('time')});
+      assert.deepEqual(await page.locator('.mockhero nav a').allTextContents(),['Projects','Funding','Questions','Browse the evidence']);
+      const overviewDate=page.locator('[data-overview-snapshot]').filter({has:page.locator('time')});
       assert.equal(await overviewDate.count(),1,'one overview snapshot date block');
       assert(await overviewDate.isVisible());
       assert.equal(await page.locator('.city-about').getAttribute('open'),null);
-      assert.deepEqual(await page.locator('.city-reading-guide>section').evaluateAll(nodes=>nodes.map(node=>node.id)),['guide-findings','guide-projects','guide-questions','guide-sources']);
+      assert.equal(await page.locator('#guide-findings,#guide-projects,#guide-questions,#guide-sources').count(),4);
       assert.equal(await page.locator('.city-project-grid>.city-project-card').count(),2);
       assert.equal(await page.locator('.city-stage-grid>li').count(),4);
       await openNavigation(page);
@@ -100,9 +101,8 @@ try {
       const menu=await page.locator('.city-more>div').boundingBox();
       assert(menu.x>=0&&menu.x+menu.width<=width,`${path}: resources menu fits the viewport`);
       await page.keyboard.press('Escape');
-      await page.locator('.city-evidence-library>summary').click();
+      await page.getByRole('button',{name:'Show all research',exact:true}).click();
       assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),`${path}: expanded research fits ${width}`);
-      await page.locator('.city-evidence-library>summary').click();
       await page.locator('.city-funding-explainer>summary').click();
       await page.locator('.city-stage-grid summary').first().focus();
       await page.keyboard.press('Enter');
@@ -202,9 +202,9 @@ try {
     const page=await browser.newPage({viewport:{width:390,height:900}});
     await page.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
     await page.goto(base+'/'+path);
-    const first=await page.locator('.city-learning-grid>a').first().boundingBox();
+    const first=await page.locator('.mockhero nav a').first().boundingBox();
     assert(first.y+first.height<=900,`${path}: a learning path is visible on a phone's opening screen`);
-    const state=()=>page.locator('.city-about,.city-evidence-library,.city-stage-grid details').evaluateAll(nodes=>nodes.map(node=>node.open));
+    const state=()=>page.locator('.mockgroup,.city-about,.city-stage-grid details').evaluateAll(nodes=>nodes.map(node=>node.open));
     const before=await state();
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     assert((await state()).every(Boolean));
@@ -217,7 +217,7 @@ try {
     await page.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
     await page.goto(base+'/'+path+'#'+id);
     assert(await page.locator('#'+id).isVisible(),`${id}: saved link reveals research`);
-    await page.locator('.city-evidence-library>summary').click();
+    await page.locator('.mockgroup').filter({has:page.locator('#'+id)}).locator(':scope > summary').click();
     assert(await page.locator('#'+id).isHidden());
     await page.evaluate(id=>{const a=document.createElement('a');a.href='#'+id;a.id='repeat-library-link';a.textContent='Read the same record';document.querySelector('main').prepend(a)},id);
     await page.locator('#repeat-library-link').click();
@@ -254,7 +254,7 @@ try {
   await page.pdf({path:'/tmp/hap-search-print/phoenix-overview-guide.pdf',format:'Letter',tagged:true});
   const overviewPdf=execPDF('pdftotext',['/tmp/hap-search-print/phoenix-overview-guide.pdf','-'],{encoding:'utf8'}).replace(/\s+/g,' ');
   for(const term of ['Four records. Four different meanings.','PHX-WEB-009','$43.1 million','Neither amount is total City assistance'])assert(overviewPdf.includes(term),term);
-  assert.equal(await page.locator('.city-evidence-library').getAttribute('open'),null,'real PDF restores the closed library');
+  assert.equal(await page.locator('.mockgroup[open]').count(),0,'real PDF restores the closed research disclosures');
   await page.goto(base+'/phoenix/corrections.html');
   assert((await page.locator('.correction-empty').textContent()).includes('No correction entries'));
   assert.equal(await page.locator('.correction-entry').count(),0);
