@@ -27,6 +27,12 @@ for (const width of [390,1280]) {
     await page.screenshot({path:`site-qa-screenshots/${path.replaceAll('/','-').replace('.html','')}-${width}.png`,fullPage:true});
     console.log('Rendered',path,width,JSON.stringify(metrics));
   }
+  for (const [path, href] of [['tucson/index.html','../evidence.html#sources-section'],['phoenix/index.html','records.html']]) {
+    await page.goto(localPageUrl(path),{waitUntil:'load'});
+    const evidence = page.getByRole('link',{name:'Browse the evidence',exact:true}).and(page.locator('.mocksources a'));
+    if (!await evidence.isVisible() || await evidence.getAttribute('href') !== href)
+      failures.push(`${path} evidence link missing or misdirected at ${width}`);
+  }
   // The dashboard is inside collapsed reading details on the normal landing view.
   // Deep-link to it so the date is checked and captured in the rendered panel.
   await page.goto(localPageUrl('tucson/index.html')+'#dashboard',{waitUntil:'load'});
