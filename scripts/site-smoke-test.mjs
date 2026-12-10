@@ -43,6 +43,15 @@ for (const width of [390,1280]) {
         !await page.locator('.regional-evidence-guide > summary').isVisible())
       failures.push(`${path} source guidance missing at ${width}`);
   }
+  for (const [path, query, card] of [['questions-records.html','#catalog-search','#q-001'],['phoenix/questions.html','#connection-query','#need-question-overview-01']]) {
+    await page.goto(localPageUrl(path),{waitUntil:'load'});
+    const hero = page.locator('.regional-questions-ready .regional-evidence-hero');
+    const first = page.locator(card);
+    if (await hero.locator('h1').textContent() !== 'Questions & Records' ||
+        !await page.locator(query).isVisible() || !await first.getByText('What we know',{exact:true}).isVisible() ||
+        !await first.getByText('Read the record',{exact:true}).isVisible())
+      failures.push(`${path} shared Questions & Records layout missing at ${width}`);
+  }
   // The dashboard is inside collapsed reading details on the normal landing view.
   // Deep-link to it so the date is checked and captured in the rendered panel.
   await page.goto(localPageUrl('tucson/index.html')+'#dashboard',{waitUntil:'load'});
