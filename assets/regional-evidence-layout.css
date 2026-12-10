@@ -1,4 +1,6 @@
 /* Matching evidence front doors. The original regional tools retain their layout. */
+/* Keep the original print margins and fixed-width PDF columns. */
+@media screen {
 .city-site main.regional-evidence-ready > .regional-evidence-hero {
   box-sizing:border-box;width:min(1100px,calc(100% - 32px));max-width:none;
   margin:0 auto;padding:clamp(18px,4vw,36px);
@@ -46,9 +48,7 @@
 }
 .city-site main.regional-evidence-ready #regional-evidence-methods,
 .city-site main.regional-evidence-ready :is(#search,#record-query) {scroll-margin-top:6rem}
+}
 @media print {
-  .city-site main.regional-evidence-ready > .regional-evidence-hero {color:#111;background:#fff;border:0}
-  .city-site main.regional-evidence-ready .regional-evidence-hero :is(h1,p,.eyebrow) {color:#111}
   .city-site main.regional-evidence-ready .regional-evidence-shortcuts {display:none}
-  .city-site main.regional-evidence-ready .regional-evidence-notes {background:#fff;padding:0}
 }
