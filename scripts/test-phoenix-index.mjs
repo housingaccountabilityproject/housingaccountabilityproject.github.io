@@ -245,7 +245,7 @@ try {
     await page.locator('#connection-filter').selectOption('capital', {force:true});
     assert.equal(await questions.count(), 3);
     const need = page.locator('#need-capital-evidence-needed-03');
-    await need.getByText('Relevant published records', {exact: true}).click();
+    await need.locator('.tracker-sources > details > summary').getByText('Read the record', {exact: true}).click();
     await need.getByRole('link', {name: 'Capital Fund: annual SEFA expenditure', exact: true}).click();
     assert(page.url().endsWith('#PHX-CFP-WEB-004'));
     await page.locator('#PHX-CFP-WEB-004').waitFor({state: 'visible'});
