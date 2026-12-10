@@ -50,11 +50,13 @@
     links.firstElementChild.addEventListener('click', () => search.focus({preventScroll:true}));
     links.lastElementChild.addEventListener('click', () => { notes.open = true; });
     if (tucson) {
-      const context = [...workspace.children].filter(node=>node.matches('.meta,.subnav,.section-links'));
+      const context = [...workspace.children].filter(node=>node.matches('.meta,.subnav'));
+      const jumpLinks = workspace.querySelector(':scope > .section-links');
       const caveat = workspace.querySelector(':scope > .notice');
       const introduction = catalog.querySelector(':scope > .intro');
       const archive = [...workspace.children].filter(node => node.tagName==='SECTION' && node!==catalog);
       notes.append(...context,...archive);
+      if (jumpLinks) searchBar.after(jumpLinks);
       if (introduction) searchBar.after(introduction);
       if (caveat) searchBar.after(caveat);
       workspace.append(notes);
