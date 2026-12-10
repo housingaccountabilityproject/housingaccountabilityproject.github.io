@@ -85,3 +85,17 @@
   }
   window.HAPListBrowser = {create, history:historyState, notice, reveal};
 })();
+
+/* Optional regional evidence layout; the core list browser remains unchanged. */
+(() => {
+  if (!/(?:\/evidence\.html|\/phoenix\/records\.html)$/.test(location.pathname)) return;
+  const base = document.currentScript.src;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = new URL('regional-evidence-layout.css', base).href;
+  document.head.append(css);
+  const script = document.createElement('script');
+  script.src = new URL('regional-evidence-layout.js', base).href;
+  // Load in the head, but arrange only after the existing reader tools initialise.
+  document.head.append(script);
+})();

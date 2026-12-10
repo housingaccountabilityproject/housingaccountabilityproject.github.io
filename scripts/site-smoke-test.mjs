@@ -33,6 +33,16 @@ for (const width of [390,1280]) {
     if (!await evidence.isVisible() || await evidence.getAttribute('href') !== href)
       failures.push(`${path} evidence link missing or misdirected at ${width}`);
   }
+  for (const [path, query] of [['evidence.html','#search'],['phoenix/records.html','#record-query']]) {
+    await page.goto(localPageUrl(path),{waitUntil:'load'});
+    const hero = page.locator('.regional-evidence-hero');
+    const search = hero.getByRole('link',{name:'Search the evidence',exact:true});
+    if (!await search.isVisible() || await search.getAttribute('href') !== query || !await page.locator(query).isVisible())
+      failures.push(`${path} search shortcut missing or broken at ${width}`);
+    if (!await hero.getByRole('link',{name:'Sources & methods',exact:true}).isVisible() ||
+        !await page.locator('.regional-evidence-guide > summary').isVisible())
+      failures.push(`${path} source guidance missing at ${width}`);
+  }
   // The dashboard is inside collapsed reading details on the normal landing view.
   // Deep-link to it so the date is checked and captured in the rendered panel.
   await page.goto(localPageUrl('tucson/index.html')+'#dashboard',{waitUntil:'load'});
