@@ -169,8 +169,11 @@ def source_details(story):
     return '<details class="story-sources"><summary>Sources &amp; full reporting</summary><p>' + link(story['source'], story['label']) + '</p><ul>' + citations + '</ul></details>'
 
 
-def teaser(story):
-    return f'<article data-story="{story["key"]}"><p class="meta">{escape(story["label"])}</p><h3>{link(story["destination"], story["title"])}</h3><p>{escape(story["summary"][0])}</p><details class="story-sources"><summary>Full context &amp; qualifications</summary><div>{''.join('<p>'+escape(p)+'</p>' for p in story['caveats'])}</div></details>{link(story["source"], "Read the record & qualifications", "storylink")}</article>'
+def teaser(story, *, deduplicate=False):
+    # Keep distinct story and record destinations, including their anchors.
+    record_cta = '' if deduplicate and local(story['destination']) == local(story['source']) else link(
+        story['source'], 'Read the record & qualifications', 'storylink')
+    return f'<article data-story="{story["key"]}"><p class="meta">{escape(story["label"])}</p><h3>{link(story["destination"], story["title"])}</h3><p>{escape(story["summary"][0])}</p><details class="story-sources"><summary>Full context &amp; qualifications</summary><div>{''.join('<p>'+escape(p)+'</p>' for p in story['caveats'])}</div></details>{record_cta}</article>'
 
 
 def library_cards(routes):
@@ -223,7 +226,7 @@ def front(stories, region):
     rundown = ''.join('<li>' + link(s['destination'], s['title']) + '</li>' for s in reads)
     content = intro + edition_nav(region) + '<section aria-labelledby="latest"><div class="bar"><span id="latest">Lead Story</span><span>Published reporting · source dates vary</span></div><div class="storygrid">' + lead_body + art + '</div></section>'
     content += '<aside class="dispatch" aria-label="In this edition"><div><div class="kicker">Edition highlights</div><ul class="edition-links">' + rundown + '</ul></div>' + '</aside>'
-    content += '<div class="columns"><section class="news" id="keep-reading"><header class="section-head"><h2>Keep Reading</h2><p>Published stories worth a closer look.</p></header>' + '<article class="federal-policy-update">' + coc_link + '</article>' + oversight_link + additional_reading + craycroft_followup + ''.join(teaser(s) for s in reads) + '</section><section class="following"><header class="section-head"><h2>Things We’re Following</h2><p>Published open questions and the records that could answer them.</p></header>' + ''.join(teaser(s) for s in watches) + link('watch-' + region + '.html', 'See the full watchlist', 'storylink') + '</section></div>'
+    content += '<div class="columns"><section class="news" id="keep-reading"><header class="section-head"><h2>Keep Reading</h2><p>Published stories worth a closer look.</p></header>' + '<article class="federal-policy-update">' + coc_link + '</article>' + oversight_link + additional_reading + craycroft_followup + ''.join(teaser(s, deduplicate=True) for s in reads) + '</section><section class="following"><header class="section-head"><h2>Things We’re Following</h2><p>Published open questions and the records that could answer them.</p></header>' + ''.join(teaser(s, deduplicate=True) for s in watches) + link('watch-' + region + '.html', 'See the full watchlist', 'storylink') + '</section></div>'
     content += '<section class="archive"><div><h2>Research Archive</h2><p>Earlier reporting and historical context, with dates and sources intact.</p></div>' + link('archive-' + region + '.html', 'Browse archive', 'storylink') + '</section><section class="edition-library"><header class="section-head"><h2>Explore the research</h2><p>The original records, source dates and qualifications remain available.</p></header>' + library_cards(paths_for(region)) + '</section>'
     return shell(region, REGIONS[region], '<main id="main" class="wrap" tabindex="-1">' + content + '</main>')
 
@@ -237,7 +240,7 @@ def watch(stories, region):
 
 
 def archive(stories, region):
-    highlights = '<div class="news">' + ''.join(teaser(s) for s in picks(stories, region, 'lead', 'reading', 'archive')) + '</div>'
+    highlights = '<div class="news">' + ''.join(teaser(s, deduplicate=True) for s in picks(stories, region, 'lead', 'reading', 'archive')) + '</div>'
     groups = []
     categories = [('updates', 'Updates & reports'), ('funding', 'Funding records')]
     if region == 'phoenix':
