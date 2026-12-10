@@ -211,7 +211,7 @@ def build():
         )
         grouped[group].append(f'''<article class="evidence-question tracker-card" id="need-{escape(key)}" data-public-id="{escape(key)}" data-connection-entry data-group="{group}">
 <header class="question-heading"><span>{escape(entry['scope'])} · {escape(card['status'])}</span><h2>{escape(card['title'])}</h2>
-<p class="tracker-id">Tracker label · <a id="{escape(card['label'])}" href="#need-{escape(key)}">{escape(card['label'])}</a><br>Record ID · <a href="records.html#{escape(key)}">{escape(key)}</a></p></header>
+<p class="tracker-id">Tracker label · <a id="{escape(card['label'])}" href="#need-{escape(key)}">{escape(card['label'])}</a><br>Record ID · <span>{escape(key)}</span></p></header>
 <div class="question-evidence"><h3>What the evidence supports</h3><p>{escape(card['known'])}</p>
 <h3>What is still unknown</h3><p>{escape(card['unknown'])}</p></div>
 <div class="question-outcome"><h3>Record needed</h3><p>{escape(card['needed'])}</p><h3>What it would clarify</h3><p>{escape(entry['would_clarify'])}</p></div>
