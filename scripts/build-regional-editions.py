@@ -252,52 +252,55 @@ def archive(stories, region):
 
 
 def library():
-    common = [('Tucson Research Center', 'research-center.html', 'Browse published Tucson-area research by topic.'), ('Tucson Funding Explorer', 'funding-explorer.html', 'Keep periods, commitments and spending distinct.'), ('Tucson research updates', 'research-updates.html', 'Dated reporting with earlier wording and corrections retained.'), ('Tucson reports & research methods', 'research.html', 'Tucson reports and the methods behind them.')]
     styles = '''<style id="library-reorganization">
-.library-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start;margin:1.5rem 0}
-.library-region-card{min-width:0;border:1px solid #cfdcde;border-radius:12px;background:#fff;padding:1.1rem;scroll-margin-top:1rem}
+.library-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start;margin:.55rem 0 1.5rem}
+.library-region-card{min-width:0;border:1px solid #cfdcde;border-radius:12px;background:#fffdf7;padding:1.1rem;scroll-margin-top:1rem}
 .library-region-card:target{outline:3px solid #17675d;outline-offset:3px}
 .library-region-card>.section-head{margin:-1.1rem -1.1rem 1rem;padding:1rem 1.1rem;background:#edf4f3;border-radius:11px 11px 0 0}
 .library-region-card h2{margin:.1rem 0}
-.library-primary-links{display:grid;grid-template-columns:1fr;gap:.55rem;margin:0 0 1rem}
-.library-primary-links a{display:block;border:1px solid #c7d8da;border-radius:8px;padding:.65rem .75rem;text-decoration:none;font-weight:700;background:#f7fbfa}
-.library-primary-links a:first-child{background:#17675d;border-color:#17675d;color:#fff}
-.library-primary-links small{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;font-weight:650;opacity:.85}
-.library-task-grid{display:grid;grid-template-columns:1fr;gap:.6rem}
-.library-task{border-top:1px solid #dbe4e5;padding-top:.6rem}
-.library-task h3{font-size:1rem;margin:.1rem 0 .3rem}
-.library-task p{font-size:.88rem;margin:.1rem 0 .35rem;color:#50616a}
-.library-task ul{margin:.25rem 0;padding-left:1.15rem}
-.library-task li{margin:.25rem 0}
-.library-archive-note{font-size:.86rem;color:#50616a;margin:.8rem 0 0}
+.library-primary-links{display:grid;grid-template-columns:1fr;margin:0 0 .65rem}
+.library-primary-links a{display:block;border:1px solid #17675d;border-radius:8px;padding:.65rem .75rem;background:#17675d;color:#fff;text-decoration:none}
+.library-primary-links small{display:block;color:inherit;font-size:.9rem}
+.library-task-grid{display:grid;grid-template-columns:1fr;gap:.25rem}
+.library-task,.library-extra{border-top:1px solid #dbe4e5;padding-top:.45rem}
+.library-task h3{font-size:1rem;margin:.15rem 0}
+.library-region-card ul{list-style:none;margin:.15rem 0;padding:0}
+.library-region-card li a,.library-research-center a{display:inline-flex;align-items:center;min-height:44px}
+.library-extra summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:700}
+.library-region-card a:focus-visible,.library-extra summary:focus-visible,.library-research-center a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
+.library-research-center{margin:.25rem 0;font-weight:700}
 @media(max-width:760px){.library-regions{grid-template-columns:1fr}}
 </style>'''
-    content = '<p class="edition">Arizona / Research Library</p><h1>Research Library</h1><p class="deck">Choose a region to read current reporting, follow public funding and projects, or check the underlying evidence.</p><section class="edition-library"><header class="section-head"><h2>Tucson reports and tools</h2></header>' + library_cards(common) + '</section><div class="library-regions">'
+    content = ('<p class="edition">Arizona / Research Library</p><h1>Research Library</h1>'
+               '<p class="deck">Read regional reporting, follow public funding and projects, and find the evidence behind the findings.</p>'
+               '<p class="library-research-center">' + link('research-center.html', 'Explore the Research Center') +
+               '</p><div class="library-regions">')
     regions = {
-        'tucson': {
-            'first': ('First Report', 'reports/tucson-housing-funding-outcomes-2026.html', 'The dated funding and outcomes report.'),
-            'search': ('Search Records', 'search.html', 'Search Tucson source records.'),
-            'groups': [
-                ('Read the Research', [('Funding & outcomes report', 'reports/tucson-housing-funding-outcomes-2026.html', 'The dated report, with its qualifications.'), ('Older regional overview', 'tucson/index.html', 'Earlier overview and historical context.'), ('Research updates', 'research-updates.html', 'Dated reporting and corrections.'), ('Research archive', 'archive-tucson.html', 'Earlier reporting and records.')]),
-                ('Follow Funding and Projects', [('Tucson Funding Explorer', 'funding-explorer.html', 'Explore funding periods and sources.'), ('Housing projects', 'housing-projects.html', 'Project records and outcome measures.')]),
-                ('Check the Evidence', [('Questions & Records Tracker', 'questions-records.html', 'Tucson questions and records under review.'), ('Evidence & questions', 'evidence.html', 'The existing source register and numbered research questions.'), ('Search Records', 'search.html', 'Search Tucson source records.'), ('Findings', 'findings.html', 'Published findings and source limits.'), ('Watchlist', 'watch-tucson.html', 'Published open questions.'), ('Glossary', 'glossary.html', 'Research definitions.')]),
-            ],
-        },
-        'phoenix': {
-            'first': ('First Report', 'phoenix/inaugural-report.html', 'The first Phoenix and Maricopa regional report.'),
-            'search': ('Search Records', 'phoenix/search.html', 'Search Phoenix source records.'),
-            'groups': [
-                ('Read the Research', [('First Report', 'phoenix/inaugural-report.html', 'Phoenix housing funding and outcomes.'), ('Older regional overview', 'phoenix/index.html', 'Earlier overview and historical context.'), ('Research archive', 'archive-phoenix.html', 'Earlier reporting and records.')]),
-                ('Follow Funding and Projects', [('Housing projects', 'phoenix/projects.html', 'Project profiles with dates and financing distinctions.'), ('Phoenix Capital Fund guide', 'phoenix/capital-fund.html', 'A distinct guide to the Capital Fund program.')]),
-                ('Check the Evidence', [('Evidence & records', 'phoenix/records.html', 'Published evidence, source references and open questions.'), ('Questions & records needed', 'phoenix/questions.html', 'Current Phoenix Questions page and label.'), ('Search Records', 'phoenix/search.html', 'Search Phoenix source records.'), ('Watchlist', 'watch-phoenix.html', 'Published open questions.'), ('Corrections', 'phoenix/corrections.html', 'The public correction log.'), ('Comparisons', 'phoenix/comparisons.html', 'Dated source statements side by side.'), ('Glossary', 'phoenix/glossary.html', 'Research definitions.')]),
-            ],
-        },
+        'tucson': (
+            [('First Report', 'reports/tucson-housing-funding-outcomes-2026.html'), ('Research Archive', 'archive-tucson.html')],
+            [('Explore Funding', 'funding-explorer.html'), ('Housing Projects', 'housing-projects.html')],
+            [('Search Records', 'search.html'), ('Questions & Records', 'questions-records.html'), ('Browse the Evidence', 'evidence.html')],
+            [('Research Updates', 'research-updates.html'), ('Reports & Research Methods', 'research.html'), ('Findings', 'findings.html'), ('Watchlist', 'watch-tucson.html'), ('Glossary', 'glossary.html'), ('Earlier Regional Overview', 'tucson/index.html')],
+        ),
+        'phoenix': (
+            [('First Report', 'phoenix/inaugural-report.html'), ('Research Archive', 'archive-phoenix.html')],
+            [('Explore Funding', 'phoenix/records.html#view-funding'), ('Housing Projects', 'phoenix/projects.html')],
+            [('Search Records', 'phoenix/search.html'), ('Questions & Records', 'phoenix/questions.html'), ('Browse the Evidence', 'phoenix/records.html')],
+            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Corrections', 'phoenix/corrections.html'), ('Watchlist', 'watch-phoenix.html'), ('Glossary', 'phoenix/glossary.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
+        ),
     }
-    for region, config in regions.items():
-        primary = [('Current Edition', region + '.html', 'Current regional reporting.'), config['first'], config['search']]
-        primary_html = '<nav class="library-primary-links" aria-label="' + escape(REGIONS[region]) + ' primary links">' + ''.join('<a href="' + escape(url, quote=True) + '"><small>' + escape(label) + '</small>' + escape(title) + '</a>' for label, url, title in primary) + '</nav>'
-        groups_html = ''.join('<section class="library-task"><h3>' + escape(title) + '</h3><ul>' + ''.join('<li>' + link(url, label) + '</li>' for label, url, _note in entries) + '</ul></section>' for title, entries in config['groups'])
-        content += '<section class="library-region-card" id="' + region + '"><header class="section-head"><h2>' + escape(REGIONS[region]) + '</h2></header>' + primary_html + '<div class="library-task-grid">' + groups_html + '</div><p class="library-archive-note">Earlier overviews and archives remain available above.</p></section>'
+    headings = ('Read the research', 'Follow funding and projects', 'Check the evidence')
+    for region, groups in regions.items():
+        title = escape(REGIONS[region])
+        primary_html = (f'<nav class="library-primary-links" aria-label="{title} primary link">'
+                        f'<a href="{region}.html"><strong>Current Edition</strong><small>Current regional reporting.</small></a></nav>')
+        def list_links(entries):
+            return '<ul>' + ''.join('<li>' + link(url, label) + '</li>' for label, url in entries) + '</ul>'
+        groups_html = ''.join('<section class="library-task"><h3>' + heading + '</h3>' +
+                              list_links(entries) + '</section>' for heading, entries in zip(headings, groups[:3]))
+        extras_html = '<details class="library-extra"><summary>More research tools</summary>' + list_links(groups[3]) + '</details>'
+        content += (f'<section class="library-region-card" id="{region}"><header class="section-head"><h2>{title}</h2></header>' +
+                    primary_html + '<div class="library-task-grid">' + groups_html + '</div>' + extras_html + '</section>')
     content += '</div>'
     page = shell(None, 'Research Library', '<main id="main" class="wrap statewide" tabindex="-1">' + content + '</main>')
     return page.replace('</head>', styles + '</head>', 1)

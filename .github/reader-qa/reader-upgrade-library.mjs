@@ -36,27 +36,38 @@ try {
     await check();
     cases[id] = 'PASS';
   };
-  for (const [region, edition, first, search] of [
-    ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','/search.html'],
-    ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','/phoenix/search.html'],
+  for (const [region, edition, first, search, funding] of [
+    ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','/search.html','/funding-explorer.html'],
+    ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','/phoenix/search.html','/phoenix/records.html#view-funding'],
   ]) {
     await run(region, async () => {
-      for (const width of [320,390,1280]) {
+      for (const width of [320,390,768,1024,1440]) {
         await page.setViewportSize({width,height:850});
         await open('/library.html#'+region);
         await fits();
         const card=page.locator('#'+region);
-        const links=card.locator('nav.library-primary-links a');
-        assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
-          [edition.slice(1),first.slice(1),search.slice(1)]);
-        assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.querySelector('small')?.textContent.trim())),
-          ['Current Edition','First Report','Search Records']);
-        for (const [index,target] of [edition,first,search].entries()) {
+        const current=card.getByRole('link',{name:'Current Edition Current regional reporting.'});
+        assert.equal(await current.getAttribute('href'),edition.slice(1));
+        assert.deepEqual(await card.locator('h3').allTextContents(),
+          ['Read the research','Follow funding and projects','Check the evidence']);
+        const duplicateCount=await page.locator('main a').evaluateAll(nodes=>{
+          const hrefs=nodes.map(a=>a.getAttribute('href'));
+          return hrefs.length-new Set(hrefs).size;
+        });
+        assert.equal(duplicateCount,0,'Duplicated destination in Library body');
+        const extras=card.getByText('More research tools',{exact:true});
+        await extras.focus();
+        await extras.press('Enter');
+        assert.equal(await card.locator('details[open] a').count(),6);
+        await fits();
+        for (const [name,target] of [['Current Edition Current regional reporting.',edition],
+          ['First Report',first],['Search Records',search],['Explore Funding',funding]]) {
           await open('/library.html#'+region);
-          await fits();
-          await links.nth(index).focus();
-          assert(await links.nth(index).evaluate(a=>a.matches(':focus-visible') || a===document.activeElement), 'Primary link has no visible keyboard focus');
-          await links.nth(index).press('Enter');
+          const route=card.getByRole('link',{name,exact:true});
+          assert.equal(await route.getAttribute('href'),target.slice(1));
+          await route.focus();
+          assert(await route.evaluate(a=>a.matches(':focus-visible')), 'Link has no visible keyboard focus');
+          await route.press('Enter');
           await page.waitForURL(origin+target);
         }
         await open('/library.html#'+region);
@@ -73,7 +84,7 @@ try {
       const response=await noJs.goto(origin+'/library.html#'+region);
       assert(response?.ok());
       assert.equal(new URL(noJs.url()).hash,'#'+region);
-      await noJs.locator('#'+region+' nav.library-primary-links a:nth-child(2)').click();
+      await noJs.locator('#'+region).getByRole('link',{name:'First Report',exact:true}).click();
       await noJs.waitForURL(origin+target);
     }
     await noJs.close();
