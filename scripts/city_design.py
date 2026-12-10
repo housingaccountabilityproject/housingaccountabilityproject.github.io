@@ -110,9 +110,7 @@ def resource_panel(output,path):
         body='<p>HAP publishes research; it does not provide housing, take applications, determine eligibility or offer legal advice.</p>'
     elif path == 'phoenix/inaugural-report.html':
         output = flag(output, 'city-report-page')
-        body = ('<div class="phx-report-actions"><a href="#executive-summary">Read the report '
-                '<span aria-hidden="true">→</span></a><button type="button" data-city-print hidden>'
-                'Print / Save PDF</button></div>')
+        body = '<div class="city-report-cover" aria-hidden="true">Housing Funding<br>&amp; Outcomes<span>Dated research</span></div><div><strong>Read the research.</strong><p>Keep the edition, source dates, corrections and limitations together.</p><a class="city-text-link" href="#executive-summary">Read the report →</a></div>'
     elif path in ['research.html','reports/tucson-housing-funding-outcomes-2026.html']:
         output=flag(output,'city-report-page')
         target='reports/tucson-housing-funding-outcomes-2026.html' if path=='research.html' else path
