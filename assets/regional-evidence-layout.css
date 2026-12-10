@@ -1,0 +1,54 @@
+/* Matching evidence front doors. The original regional tools retain their layout. */
+.city-site main.regional-evidence-ready > .regional-evidence-hero {
+  box-sizing:border-box;width:min(1100px,calc(100% - 32px));max-width:none;
+  margin:0 auto;padding:clamp(18px,4vw,36px);
+  border-radius:16px;border-bottom:4px solid #bc6c4e;background:#173c37;color:#fff;
+}
+.city-site main.regional-evidence-ready .regional-evidence-hero :is(h1,p,.eyebrow) {color:#fff4df}
+.city-site main.regional-evidence-ready .regional-evidence-hero h1 {
+  margin:.2em 0 .35em;max-width:none;color:#fff;font-size:clamp(2rem,5vw,3.25rem);line-height:1.12
+}
+.city-site main.regional-evidence-ready .regional-evidence-hero .eyebrow {
+  margin:0;font-size:.875rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase
+}
+.city-site main.regional-evidence-ready .regional-evidence-hero p {margin:.45em 0 .9em;line-height:1.55}
+.city-site main.regional-evidence-ready .regional-evidence-shortcuts {
+  display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;background:transparent
+}
+.city-site main.regional-evidence-ready .regional-evidence-shortcuts a {
+  display:inline-flex;align-items:center;min-height:44px;padding:.4em .65em;
+  border:1px solid #a9c1b4;border-radius:6px;color:#fff;text-decoration:none;font-weight:700
+}
+.city-site main.regional-evidence-ready .regional-evidence-shortcuts a:first-child {
+  color:#173834;background:#fff5e0;border-color:#fff5e0
+}
+.city-site main.regional-evidence-ready .regional-evidence-shortcuts a:hover {text-decoration:underline}
+.city-site main.regional-evidence-ready .regional-evidence-shortcuts a:focus-visible {outline:3px solid #ffc388;outline-offset:3px}
+.city-site main.regional-evidence-ready > .regional-evidence-workspace {
+  box-sizing:border-box;width:min(1100px,calc(100% - 32px));max-width:none;margin-inline:auto;padding-top:1rem
+}
+.city-site main.regional-evidence-ready .regional-evidence-caution {
+  padding:.7rem .85rem;margin:0 0 1rem;background:#f0e5d3;border-left:4px solid #954e30;color:#173834
+}
+.city-site main.regional-evidence-ready .regional-evidence-caution p {margin:.2rem 0 0}
+.city-site main.regional-evidence-ready .regional-evidence-notes {
+  min-width:0;max-width:100%;padding:clamp(12px,3vw,24px);margin:1.2rem 0;background:#f0e5d3;color:#173834;border-radius:12px
+}
+.city-site main.regional-evidence-ready .regional-evidence-kicker {
+  margin:0;color:#743b27;font-size:.875rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase
+}
+.city-site main.regional-evidence-ready .regional-evidence-notes h2 {margin-top:.25rem}
+.city-site main.regional-evidence-ready .regional-evidence-guide {
+  padding:.5rem .75rem;background:#fffdf8;border:1px solid #d9d1bf;border-radius:7px;overflow-wrap:anywhere
+}
+.city-site main.regional-evidence-ready .regional-evidence-guide > summary {
+  min-height:44px;padding:.45rem 0;cursor:pointer;color:#173834;font-weight:750
+}
+.city-site main.regional-evidence-ready #regional-evidence-methods,
+.city-site main.regional-evidence-ready :is(#search,#record-query) {scroll-margin-top:6rem}
+@media print {
+  .city-site main.regional-evidence-ready > .regional-evidence-hero {color:#111;background:#fff;border:0}
+  .city-site main.regional-evidence-ready .regional-evidence-hero :is(h1,p,.eyebrow) {color:#111}
+  .city-site main.regional-evidence-ready .regional-evidence-shortcuts {display:none}
+  .city-site main.regional-evidence-ready .regional-evidence-notes {background:#fff;padding:0}
+}
