@@ -157,7 +157,9 @@ try {
     await openNavigation(page);
     await page.locator('.city-main-nav').getByRole('link',{name:'Projects',exact:true}).click();
     await page.getByRole('searchbox').fill('Moreland');
-    await page.locator('#project-moreland').getByRole('link',{name:'Read the published context',exact:false}).click();
+    const morelandRecord=page.locator('#project-moreland').getByRole('link',{name:'Read the record for The Moreland',exact:true});
+    assert.equal(await morelandRecord.getAttribute('href'),'projects/moreland.html');
+    await morelandRecord.click();
     assert(page.url().endsWith('/phoenix/projects/moreland.html'));
     assert((await page.locator('#phase-i').textContent()).includes('$43.1 million'));
     assert((await page.locator('#phase-ii').textContent()).includes('up to $10 million'));

@@ -7,6 +7,7 @@ import posixpath
 import re
 import hashlib
 from city_reader_guide import apply as reader_guide
+from project_catalog_presentation import apply as project_catalog_presentation
 from city_design import apply as site_design
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,8 +171,10 @@ def apply(output, path):
         output = overview(output, path, city)
     # This project supplies its own cited brief and timeline inside the shared shell.
     if path not in ['phoenix/projects/moreland.html', 'phoenix/projects/25th-at-bell.html']:
-        output = reader_guide(output, path)
+        if 'class="project-record-summary"' not in output:
+            output = reader_guide(output, path)
         output = site_design(output, path)
+        output = project_catalog_presentation(output, path)
     output = re.sub(r'<link rel="stylesheet" href="[^"]*assets/city-layout.css(?:\?[^"]*)?">', '', output)
     output = re.sub(r'<script src="[^"]*assets/city-layout.js(?:\?[^"]*)?" defer></script>', '', output)
     output = output.replace('</head>', f'<link rel="stylesheet" href="{escape(relative("assets/city-layout.css", path))}"><script src="{escape(relative("assets/city-layout.js", path))}" defer></script></head>')

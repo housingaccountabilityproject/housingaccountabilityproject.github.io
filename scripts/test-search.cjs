@@ -52,7 +52,10 @@ for(const r of data.filter(r=>r.url.split('#')[0]==='index.html')){
 }
 assert(data.some(r=>r.url==='privacy.html#search-privacy-choices'&&r.text.includes('typed terms starts off')));
 const projectFixture=JSON.parse(fs.readFileSync(path.join(root,'.github/reader-qa/project-cards-r5.json')));
-const addedURLs=Object.keys(projectFixture['housing-projects.html'].cards).map(id=>'housing-projects.html#'+id);
+const projectCatalog=projectFixture['housing-projects.html'];
+const addedIds=new Set(Object.keys(projectCatalog.cards));
+const addedURLs=projectCatalog.order.filter(id=>addedIds.has(id)).map(id=>'housing-projects.html#'+id);
+assert.equal(addedURLs.length,addedIds.size);
 const addedURLSet=new Set(addedURLs);
 assert.deepEqual(Array.from(data.filter(row=>addedURLSet.has(row.url)),row=>row.url),addedURLs);
 // The audit successor verifies the entire candidate separately. Keep the R5
