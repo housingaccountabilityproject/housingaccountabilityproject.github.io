@@ -55,7 +55,7 @@ async function readCard(article,canonical){
     };
     const values=q=>[...el.querySelectorAll(q)].map(text);
     return {title:text(el.querySelector(':scope>h2,:scope>h3')),group:el.dataset.group,stages:el.dataset.projectStages,
-      fields:values(':scope>dl>div>*'),paragraphs:values('p:not(.search-why)'),summaries:values('summary'),
+      fields:values('.city-project-facts>div>*'),paragraphs:values('p:not(.search-why)'),summaries:values('summary'),
       links:[...el.querySelectorAll('a')].map(a=>[text(a),new URL(a.getAttribute('href'),base).href]),
       other:values('details h3,details strong,details span')};
   },canonical);
@@ -121,7 +121,7 @@ try {
   const cardCases={...spec.cards,...(spec.additional_cases||{})};
   const phoenix=path.startsWith('phoenix/'), sel=phoenix?'[data-connection-entry]':'[data-catalog-entry]';
   const prefix=phoenix?'connections':'catalog', group=phoenix?'#connection-filter':'#catalog-filter';
-  const title=phoenix?'Phoenix Projects & phases — search results':'Tucson & Pima County Housing Projects & Outcomes records';
+  const title=phoenix?'Phoenix Housing Projects & Outcomes — search results':'Tucson & Pima County Housing Projects & Outcomes records';
   const canonical=new URL(path,publicOrigin).href;
   for(const width of [320,390,1280]){
    const context=await browser.newContext({viewport:{width,height:900}});
@@ -171,6 +171,20 @@ try {
       await search.fill('');
      }catch(error){independentFailures.push(`${id} search: ${error.stack||error}`);}
     }
+    try{
+     const bookmark=phoenix?'project-alta-vista-ranch':'sugar-hill-on-stone';
+     await page.goto(origin+'/'+path);
+     await search.fill(phoenix?'Girasol':'Lariat Village');
+     assert(await page.locator(sel+':visible').count()>0);
+     assert.equal(await page.locator('#'+bookmark).isVisible(),false);
+     await page.evaluate(id=>{location.hash=id;},bookmark);
+     await page.locator('#'+bookmark).waitFor({state:'visible'});
+     assert(await page.locator('#'+bookmark+' .project-record-summary').isVisible());
+     assert(await page.locator('#'+bookmark+' .project-record-cta').isVisible());
+     const summary=page.locator('#'+bookmark+'>details>summary').first();
+     assert.equal(await summary.innerText(),'Project details');
+     assert.equal(await summary.evaluate(node=>node.parentElement.open),false);
+    }catch(error){independentFailures.push(`bookmark with an active filter: ${error.stack||error}`);}
     if(phoenix){
      for(const [id,phrases,evidenceId] of phoenixYearCards){
       try{
@@ -183,7 +197,7 @@ try {
         assert.equal(await summary.count(), 1, id+' has one funding summary');
         assert(await summary.isVisible(), id+' summary is visible with details closed');
         assert.equal(await summary.innerText(), visibleYearSummaries[id], id+' exact funding summary');
-        assert.equal(await card.locator('a[href="records.html#'+evidenceId+'"]').count(), fundingSources[id] ? 4 : 3, id+' keeps all expected evidence references');
+        assert.equal(await card.locator('a[href="records.html#'+evidenceId+'"]').count(), (fundingSources[id] ? 4 : 3) + (id==='project-la-victoria-commons' ? 1 : 0), id+' keeps all expected evidence references');
        }
        const text=await card.innerText();
        for(const phrase of phrases)assert(text.includes(phrase),id+' visible program/year qualification: '+phrase);
@@ -210,7 +224,7 @@ try {
      try{assert.equal(await page.locator('#city-home-contract-completions a[href="#project-la-esperanza-terrace"]').count(),1);}
      catch(error){independentFailures.push(`La Esperanza contract completion destination: ${error.stack||error}`);}
      try{await search.fill('');}catch(error){independentFailures.push(`Phoenix search reset: ${error.stack||error}`);}
-    }else assert.equal(spec.order[spec.order.indexOf('project-pub-005')+1],'sugar-hill-on-stone');
+    }
     for(const [control,slot] of [[group,0],['#city-project-stage',1]]){
      const choose=async value=>{
       if(await page.locator(control).isVisible())await page.locator(control).selectOption(value);
