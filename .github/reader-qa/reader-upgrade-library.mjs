@@ -36,6 +36,18 @@ try {
     await check();
     cases[id] = 'PASS';
   };
+  const sharedLinks = [
+    ['Read the reports','Tucson Housing Funding and Outcomes','/reports/tucson-housing-funding-outcomes-2026.html'],
+    ['Read the reports','Phoenix Housing Funding and Outcomes','/phoenix/inaugural-report.html'],
+    ['Understand the research','Research methods','/research.html#standards'],
+    ['Understand the research','Corrections & History','/research.html#corrections-history'],
+    ['Understand the research','Tucson glossary','/glossary.html'],
+    ['Understand the research','Phoenix glossary','/phoenix/glossary.html'],
+  ];
+  const extraLabels = {
+    tucson: ['Research Updates','Findings','Watchlist','Earlier Regional Overview'],
+    phoenix: ['Capital Fund Guide','Comparisons','Watchlist','Earlier Regional Overview'],
+  };
   for (const [region, edition, first, search, funding] of [
     ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','/search.html','/funding-explorer.html'],
     ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','/phoenix/search.html','/phoenix/records.html#view-funding'],
@@ -58,12 +70,20 @@ try {
         const extras=card.getByText('More research tools',{exact:true});
         await extras.focus();
         await extras.press('Enter');
-        assert.equal(await card.locator('details[open] a').count(),6);
+        assert.deepEqual(await card.locator('details[open] a').allTextContents(),extraLabels[region]);
+        assert.equal(await page.locator('.library-shared a:visible').count(),sharedLinks.length);
+        for (const [section,name,target] of sharedLinks) {
+          const link=page.getByRole('region',{name:section,exact:true}).getByRole('link',{name,exact:true});
+          assert(await link.isVisible());
+          assert.equal(await link.getAttribute('href'),target.slice(1));
+        }
         await fits();
-        for (const [name,target] of [['Current Edition Current regional reporting.',edition],
-          ['First Report',first],['Search Records',search],['Explore Funding',funding]]) {
+        const report=sharedLinks.find(([, , target]) => target === first);
+        for (const [name,target,scope] of [['Current Edition Current regional reporting.',edition,card],
+          [report[1],first,page.getByRole('region',{name:report[0],exact:true})],
+          ['Search Records',search,card],['Explore Funding',funding,card]]) {
           await open('/library.html#'+region);
-          const route=card.getByRole('link',{name,exact:true});
+          const route=scope.getByRole('link',{name,exact:true});
           assert.equal(await route.getAttribute('href'),target.slice(1));
           await route.focus();
           assert(await route.evaluate(a=>a.matches(':focus-visible')), 'Link has no visible keyboard focus');
@@ -84,7 +104,8 @@ try {
       const response=await noJs.goto(origin+'/library.html#'+region);
       assert(response?.ok());
       assert.equal(new URL(noJs.url()).hash,'#'+region);
-      await noJs.locator('#'+region).getByRole('link',{name:'First Report',exact:true}).click();
+      const [section,name]=sharedLinks.find(([, , href]) => href === target);
+      await noJs.getByRole('region',{name:section,exact:true}).getByRole('link',{name,exact:true}).click();
       await noJs.waitForURL(origin+target);
     }
     await noJs.close();
