@@ -25,7 +25,7 @@ ROUTES = {
 }
 MORE = {
     'tucson': [('Glossary', 'glossary.html'), ('Reports & reading', 'research.html#publications'), ('Research method', 'research.html#standards'), ('Updates & corrections', 'research-updates.html'), ('Housing help', 'housing-help.html'), ('Research Center', 'research-center.html'), ('Findings', 'findings.html'), ('First report', 'reports/tucson-housing-funding-outcomes-2026.html')],
-    'phoenix': [('Glossary', 'phoenix/glossary.html'), ('Reports & reading', 'phoenix/inaugural-report.html'), ('Research method', 'phoenix/index.html#sources'), ('Corrections & history', 'phoenix/corrections.html'), ('Housing help', 'phoenix/housing-help.html'), ('Capital Fund guide', 'phoenix/capital-fund.html'), ('Source comparisons', 'phoenix/comparisons.html')],
+    'phoenix': [('Glossary', 'phoenix/glossary.html'), ('Reports & reading', 'phoenix/inaugural-report.html'), ('Research method', 'phoenix/index.html#sources'), ('Corrections & history', 'research.html#corrections-history'), ('Housing help', 'phoenix/housing-help.html'), ('Capital Fund guide', 'phoenix/capital-fund.html'), ('Source comparisons', 'phoenix/comparisons.html')],
     'shared': [*CURRENT_EDITIONS.items(), ('Housing help: Tucson', 'housing-help.html'), ('Housing help: Phoenix', 'phoenix/housing-help.html')],
 }
 
@@ -62,7 +62,7 @@ def footer(path, city):
     route_city = city if city != 'shared' else 'tucson'
     links = [ROUTES[route_city][-1], ('Housing help', 'phoenix/housing-help.html' if city == 'phoenix' else 'housing-help.html'), ('Privacy', 'privacy.html')]
     if city == 'phoenix':
-        links += [('Corrections & history', 'phoenix/corrections.html')]
+        links += [('Corrections & history', 'research.html#corrections-history')]
     else:
         links += [('Updates feed', 'feed.xml')]
     if city == 'shared':
