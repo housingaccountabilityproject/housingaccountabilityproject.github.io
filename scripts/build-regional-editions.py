@@ -201,9 +201,20 @@ def front(stories, region):
     lead = picks(stories, region, 'lead')[0]
     reads = picks(stories, region, 'reading')
     watches = picks(stories, region, 'watch')[:3]
-    intro = '<div class="identity"><div><div class="edition">Regional edition</div><h1>' + escape(REGIONS[region]) + '</h1><p class="deck">Local housing, public money and the records behind both.</p></div>' + link('housing-help.html' if region == 'tucson' else 'phoenix/housing-help.html', 'Find Housing Help', 'help') + '</div>'
-    lead_cta = "See shelter contacts and sources" if lead["key"] == "approved-nov19-02" else "Read the story & sources"
-    lead_body = f'<article class="lead" data-story="{lead["key"]}"><p class="meta">{escape(lead["label"])}</p><h2>{escape(lead["title"])}</h2><p>{escape(" ".join(lead["summary"]))}</p><p class="qualification">{escape(" ".join(lead["caveats"]))}</p>{link(lead["destination"], lead_cta, "storylink")}{source_details(lead)}</article>'
+    is_tucson = region == 'tucson'
+    search_path = 'search.html' if is_tucson else 'phoenix/search.html'
+    help_path = 'housing-help.html' if is_tucson else 'phoenix/housing-help.html'
+    intro = '<div class="identity"><div><div class="edition">Regional edition</div><h1>' + escape(REGIONS[region]) + '</h1><p class="deck">One place for current reporting, records, open questions and housing help.</p></div>' + link(search_path, 'Search ' + region.title(), 'landing-search') + '</div>'
+    short_leads = {
+        'tucson-house': ('The temporary certificate covers only Tucson House’s 14th floor. It does not verify move-ins or completion of the whole building.', 'City parcel register · checked November 29, 2026'),
+        'approved-nov19-02': ('The West Valley Housing Assistance Center offers housing assessment and navigation. Family shelter intake is handled off-site; the published unit count is not a vacancy count.', 'Native American Connections · checked November 21, 2026'),
+    }
+    lead_note, lead_date = short_leads.get(lead['key'], (lead['summary'][0], lead['label']))
+    full = ''.join('<p>' + escape(part) + '</p>' for part in lead['summary'] + lead['caveats'])
+    lead_body = (f'<article class="lead" data-story="{lead["key"]}"><h2>{link(lead["destination"], lead["title"])}</h2>'
+                 f'<p class="meta landing-date">{escape(lead_date)}</p><p class="landing-takeaway"><strong>What the record shows</strong><br>{escape(lead_note)}</p>'
+                 '<details class="story-sources landing-context"><summary>Full context &amp; qualifications</summary>'
+                 + full + '</details>' + source_details(lead) + '</article>')
     art = illustration(lead)
     if not art and lead.get('related'):
         more = lead['related']
@@ -224,12 +235,59 @@ def front(stories, region):
         goal = 'phoenix/projects.html#goodyear-cdbg-action-plan-2026-27'
         target(goal)
         additional_reading = '<article><p class="meta">Goodyear · CDBG action plan</p><h3>' + link(goal, 'Goodyear plans home repairs and legal help for renters') + '</h3></article>'
-    rundown = ''.join('<li>' + link(s['destination'], s['title']) + '</li>' for s in reads)
-    content = intro + edition_nav(region) + '<section aria-labelledby="latest"><div class="bar"><span id="latest">Lead Story</span><span>Published reporting · source dates vary</span></div><div class="storygrid">' + lead_body + art + '</div></section>'
-    content += '<aside class="dispatch" aria-label="In this edition"><div><div class="kicker">Edition highlights</div><ul class="edition-links">' + rundown + '</ul></div>' + '</aside>'
-    content += '<div class="columns"><section class="news" id="keep-reading"><header class="section-head"><h2>Keep Reading</h2><p>Published stories worth a closer look.</p></header>' + '<article class="federal-policy-update">' + coc_link + '</article>' + oversight_link + additional_reading + craycroft_followup + ''.join(teaser(s, deduplicate=True) for s in reads) + '</section><section class="following"><header class="section-head"><h2>Things We’re Following</h2><p>Published open questions and the records that could answer them.</p></header>' + ''.join(teaser(s, deduplicate=True) for s in watches) + link('watch-' + region + '.html', 'See the full watchlist', 'storylink') + '</section></div>'
-    content += '<section class="archive"><div><h2>Research Archive</h2><p>Earlier reporting and historical context, with dates and sources intact.</p></div>' + link('archive-' + region + '.html', 'Browse archive', 'storylink') + '</section><section class="edition-library"><header class="section-head"><h2>Explore the research</h2><p>The original records, source dates and qualifications remain available.</p></header>' + library_cards(paths_for(region)) + '</section>'
-    return shell(region, REGIONS[region], '<main id="main" class="wrap" tabindex="-1">' + content + '</main>')
+    help_box = ('<aside class="landing-help"><p class="kicker">Need housing help?</p><h2>Find local help</h2>'
+                '<p>Start with local shelter, rental or eviction resources. HAP does not take housing applications.</p>'
+                + link(help_path, 'Open Housing Help', 'landing-help-link') + '</aside>')
+    if art:
+        art = '<details class="landing-illustration"><summary>Story illustration or related record</summary>' + art + '</details>'
+    paths = {
+        'tucson': ('housing-projects.html', 'funding-explorer.html', 'questions-records.html', 'evidence.html'),
+        'phoenix': ('phoenix/projects.html', 'phoenix/records.html#view-funding', 'phoenix/questions.html', 'phoenix/records.html#view-source'),
+    }[region]
+    tasks = zip(('Housing projects','Funding records','Questions & records','Browse the evidence'), paths, (
+        'See developments and the milestone documented for each.',
+        'Distinguish what was approved from what was paid or spent.',
+        'See what’s verified and what records are still needed.',
+        'Read the original records and what each one supports.'))
+    content = intro + '<section aria-labelledby="latest"><div class="bar"><span id="latest">Lead Story</span></div><div class="storygrid">' + lead_body + '<div>' + help_box + art + '</div></div></section>'
+    content += '<section class="edition-library landing-tasks"><header class="section-head"><h2>Explore the research</h2></header>' + library_cards(tasks) + '</section>'
+    picks_by_region = {
+        'tucson': (
+            ('County Housing Funding: What the Records Show', 'research-updates.html#county-housing-funding-2026-11-08', 'Separates approvals from County spending and household outcomes.'),
+            ('Craycroft and Lee Street: Council Vote Confirmed', 'research-updates.html#craycroft-council-vote-2026-11-09', 'Explains what the Council authorized and what the vote did not establish.'),
+        ),
+        'phoenix': (
+            ('Moreland Phase II', 'phoenix/projects/moreland.html', 'See the proposed homes and funding reservations without inferring construction or availability.'),
+            ('25th @ Bell', 'phoenix/projects/25th-at-bell.html', 'Read what two certificates establish and why current occupancy remains unverified.'),
+        ),
+    }[region]
+    for _, url, _ in picks_by_region:
+        target(url)
+    # Keep the original contextual entries and their source links available without duplicating the selected links.
+    selected_urls = {row[1]: row[2] for row in picks_by_region}
+    by_url = {local(story['destination']): story for story in reads}
+    visible = []
+    for label, url, note in picks_by_region:
+        story = by_url.get(local(url))
+        if story:
+            full = ''.join('<p>' + escape(x) + '</p>' for x in story['summary'] + story['caveats'])
+            sources = source_details(story)
+            visible.append(f'<article data-story="{escape(story["key"],quote=True)}"><h3>{link(url,label)}</h3><p>{escape(note)}</p><details class="story-sources"><summary>Full context</summary>{full}</details>{sources}</article>')
+        else:
+            visible.append(f'<article><h3>{link(url,label)}</h3><p>{escape(note)}</p></article>')
+    legacy = ('<article class="federal-policy-update">' + coc_link + '</article>' + oversight_link + additional_reading + craycroft_followup
+              + ''.join(teaser(story,deduplicate=True) for story in reads if local(story['destination']) not in {local(u) for u in selected_urls}))
+    content += ('<section class="news" id="keep-reading"><header class="section-head landing-section-heading"><h2>Keep Reading</h2>'
+                + link('archive-' + region + '.html','Browse the archive','storylink')
+                + '</header><div class="landing-reading">' + ''.join(visible) + '</div>'
+                + '<details class="landing-earlier"><summary>More from this edition</summary>' + legacy + '</details></section>')
+    content += ('<section class="following landing-watch"><header class="section-head"><h2>Things We’re Following</h2>'
+                '<p>Open questions and the exact records that could help answer them.</p></header>'
+                + link('watch-' + region + '.html','View the watchlist','storylink')
+                + '<details><summary>Questions featured in this edition</summary>' + ''.join(teaser(s,deduplicate=True) for s in watches) + '</details></section>')
+    content += edition_nav(region) + '<details class="landing-remaining"><summary>More research links</summary>' + library_cards(paths_for(region)) + '</details>'
+    output = shell(region, REGIONS[region], '<main id="main" class="wrap region-landing" tabindex="-1">' + content + '</main>')
+    return output.replace('</head>', '<link rel="stylesheet" href="assets/region-landing.css"></head>')
 
 
 def reading(region, title, content):

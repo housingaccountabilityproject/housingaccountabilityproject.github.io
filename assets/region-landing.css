@@ -1,0 +1,23 @@
+/* Shared Tucson and Phoenix landing page, with the existing editorial palette. */
+.region-landing .identity{grid-template-columns:minmax(0,1fr) auto;gap:.7rem 1rem;align-items:center}
+.region-landing .identity>div,.region-landing .storygrid>*,.region-landing .library-cards>*,.region-landing .landing-reading>*{min-width:0}
+.region-landing h1,.region-landing h2,.region-landing h3,.region-landing a{overflow-wrap:anywhere}
+.region-landing .landing-search,.region-landing .landing-help-link{display:inline-block;padding:.54rem .8rem;border:1px solid var(--green);border-radius:5px;background:var(--green);color:var(--white);font-weight:750;text-decoration:none;width:fit-content}
+.region-landing .landing-search:hover,.region-landing .landing-help-link:hover{background:var(--deep);color:var(--white)}
+.region-landing .bar{margin-top:1.1rem}
+.region-landing .storygrid{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:start}
+.region-landing .landing-date,.region-landing .landing-takeaway{line-height:1.55}
+.region-landing .landing-help,.region-landing .landing-watch{padding:1rem;border:1px solid var(--line);background:var(--wash);border-radius:7px}
+.region-landing .landing-help{border-top:3px solid var(--accent)}
+.region-landing .landing-illustration,.region-landing .landing-earlier,.region-landing .landing-remaining{margin-top:.75rem}
+.region-landing details>summary{cursor:pointer;font-weight:720}
+.region-landing .landing-tasks .library-cards,.region-landing .landing-reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.region-landing .landing-section-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem .8rem}
+.region-landing .landing-reading>article{background:var(--white);border:1px solid var(--fine);padding:.85rem}
+.region-landing .landing-watch{margin-top:1.25rem}
+.region-landing .landing-watch details{margin-top:.7rem}
+.region-landing .landing-remaining{margin-bottom:1.5rem}
+@media(max-width:720px){
+ .region-landing .identity,.region-landing .storygrid,.region-landing .landing-tasks .library-cards,.region-landing .landing-reading{grid-template-columns:minmax(0,1fr)}
+ .region-landing .identity .landing-search{justify-self:start}
+}
