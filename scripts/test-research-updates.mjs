@@ -34,12 +34,14 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
 
-  // 1. Phone layout: the front and static archive contain only six summary cards.
+  // 1. Phone layout: the front and legacy archive have six cards; the Tucson archive lists the full journal.
   for (const width of [320, 390]) {
     await page.setViewportSize({width, height: 844});
-    for (const path of [source, 'research-updates-archive.html']) {
+    for (const path of [source, 'research-updates-archive.html', 'archive-tucson.html']) {
       await page.goto(base + '/' + path);
-      assert.equal(await page.locator('[data-update-summary]:visible').count(), 6, path);
+      const menus = await page.locator('[data-update-summary]:visible').count();
+      if (path === 'archive-tucson.html') assert(menus > 6, 'All research updates on one page');
+      else assert.equal(menus, 6, path);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' fits phone');
       if (path === source) assert.equal(await page.locator('.updates-content article:visible').count(), 0);
       await page.screenshot({path: `${output}/${path.replace('.html', '')}-${width}.png`, fullPage: true});
@@ -107,13 +109,11 @@ try {
   const fallback = await nojs.newPage();
   await fallback.goto(base + '/' + source);
   await fallback.getByRole('link', {name: 'Browse all research updates', exact: true}).click();
-  let found = false;
-  for (let count = 0; count < 8; count++) {
-    const link = fallback.locator(`[data-update-summary="${older}"] h2 a`);
-    if (await link.count()) { await link.click(); found = true; break; }
-    await fallback.getByRole('link', {name: 'Older entries', exact: true}).first().click();
-  }
-  assert(found && fallback.url().endsWith('#' + older));
+  assert(fallback.url().endsWith('/archive-tucson.html#archived-updates'));
+  const archiveItem = fallback.locator(`[data-update-summary="${older}"]`);
+  await archiveItem.locator('summary').click();
+  await archiveItem.getByRole('link', {name: 'Read full article & sources', exact: true}).click();
+  assert(fallback.url().endsWith('#' + older));
   assert(await fallback.locator('#' + older).isVisible(), 'Old article opens without JavaScript');
   await fallback.goto(base + '/' + source + '#' + olderAnchor);
   assert(await fallback.locator('#' + olderAnchor).isVisible(), 'Old non-article anchor opens without JavaScript');

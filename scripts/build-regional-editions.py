@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Place existing published reporting in regional editions; never ingest drafts."""
 from pathlib import Path
+import runpy
 from html import escape
 from urllib.parse import urlsplit, unquote, urljoin
 import hashlib
@@ -239,18 +240,67 @@ def watch(stories, region):
     return reading(region, 'Things We’re Following', '<p class="summary">Open questions already in the published research. These are evidence gaps, not findings of wrongdoing.</p><div class="watch-desk">' + ''.join('<div class="watch-row">' + teaser(s) + '<aside class="watch-next"><p class="kicker">Next evidence</p><p>' + escape(' '.join(s['summary'] + s['caveats'])) + '</p>' + link(s['source'], 'Read the question & source limits') + '</aside></div>' for s in picks(stories, region, 'watch')) + '</div>')
 
 
+def tucson_archive_updates(records):
+    """Combine the published journal summaries with Tucson's existing update index."""
+    journal = runpy.run_path(str(ROOT / 'scripts/build-research-updates.py'))
+    items = journal['entries']((ROOT / journal['PAGE']).read_text(), ROOT)
+
+    def key(url):
+        parts = urlsplit(url)
+        return (parts.path.lstrip('/'), parts.fragment)
+
+    index = {key(r['url']): r for r in records}
+    assert len(index) == len(records), 'Tucson updates index has repeated destinations'
+    rows = []
+    for e in items:
+        href = journal['PAGE'] + '#' + e['id']
+        record = index.pop(key(href), None)
+        attributes = ' data-record-key="' + escape(record['key'], quote=True) + '"' if record else ''
+        note = ('<p class="archive-note"><strong>Original index note: </strong>' + escape(record['id'] + ' · ' + record['label']) + '</p>') if record else ''
+        rows.append(
+            '<li data-update-summary="' + escape(e['id'], quote=True) + '"' + attributes + '><details><summary><span>'
+            + escape(e['title']) + '</span><span class="update-date">' + escape(e['date_label'])
+            + '</span></summary><div class="update-disclosure"><p>' + escape(e['summary']) + '</p>'
+            + link(href, 'Read full article & sources', 'updates-read') + note + '</div></details></li>'
+        )
+    extra = ''.join(
+        '<li data-record-key="' + escape(r['key'], quote=True) + '">' + link(r['url'], r['title'])
+        + '<span>' + escape(r['id'] + ' · ' + r['label']) + '</span></li>' for r in index.values()
+    )
+    more = '<h3>Additional indexed reports</h3><ul class="archive-choices">' + extra + '</ul>' if extra else ''
+    return ('<section aria-labelledby="archived-updates"><h2 id="archived-updates">Research updates</h2>'
+            + f'<p class="archive-note">{len(items)} updates in publication order. Open any title for its original summary and a link to the full article and sources.</p>'
+            + '<div class="archive-filter" hidden><label for="archive-filter">Find a research update</label>'
+            '<input id="archive-filter" type="search" placeholder="e.g. Craycroft or housing funding" autocomplete="off">'
+            '<p id="archive-filter-count" role="status"></p></div><ul class="unified-updates">'
+            + ''.join(rows) + '</ul>' + more + '</section>')
+
+
 def archive(stories, region):
     highlights = '<div class="news">' + ''.join(teaser(s, deduplicate=True) for s in picks(stories, region, 'lead', 'reading', 'archive')) + '</div>'
     groups = []
     categories = [('updates', 'Updates & reports'), ('funding', 'Funding records')]
     if region == 'phoenix':
         categories.append(('findings', 'Project findings & outcomes'))
+    else:
+        categories = [('funding', 'Funding records')]
     categories.extend([('sources', 'Sources & project evidence'), ('questions', 'Questions & records needed')])
     for category, label in categories:
         records = [r for r in CATALOG if region in r.get('regionalScopes', [r['scope']]) and r['category'] == category]
         rows = ''.join('<li data-record-key="' + escape(r['key'], quote=True) + '">' + link(r['url'], r['title']) + '<span>' + escape(r['id'] + ' · ' + r['label']) + '</span></li>' for r in records)
         groups.append(f'<details class="archive-group"><summary>{label} ({len(records)})</summary><ul class="archive-choices">{rows}</ul></details>')
     count = sum(region in r.get('regionalScopes', [r['scope']]) for r in CATALOG)
+    if region == 'tucson':
+        updates = [r for r in CATALOG if region in r.get('regionalScopes', [r['scope']]) and r['category'] == 'updates']
+        intro = ('<p class="summary">Current and earlier reporting. Original links, dates and corrections remain attached to each record.</p>'
+                 '<nav class="archive-jumps" aria-label="Jump within the Tucson archive"><a href="#selected-reporting">Selected reporting</a>'
+                 '<a href="#archived-updates">Research updates</a><a href="#published-index">Published research index</a></nav>')
+        sections = ('<h2 id="selected-reporting">Selected reporting</h2>' + highlights + tucson_archive_updates(updates)
+                    + '<h2 id="published-index">Published research index</h2><p>' + str(count - len(updates))
+                    + ' more indexed records, grouped by research category. Updates and reports are listed above.</p>' + ''.join(groups)
+                    + '<p class="archive-end"><a href="#main">Back to top</a></p>')
+        return reading(region, 'Research Archive', intro + sections).replace(
+            '</head>', '<link rel="stylesheet" href="assets/tucson-archive.css"><script src="assets/tucson-archive.js" defer></script></head>')
     return reading(region, 'Research Archive', '<p class="summary">Current and earlier reporting. Original links, dates and corrections remain attached to each record.</p><h2>Selected reporting</h2>' + highlights + '<h2>Published research index</h2><p>' + str(count) + ' indexed records, grouped by research category.</p>' + ''.join(groups))
 
 

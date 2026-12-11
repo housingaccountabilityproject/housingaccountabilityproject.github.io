@@ -78,12 +78,12 @@ def generated(root=ROOT):
     recent = START + '<section id="updates-recent" class="city-design-ui">' \
         '<p>Read the six latest published research notes. Open an article for its full text, qualifications and sources.</p>' \
         '<nav class="updates-actions" aria-label="Browse research updates">' \
-        '<a href="research-updates-archive.html">Browse all research updates</a>' \
+        '<a href="archive-tucson.html#archived-updates">Browse all research updates</a>' \
         '<a href="search.html">Search updates</a><a href="#current-research-status">Topic status</a>' \
         '<a href="#method">Methods &amp; corrections</a><a href="#follow-updates">Follow updates</a></nav>' \
         + cards(items[:LIMIT]) + '</section>' \
         '<nav id="updates-reading-tools" class="city-design-ui updates-actions" aria-label="Article tools">' \
-        '<a href="research-updates.html">Latest six summaries</a><a href="research-updates-archive.html">Browse all research updates</a>' \
+        '<a href="research-updates.html">Latest six summaries</a><a href="archive-tucson.html#archived-updates">Browse all research updates</a>' \
         '<button type="button" id="updates-print" hidden>Print full article &amp; sources</button></nav>' + END
     main = re.search(r'(<main\b[^>]*>)(.*?)(</main>)', raw, flags=re.S)
     body = main[2].replace('</h1>', '</h1>' + recent, 1)
