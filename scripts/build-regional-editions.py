@@ -364,6 +364,12 @@ def archive(stories, region):
 
 def library():
     styles = '''<style id="library-reorganization">
+.library-shared{margin:1.15rem 0 1.5rem}
+.library-shared-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.library-shared-grid article{min-width:0;padding:.9rem 1rem;border:1px solid #cfdcde;border-radius:8px;background:#fffdf7;overflow-wrap:anywhere}
+.library-shared-grid h3,.library-shared-grid p{margin:.2rem 0}
+.library-shared-grid a{display:inline-flex;align-items:center;min-height:44px}
+.library-shared-grid a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
 .library-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start;margin:.55rem 0 1.5rem}
 .library-region-card{min-width:0;border:1px solid #cfdcde;border-radius:12px;background:#fffdf7;padding:1.1rem;scroll-margin-top:1rem}
 .library-region-card:target{outline:3px solid #17675d;outline-offset:3px}
@@ -380,24 +386,45 @@ def library():
 .library-extra summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:700}
 .library-region-card a:focus-visible,.library-extra summary:focus-visible,.library-research-center a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
 .library-research-center{margin:.25rem 0;font-weight:700}
-@media(max-width:760px){.library-regions{grid-template-columns:1fr}}
+@media(max-width:760px){.library-shared-grid,.library-regions{grid-template-columns:1fr}}
 </style>'''
+    def shared_section(section_id, heading, cards):
+        html = f'<section class="library-shared" aria-labelledby="{section_id}"><h2 id="{section_id}">{heading}</h2>'
+        html += '<div class="library-shared-grid">'
+        for region, label, url, description in cards:
+            region_label = f'<p class="edition">{escape(region)}</p>' if region else ''
+            html += ('<article>' + region_label + '<h3>' + link(url, label) + '</h3><p>'
+                     + escape(description) + '</p></article>')
+        return html + '</div></section>'
+
+    reports = shared_section('library-reports', 'Read the reports', (
+        ('Tucson & Pima County', 'Tucson Housing Funding and Outcomes',
+         'reports/tucson-housing-funding-outcomes-2026.html', 'The first Tucson & Pima County report, with its dated findings and source references.'),
+        ('Phoenix & Maricopa County', 'Phoenix Housing Funding and Outcomes',
+         'phoenix/inaugural-report.html', 'The first Phoenix & Maricopa County report, with its dated findings and source references.'),
+    ))
+    reference = shared_section('library-reference', 'Understand the research', (
+        ('', 'Research methods', 'research.html#standards', 'How HAP classifies evidence, compares financial records and handles corrections.'),
+        ('', 'Corrections & History', 'research.html#corrections-history', 'What changed in published findings, why, and which sources support it.'),
+        ('', 'Tucson glossary', 'glossary.html', 'Terms and identifiers used in Tucson & Pima County records.'),
+        ('', 'Phoenix glossary', 'phoenix/glossary.html', 'Terms and identifiers used in Phoenix & Maricopa County records.'),
+    ))
     content = ('<p class="edition">Arizona / Research Library</p><h1>Research Library</h1>'
-               '<p class="deck">Read regional reporting, follow public funding and projects, and find the evidence behind the findings.</p>'
+               '<p class="deck">One front door for reports, research methods and reference material.</p>'
                '<p class="library-research-center">' + link('research-center.html', 'Explore the Research Center') +
-               '</p><div class="library-regions">')
+               '</p>' + reports + reference + '<h2 id="library-by-region">Browse by region</h2><div class="library-regions">')
     regions = {
         'tucson': (
-            [('First Report', 'reports/tucson-housing-funding-outcomes-2026.html'), ('Research Archive', 'archive-tucson.html')],
+            [('Research Archive', 'archive-tucson.html')],
             [('Explore Funding', 'funding-explorer.html'), ('Housing Projects', 'housing-projects.html')],
             [('Search Records', 'search.html'), ('Questions & Records', 'questions-records.html'), ('Browse the Evidence', 'evidence.html')],
-            [('Research Updates', 'research-updates.html'), ('Reports & Research Methods', 'research.html'), ('Findings', 'findings.html'), ('Watchlist', 'watch-tucson.html'), ('Glossary', 'glossary.html'), ('Earlier Regional Overview', 'tucson/index.html')],
+            [('Research Updates', 'research-updates.html'), ('Findings', 'findings.html'), ('Watchlist', 'watch-tucson.html'), ('Earlier Regional Overview', 'tucson/index.html')],
         ),
         'phoenix': (
-            [('First Report', 'phoenix/inaugural-report.html'), ('Research Archive', 'archive-phoenix.html')],
+            [('Research Archive', 'archive-phoenix.html')],
             [('Explore Funding', 'phoenix/records.html#view-funding'), ('Housing Projects', 'phoenix/projects.html')],
             [('Search Records', 'phoenix/search.html'), ('Questions & Records', 'phoenix/questions.html'), ('Browse the Evidence', 'phoenix/records.html')],
-            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Corrections', 'research.html#corrections-history'), ('Watchlist', 'watch-phoenix.html'), ('Glossary', 'phoenix/glossary.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
+            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Watchlist', 'watch-phoenix.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
         ),
     }
     headings = ('Read the research', 'Follow funding and projects', 'Check the evidence')
