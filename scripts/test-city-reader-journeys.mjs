@@ -113,6 +113,7 @@ try {
     await openNavigation(page);
     await page.locator('.city-switcher').getByRole('link',{name:'Tucson & Pima County',exact:true}).click();
     assert(page.url().endsWith('/tucson.html'));
+    await page.locator('.landing-remaining > summary').getByText('More research links',{exact:true}).click();
     await page.getByRole('link',{name:'Older regional overview',exact:true}).click();
     assert(page.url().endsWith('/tucson/index.html'));
     await openNavigation(page);
@@ -125,6 +126,7 @@ try {
     await openNavigation(page);
     await page.locator('.city-switcher').getByRole('link',{name:'Phoenix & Maricopa County',exact:true}).click();
     assert(page.url().endsWith('/phoenix.html'));
+    await page.locator('.landing-remaining > summary').getByText('More research links',{exact:true}).click();
     await page.getByRole('link',{name:'Older regional overview',exact:true}).click();
     assert(page.url().endsWith('/phoenix/index.html'));
     await openNavigation(page);
