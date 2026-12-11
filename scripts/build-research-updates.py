@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate six-entry views from the journal; the full journal is the sole source."""
+"""Generate the six-entry journal front and six legacy archive redirects."""
 from pathlib import Path
 from html import escape
 from collections import Counter
@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 from site_inspection_preservation import atom_feed_legacy_bytes
 PAGE = 'research-updates.html'
 LIMIT = 6
+LEGACY_ARCHIVE_COUNT = 6
+ARCHIVE_TARGET = "archive-tucson.html#archived-updates"
+ARCHIVE_CANONICAL = "https://housingaccountabilityproject.org/archive-tucson.html"
 START = '<!-- BEGIN UPDATE BROWSER -->'
 END = '<!-- END UPDATE BROWSER -->'
 SOURCE_START = '<!-- BEGIN UPDATE SOURCE --><div class="updates-content">'
@@ -97,24 +100,15 @@ def generated(root=ROOT):
     page = page.replace(theme, assets + theme, 1)
     output = {PAGE: page}
     api = runpy.run_path(str(root / 'scripts/build-regional-editions.py'))
-    count = (len(items) + LIMIT - 1) // LIMIT
-    for number in range(1, count + 1):
+    for number in range(1, LEGACY_ARCHIVE_COUNT + 1):
         path = archive_path(number)
-        paging = '<nav class="updates-actions" aria-label="Archive pages">'
-        if number > 1:
-            paging += f'<a href="{archive_path(number - 1)}" rel="prev">Newer entries</a>'
-        paging += f'<span>Page {number} of {count}</span>'
-        if number < count:
-            paging += f'<a href="{archive_path(number + 1)}" rel="next">Older entries</a>'
-        paging += '</nav>'
-        body = '<main id="main" class="wrap" tabindex="-1"><p class="eyebrow">Tucson &amp; Pima County</p>' \
-            '<h1>Research Updates Archive</h1><p>Browse research notes in publication order, newest first, with earlier wording and corrections retained. '
-        body += 'Articles open individually at their original links. Original research and source dates are retained.</p>' \
-            '<nav class="updates-actions" aria-label="Research updates"><a href="research-updates.html">Latest six summaries</a>' \
-            '<a href="search.html">Search updates</a><a href="research-updates.html#method">Methods &amp; corrections</a></nav>' \
-            + paging + cards(items[(number - 1) * LIMIT:number * LIMIT]) + paging + '</main>'
-        output[path] = api['shell']('tucson', 'Research Updates Archive', body, page=path).replace(
-            '</head>', f'<link rel="stylesheet" href="assets/research-updates.css?v={versions["css"]}"></head>')
+        body = ('<main id="main" class="wrap" tabindex="-1"><h1>Tucson Research Archive</h1>'
+                '<p>The Research Updates archive is now on one page.</p>'
+                f'<p><a href="{ARCHIVE_TARGET}">Continue to the Tucson Research Archive</a></p></main>')
+        output[path] = api['shell']('tucson', 'Tucson Research Archive', body, page=path).replace(
+            f'<link rel="canonical" href="https://housingaccountabilityproject.org/{path}">',
+            f'<link rel="canonical" href="{ARCHIVE_CANONICAL}">'
+            f'<meta http-equiv="refresh" content="0; url={ARCHIVE_TARGET}">', 1)
     return output
 
 
@@ -213,12 +207,20 @@ def verify_outputs(root=ROOT):
     for path, content in expected.items():
         assert (root / path).read_text() == content, ('Regenerate Research Updates', path)
         doc = html.fromstring(content)
-        assert len(doc.xpath('//*[@data-update-summary]')) <= LIMIT, path
-    archive_ids = [aid for path, content in expected.items() if path != PAGE
-                   for aid in html.fromstring(content).xpath('//*[@data-update-summary]/@data-update-summary')]
-    assert Counter(archive_ids) == Counter(e['id'] for e in entries((root / PAGE).read_text(), root))
+        if path == PAGE:
+            assert len(doc.xpath('//*[@data-update-summary]')) == LIMIT
+            continue
+        assert not doc.xpath('//*[@data-update-summary]'), ('Duplicate archive content', path)
+        assert doc.xpath('//meta[@http-equiv="refresh"]/@content') == ['0; url=' + ARCHIVE_TARGET]
+        assert doc.xpath('//link[@rel="canonical"]/@href') == [ARCHIVE_CANONICAL]
+        assert doc.xpath('//main//a/@href') == [ARCHIVE_TARGET]
+    archive = html.parse(str(root / 'archive-tucson.html'))
+    assert len(archive.xpath('//*[@id="archived-updates"]')) == 1
+    archive_ids = archive.xpath('//*[@data-update-summary]/@data-update-summary')
     assert archive_ids == [e['id'] for e in entries((root / PAGE).read_text(), root)], 'Archive publication order'
-    print(f'PASS deterministic generation: six front summaries; {len(archive_ids)} entries across {len(expected)-1} static archive pages.')
+    for aid in archive_ids:
+        assert len(archive.xpath('//*[@data-update-summary=$id]//a[@href=$url]', id=aid, url=PAGE+'#'+aid)) == 1
+    print(f'PASS deterministic generation: six front summaries; {len(archive_ids)} entries on one archive; six old routes redirect.')
 
 
 def fixture_test():
@@ -239,14 +241,15 @@ def fixture_test():
         source.write_text(raw)
         for path, content in generated(root).items():
             (root / path).write_text(content)
+        subprocess.run([sys.executable, str(root / 'scripts/build-regional-editions.py')], cwd=root, check=True)
         verify_inventory(root)
         verify_outputs(root)
         front = html.parse(str(source)).xpath('//*[@data-update-summary]/@data-update-summary')
         assert len(front) == LIMIT and fixture['id'] in front and displaced not in front
         assert front[0] == fixture['id'], 'New publication sorts first despite its deliberately old source-check date'
         assert len(html.parse(str(source)).xpath('//*[@id=$id]', id=displaced)) == 1
-        assert any(html.parse(str(path)).xpath('//*[@data-update-summary=$id]//a[@href=$url]',
-                   id=displaced, url=PAGE+'#'+displaced) for path in root.glob('research-updates-archive*.html'))
+        assert len(html.parse(str(root / 'archive-tucson.html')).xpath('//*[@data-update-summary=$id]//a[@href=$url]',
+                   id=displaced, url=PAGE+'#'+displaced)) == 1
         subprocess.run([sys.executable, str(root / 'scripts/build-reader-data.py')], cwd=root, check=True)
         assert (root / 'feed.xml').read_bytes() == (ROOT / 'feed.xml').read_bytes(), 'Adding a fixture changed the feed'
         index = json.loads((root / 'assets/search-index.js').read_text().split('window.HAP_SEARCH_INDEX=', 1)[1].rstrip(';\n'))
@@ -267,6 +270,6 @@ if __name__ == '__main__':
     else:
         for path, content in generated().items():
             (ROOT / path).write_text(content)
-        print('Built the six-summary journal and paginated archive from existing full entries.')
+        print('Built the six-summary journal and redirects for former archive routes.')
     if args.fixture_test:
         fixture_test()

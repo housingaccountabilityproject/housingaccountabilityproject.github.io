@@ -34,10 +34,10 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
 
-  // 1. Phone layout: the front and legacy archive have six cards; the Tucson archive lists the full journal.
+  // 1. Phone layout: the front has six cards; the Tucson archive lists the full journal.
   for (const width of [320, 390]) {
     await page.setViewportSize({width, height: 844});
-    for (const path of [source, 'research-updates-archive.html', 'archive-tucson.html']) {
+    for (const path of [source, 'archive-tucson.html']) {
       await page.goto(base + '/' + path);
       const menus = await page.locator('[data-update-summary]:visible').count();
       if (path === 'archive-tucson.html') assert(menus > 6, 'All research updates on one page');
@@ -107,6 +107,16 @@ try {
   const nojs = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
   await nojs.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
   const fallback = await nojs.newPage();
+  for (let number = 1; number <= 6; number++) {
+    const legacy = 'research-updates-archive' + (number === 1 ? '' : '-' + number) + '.html';
+    const response = await fallback.request.get(base + '/' + legacy);
+    assert(response.ok(), legacy);
+    const body = await response.text();
+    assert(body.includes('href="archive-tucson.html#archived-updates"'), 'Usable fallback: ' + legacy);
+    await fallback.goto(base + '/' + legacy);
+    await fallback.waitForURL(base + '/archive-tucson.html#archived-updates');
+    assert(await fallback.locator('#archived-updates').isVisible());
+  }
   await fallback.goto(base + '/' + source);
   await fallback.getByRole('link', {name: 'Browse all research updates', exact: true}).click();
   assert(fallback.url().endsWith('/archive-tucson.html#archived-updates'));
@@ -119,7 +129,7 @@ try {
   assert(await fallback.locator('#' + olderAnchor).isVisible(), 'Old non-article anchor opens without JavaScript');
   assert(await fallback.locator('#' + older).isVisible(), 'Non-article anchor reveals its exact containing article without JavaScript');
   await nojs.close();
-  checks.push('older article and non-article deep links, plus archive without JavaScript');
+  checks.push('older article and non-article deep links, plus all six archive redirects without JavaScript');
 
   // 5. One full-article PDF: every substantive paragraph and source, no other article.
   const olderArticle = page.locator('#' + older);

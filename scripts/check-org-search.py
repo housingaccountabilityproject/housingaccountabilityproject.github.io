@@ -15,6 +15,9 @@ from site_inspection_preservation import (HUD_DEC4_MERGE, RELEASE_BASE, atom_fee
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://housingaccountabilityproject.org'
+OLD_ARCHIVES = {'research-updates-archive.html',
+                *(f'research-updates-archive-{n}.html' for n in range(2, 7))}
+CURRENT_ARCHIVE = 'archive-tucson.html'
 TEST_EXPECTATION_BASE = 'f5935cd29716452c9db5691669b9dab13aa69d09'
 HOMEPAGE_RELEASE_BASE = '1c9d6146757bc03c358cdfb01c7f260b46a82264'
 HOMEPAGE_RELEASE_PATHS = {
@@ -86,6 +89,7 @@ def main():
     assert all(urlsplit(u).scheme + '://' + urlsplit(u).netloc == ORIGIN for u in new_urls)
     release_paths = verify_release(ROOT)
     rows = []
+    redirects = []
     for name in transition['canonical_files']:
         old = original(name)
         expected = canonical_successor(old)
@@ -95,11 +99,23 @@ def main():
         assert released_source(ROOT, name) == expected, ('Editorial HTML or historical citation changed', name)
         if tracker_page:
             expected = (ROOT / name).read_bytes()
-        current = canonical((output / name).read_bytes())
-        assert current == canonical(expected), ('Built canonical mismatch', name)
-        rows.append({'file': name, 'canonical': current})
+        built = (output / name).read_bytes()
+        current = canonical(built)
+        if name in OLD_ARCHIVES:
+            target = CURRENT_ARCHIVE + '#archived-updates'
+            doc = html.fromstring(built)
+            assert current == ORIGIN + '/' + CURRENT_ARCHIVE, ('Incorrect archive canonical', name)
+            assert doc.xpath('//meta[@http-equiv="refresh"]/@content') == ['0; url=' + target], name
+            assert doc.xpath('//main//a/@href') == [target], name
+            assert not doc.xpath('//main//*[@data-update-summary]'), name
+            redirects.append(name)
+        else:
+            assert current == canonical(expected), ('Built canonical mismatch', name)
+            rows.append({'file': name, 'canonical': current})
+    assert set(redirects) == OLD_ARCHIVES
+    assert html.parse(str(output / CURRENT_ARCHIVE)).xpath('//*[@id="archived-updates"]')
     canonical_urls = {r['canonical'] for r in rows}
-    assert len(canonical_urls) == 46
+    assert len(canonical_urls) == 40
     for url in new_urls:
         path = urlsplit(url).path.lstrip('/')
         name = path + 'index.html' if not path or path.endswith('/') else path
@@ -107,9 +123,6 @@ def main():
         assert canonical((output / name).read_bytes()) == url, ('Sitemap/canonical disagreement', url)
     existing_exceptions = sorted(canonical_urls - set(new_urls))
     assert existing_exceptions == [
-        ORIGIN + '/research-updates-archive-2.html', ORIGIN + '/research-updates-archive-3.html',
-        ORIGIN + '/research-updates-archive-4.html', ORIGIN + '/research-updates-archive-5.html',
-        ORIGIN + '/research-updates-archive-6.html', ORIGIN + '/research-updates-archive.html',
         ORIGIN + '/watch-phoenix.html', ORIGIN + '/watch-tucson.html']
     robots = (output / 'robots.txt').read_text()
     directives = [s.partition(':')[2].strip() for s in robots.splitlines() if s.lower().startswith('sitemap:')]
@@ -132,17 +145,17 @@ def main():
         ['git', 'diff', '--no-renames', '--name-only', BASE, history_end, '--'], cwd=ROOT
     ).decode().splitlines())
     assert changed == allowed, ('Unexpected migration diff', sorted(changed ^ allowed))
-    report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': 38, 'canonicalCount': 46,
+    report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': 38, 'canonicalCount': 40,
               'pathInventoryUnchanged': True, 'duplicates': 0, 'canonicalPages': rows,
-              'existingSitemapOmissions': existing_exceptions,
+              'existingSitemapOmissions': existing_exceptions, 'archiveRedirects': sorted(redirects),
               'feedSHA256': hashlib.sha256((output / 'feed.xml').read_bytes()).hexdigest(),
               'scope': 'Built Pages output' if output != ROOT else 'Committed source'}
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + '\n')
-    print(f'PASS {report["scope"]}: 38 unchanged sitemap paths, 46 .org canonicals, '
+    print(f'PASS {report["scope"]}: 38 unchanged sitemap paths, 40 .org canonicals, '
           'sitemap/canonical agreement, robots directive, exact Atom successor and unchanged verification/config/CNAME.')
-    print('EXISTING EXCEPTION: six Research Updates archive pages and two Watchlist pages already remain outside the sitemap; not added by this migration.')
+    print('PASS six retired Tucson archive routes redirect; two existing Watchlists remain outside the sitemap.')
 
 
 if __name__ == '__main__':
