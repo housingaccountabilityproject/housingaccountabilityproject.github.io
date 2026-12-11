@@ -143,5 +143,29 @@
       }
     ],
     "check_label": "District contact and eligibility guidance checked November 19, 2026. The school liaison assesses individual eligibility."
+  },
+  {
+    "id": "resource-homeless-id-project-acacia",
+    "name": "Help replacing an Arizona ID · Acacia Library",
+    "scopes": [
+      "phoenix"
+    ],
+    "service_type": "Identification documents",
+    "description": [
+      "Phoenix Public Library lists a first-come Homeless ID Project session at Acacia Library on Thursday, December 10, 2026, from 1 to 3 p.m. Arizona time. The project helps people replace a lost or stolen Arizona ID or driver’s license.",
+      "For a birth certificate needed for housing, bring a supporting document from a case manager or housing provider."
+    ],
+    "limitation": "Check the provider’s locations for later sessions. This is help with documents, not a housing application.",
+    "links": [
+      {
+        "title": "December 10 library listing",
+        "url": "https://calendar.phoenixpubliclibrary.org/event/15768874"
+      },
+      {
+        "title": "Current Homeless ID Project locations",
+        "url": "https://www.homelessidproject.org/id-service-locations/"
+      }
+    ],
+    "check_label": "Library and provider pages checked December 8, 2026."
   }
 ]
