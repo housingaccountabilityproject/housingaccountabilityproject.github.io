@@ -15,6 +15,11 @@ for(const width of [390,768,1280]) {
  await page.route(/^https?:/,routeLocalRequest);
  for(const file of pages){
   await page.goto(localPageUrl(file));
+  // The retired archive URLs navigate again after their HTML first loads.
+  // Run the same checks on the destination readers actually reach.
+  if (/^research-updates-archive(?:-[2-6])?\.html$/.test(file)) {
+   await page.waitForURL(localPageUrl('archive-tucson.html')+'#archived-updates');
+  }
   await assertReaderContrast(page,`${file} at ${width}`);
   const info=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length}));
   assert(!info.overflow,`${file} overflow at ${width}`);assert.equal(info.h1,1);assert.equal(info.main,1);
