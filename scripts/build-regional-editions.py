@@ -289,7 +289,7 @@ def library():
             [('First Report', 'phoenix/inaugural-report.html'), ('Research Archive', 'archive-phoenix.html')],
             [('Explore Funding', 'phoenix/records.html#view-funding'), ('Housing Projects', 'phoenix/projects.html')],
             [('Search Records', 'phoenix/search.html'), ('Questions & Records', 'phoenix/questions.html'), ('Browse the Evidence', 'phoenix/records.html')],
-            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Corrections', 'phoenix/corrections.html'), ('Watchlist', 'watch-phoenix.html'), ('Glossary', 'phoenix/glossary.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
+            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Corrections', 'research.html#corrections-history'), ('Watchlist', 'watch-phoenix.html'), ('Glossary', 'phoenix/glossary.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
         ),
     }
     headings = ('Read the research', 'Follow funding and projects', 'Check the evidence')
