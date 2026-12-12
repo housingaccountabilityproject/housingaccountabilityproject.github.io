@@ -185,7 +185,6 @@ def paths_for(region):
     if region == 'tucson':
         return [('Older regional overview', 'tucson/index.html', 'Original reporting, historical notes and dated updates.'),
                 ('Findings', 'findings.html', 'Published findings and the limits of each source.'),
-                ('Evidence & questions', 'evidence.html', 'Original source register and numbered research questions.'),
                 ('Housing projects', 'housing-projects.html', 'Project records and separate outcome measures.'),
                 ('Funding & outcomes report', 'reports/tucson-housing-funding-outcomes-2026.html', 'The dated report with its corrections and qualifications.'),
                 ('Search Tucson records', 'search.html', 'Sources, Funding, Questions and Updates, with print tools.')]
