@@ -31,6 +31,12 @@ try {
     for(const path of all) {
       const response=await page.goto(base+'/'+path);
       assert.equal(response.status(),200,path);
+      if (/^research-updates-archive(?:-[2-6])?\.html$/.test(path)) {
+        await page.waitForURL(base+'/archive-tucson.html#archived-updates');
+        assert.equal(await page.locator('main h1').count(),1,path);
+        assert(await page.locator('#archived-updates').isVisible(),path);
+        continue; // The canonical archive gets the full page checks on its own route.
+      }
       assert.equal(await page.locator('main h1').count(),1,path);
       if (path === '404.html') {
         const recovery = page.getByRole('navigation', {name: 'Housing help and research'});

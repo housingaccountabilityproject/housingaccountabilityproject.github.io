@@ -4,7 +4,10 @@ import {mkdir,readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
-const pages=(await readdir('.')).filter(p=>p.endsWith('.html')&&!p.startsWith('google')).concat('reports/tucson-housing-funding-outcomes-2026.html','tucson/index.html','phoenix/index.html','phoenix/capital-fund.html','phoenix/projects/25th-at-bell.html');
+// The archive redirect test checks all six retired addresses. Start the
+// first-Tab test at the top of the canonical archive, not at its fragment.
+const pages=(await readdir('.')).filter(p=>p.endsWith('.html')&&!p.startsWith('google')
+ && !/^research-updates-archive(?:-[2-6])?\.html$/.test(p)).concat('reports/tucson-housing-funding-outcomes-2026.html','tucson/index.html','phoenix/index.html','phoenix/capital-fund.html','phoenix/projects/25th-at-bell.html');
 const url=localPageUrl;
 await mkdir('organization-qa-screenshots',{recursive:true});
 execFileSync('python',['scripts/build-review-preview.py'],{stdio:'inherit'});

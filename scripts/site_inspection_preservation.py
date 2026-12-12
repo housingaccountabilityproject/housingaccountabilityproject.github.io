@@ -1336,7 +1336,13 @@ def dec02_pima_transition(root):
         path = root / name
         assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
         assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = dec02_phx_predecessor(root, name)
+        # These archived views and their browser test were part of the shipped
+        # December 2 proof. Check the shipped bytes, not a later reader layout.
+        journal_views = {'research-updates-archive.html',
+                         *(f'research-updates-archive-{n}.html' for n in range(2, 7)),
+                         'scripts/test-research-updates.mjs'}
+        content = (git('show', DEC02_PHX_BASE + ':' + name) if name in journal_views
+                   else dec02_phx_predecessor(root, name))
         if name == CONTACT_GUARD:
             literal = f"DEC02_PIMA_GUARD_DIGEST = '{digest}'".encode()
             assert content.count(literal) == 1
