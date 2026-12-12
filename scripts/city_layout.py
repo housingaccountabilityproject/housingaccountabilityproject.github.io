@@ -6,6 +6,7 @@ from lxml import html
 import posixpath
 import re
 import hashlib
+import site_menu
 from city_reader_guide import apply as reader_guide
 from project_catalog_presentation import apply as project_catalog_presentation
 from city_design import apply as site_design
@@ -24,7 +25,7 @@ ROUTES = {
     'shared': [ABOUT, ('Contact', 'contact.html'), ('Search Tucson', 'search.html'), ('Search Phoenix & Maricopa County', 'phoenix/search.html')],
 }
 MORE = {
-    'tucson': [('Glossary', 'glossary.html'), ('Reports & reading', 'research.html#publications'), ('Research method', 'research.html#standards'), ('Updates & corrections', 'research-updates.html'), ('Housing help', 'housing-help.html'), ('Research Center', 'research-center.html'), ('Findings', 'findings.html'), ('First report', 'reports/tucson-housing-funding-outcomes-2026.html')],
+    'tucson': [('Glossary', 'glossary.html'), ('Reports & reading', 'research.html#publications'), ('Research method', 'research.html#standards'), ('Updates & corrections', 'research-updates.html'), ('Housing help', 'housing-help.html'), ('Findings', 'findings.html'), ('First report', 'reports/tucson-housing-funding-outcomes-2026.html')],
     'phoenix': [('Glossary', 'phoenix/glossary.html'), ('Reports & reading', 'phoenix/inaugural-report.html'), ('Research method', 'phoenix/index.html#sources'), ('Corrections & history', 'research.html#corrections-history'), ('Housing help', 'phoenix/housing-help.html'), ('Capital Fund guide', 'phoenix/capital-fund.html'), ('Source comparisons', 'phoenix/comparisons.html')],
     'shared': [*CURRENT_EDITIONS.items(), ('Housing help: Tucson', 'housing-help.html'), ('Housing help: Phoenix', 'phoenix/housing-help.html')],
 }
@@ -47,31 +48,11 @@ def city_link(label, target, path, selected=False, extra=''):
 
 
 def header(path, city):
-    name = {'tucson': 'Tucson & Pima County', 'phoenix': 'Phoenix & Maricopa County', 'shared': 'Independent public research'}[city]
-    switch = ''.join(city_link(label, target, path, path == target) for label, target in CURRENT_EDITIONS.items())
-    routes = ROUTES[city]
-    if city != 'shared':
-        routes = [routes[0], ABOUT, *routes[1:]]
-    nav = ''.join(city_link(label, target, path, path == target and '#' not in target, f' data-city-route="{label.lower().replace(" & ", " and ").replace(" ", "-")}"') for label, target in routes)
-    more = ''.join(city_link(label, target, path, path == target) for label, target in [RESEARCH_LIBRARY, *MORE[city]])
-    utilities = ''.join(city_link(label,target,path) for label,target in [('Contact','contact.html'),('Privacy','privacy.html')])
-    return f'''<header class="city-header"><div class="city-wrap city-header-inner"><a class="city-brand brand-home" href="{escape(relative('index.html', path))}" aria-label="Housing Accountability Project home"><img src="{escape(relative('assets/brand/logo-mark.svg', path))}" width="48" height="48" alt=""><span class="brand-name">Housing<br>Accountability Project</span></a><span class="city-current-city">{escape(name)}</span><button class="city-menu-toggle" type="button" aria-controls="city-navigation-panel" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button><button class="city-menu-backdrop" type="button" tabindex="-1" aria-hidden="true" hidden></button><div class="city-nav-panel" id="city-navigation-panel"><div class="city-menu-heading"><span id="city-menu-title">Explore the website</span><button class="city-menu-close" type="button" aria-label="Close menu">Close ×</button></div><div class="city-identity"><span>{escape(name)}</span><nav class="city-switcher" aria-label="Research area">{switch}</nav></div><nav class="city-main-nav" aria-label="Main navigation">{nav}<details class="city-more"><summary>Learn &amp; resources</summary><div>{more}</div></details></nav><nav class="city-menu-utilities" aria-label="About this website">{utilities}</nav></div></div></header>'''
+    return site_menu.header(path)
 
 
 def footer(path, city):
-    route_city = city if city != 'shared' else 'tucson'
-    links = [ROUTES[route_city][-1], ('Housing help', 'phoenix/housing-help.html' if city == 'phoenix' else 'housing-help.html'), ('Privacy', 'privacy.html')]
-    if city == 'phoenix':
-        links += [('Corrections & history', 'research.html#corrections-history')]
-    else:
-        links += [('Updates feed', 'feed.xml')]
-    if city == 'shared':
-        links = [('Search Tucson' if label == 'Search' else 'Housing help: Tucson' if label == 'Housing help' else label, target) for label, target in links]
-    nav = ''.join(city_link(label, target, path) for label, target in links)
-    areas = ''.join(city_link(label,target,path,path == target) for label,target in CURRENT_EDITIONS.items())
-    learn = ''.join(city_link('Reports & reading: Tucson' if city == 'shared' and label == 'Reports & reading' else label,target,path) for label,target in MORE[route_city][:3])
-    about = ''.join(city_link(label,target,path) for label,target in [('About the project','about.html'),('Contact','contact.html')])
-    return f'<footer class="city-footer"><div class="city-wrap"><p class="city-footer-title">Housing Accountability Project</p><p>Independent public research. Read each finding with its date and source.</p><div class="city-footer-grid"><div><p class="city-footer-label">Research areas</p><nav aria-label="Research area links">{areas}</nav></div><div><p class="city-footer-label">Learn</p><nav aria-label="Learning resources">{learn}</nav></div><div><p class="city-footer-label">Reader tools</p><nav class="reader-tools" aria-label="Reader tools">{nav}</nav></div><div><p class="city-footer-label">About</p><nav aria-label="Project information">{about}</nav></div></div></div><p>Public Research Website</p></footer>'
+    return site_menu.footer(path)
 
 
 def learning(city, path):
@@ -123,7 +104,7 @@ def apply(output, path):
     if 'data-editorial-navigation="true"' in output:
         return output
     if path == 'contact.html':
-        return output
+        return site_menu.apply(output, path)
     city = city_for(path)
     list_pages = {'evidence.html','questions-records.html','funding-explorer.html','housing-projects.html','search.html','search-all.html','phoenix/search.html','phoenix/records.html','phoenix/questions.html','phoenix/projects.html','phoenix/comparisons.html'}
     if path in list_pages:
@@ -183,7 +164,7 @@ def apply(output, path):
         version = hashlib.sha256((ROOT/'assets'/filename).read_bytes()).hexdigest()[:12]
         return f'{attribute}="{url}?v={version}"'
     output = re.sub(r'(href|src)="((?:\.\./)*assets/(city-layout\.(?:css|js)|phoenix-connections\.js|phoenix-records\.js|research-center-filter\.js))(?:\?[^"]*)?"',asset_version,output)
-    return general_print_links(output, path)
+    return site_menu.assets(general_print_links(output, path), path)
 
 
 def general_print_links(output, path):

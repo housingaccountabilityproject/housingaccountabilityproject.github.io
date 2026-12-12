@@ -1,0 +1,82 @@
+"""Render the common public navigation and footer; keep page content untouched."""
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+import hashlib
+import posixpath
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def relative(page, target):
+    url = urlsplit(target)
+    return posixpath.relpath(url.path, posixpath.dirname(page) or '.') + ('#' + url.fragment if url.fragment else '')
+
+
+def link(page, label, target):
+    current = ' aria-current="page"' if page == target else ''
+    return f'<a href="{escape(relative(page, target), quote=True)}"{current}>{escape(label)}</a>'
+
+
+def dropdown(page, label, choices):
+    return f'<details class="hap-dropdown"><summary>{escape(label)}</summary><div>' + ''.join(
+        link(page, name, target) for name, target in choices) + '</div></details>'
+
+
+def header(page):
+    regions = dropdown(page, 'Regions', [('Tucson & Pima','tucson.html'),('Phoenix & Maricopa','phoenix.html')])
+    help_menu = dropdown(page, 'Housing Help', [('Tucson housing help','housing-help.html'),('Phoenix housing help','phoenix/housing-help.html')])
+    library = 'library.html#' + page.split('.')[0] if page in {'tucson.html','phoenix.html'} else 'library.html'
+    return (f'<header class="hap-menu-head"><div class="hap-menu-shell"><a class="hap-brand brand-home" href="{relative(page, "index.html")}" '
+            f'aria-label="Housing Accountability Project home"><img src="{relative(page, "assets/brand/logo-mark.svg")}" alt="" width="46" height="46">'
+            '<span>Housing Accountability<br>Project</span></a><button type="button" class="hap-menu-toggle" aria-expanded="false" aria-controls="hap-primary">Menu</button>'
+            '<nav id="hap-primary" class="hap-primary" aria-label="Main menu">' +
+            regions + link(page,'Research Library',library) + help_menu + '</nav></div></header>')
+
+
+def footer(page, editorial=False):
+    utility = '<div class="hap-utility">' + ' '.join(link(page,name,target) for name,target in
+        [('About','about.html'),('Contact','contact.html'),('Privacy','privacy.html'),('Updates feed','feed.xml')]) + '</div>'
+    note = '<p>Independent public research. Read each finding with its date and source.</p>'
+    if editorial:
+        return ('<footer class="footer wrap">' + utility + note +
+                '<p>Regional editions organize already-published reporting. Dates and unresolved findings remain attached to the original records.</p></footer>')
+    return ('<footer class="city-footer">' + utility + '<div class="city-wrap"><p class="city-footer-title">Housing Accountability Project</p>'
+            + note + '</div><p>Public Research Website</p></footer>')
+
+
+def assets(output, page):
+    output = re.sub(r'<link rel="stylesheet" href="[^"]*assets/site-menu\.css(?:\?[^"]*)?">|<script src="[^"]*assets/site-menu\.js(?:\?[^"]*)?" defer></script>', '', output)
+    refs = {}
+    for ext in ('css', 'js'):
+        target = 'assets/site-menu.' + ext
+        refs[ext] = relative(page, target) + '?v=' + hashlib.sha256((ROOT / target).read_bytes()).hexdigest()[:12]
+    return output.replace('</head>', f'<link rel="stylesheet" href="{refs["css"]}"><script src="{refs["js"]}" defer></script></head>', 1)
+
+
+def apply(output, page):
+    # Existing redirects and the script-free 404 recovery screen are not content pages.
+    if page == '404.html' or re.search(r'<meta[^>]+http-equiv="refresh"', output, re.I):
+        return output
+    editorial = 'data-editorial-navigation="true"' in output
+    output, count = re.subn(r'<header\b[^>]*>.*?</header>',
+                            lambda _: header(page), output, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('Missing public shell: ' + page)
+    output, count = re.subn(r'<footer\b[^>]*>.*?</footer>', lambda _: footer(page, editorial), output, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('Missing public footer: ' + page)
+    return assets(output, page)
+
+
+if __name__ == '__main__':
+    pages = [*ROOT.glob('*.html'), *(ROOT/'tucson').glob('*.html'), *(ROOT/'phoenix').rglob('*.html'),
+             *(ROOT/'reports').glob('*.html'), *(ROOT/'updates').glob('*.html')]
+    for p in pages:
+        if p.name.startswith('google') or p.name == 'research-center.html':
+            continue
+        original = p.read_text()
+        new = apply(original, p.relative_to(ROOT).as_posix())
+        if original != new:
+            p.write_text(new)

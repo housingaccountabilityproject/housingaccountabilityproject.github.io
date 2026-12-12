@@ -181,19 +181,19 @@ try{
   assert(await page.locator('#BELL-04').isVisible());
   for(const [view,topic,label] of [['source','Sources','source references'],['funding','Funding','funding entries'],['question','Questions','question entries'],['all','Search','evidence-browser entries']]){
    await page.locator('.record-views [data-view="'+view+'"]').click();
-   const current=page.locator('.city-main-nav [aria-current="location"]');
-   assert.equal(await current.textContent(),topic);
+   const current=page.locator('.record-views [aria-pressed="true"]');
+   assert.equal(await current.textContent(),view==='all'?'All entries':topic);
    const name='Phoenix & Maricopa County '+label;
    assert.equal(await page.locator('#records-pagination').getAttribute('aria-label'),name+' pages');
    assert.equal(await page.locator('#records-previous').getAttribute('aria-label'),'Previous page of '+name);
    assert.equal(await page.locator('#records-next').getAttribute('aria-label'),'Next page of '+name);
   }
   await page.goto(base+'/phoenix/projects/moreland.html');
-  assert.equal(await page.locator('.city-main-nav [aria-current="location"]').textContent(),'Projects');
-  assert.equal(await page.locator('.city-switcher [aria-current="location"]').textContent(),'Phoenix & Maricopa County');
+  assert.equal(await page.locator('nav[aria-label="Main menu"]').count(),1);
+  assert.equal(await page.getByRole('link',{name:'Phoenix & Maricopa',exact:true,includeHidden:true}).getAttribute('href'),'../../phoenix.html');
   await page.goto(base+'/tucson/index.html');
-  assert.equal(await page.locator('.city-main-nav [aria-current="page"]').textContent(),'Overview');
-  assert.equal(await page.locator('.city-switcher [aria-current="location"]').textContent(),'Tucson & Pima County');
+  assert.equal(await page.locator('nav[aria-label="Main menu"]').count(),1);
+  assert.equal(await page.getByRole('link',{name:'Tucson & Pima',exact:true,includeHidden:true}).getAttribute('href'),'../tucson.html');
  }
  // Complete-index action is deliberately distinct from ordinary reports and clears filters.
  await page.goto(base+'/evidence.html');await page.locator('#search').fill('CDBG');

@@ -437,10 +437,14 @@ def pr35_release_transition(root, base, pins, guard_name, guard_digest, successo
     expected_summary = ''.join(f' create mode 100644 {name}\n' for name in sorted(added)).encode()
     assert git('diff', '--summary', *revisions, '--') == expected_summary, ('Unexpected PR35 release file modes', base)
     for name, expected_digest in (pins | {CONTACT_GUARD: guard_digest}).items():
-        path = root / name
-        assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
-        assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
-        content = path.read_bytes() if successor is None else git('show', successor + ':' + name)
+        if successor is None:
+            path = root / name
+            assert path.is_file() and not path.is_symlink() and not path.stat().st_mode & 0o111, name
+            assert git('ls-files', '--stage', '--', name).startswith(b'100644 '), name
+            content = path.read_bytes()
+        else:
+            assert git('ls-tree', successor, '--', name).startswith(b'100644 blob '), name
+            content = git('show', successor + ':' + name)
         if name == CONTACT_GUARD:
             literal = f"{guard_name} = '{expected_digest}'".encode()
             assert content.count(literal) == 1, name
@@ -830,6 +834,11 @@ def tonight_test_predecessor(root, name):
         return subprocess.check_output(['git', 'show', MORELAND_BRIEF_BASE + ':' + name], cwd=root)
     if name in bell_brief_transition(root):
         return subprocess.check_output(['git', 'show', BELL_BRIEF_BASE + ':' + name], cwd=root)
+    # Descendants read the sealed release; earlier historical worktrees must
+    # retain their own original bytes rather than reading a future release.
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', HUD_DEC4_MERGE, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        return subprocess.check_output(['git', 'show', HUD_DEC4_MERGE + ':' + name], cwd=root)
     return (root / name).read_bytes()
 
 

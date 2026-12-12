@@ -1,3 +1,4 @@
+import {openNavigation} from './browser-navigation.mjs';
 import {chromium} from 'playwright';
 import {localPageUrl,routeLocalRequest} from './browser-test-url.mjs';
 import {mkdir,readdir} from 'node:fs/promises';
@@ -93,7 +94,10 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
  for(const destination of ['funding-explorer.html','housing-projects.html','questions-records.html']){
   await page.goto(url('tucson/index.html'));await page.locator(`.mockhero nav a[href$="${destination}"]`).click();assert(page.url().endsWith('/'+destination));await page.goBack();assert(page.url().endsWith('/index.html'));
  }
- await page.locator('.reader-tools a[href$="housing-help.html"]').click();assert(page.url().endsWith('/housing-help.html'));
+ await openNavigation(page);
+ const help=page.locator('.hap-primary .hap-dropdown').filter({has:page.getByText('Housing Help',{exact:true})});
+ await help.locator('summary').click();
+ await help.getByRole('link',{name:'Tucson housing help',exact:true}).click();assert(page.url().endsWith('/housing-help.html'));
  assert.deepEqual(errors,[]);await page.close();console.log('PASS organization browser',JSON.stringify({width,zoom,pages:pages.length}));
 }
 // Validate the deliverable itself, not just its source pages.

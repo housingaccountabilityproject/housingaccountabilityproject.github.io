@@ -4,6 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {checkHousingHelpFullPrint} from './housing-help-print-check.mjs';
+import {openNavigation} from './browser-navigation.mjs';
 
 const base=process.env.EDITION_TEST_BASE_URL||'http://127.0.0.1:8794';
 const server=process.env.EDITION_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8794','--bind','127.0.0.1'],{stdio:'ignore'});
@@ -24,7 +25,7 @@ const metrics=page=>page.evaluate(()=>Object.fromEntries(['main','#query','.sear
  const node=document.querySelector(s);if(!node)return [s,null];const r=node.getBoundingClientRect();return [s,{left:r.left,width:r.width}];
 })));
 const brandMetrics=page=>page.locator('header .brand-home').evaluate(link=>{
- const image=link.querySelector('img'),wordmark=link.querySelector('.brand-name');
+ const image=link.querySelector('img'),wordmark=link.querySelector('span');
  const imageBox=image.getBoundingClientRect(),style=getComputedStyle(wordmark);
  return {href:link.getAttribute('href'),name:link.getAttribute('aria-label'),
   lines:wordmark.innerText.split('\n').map(s=>s.trim()).filter(Boolean),
@@ -49,9 +50,9 @@ try{
  for(const width of [320,390,768,1280]){
   const geometry={};
   const homepage=await open(width,'index.html');const standard=await brandMetrics(homepage);
-  assert.deepEqual(standard.lines,['Housing','Accountability Project']);
+  assert.deepEqual(standard.lines,['Housing Accountability','Project']);
   assert.equal(standard.name,'Housing Accountability Project home');assert(standard.loaded);
-  assert.equal(standard.width,width<=760?36:44);assert.equal(standard.height,standard.width);
+  assert.equal(standard.width,width<=700?34:40);assert.equal(standard.height,standard.width);
   await homepage.close();
   const mastheads=[];
   for(const scope of ['tucson','phoenix']){
@@ -62,9 +63,13 @@ try{
    assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');
    await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
-   for(const [name,id] of [['Keep Reading','keep-reading'],['Lead Story','latest']]){
-    await page.getByRole('navigation',{name:'In this edition',exact:true}).getByRole('link',{name,exact:true}).press('Enter');
-    assert.equal(new URL(page.url()).pathname,'/'+scope+'.html');assert.equal(new URL(page.url()).hash,'#'+id);
+   await openNavigation(page);
+   await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).press('Enter');
+   assert.equal(new URL(page.url()).pathname,'/library.html');
+   assert.equal(new URL(page.url()).hash,'#'+scope);
+   await page.goBack();
+   for(const id of ['keep-reading','latest']){
+    await page.locator('#'+id).scrollIntoViewIfNeeded();
     assert(await page.locator('#'+id).isVisible());
    }
    assert.equal(await page.locator('.lead').count(),1);

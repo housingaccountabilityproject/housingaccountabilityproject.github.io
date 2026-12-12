@@ -81,11 +81,14 @@ def main():
     assert json.loads((ROOT / '_data/canonical_origin.json').read_text()) == {'origin': ORIGIN}
     original = lambda name: subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT)
     old_urls = locs(original('sitemap.xml'))
+    historical_urls = locs(released_source(ROOT, 'sitemap.xml'))
+    source_urls = locs((ROOT / 'sitemap.xml').read_bytes())
     new_urls = locs((output / 'sitemap.xml').read_bytes())
+    assert new_urls == source_urls, 'Built sitemap differs from current source'
     suffix = lambda url: (urlsplit(url).path, urlsplit(url).query, urlsplit(url).fragment)
-    assert len(old_urls) == len(new_urls) == 38
-    assert len(set(old_urls)) == len(set(new_urls)) == 38, 'Duplicate sitemap URL'
-    assert [suffix(u) for u in new_urls] == [suffix(u) for u in old_urls], 'Sitemap paths/order/slashes changed'
+    assert len(old_urls) == len(historical_urls) == 38
+    assert [suffix(u) for u in historical_urls] == [suffix(u) for u in old_urls], 'Historical sitemap changed'
+    assert len(set(new_urls)) == len(new_urls), 'Duplicate sitemap URL'
     assert all(urlsplit(u).scheme + '://' + urlsplit(u).netloc == ORIGIN for u in new_urls)
     release_paths = verify_release(ROOT)
     rows = []
@@ -99,6 +102,9 @@ def main():
         assert released_source(ROOT, name) == expected, ('Editorial HTML or historical citation changed', name)
         if tracker_page:
             expected = (ROOT / name).read_bytes()
+        assert (output / name).is_file() == (ROOT / name).is_file(), ('Built/source route inventory differs', name)
+        if not (ROOT / name).is_file():
+            continue
         built = (output / name).read_bytes()
         current = canonical(built)
         if name in OLD_ARCHIVES:
@@ -115,7 +121,7 @@ def main():
     assert set(redirects) == OLD_ARCHIVES
     assert html.parse(str(output / CURRENT_ARCHIVE)).xpath('//*[@id="archived-updates"]')
     canonical_urls = {r['canonical'] for r in rows}
-    assert len(canonical_urls) == 40
+    assert len(canonical_urls) == len(new_urls) + 2
     for url in new_urls:
         path = urlsplit(url).path.lstrip('/')
         name = path + 'index.html' if not path or path.endswith('/') else path
@@ -145,15 +151,15 @@ def main():
         ['git', 'diff', '--no-renames', '--name-only', BASE, history_end, '--'], cwd=ROOT
     ).decode().splitlines())
     assert changed == allowed, ('Unexpected migration diff', sorted(changed ^ allowed))
-    report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': 38, 'canonicalCount': 40,
-              'pathInventoryUnchanged': True, 'duplicates': 0, 'canonicalPages': rows,
+    report = {'base': BASE, 'origin': ORIGIN, 'sitemapCount': len(new_urls), 'canonicalCount': len(canonical_urls),
+              'builtPathInventoryMatchesSource': True, 'duplicates': 0, 'canonicalPages': rows,
               'existingSitemapOmissions': existing_exceptions, 'archiveRedirects': sorted(redirects),
               'feedSHA256': hashlib.sha256((output / 'feed.xml').read_bytes()).hexdigest(),
               'scope': 'Built Pages output' if output != ROOT else 'Committed source'}
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + '\n')
-    print(f'PASS {report["scope"]}: 38 unchanged sitemap paths, 40 .org canonicals, '
+    print(f'PASS {report["scope"]}: {len(new_urls)} current sitemap paths, {len(canonical_urls)} .org canonicals, '
           'sitemap/canonical agreement, robots directive, exact Atom successor and unchanged verification/config/CNAME.')
     print('PASS six retired Tucson archive routes redirect; two existing Watchlists remain outside the sitemap.')
 

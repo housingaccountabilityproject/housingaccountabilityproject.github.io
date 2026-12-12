@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Place existing published reporting in regional editions; never ingest drafts."""
 from pathlib import Path
+import site_menu
 import runpy
 from html import escape
 from urllib.parse import urlsplit, unquote, urljoin
@@ -111,24 +112,6 @@ def picks(stories, region, *placements):
     return [s for s in stories.values() if s['placements'].get(region) in placements]
 
 
-def edition_nav(region):
-    routes = [(region + '.html#latest', 'Lead Story'), (region + '.html#keep-reading', 'Keep Reading'),
-              ('watch-' + region + '.html', 'Watchlist'), ('archive-' + region + '.html', 'Archive'),
-              ('library.html#' + region, 'Research Library'),
-              ('housing-help.html' if region == 'tucson' else 'phoenix/housing-help.html', 'Housing help')]
-    return '<nav class="desk-nav" aria-label="In this edition">' + ''.join(link(u, t) for u, t in routes) + '</nav>'
-
-
-def home_brand():
-    # Keep the homepage's wrapping, decorative mark and accessible name as the
-    # shared source; the editorial stylesheet only supplies its scoped sizing.
-    nodes = html.parse(str(ROOT / 'index.html')).xpath('//a[contains(concat(" ", normalize-space(@class), " "), " brand-home ")]')
-    assert len(nodes) == 1, 'Expected one statewide home link'
-    brand = nodes[0]
-    brand.set('class', brand.get('class') + ' brand')
-    return html.tostring(brand, encoding='unicode', with_tail=False)
-
-
 def shell(region, title, body, page=None):
     path = page or ((region or 'library') + '.html')
     canonical = CANONICAL_ORIGIN + '/' + path
@@ -152,10 +135,7 @@ def shell(region, title, body, page=None):
 <meta name="twitter:image" content="{image}">
 <meta name="twitter:image:alt" content="{alt}">'''
     version = hashlib.sha256((ROOT / 'assets/editorial.css').read_bytes()).hexdigest()[:12]
-    tabs = link('index.html', 'Arizona') + ''.join(
-        '<a href="' + r + '.html"' + (' aria-current="page"' if region == r else '') + '>' + escape(n.replace(' County', '')) + '</a>'
-        for r, n in REGIONS.items())
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full_title}</title><meta name="description" content="{description}"><link rel="canonical" href="{canonical}">{share}<link rel="stylesheet" href="assets/general-page-print-links.css"><script src="assets/general-page-print-links.js" defer></script><script src="assets/editorial.js" defer></script><link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/editorial.css?v={version}"><link rel="alternate" type="application/atom+xml" title="HAP research updates" href="feed.xml"></head><body class="{region or 'arizona'}" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap">{home_brand()}<nav class="switch" aria-label="Regional editions">{tabs}</nav></div></header>{body}<footer class="footer wrap"><nav aria-label="Reader tools">{link('library.html', 'Research Library')} {link('about.html', 'About')} {link('contact.html', 'Contact')} {link('privacy.html', 'Privacy')} {link('feed.xml', 'Updates feed')}</nav><p>Independent public research. Read each finding with its date and source.</p><p>Regional editions organize already-published reporting. Dates and unresolved findings remain attached to the original records.</p></footer><script data-goatcounter="https://housingaccountabilityproject.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
+    return site_menu.assets(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full_title}</title><meta name="description" content="{description}"><link rel="canonical" href="{canonical}">{share}<link rel="stylesheet" href="assets/general-page-print-links.css"><script src="assets/general-page-print-links.js" defer></script><script src="assets/editorial.js" defer></script><link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/editorial.css?v={version}"><link rel="alternate" type="application/atom+xml" title="HAP research updates" href="feed.xml"></head><body class="{region or 'arizona'}" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>{site_menu.header(path)}{body}{site_menu.footer(path, editorial=True)}<script data-goatcounter="https://housingaccountabilityproject.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>''', path)
 
 
 def illustration(story):
@@ -243,7 +223,7 @@ def front(stories, region):
         'tucson': ('housing-projects.html', 'funding-explorer.html', 'questions-records.html', 'evidence.html'),
         'phoenix': ('phoenix/projects.html', 'phoenix/records.html#view-funding', 'phoenix/questions.html', 'phoenix/records.html#view-source'),
     }[region]
-    tasks = zip(('Housing projects','Funding records','Questions & records','Browse the evidence'), paths, (
+    tasks = zip(('Housing Projects','Funding Records','Questions & Records','Browse the Evidence'), paths, (
         'See developments and the milestone documented for each.',
         'Distinguish what was approved from what was paid or spent.',
         'See what’s verified and what records are still needed.',
@@ -284,13 +264,12 @@ def front(stories, region):
                 '<p>Open questions and the exact records that could help answer them.</p></header>'
                 + link('watch-' + region + '.html','View the watchlist','storylink')
                 + '<details><summary>Questions featured in this edition</summary>' + ''.join(teaser(s,deduplicate=True) for s in watches) + '</details></section>')
-    content += edition_nav(region) + '<details class="landing-remaining"><summary>More research links</summary>' + library_cards(paths_for(region)) + '</details>'
     output = shell(region, REGIONS[region], '<main id="main" class="wrap region-landing" tabindex="-1">' + content + '</main>')
     return output.replace('</head>', '<link rel="stylesheet" href="assets/region-landing.css"></head>')
 
 
 def reading(region, title, content):
-    return shell(region, title + ' · ' + REGIONS[region], '<main id="main" class="wrap reading" tabindex="-1"><p class="breadcrumbs">' + link(region + '.html', 'Current ' + REGIONS[region] + ' edition') + '</p><p class="kicker">' + escape(REGIONS[region]) + '</p><h1>' + escape(title) + '</h1>' + edition_nav(region) + content + '</main>', page=('watch-' if title == 'Things We’re Following' else 'archive-') + region + '.html')
+    return shell(region, title + ' · ' + REGIONS[region], '<main id="main" class="wrap reading" tabindex="-1"><p class="breadcrumbs">' + link(region + '.html', 'Current ' + REGIONS[region] + ' edition') + '</p><p class="kicker">' + escape(REGIONS[region]) + '</p><h1>' + escape(title) + '</h1>' + content + '</main>', page=('watch-' if title == 'Things We’re Following' else 'archive-') + region + '.html')
 
 
 def watch(stories, region):
@@ -447,9 +426,14 @@ def library():
         inline = list_links([('Current Edition', f'{region}.html'),
                              ('Research Archive', f'archive-{region}.html'), ('Search Records', search)],
                             'library-region-links')
-        center = ('<p class="library-research-center">' +
-                  link('research-center.html', 'Tucson Research Center: selected findings') + '</p>'
-                  if region == 'tucson' else '')
+        selected_findings = [
+            ('$1.5 Million CDBG Reallocation', 'findings.html#f-001'),
+            ('What Still Needs Explaining in CDBG Spending?', 'findings.html#f-007'),
+            ('Craycroft and Lee Street Voucher Allocations', 'findings.html#f-003'),
+            ('Draft Versus Final Performance Reporting', 'findings.html#f-005'),
+        ]
+        center = ('<details class="library-extra" id="selected-tucson-findings"><summary>Selected Tucson Findings</summary>'
+                  + list_links(selected_findings) + '</details>' if region == 'tucson' else '')
         extra_html = (f'<details class="library-extra"><summary>More {region.title()} research</summary>'
                       + list_links(extras) + '</details>')
         content += (f'<section class="library-region-card" id="{region}" aria-labelledby="{region}-library-title">'

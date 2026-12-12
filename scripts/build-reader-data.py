@@ -30,7 +30,7 @@ def is_search_ui(e):
          or bool(re.search(r'(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)',style)))
 records=[];coverage=[]
 # Canonical Tucson overview URLs. The client still accepts legacy index.html result URLs.
-TUCSON_PAGES=['about.html', 'contact.html', 'evidence.html', 'findings.html', 'funding-explorer.html', 'glossary.html', 'housing-help.html', 'housing-projects.html', 'tucson/index.html', 'privacy.html', 'questions-records.html', 'reports/tucson-housing-funding-outcomes-2026.html', 'research-center.html', 'research-updates.html', 'research.html']
+TUCSON_PAGES=['about.html', 'contact.html', 'evidence.html', 'findings.html', 'funding-explorer.html', 'glossary.html', 'housing-help.html', 'housing-projects.html', 'tucson/index.html', 'privacy.html', 'questions-records.html', 'reports/tucson-housing-funding-outcomes-2026.html', 'research-updates.html', 'research.html']
 for rel in TUCSON_PAGES:
  p=ROOT/('tucson/index.html' if rel=='index.html' else rel)
  if p.name.startswith('google') or p.name=='search.html':continue

@@ -19,7 +19,7 @@ const document={querySelector:()=>new Element(),getElementById:id=>elements[id],
 const history={state:null,replaceState(s){this.state=s;},pushState(s){this.state=s;}};
 const context={history,location:{href:'https://housingaccountabilityproject.github.io/search-all.html'},performance:{getEntriesByType:()=>[{type:'navigate'}]},window:{addEventListener(){},HAPSearchOptions:{register:()=>({clearLink(){},reset(){},includeTerms:()=>false}),incoming:()=>null}},document};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/search-index.js'),'utf8'),context);vm.runInNewContext(fs.readFileSync(path.join(root,'assets/list-browser.js'),'utf8'),context);vm.runInNewContext(fs.readFileSync(path.join(root,'assets/site-search.js'),'utf8'),context);
 const data=context.window.HAP_SEARCH_INDEX.records;const query=(q,category='all')=>{elements['site-query'].value=q;elements['search-category'].value=category;let prevented=false;elements['site-search-form'].events.submit({preventDefault(){prevented=true;}});assert(prevented);return elements['search-results'].children.filter(x=>!x.hidden);};
-assert.match(elements['search-status'].textContent,/15 published Tucson and Pima County pages/);
+assert.match(elements['search-status'].textContent,/14 published Tucson and Pima County pages/);
 for(const r of data){assert(!['catalog-empty','catalog-count','empty','count'].includes(r.url.split('#')[1]),r.url);assert(!r.text.includes('No matching records'),r.url);}
 for(const [term,url,title] of [
  ['"Tucson House Renovation"','housing-projects.html#project-pub-005','Tucson House Renovation'],
@@ -78,7 +78,8 @@ const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
 const casitas = data.filter(row => row.url === "housing-help.html#casitas-on-park-homeownership");
 assert.equal(casitas.length, 1);
 assert.match(casitas[0].text, /first 10 homes/);
-assert.equal(data.length - ruralUpdates.length - casitas.length, 401 + 1);
+assert.equal(data.length - ruralUpdates.length - casitas.length, 389);
+assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');
 assert.equal(query('"Rural grant FAQ for organizations"').filter(card => card.querySelector('a').href === ruralUpdateURL).length, 1);

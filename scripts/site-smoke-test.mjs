@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import {localPageUrl,routeLocalRequest} from './browser-test-url.mjs';
 import { mkdir } from 'node:fs/promises';
 
-const tests = ['tucson/index.html','research-center.html','funding-explorer.html','housing-projects.html','questions-records.html','evidence.html'];
+const tests = ['tucson/index.html','library.html','funding-explorer.html','housing-projects.html','questions-records.html','evidence.html'];
 const failures = [];
 const browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 await mkdir('site-qa-screenshots',{recursive:true});
@@ -19,10 +19,10 @@ for (const width of [390,1280]) {
       viewportWidth:document.documentElement.clientWidth,
       headingCount:document.querySelectorAll('h1').length,
       mainCount:document.querySelectorAll('main').length,
-      researchLink:!!document.querySelector('nav a[href$="research-center.html"]')
+      mainMenus:document.querySelectorAll('.hap-primary').length
     }));
     if(metrics.documentWidth>metrics.viewportWidth+2)failures.push(`${path} horizontal overflow at ${width}: ${JSON.stringify(metrics)}`);
-    if(metrics.headingCount!==1||metrics.mainCount!==1||!metrics.researchLink) failures.push(`${path} unexpected page structure ${JSON.stringify(metrics)}`);
+    if(metrics.headingCount!==1||metrics.mainCount!==1||metrics.mainMenus!==1) failures.push(`${path} unexpected page structure ${JSON.stringify(metrics)}`);
     if(errors.length)failures.push(`${path} JS errors ${errors.join('; ')}`);
     await page.screenshot({path:`site-qa-screenshots/${path.replaceAll('/','-').replace('.html','')}-${width}.png`,fullPage:true});
     console.log('Rendered',path,width,JSON.stringify(metrics));
@@ -90,14 +90,25 @@ for (const width of [390,1280]) {
     if(filtered===0||filtered>before) failures.push(`${path}: category filter returned wrong count ${filtered}/${before}`);
     console.log('Filter checks',path,JSON.stringify({before,filtered}));
   }
-  await page.goto(localPageUrl('research-center.html'));
-  await page.locator('#search').fill('nonmatching-phrase-124124');
-  if(await page.locator('#cards article').filter({visible:true}).count()!==0) failures.push('research-center search did not filter');
-  await page.locator('#search').fill('');
-  await page.getByRole('button',{name:'Housing Projects'}).click();
-  const selected=await page.locator('#cards article').filter({visible:true}).count();
-  if(selected!==1) failures.push('research center housing filter expected 1, got '+selected);
-  console.log('Research Center filter at',width,'selected',selected);
+  await page.goto(localPageUrl('library.html')+'#tucson');
+  const selected=page.locator('#selected-tucson-findings');
+  await selected.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  const targets=['f-001','f-007','f-003','f-005'];
+  const links=await selected.getByRole('link').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+  if(JSON.stringify(links)!==JSON.stringify(targets.map(id=>'findings.html#'+id)))failures.push('Wrong selected Tucson finding targets');
+  for(const id of targets){
+    await selected.getByRole('link').and(page.locator(`a[href="findings.html#${id}"]`)).click();
+    if(!await page.locator('#'+id).isVisible())failures.push('Finding failed to open '+id);
+    await page.goto(localPageUrl('library.html')+'#tucson');
+    await selected.locator('summary').click();
+  }
+  await page.goto(localPageUrl('research.html')+'#tucson-inventory-history');
+  const history=page.locator('#tucson-inventory-history');
+  if(await history.count()!==1)failures.push('Dated Tucson research notes missing');
+  if(await history.getAttribute('open')===null)await history.locator('summary').click();
+  if(!await history.getByText(/67 source rows/).isVisible())failures.push('Dated Tucson inventory check not visible');
+  console.log('Selected Tucson findings and inventory history at',width);
   await page.goto(localPageUrl('housing-projects.html'));
   if(await page.locator('.ev-tile').count()!==44 || await page.locator('.ev-tile-excluded').count()!==8 || await page.locator('.ev-tile-other').count()!==15) failures.push('Outcome tiles must preserve 44 total, 8 excluded and 15 other included exits');
   if(!await page.locator('.ev-definition').getByText('does not establish its cause',{exact:false}).count()) failures.push('Return definition and causal limitation missing');
