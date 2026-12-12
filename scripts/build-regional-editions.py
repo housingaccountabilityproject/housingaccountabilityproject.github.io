@@ -374,19 +374,20 @@ def library():
 .library-region-card{min-width:0;border:1px solid #cfdcde;border-radius:12px;background:#fffdf7;padding:1.1rem;scroll-margin-top:1rem}
 .library-region-card:target{outline:3px solid #17675d;outline-offset:3px}
 .library-region-card>.section-head{margin:-1.1rem -1.1rem 1rem;padding:1rem 1.1rem;background:#edf4f3;border-radius:11px 11px 0 0}
-.library-region-card h2{margin:.1rem 0}
-.library-primary-links{display:grid;grid-template-columns:1fr;margin:0 0 .65rem}
-.library-primary-links a{display:block;border:1px solid #17675d;border-radius:8px;padding:.65rem .75rem;background:#17675d;color:#fff;text-decoration:none}
-.library-primary-links small{display:block;color:inherit;font-size:.9rem}
-.library-task-grid{display:grid;grid-template-columns:1fr;gap:.25rem}
-.library-task,.library-extra{border-top:1px solid #dbe4e5;padding-top:.45rem}
-.library-task h3{font-size:1rem;margin:.15rem 0}
-.library-region-card ul{list-style:none;margin:.15rem 0;padding:0}
+.library-region-card h3{margin:.1rem 0}
+.library-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.library-task-grid a{display:block;min-width:0;min-height:44px;padding:.57em;border:1px solid #b9cec1;border-radius:7px;background:#fff;overflow-wrap:anywhere;text-decoration:none;font-weight:730;color:#145752}
+.library-task-grid a span{text-decoration:underline;text-underline-offset:.2em}
+.library-task-grid small{display:block;color:#40534e;font-size:.8em;font-weight:500;margin-top:.2em}
+.library-region-links{display:flex;flex-wrap:wrap;gap:0 1rem}
+.library-region-card ul{list-style:none;margin:.65rem 0;padding:0}
 .library-region-card li a,.library-research-center a{display:inline-flex;align-items:center;min-height:44px}
+.library-extra{border-top:1px solid #dbe4e5;padding-top:.45rem}
 .library-extra summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:700}
 .library-region-card a:focus-visible,.library-extra summary:focus-visible,.library-research-center a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
 .library-research-center{margin:.25rem 0;font-weight:700}
-@media(max-width:760px){.library-shared-grid,.library-regions{grid-template-columns:1fr}}
+@media(max-width:760px){.library-regions{grid-template-columns:1fr}}
+@media(max-width:480px){.library-shared-grid{grid-template-columns:1fr}.library-task-grid a{font-size:.91rem}}
 </style>'''
     def shared_section(section_id, heading, cards):
         html = f'<section class="library-shared" aria-labelledby="{section_id}"><h2 id="{section_id}">{heading}</h2>'
@@ -410,36 +411,52 @@ def library():
         ('', 'Phoenix glossary', 'phoenix/glossary.html', 'Terms and identifiers used in Phoenix & Maricopa County records.'),
     ))
     content = ('<p class="edition">Arizona / Research Library</p><h1>Research Library</h1>'
-               '<p class="deck">One front door for reports, research methods and reference material.</p>'
-               '<p class="library-research-center">' + link('research-center.html', 'Explore the Research Center') +
-               '</p>' + reports + reference + '<h2 id="library-by-region">Browse by region</h2><div class="library-regions">')
+               '<p class="deck">Pick a region to find its records, or browse the reports and research methods below.</p>'
+               '<section aria-labelledby="library-by-region"><h2 id="library-by-region">Browse by region</h2>'
+               '<div class="library-regions">')
     regions = {
         'tucson': (
-            [('Research Archive', 'archive-tucson.html')],
-            [('Explore Funding', 'funding-explorer.html'), ('Housing Projects', 'housing-projects.html')],
-            [('Search Records', 'search.html'), ('Questions & Records', 'questions-records.html'), ('Browse the Evidence', 'evidence.html')],
-            [('Research Updates', 'research-updates.html'), ('Findings', 'findings.html'), ('Watchlist', 'watch-tucson.html'), ('Earlier Regional Overview', 'tucson/index.html')],
+            [('housing-projects.html', 'Find the Tucson project cards and outcomes.'),
+             ('funding-explorer.html', 'Open the Tucson Funding Explorer.'),
+             ('questions-records.html', 'Read the Tucson questions and records still needed.'),
+             ('evidence.html', 'Open the Tucson Public Evidence Index.')],
+            'search.html',
+            [('Research Updates', 'research-updates.html'), ('Findings', 'findings.html'),
+             ('Watchlist', 'watch-tucson.html'), ('Earlier Regional Overview', 'tucson/index.html')],
         ),
         'phoenix': (
-            [('Research Archive', 'archive-phoenix.html')],
-            [('Explore Funding', 'phoenix/records.html#view-funding'), ('Housing Projects', 'phoenix/projects.html')],
-            [('Search Records', 'phoenix/search.html'), ('Questions & Records', 'phoenix/questions.html'), ('Browse the Evidence', 'phoenix/records.html')],
-            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'), ('Watchlist', 'watch-phoenix.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
+            [('phoenix/projects.html', 'Find the Phoenix project cards and outcomes.'),
+             ('phoenix/records.html#view-funding', 'Open the Funding view of Phoenix Records.'),
+             ('phoenix/questions.html', 'Read the Phoenix questions and records still needed.'),
+             ('phoenix/records.html', 'Open the Phoenix Records and evidence page.')],
+            'phoenix/search.html',
+            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'),
+             ('Watchlist', 'watch-phoenix.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
         ),
     }
-    headings = ('Read the research', 'Follow funding and projects', 'Check the evidence')
-    for region, groups in regions.items():
+    labels = ('Housing Projects', 'Funding Records', 'Questions & Records', 'Browse the Evidence')
+
+    def list_links(entries, css=''):
+        attr = f' class="{css}"' if css else ''
+        return '<ul' + attr + '>' + ''.join('<li>' + link(url, label) + '</li>' for label, url in entries) + '</ul>'
+
+    for region, (tools, search, extras) in regions.items():
         title = escape(REGIONS[region])
-        primary_html = (f'<nav class="library-primary-links" aria-label="{title} primary link">'
-                        f'<a href="{region}.html"><strong>Current Edition</strong><small>Current regional reporting.</small></a></nav>')
-        def list_links(entries):
-            return '<ul>' + ''.join('<li>' + link(url, label) + '</li>' for label, url in entries) + '</ul>'
-        groups_html = ''.join('<section class="library-task"><h3>' + heading + '</h3>' +
-                              list_links(entries) + '</section>' for heading, entries in zip(headings, groups[:3]))
-        extras_html = '<details class="library-extra"><summary>More research tools</summary>' + list_links(groups[3]) + '</details>'
-        content += (f'<section class="library-region-card" id="{region}"><header class="section-head"><h2>{title}</h2></header>' +
-                    primary_html + '<div class="library-task-grid">' + groups_html + '</div>' + extras_html + '</section>')
-    content += '</div>'
+        tool_links = ''.join(f'<a href="{escape(url, quote=True)}"><span>{escape(label)}</span>'
+                             f'<small>{escape(description)}</small></a>'
+                             for label, (url, description) in zip(labels, tools, strict=True))
+        inline = list_links([('Current Edition', f'{region}.html'),
+                             ('Research Archive', f'archive-{region}.html'), ('Search Records', search)],
+                            'library-region-links')
+        center = ('<p class="library-research-center">' +
+                  link('research-center.html', 'Tucson Research Center: selected findings') + '</p>'
+                  if region == 'tucson' else '')
+        extra_html = (f'<details class="library-extra"><summary>More {region.title()} research</summary>'
+                      + list_links(extras) + '</details>')
+        content += (f'<section class="library-region-card" id="{region}" aria-labelledby="{region}-library-title">'
+                    f'<header class="section-head"><h3 id="{region}-library-title">{title}</h3></header>'
+                    f'<div class="library-task-grid">{tool_links}</div>' + inline + center + extra_html + '</section>')
+    content += '</div></section>' + reports + reference
     page = shell(None, 'Research Library', '<main id="main" class="wrap statewide" tabindex="-1">' + content + '</main>')
     return page.replace('</head>', styles + '</head>', 1)
 
