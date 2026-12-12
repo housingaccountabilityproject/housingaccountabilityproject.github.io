@@ -58,16 +58,19 @@ try {
         await open('/library.html#'+region);
         await fits();
         const card=page.locator('#'+region);
-        const current=card.getByRole('link',{name:'Current Edition Current regional reporting.'});
+        const current=card.getByRole('link',{name:'Current Edition',exact:true});
         assert.equal(await current.getAttribute('href'),edition.slice(1));
-        assert.deepEqual(await card.locator('h3').allTextContents(),
-          ['Read the research','Follow funding and projects','Check the evidence']);
+        assert.deepEqual(await card.locator('.library-task-grid a span').allTextContents(),
+          ['Housing Projects','Funding Records','Questions & Records','Browse the Evidence']);
         const duplicateCount=await page.locator('main a').evaluateAll(nodes=>{
           const hrefs=nodes.map(a=>a.getAttribute('href'));
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        const extras=card.getByText('More research tools',{exact:true});
+        assert.equal(await page.locator('main a').count(),29);
+        assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
+          ['library-by-region','library-reports','library-reference']);
+        const extras=card.getByText(`More ${region === 'tucson' ? 'Tucson' : 'Phoenix'} research`,{exact:true});
         await extras.focus();
         await extras.press('Enter');
         assert.deepEqual(await card.locator('details[open] a').allTextContents(),extraLabels[region]);
@@ -79,11 +82,11 @@ try {
         }
         await fits();
         const report=sharedLinks.find(([, , target]) => target === first);
-        for (const [name,target,scope] of [['Current Edition Current regional reporting.',edition,card],
+        for (const [name,target,scope] of [['Current Edition',edition,card],
           [report[1],first,page.getByRole('region',{name:report[0],exact:true})],
-          ['Search Records',search,card],['Explore Funding',funding,card]]) {
+          ['Search Records',search,card],['Funding Records',funding,card]]) {
           await open('/library.html#'+region);
-          const route=scope.getByRole('link',{name,exact:true});
+          const route=name === 'Funding Records' ? scope.getByRole('link',{name:/^Funding Records /}) : scope.getByRole('link',{name,exact:true});
           assert.equal(await route.getAttribute('href'),target.slice(1));
           await route.focus();
           assert(await route.evaluate(a=>a.matches(':focus-visible')), 'Link has no visible keyboard focus');
