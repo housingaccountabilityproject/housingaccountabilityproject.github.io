@@ -1,0 +1,82 @@
+#phx-explorer {color:#18383c;min-width:0;overflow-wrap:anywhere;scroll-margin-top:1rem}
+#phx-explorer [hidden],#phx-explorer[hidden],#pf-paper {display:none!important}
+#phx-explorer :is(button,select,input) {font:inherit;min-height:44px;color:#163f3c;border:1px solid #819c94;border-radius:6px;padding:.55rem .75rem;background:#fff;max-width:100%;min-width:0}
+#phx-explorer :is(button,select) {cursor:pointer}
+#phx-explorer button {font-size:.94rem;font-weight:700}
+#phx-explorer button:disabled {cursor:default;background:#f4f4f1;color:#52655e}
+#phx-explorer :is(button[aria-pressed=true],button:hover:enabled) {background:#124e52;color:white;border-color:#124e52}
+#phx-explorer :is(input,select,button,a,summary):focus-visible {outline:3px solid #994319;outline-offset:3px}
+#pf-tabs,.pf-row,#pf-pages {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#pf-tabs {padding:1rem 0 1.4rem;border-top:1px solid #b6c9bf}
+#phx-explorer :is(h2,h3) {margin:0 0 12px;line-height:1.15}
+#phx-explorer h2 {font-size:clamp(1.65rem,4vw,2.35rem)}
+#phx-explorer p {line-height:1.5;margin:0 0 .8rem;max-width:78ch}
+#pf-intro {font-size:1.05rem}
+#pf-home,#pf-detail {background:white;border:1px solid #c4d6cd;padding:clamp(.85rem,2.7vw,1.75rem);border-radius:14px}
+#pf-tabs {border:0;padding-top:0}
+#phx-explorer :is(h2,#pf-count,button) {scroll-margin-top:7rem}
+#phx-explorer .pf-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end;gap:14px;padding:16px;background:#e9f2ee;border-radius:8px;margin:18px 0}
+#phx-explorer .pf-controls label {display:grid;gap:6px;min-width:0;font-size:.9rem;font-weight:bold}
+#phx-explorer .pf-controls :is(input,select) {font-weight:400;width:100%;font-size:1rem}
+#pf-annual table {width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:1rem;background:white;font-variant-numeric:tabular-nums}
+#pf-annual caption {text-align:left;padding:.65rem 0;font-weight:bold}
+#pf-annual :is(th,td) {padding:.65rem .4rem;text-align:right;border-bottom:1px solid #c4d6cd}
+#pf-annual thead th {background:#173c37;color:#fff;font-size:.95rem}
+#pf-annual th:first-child {text-align:left;width:14%}
+#pf-annual tbody tr:nth-child(even) {background:#f4f8f5}
+#phx-explorer .pf-amount {color:#104f50;text-decoration:underline;text-underline-offset:4px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+#phx-explorer .pf-amount:hover {color:#813812}
+#phx-explorer :is(.pf-small,.pf-unknown,.pf-tag) {color:#435e59;font-size:.91rem}
+#phx-explorer summary {cursor:pointer;color:#164e4e;font-weight:700;padding:.75rem 0}
+#phx-explorer details {border-top:1px solid #c4d6cd}
+#phx-explorer dt {font-weight:700}
+#phx-explorer dd {margin:0 0 12px}
+#phx-explorer .pf-row {justify-content:space-between;margin:1rem 0;gap:1rem}
+#phx-explorer .pf-row p {margin:0}
+/* Match the Tucson Funding Explorer's record grid without styling other Records views. */
+#phx-explorer :is(.pf-cards,#pf-list) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#phx-explorer .pf-card {position:relative;isolation:isolate;min-width:0;background:#fff;border:1px solid #d3ded8;border-top:3px solid #166267;border-radius:4px;padding:24px;font:17px/1.75 Arial,Helvetica,sans-serif}
+#phx-explorer .pf-card .pf-meta {font-size:12px;font-weight:800;line-height:1.8;text-transform:uppercase;letter-spacing:.55px;color:#155e63;margin:0 0 9px}
+#phx-explorer .pf-card h3 {font:700 20px/1.4 Georgia,"Times New Roman",serif;letter-spacing:normal;color:#18383c;margin:0 0 10px}
+#phx-explorer .pf-card .pf-measure {font-size:clamp(20px,2.8vw,28px);font-weight:800;line-height:1.8;color:#155b62;margin:8px 0}
+#phx-explorer .pf-card .pf-area {font-size:15px;line-height:1.8;color:#344e57;margin:0 0 16px}
+#phx-explorer .pf-card .pf-caution {font-size:14px;line-height:1.8;color:#725218;border-left:3px solid #bb9a53;padding-left:12px;margin:0 0 16px}
+#phx-explorer .pf-card .pf-amount {position:static;font-weight:600;color:#124e52;margin:.55rem 0}
+#phx-explorer .pf-card .pf-amount:hover {color:#813812}
+/* The amount shares the record link's target. Leave the other labels selectable. */
+#phx-explorer .pf-card .pf-amount::after {content:"";position:absolute;inset:0}
+#phx-explorer .pf-card :is(.pf-meta,h3,.pf-area,.pf-caution) {position:relative;z-index:1}
+#phx-explorer .pf-card button {margin:8px 0 16px}
+@media(max-width:800px) {
+  #phx-explorer :is(.pf-cards,#pf-list) {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px) {
+  #phx-explorer .pf-card {padding:16px}
+}
+#phx-explorer .pf-source {margin-top:1.25rem}
+#phx-explorer .pf-tag {text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+#phx-explorer .pf-total {font-size:clamp(1.55rem,4vw,2.5rem);font-variant-numeric:tabular-nums}
+#phx-explorer .pf-stage {font-weight:700}
+#phx-explorer .pf-limit {background:#f7eddd;padding:1rem;border-left:4px solid #944522}
+#phx-explorer .pf-divider {padding-top:1.6rem;border-top:1px solid #9ab5ad;margin-top:2rem}
+@media(max-width:870px) {
+  #pf-annual :is(table,tbody,caption,tr) {display:block;width:100%}
+  #pf-annual thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #pf-annual tbody tr th:first-child {display:block;width:100%;background:#173c37;color:white;padding:.55rem}
+  #pf-annual tbody td {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px .35rem;min-height:44px}
+  #pf-annual tbody td::before {content:attr(data-label);font-weight:700;font-size:.86rem}
+  #pf-annual td a {font-size:clamp(.85rem,4vw,1rem)}
+}
+@media(max-width:560px) {
+  #phx-explorer .pf-controls {padding:10px}
+  #pf-tabs button {flex:1 1 120px}
+  #pf-tabs button:last-child {flex-basis:100%}
+}
+@media print {
+  #phx-explorer,body.pf-printing > :not(#pf-paper) {display:none!important}
+  body.pf-printing #pf-paper {display:block!important;color:black;font:11pt/1.35 Arial,sans-serif;overflow-wrap:anywhere}
+  #pf-paper .pf-source {border-top:1pt solid #666;padding:12pt 0;break-inside:avoid}
+  #pf-paper :is(h3,h4,p) {margin:4pt 0;line-height:1.3}
+  #pf-paper a {color:black}
+  #pf-paper a::after {content:' (' attr(href) ')';font-size:9pt}
+}

@@ -146,6 +146,7 @@ def build():
  data = {'schema_version': '1.1.0', 'source_filters': {key: metadata[key] for key in ['agencies', 'programs', 'document_types', 'year_policy', 'program_policy']}, 'scope': 'Phoenix and separately labeled Maricopa County navigation extract of published repository HTML; not a ledger or an external source recheck.', 'research_snapshot': metadata['research_snapshot'], 'input_pages': PAGES, 'topics': TOPICS, 'kinds': KINDS, 'sources': list(sources.values()), 'records': records}
  (ROOT / 'data/phoenix-records.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
  render(data)
+ render_funding()
  print(f'Built Phoenix index: {len(META)} evidence entries, {sum(r['kind']=='question' for r in records)} questions, {sum(r['kind']=='needed' for r in records)} evidence needs, {len(sources)} unique source IDs.')
 
 def update_overview(data, projects):
@@ -162,6 +163,20 @@ def update_overview(data, projects):
  output = replace(output, 'span', 'data-phoenix-project-counts', f'<span class="eyebrow accent" data-phoenix-project-counts>{project_counts}</span>')
  if output != original:
   path.write_text(output)
+
+
+def render_funding():
+ # One reviewed dataset serves both local search surfaces. Keep assigned IDs
+ # in the authored records so additions and sorting cannot renumber old links.
+ funding = json.loads((ROOT / '_data/phoenix_funding.json').read_text())
+ for row in funding['rows']:
+  source = funding['documents'][row['source']]
+  page = row.pop('fragment', '')
+  row['url'] = source['url'] + page
+  row['aliases'] = source.get('aliases', '')
+ del funding['documents']
+ (ROOT / 'assets/phoenix-funding-data.js').write_text(
+  'window.PHXFunding = ' + json.dumps(funding, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 def render(data):
  snapshot_date = date.fromisoformat(data['research_snapshot'])
@@ -248,13 +263,17 @@ def render(data):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phoenix and Maricopa County evidence browser | Housing Accountability Project</title><meta name="description" content="Explore published Phoenix housing evidence by topic and record type, with dates, source notes and limitations attached.">
 <link rel="canonical" href="{CANONICAL_ORIGIN}/phoenix/records.html"><link rel="icon" href="../assets/phoenix-review/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/phoenix-review/style.css"><link rel="stylesheet" href="../assets/research-detail.css"><link rel="stylesheet" href="../assets/phoenix-records.css"><link rel="stylesheet" href="../assets/search-print.css"><link rel="stylesheet" href="../assets/search-options.css"><script src="../assets/search-options.js"></script><link rel="stylesheet" href="../assets/search-text.css"><script src="../assets/search-text.js" defer></script><script src="../assets/search-print.js" defer></script><link rel="stylesheet" href="../assets/funding-periods.css"><script src="../assets/funding-periods-data.js" defer></script><script src="../assets/funding-periods.js" defer></script><script src="../assets/phoenix-records.js?v=afe2efbd3a73" defer></script><link rel="stylesheet" href="../assets/phoenix-reference.css"><script src="../assets/phoenix-reference.js" defer></script></head>
+<link rel="stylesheet" href="../assets/phoenix-review/style.css"><link rel="stylesheet" href="../assets/research-detail.css"><link rel="stylesheet" href="../assets/phoenix-records.css"><link rel="stylesheet" href="../assets/search-print.css"><link rel="stylesheet" href="../assets/search-options.css"><script src="../assets/search-options.js"></script><link rel="stylesheet" href="../assets/search-text.css"><script src="../assets/search-text.js" defer></script><script src="../assets/search-print.js" defer></script><link rel="stylesheet" href="../assets/funding-periods.css"><script src="../assets/funding-periods-data.js" defer></script><script src="../assets/funding-periods.js" defer></script><script defer src="../assets/phoenix-funding-data.js"></script><script src="../assets/phoenix-records.js?v=afe2efbd3a73" defer></script><link rel="stylesheet" href="../assets/phoenix-reference.css"><script src="../assets/phoenix-reference.js" defer></script>
+<link rel="stylesheet" href="../assets/phoenix-funding.css">
+<script defer src="../assets/phoenix-funding-match.js"></script>
+<script defer src="../assets/phoenix-funding.js"></script></head>
 <body data-research-snapshot="{data['research_snapshot']}" id="top" class="research-detail"><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" tabindex="-1"><div class="wrap breadcrumbs"><a href="../index.html">Research areas</a> / <a href="index.html">Phoenix</a> / Evidence browser</div>
 {navigation("records.html")}<section class="wrap records-intro"><span class="eyebrow accent">Phoenix &amp; Maricopa County</span><h1>Browse the evidence</h1><p class="hero-intro">Find funding records and original sources. See what the records confirm and what’s still unknown.</p><p><a href="#view-funding">Browse funding records</a> · <a href="#view-source">Find original sources</a></p><p>A funding approval does not show that money was paid. A reported completion does not establish vacancies or move-ins.</p><details class="index-method"><summary>Source notes and corrections</summary><p class="snapshot-note">{len(META)} evidence entries · {len(data['sources'])} source IDs · {sum(r['kind']=='question' for r in data['records'])} questions · {sum(r['kind']=='needed' for r in data['records'])} evidence needs</p><p class="index-scope">This browser counts evidence entries, source IDs, questions and evidence needs from three published research pages. <a href="search.html">Phoenix category search</a> uses a different selection: Sources includes source records and evidence summaries, and some findings appear under Updates rather than Funding.</p><p>Historical index snapshot date: {snapshot_label}. Later additions retain their own review dates. These are navigation counts from three published pages, not counts of projects, awards or homes. Evidence entries include grouped findings. Different source IDs can reference the same document or separate metadata snapshots.</p><p>This index reorganizes published research; it does not recheck external sources or establish current housing availability. Unknown amounts remain unknown.</p></details></section>
 <section class="records-boundary"><div class="wrap"><h2>Read each figure with its date and status.</h2><p>Planned homes, reported completions and existing inventory remain separate. Funding authorizations are not payments.</p></div></section>
 <section class="wrap records-workspace" aria-label="Phoenix records">
 <span class="city-route-anchor" id="view-source" aria-hidden="true"></span><span class="city-route-anchor" id="view-funding" aria-hidden="true"></span><span class="city-route-anchor" id="view-all" aria-hidden="true"></span><div class="record-views" role="group" aria-label="Choose Phoenix index" hidden><button type="button" data-view="all" aria-pressed="true">All entries</button><button type="button" data-view="funding" aria-pressed="false">Funding</button><button type="button" data-view="source" aria-pressed="false">Sources</button><button type="button" data-view="question" aria-pressed="false">Questions</button></div>
+<section id="phx-explorer" aria-label="Phoenix funding explorer" hidden></section>
 <form id="record-filters" class="record-filters" role="search" aria-label="Filter Phoenix and Maricopa County evidence" hidden><div class="record-query"><label for="record-query">Search the evidence</label><input id="record-query" type="search" placeholder="Try Moreland, ARPA, FY2025 or a source ID" autocomplete="off" aria-controls="record-results"></div>{source_controls}<div id="record-topic-control"><label for="record-topic">Topic</label><select id="record-topic" aria-controls="record-results"><option value="">All topics</option>{options(TOPICS)}</select></div><div id="record-kind-control"><label for="record-kind">Record type</label><select id="record-kind" aria-controls="record-results"><option value="">All record types</option>{options(KINDS)}</select></div><button type="reset">Clear filters</button></form>
 <noscript><p>All entries are available below. Use your browser’s Find command to search without JavaScript.</p></noscript><p id="record-count" role="status" aria-live="polite" aria-atomic="true">{len(data['records']) + len(data['sources'])} published entries · Phoenix and Maricopa County</p><p id="record-empty" hidden>No entries match these filters. Try a broader term or clear the filters.</p><div class="search-print-toolbar"><button type="button" id="print-search-results" hidden>Print search results</button><p>Prints all matching entries with dates, limitations and source notes expanded. Save a PDF from the print dialog.</p></div><div id="record-results" class="record-grid">{''.join(cards)}</div>
 <p class="records-download"><a href="../data/phoenix-records.json" download>Download the Phoenix index (JSON)</a> · <a href="index.html#questions">What evidence is still needed?</a></p></section></main>{footer}'''

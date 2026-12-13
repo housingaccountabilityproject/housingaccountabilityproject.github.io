@@ -192,8 +192,12 @@
   function revealHash() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (window.PHXFunding?.rows.some(row => row.id === id)) {
+      clear(); view = 'funding'; update(); navigation?.replace(); return;
+    }
     if (id.startsWith('view-') && ['source','funding','all'].includes(id.slice(5))) {
-      clear(); view = id.slice(5); update(); navigation?.replace(); form.scrollIntoView({block: 'start'}); return;
+      clear(); view = id.slice(5); update(); navigation?.replace(); const explorer = document.getElementById('phx-explorer');
+      (view === 'funding' && explorer && !explorer.hidden ? explorer : form).scrollIntoView({block: 'start'}); return;
     }
     const target = document.getElementById(id) || cards.find(card => (JSON.parse(card.dataset.search).aliases || []).includes(id));
     const card=target?.closest('.record-card'); if (!card) return;
