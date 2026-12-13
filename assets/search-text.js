@@ -56,11 +56,39 @@
       node.replaceWith(fragment);
     }
   }
+  const questionTrackerRecords = new Set([
+    'questions-records.html#q-014',
+    'evidence.html#q-014',
+    'funding-explorer.html#coc-request-2026'
+  ]);
+  function linkQuestionTracker(root, recordKey) {
+    if (!questionTrackerRecords.has(recordKey.replace(/^tucson:/, ''))) return;
+    const label = 'court tracker';
+    const doc = root.ownerDocument;
+    const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const matches = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeValue.includes(label) && !node.parentElement.closest('a,.print-url')) matches.push(node);
+    }
+    for (const node of matches) {
+      const [before, ...parts] = node.nodeValue.split(label);
+      const fragment = doc.createDocumentFragment();
+      fragment.append(before);
+      for (const after of parts) {
+        const link = doc.createElement('a');
+        link.href = '/hud-coc-funding-court-tracker.html#dec7-first-circuit-order';
+        link.textContent = label;
+        fragment.append(link, after);
+      }
+      node.replaceWith(fragment);
+    }
+  }
   function matchedFields(fields, terms) {
     return fields.filter(([,value]) => terms.some(term => fold(value).includes(term))).map(([label]) => label);
   }
   function explanation(labels) {
     return 'Matched in: ' + labels.slice(0,3).join(', ') + (labels.length > 3 ? ', and other fields.' : '.');
   }
-  window.HAPSearchText = {fold, tokens, clear, highlight, matchedFields, explanation};
+  window.HAPSearchText = {fold, tokens, clear, highlight, linkQuestionTracker, matchedFields, explanation};
 })();
