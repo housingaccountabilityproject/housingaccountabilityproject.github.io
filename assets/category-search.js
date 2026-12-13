@@ -121,6 +121,7 @@ function card(r){const a=node('article',undefined,'card');a.dataset.recordKey=r.
   let detail=node('details',undefined,'record-detail'),summaryControl=node('summary','Full record, dates & source notes');detail.append(summaryControl);let detailBody=body(r);detailBody.className='detail-body';detail.append(detailBody);
   const source=standard.original(r),warning=r.linkWarnings?.some(w=>w.url===source.url);let actions=node('div',undefined,'card-actions');actions.append(link(r.correctedSourceUrl?'Open corrected source ↗':warning?'Inspect mismatched source link ↗':standard.isExternalEvidence(source.url)?'Original source ↗':'Source / evidence ↗',source.url));if(caveats.length>1)actions.append(node('span',`${caveats.length-1} more qualification${caveats.length>2?'s':''} in details`,'count'));m.append(actions,detail);a.append(m);
   if (r.scope==='tucson' && r.category==='funding') fundingLinks(a,r);
+  window.HAPSearchText?.linkQuestionTracker?.(a,r.key);
   return a;
 }
 function appendPrintFields(a,r){
@@ -151,10 +152,11 @@ function compactRecord(r){
  if(r.sourceIds.length)a.append(paragraph('Source / related IDs: '+r.sourceIds.join(' · ')));
  const links=[...(r.correctedSourceUrl?[{title:'Verified HUD environmental review (Craycroft/Lee Street)',url:r.correctedSourceUrl}]:[]),...r.originals,...r.links,...(annotation?.programPeriod?.evidence||[]).map(e=>({title:e.locator||'Period evidence',url:e.url})),...(r.programPeriod?.evidence||[]).map(e=>({title:e.locator||'Period evidence',url:e.url})),{title:'Full record and evidence notes',url:r.url},{title:'Finding in context',url:r.contextUrl}];
  const seen=new Set();for(const l of links){if(!l.url||seen.has(l.url))continue;seen.add(l.url);const warning=r.linkWarnings?.find(w=>w.url===l.url);const p=l.url===historicalSrc100Url?retainedHistoricalSrc100(l.url):paragraph((warning?'Mismatched historical link · ':'')+l.title+' ','print-url');if(l.url!==historicalSrc100Url)p.append(link(canonicalDestination(l.url),l.url));a.append(p);if(warning)a.append(paragraph(warning.text,'caution'));}
+ window.HAPSearchText?.linkQuestionTracker?.(a,r.key);
  return a;
 }
 function recordScopeName(r){return r.regionalScopes?.length>1?'Arizona · Shared reference':scopeNames[r.scope];}
-function printRecord(r){let a=node('article',undefined,'print-record');a.dataset.recordKey=r.key;a.append(paragraph(recordScopeName(r)+' · '+names[r.category]+' · '+r.kind),node('h2',r.title),paragraph('Record ID: '+r.id));appendPrintFields(a,r);a.append(body(r,true));return a;}
+function printRecord(r){let a=node('article',undefined,'print-record');a.dataset.recordKey=r.key;a.append(paragraph(recordScopeName(r)+' · '+names[r.category]+' · '+r.kind),node('h2',r.title),paragraph('Record ID: '+r.id));appendPrintFields(a,r);a.append(body(r,true));window.HAPSearchText?.linkQuestionTracker?.(a,r.key);return a;}
 function filterSpec() {
   if (state.category === 'all') return null;
   if (state.category === 'sources') return {key:'sourceType',label:'Source type',all:'All source types',values:r=>[r.sourceType],help:'Type year:2025 or year:unknown for source reporting / event years. Source years are separate from Funding year / period.'};
