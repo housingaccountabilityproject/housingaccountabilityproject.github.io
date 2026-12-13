@@ -9,6 +9,12 @@
     const status=(typeof window!=='undefined'?window.HAPFundingPeriods?.get(r.scope,r.id)?.programPeriod:r.programPeriod)?.status||r.programPeriod?.status;
     const yearMatch=value=>r.category==='funding'&&row?funding.matches(row,value):!value||(value==='__not_applicable'?status==='not_applicable':['__unindexed','__unknown'].includes(value)?!years.length&&status!=='not_applicable':years.includes(value));
     return (r.scope===s.scope || r.regionalScopes?.includes(s.scope)) && r.category===s.category && yearMatch(s.year) && (!s.sourceType || r.sourceType===s.sourceType) && (!s.subject || r.topics.includes(s.subject)) && terms(s.query).every(t=>{
+      if (r.scope==='tucson' && r.category==='funding') {
+        // A citation can support several amounts. An ID in related prose is not a record match.
+        if (/^fund-pub-\d+$/.test(t)) return fold(r.id)===t;
+        if (/^src-\d+$/.test(t)) return r.sourceIds?.some(id=>fold(id)===t);
+        if (/^year:19\d{2}$/.test(t)) return yearMatch(t.slice(5));
+      }
       const year=t.match(/^year:(20\d{2}|unknown)$/);
       return year ? yearMatch(year[1]==='unknown'?'__unindexed':year[1]) : fold(r.searchText).includes(t);
     });

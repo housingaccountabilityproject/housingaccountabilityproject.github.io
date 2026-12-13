@@ -1,0 +1,76 @@
+#funding-by-year, #funding-search, #tf-detail, #catalog-count {scroll-margin-top:1.25rem}
+#funding-by-year, #funding-search {margin:2.5rem 0; overflow-wrap:anywhere}
+#funding-by-year h2, #funding-search h2 {margin:.4rem 0 1rem}
+#funding-by-year .tf-kicker {color:#14615e; font:bold .8rem/1.45 Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em}
+#funding-by-year summary, #funding-search summary {cursor:pointer; font-weight:700; color:#124e52}
+.tf-chart-heading {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-top:1.75rem}
+.tf-chart-heading h3 {margin:0}
+.tf-chart-heading label {font-size:.9rem; font-weight:bold}
+#tf-program {background:white; color:#102e3d; border:1px solid #809f98; border-radius:3px; min-height:44px; padding:.4rem; font:inherit}
+.tf-chart, .tf-table {font-size:.94rem; font-variant-numeric:tabular-nums; background:#fff; border:1px solid #c8dcd6}
+.tf-chart {list-style:none; padding:.7rem 1rem; margin:.5rem 0 1.4rem}
+.tf-chart li {display:grid; grid-template-columns:3em 1fr 8.7em; gap:.65em; align-items:center; padding:.3rem 0; margin:0}
+.tf-track {background:#e5eeeb}
+.tf-track span {display:block; background:#196564; height:1rem}
+.tf-chart a {text-align:right}
+.tf-table {width:100%; margin:1rem 0; border-collapse:collapse}
+.tf-table caption {text-align:left; font-weight:bold; padding-bottom:.6em}
+.tf-table th, .tf-table td {padding:.75rem .6rem; text-align:right; border-bottom:1px solid #c8dcd6}
+.tf-table th:first-child,.tf-table :last-child {text-align:left}
+.tf-table td:last-child {max-width:16em; font-size:.85rem}
+.tf-table thead th {background:#102e3d; color:white}
+.tf-table td:not(:last-child) a {font-weight:bold}
+.tf-table tbody tr:nth-child(even) {background:#eff6f4}
+#funding-by-year .tf-scale, #funding-by-year .tf-note, #funding-search .funding-filter-help {font-size:.91rem; color:#344e57}
+#funding-search .toolbar {margin-bottom:1.5rem}
+#funding-search .record-filter-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+#funding-search .record-filter-grid>div {grid-column:span 2}
+#funding-search .record-filter-grid>div:nth-child(n+4) {grid-column:span 3}
+#funding-search :is(input,select) {min-width:0; max-width:100%}
+#funding-search .tf-try button, #funding-sources button {border:0; background:none; text-decoration:underline; text-underline-offset:.18em; font-weight:bold; color:#095b60; padding:.45rem; cursor:pointer; min-height:40px}
+#funding-sources, #funding-coverage {margin:1rem 0; padding:1rem; border:1px solid #c8dcd6; background:white}
+#funding-sources ul {list-style:none; padding:0; columns:2; column-gap:2rem}
+#funding-sources li {break-inside:avoid; border-bottom:1px solid #dce9e6; font-size:.92rem; margin:0}
+#tf-detail {padding:1rem 0}
+#tf-back {font:inherit; font-weight:bold; min-height:44px; padding:.6rem 1rem; border:0; border-radius:3px; cursor:pointer; background:#124e52; color:white; margin-bottom:1rem}
+.tf-citation, .tf-open {display:block; margin:.55rem 0; font-weight:600; overflow-wrap:anywhere}
+#tf-target > :focus {outline:3px solid #b6862c; outline-offset:3px}
+#tf-target .card {max-width:52rem}
+#tf-target .tf-open {display:none}
+#funding-search [hidden], #funding-by-year [hidden] {display:none!important}
+@media screen {
+  #catalog-grid.tf-active > .card > :not(h3,.meta,.measure,.tf-open,.tf-area,.limit) {display:none}
+  #catalog-grid.tf-active .card {border-top:3px solid #166267}
+}
+@media (max-width:970px) {
+  .tf-table caption, .tf-table, .tf-table tbody, .tf-table tr, .tf-table th {display:block}
+  .tf-table thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .tf-table tbody th {background:#102e3d; color:white; text-align:left}
+  .tf-table td, .tf-table td:last-child {display:flex; gap:.6rem; align-items:baseline; justify-content:space-between; max-width:none; text-align:right}
+  .tf-table td::before {content:attr(data-label); flex:none; font-weight:bold; color:#17303d}
+  .tf-table td:last-child a {text-align:right}
+}
+@media (max-width:700px) {
+  #funding-search .record-filter-grid, #funding-search .record-search-row {display:flex; flex-direction:column; align-items:stretch}
+  #funding-sources ul {columns:1}
+  .tf-chart {padding:.5rem; font-size:.82rem}
+  .tf-chart li {grid-template-columns:2.5em 1fr 8.4em; gap:.35rem; min-height:36px}
+  .tf-table td:last-child {display:block; text-align:left}
+  .tf-table td:last-child::before {display:block}
+  #tf-target .card, #catalog-grid .card {padding:1rem}
+}
+@media print {
+  #tf-back, .tf-open, #tf-program, #funding-sources button {display:none}
+}
+#tucson-funding-history, #tucson-funding-gaps {margin:2.5rem 0; overflow-wrap:anywhere}
+#tucson-funding-history details {background:#fff; border-top:1px solid #c8dcd6; padding:.9rem}
+#tucson-funding-history summary {font-weight:700; cursor:pointer; color:#124e52}
+#tucson-funding-history ul {list-style:none; margin:0; padding:0}
+#tucson-funding-history li {display:grid; grid-template-columns: 1.5fr 9em 1fr; gap:1rem; padding:.9rem 0; border-top:1px solid #c8dcd6; font-size:.95rem}
+#tucson-funding-gaps dt {font-weight:700}
+#tucson-funding-gaps dd {margin:0 0 1rem}
+#tf-context {display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem}
+#tf-context p {margin:0; border-left:4px solid #14615e; padding:.8rem; background:#fff}
+@media (max-width:800px) {
+  #tucson-funding-history li, #tf-context {grid-template-columns:1fr; gap:.5rem}
+}

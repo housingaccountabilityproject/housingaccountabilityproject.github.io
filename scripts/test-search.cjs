@@ -78,7 +78,7 @@ const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
 const casitas = data.filter(row => row.url === "housing-help.html#casitas-on-park-homeownership");
 assert.equal(casitas.length, 1);
 assert.match(casitas[0].text, /first 10 homes/);
-assert.equal(data.length - ruralUpdates.length - casitas.length, 389);
+assert.equal(data.length - ruralUpdates.length - casitas.length, 569);
 assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');

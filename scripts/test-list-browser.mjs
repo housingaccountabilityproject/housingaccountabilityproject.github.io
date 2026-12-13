@@ -53,6 +53,11 @@ const hamcScheduleInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-HAMC-
 assert(hamcScheduleInsertion >= 0, 'Earlier HAMC schedule remains an independent anchor');
 expectedPhoenixRecordIds.splice(hamcScheduleInsertion + 1, 0, 'source-PHX-HAMC-003');
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
+const funding=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
+const legacyFunding=fixture.registers['funding-explorer.html'][0].map(row=>row.id);
+const contexts=Object.keys(funding.register).filter(id=>!legacyFunding.includes(id));
+const fundingOrder=[...legacyFunding,...funding.records.map(row=>row.id.toLowerCase()),...contexts];
+const cardId=id=>contexts.includes(id)?'summary-'+id:id;
 const specs=[
  ['evidence.html','#sources tbody tr','sources',0],['evidence.html','#questions tbody tr','questions',1],
  ['questions-records.html','[data-catalog-entry]','catalog',0],['funding-explorer.html','[data-catalog-entry]','catalog',0],['housing-projects.html','[data-catalog-entry]','catalog',0],
@@ -83,36 +88,56 @@ try{
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  for(const [path,selector,prefix,index] of specs){
-  await page.goto(base+'/'+path);const expected=path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id).concat(path==='evidence.html' && index===0 ? ['src-126','src-127'] : [])),seen=[];
+  const explorer=path==='funding-explorer.html';
+  await page.goto(base+'/'+path);const expected=explorer?fundingOrder:path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id).concat(path==='evidence.html' && index===0 ? ['src-126','src-127'] : [])),seen=[];
   do{
    const ids=await page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>n.id));assert(ids.length<=6);seen.push(...ids);
    if(await page.locator('#'+prefix+'-next').isDisabled())break;
    await page.locator('#'+prefix+'-next').press('Enter');
   }while(seen.length<expected.length+6);
-  assert.deepEqual(seen,expected,path+' complete ordered pagination');assert.equal(new Set(seen).size,expected.length);
+  assert.deepEqual(seen,explorer?expected.map(cardId):expected,path+' complete ordered pagination');assert.equal(new Set(seen).size,expected.length);
   // A late identifier must search the whole list, independent of its current page.
   const input=page.locator(path==='evidence.html'?'#search':path.startsWith('phoenix/records')?'#record-query':path.startsWith('phoenix/')?'#connection-query':'#catalog-search');
   const phrase=expected.at(-1);await input.fill(phrase);
   if(path==='evidence.html')await input.fill(phrase.replace(/^src-/,'SRC-'));
-  assert(await page.locator('#'+phrase).isVisible(),'Search reaches last record '+phrase);
+  assert(await page.locator('#'+(explorer?cardId(phrase):phrase)).isVisible(),'Search reaches last record '+phrase);
+  if(explorer)assert.equal(await page.locator('#'+cardId(phrase)+' .tf-open').getAttribute('href'),'#'+phrase);
   assert.match(await page.locator('#'+prefix+'-page').textContent(),/^Page 1 /);
   await input.fill('no-record-594332');assert.equal(await page.locator(selector+':visible').count(),0);
   assert(await page.locator('#'+(path==='evidence.html'?prefix+'-empty':prefix==='records'?'record-empty':prefix==='catalog'?'catalog-empty':'connection-empty')).isVisible());
   await input.fill('');
   const late=expected.at(-1);await page.goto(base+'/'+path+'#'+encodeURIComponent(late));assert(await page.locator('#'+late).isVisible());
-  const linkedPage=await page.locator('#'+prefix+'-page').textContent();assert(linkedPage.includes('Page '+Math.ceil(expected.length/6)));
+  if(explorer){
+   assert(await page.locator('#tf-target > #'+late).isVisible());
+   await page.locator('#tf-back').press('Enter');
+   await page.locator('#tf-results').waitFor();
+  }else{
+   const linkedPage=await page.locator('#'+prefix+'-page').textContent();assert(linkedPage.includes('Page '+Math.ceil(expected.length/6)));
+  }
   await input.fill('no-record-594332');
   await page.evaluate(id=>{const a=document.createElement('a');a.href='#'+id;a.id='repeat-list-link';a.textContent='Repeat linked record';document.querySelector('main').prepend(a);},late);
   await page.locator('#repeat-list-link').click();assert(await page.locator('#'+late).isVisible());
-  assert.match(await page.locator('.list-link-notice').textContent(),/Filters|filters/);assert.equal(await input.inputValue(),'');
   assert.equal(await page.evaluate(()=>document.activeElement.id),late);
+  if(explorer){
+   // Opening the original article now preserves a filter that excludes it.
+   assert(await page.locator('#tf-target > #'+late).isVisible());
+   await page.locator('#tf-back').press('Enter');
+   await page.locator('#catalog-empty').waitFor();
+   assert.equal(await input.inputValue(),'no-record-594332');
+   await input.fill('');
+   for(let i=1;i<Math.ceil(expected.length/6);i++)await page.locator('#catalog-next').press('Enter');
+   assert.equal(await page.locator('#catalog-page').textContent(),'Page '+Math.ceil(expected.length/6)+' of '+Math.ceil(expected.length/6));
+  }else{
+   assert.match(await page.locator('.list-link-notice').textContent(),/Filters|filters/);assert.equal(await input.inputValue(),'');
+  }
   // Four unambiguous reports; current page is the late page, never an assumed first six.
   if(path==='evidence.html')await page.locator('#print-list').selectOption(prefix);
   const current=await page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>n.id));
+  if(explorer)assert.deepEqual(current,expected.slice(Math.floor((expected.length-1)/6)*6).map(cardId));
   const stateBefore=await page.locator('#'+prefix+'-page').textContent();
   for(const scope of ['current','all'])for(const detail of ['compact','full']){
    await page.locator('#print-scope').selectOption(scope);await page.locator('#print-detail').selectOption(detail);
-   await page.locator('#preview-print').press('Enter');await scopeHeaderVisible(page,'#search-print-output>h1');const ids=scope==='current'?current:expected;
+   await page.locator('#preview-print').press('Enter');await scopeHeaderVisible(page,'#search-print-output>h1');const ids=scope==='current'?(explorer?expected.slice(-current.length):current):expected;
    assert.deepEqual(await page.locator('#search-print-output>[data-print-record-id]').evaluateAll(ns=>ns.map(n=>n.dataset.printRecordId)),ids);
    const text=await page.locator('#search-print-output').textContent();assert(!text.includes('Search:'));assert(text.includes('MST (UTC−7)'));assert(text.includes('America/Phoenix'));
    assert.equal(await page.locator('#search-print-output details:not([open])').count(),0);

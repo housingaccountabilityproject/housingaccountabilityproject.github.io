@@ -24,6 +24,7 @@ const options = window.HAPSearchOptions.register({
   restore: shared => { applyShared(shared); render(); navigation?.commit(); }
 });
 const shared = window.HAPSearchOptions.incoming('category-' + state.scope);
+let initialCategory = !shared;
 function applyShared(shared) {
   if (!shared || shared.scope !== state.scope) return;
   state.category = 'sources';
@@ -83,9 +84,9 @@ function periodLimits(box,p){
  for(const next of p.nextSources||[])box.append(paragraph('Next evidence needed: '+next));
 }
 function body(r,print=false){let box=node('div');
-  if(r.category==='funding'&&r.programPeriod){const annotation=window.HAPFundingPeriods?.get(r.scope,r.id)||r,p=annotation.programPeriod;box.append(node('h4','Funding year / period'),paragraph(standard.period(r)),paragraph(p.explanation||''));if(p.start||p.end)box.append(paragraph('Explicit interval: '+(p.start||'Start not established')+' to '+(p.end||'End not established')));if(p.periods?.length)for(const part of p.periods)box.append(paragraph(part.label||part.explanation||''));if(p.evidence?.length)box.append(node('h4','Period evidence'),evidenceList(p.evidence,r,print));if(annotation.periodLeads?.length){box.append(node('h4','Unverified period leads · excluded from year filter'));for(const lead of annotation.periodLeads){box.append(paragraph(lead.label||lead.description||''),paragraph(lead.explanation||lead.note||''));if(lead.evidence?.length)box.append(evidenceList(lead.evidence,r,print));}}if(annotation.knownDates?.length){box.append(node('h4','Known source / event dates · not active periods'));for(const d of annotation.knownDates){box.append(paragraph((d.date?d.date+' · ':'')+d.label),paragraph(d.explanation||''));if(d.evidence?.length)box.append(evidenceList(d.evidence,r,print));}}box.append(paragraph('A stated reporting, planned or agreement period does not establish the full lifetime of a program. Earlier date-review context is retained below.'));}
+  if(r.category==='funding'&&r.programPeriod){const annotation=window.HAPFundingPeriods?.get(r.scope,r.id)||r,p=annotation.programPeriod;box.append(node('h4','Funding year / period'),paragraph(standard.period(r)),paragraph(p.explanation||''));if(p.start||p.end)box.append(paragraph('Explicit interval: '+(p.start||'Start not established')+' to '+(p.end||'End not established')));if(p.periods?.length)for(const part of p.periods)box.append(paragraph(part.label||part.explanation||''));if(p.evidence?.length)box.append(node('h4','Period evidence'),evidenceList(p.evidence,r,print));if(annotation.periodLeads?.length){box.append(node('h4','Unverified period leads · excluded from year filter'));for(const lead of annotation.periodLeads){box.append(paragraph(lead.label||lead.description||''),paragraph(lead.explanation||lead.note||''));if(lead.evidence?.length)box.append(evidenceList(lead.evidence,r,print));}}if(annotation.knownDates?.length){box.append(node('h4','Known source / event dates · not active periods'));for(const d of annotation.knownDates){box.append(paragraph((d.date?d.date+' · ':'')+d.label),paragraph(d.explanation||''));if(d.evidence?.length)box.append(evidenceList(d.evidence,r,print));}}if(!r.tucsonFunding)box.append(paragraph('A stated reporting, planned or agreement period does not establish the full lifetime of a program. Earlier date-review context is retained below.'));}
   if(r.category==='funding')periodLimits(box,(window.HAPFundingPeriods?.get(r.scope,r.id)||r).programPeriod);
-  if(r.yearBasis)box.append(node('h4',r.category==='funding'?'Source / event date-review context':'Year used by search'),paragraph((r.years.length?r.years.join(', '):'Year not established')+' · '+r.yearBasis),paragraph(r.yearNote||''));
+  if(r.yearBasis&&!r.tucsonFunding)box.append(node('h4',r.category==='funding'?'Source / event date-review context':'Year used by search'),paragraph((r.years.length?r.years.join(', '):'Year not established')+' · '+r.yearBasis),paragraph(r.yearNote||''));
   if(r.yearSourceCheck)box.append(node('h4','Date check status'),paragraph(r.yearSourceCheck));
   if(r.yearEvidence?.length){let evidence=node('ul');for(const item of r.yearEvidence){let li=node('li');const warning=r.linkWarnings?.find(w=>w.url===item.url);if(item.quote)li.append(paragraph(item.quote));li.append(link((warning?'Mismatched link · ':'')+(item.locator||'Open the date evidence'),item.url));if(warning)li.append(paragraph(warning.text,'caution'));if(print)li.append(paragraph(canonicalDestination(item.url),'print-url'));evidence.append(li);}box.append(node('h4','Date evidence & locators'),evidence);}
   if(r.label)box.append(node('h4','Published status / label'),paragraph(r.label));
@@ -100,6 +101,17 @@ function body(r,print=false){let box=node('div');
   for(const l of links){if(seen.has(l.url))continue;seen.add(l.url);let li=node('li');const warning=r.linkWarnings?.find(w=>w.url===l.url);li.append(link(warning?'Mismatched source link · '+l.title:l.title,l.url));if(warning)li.append(paragraph(warning.text,'caution'));if(print&&l.url!==historicalSrc100Url)li.append(paragraph(canonicalDestination(l.url),'print-url'));ul.append(li);}
   box.append(node('h4','Original sources & linked context'),ul);return box;
 }
+// Funding records open in the same tab. The detached print view keeps its public URLs.
+function fundingLinks(card, record) {
+  for (const a of card.querySelectorAll('a[href]')) {
+    if (a.pathname!=='/funding-explorer.html' || !a.hash ||
+        !['housingaccountabilityproject.org','housingaccountabilityproject.github.io'].includes(a.hostname)) continue;
+    a.href='funding-explorer.html'+a.hash;
+    a.removeAttribute('target');
+    if (a.classList.contains('record-id')) a.id='funding-link-'+record.anchor;
+    a.addEventListener('click',()=>navigation?.replace());
+  }
+}
 function card(r){const a=node('article',undefined,'card');a.dataset.recordKey=r.key;let m=node('div',undefined,'card-main'),head=node('div',undefined,'card-head');
   head.append(paragraph(recordScopeName(r)+' · '+(state.category==='all'?names[r.category]+' · ':'')+r.kind,'record-label'),link(r.id,r.url,'record-id'));m.append(head,node('h3',r.title));
   const dl=node('dl',undefined,'card-fields');for(const [label,value] of standard.fields(r,window.HAP_FUNDING_PROGRAM_NAMES?.[r.key]))dl.append(node('dt',label),fieldValue(r,label,value));m.append(dl);
@@ -107,7 +119,9 @@ function card(r){const a=node('article',undefined,'card');a.dataset.recordKey=r.
   if(summary){const p=paragraph(undefined,'summary');if(r.category==='questions'&&!/^(Documented:|Resolved)/i.test(summary)){m.append(paragraph('What we know: this entry identifies a question or evidence need; no separate answer is labeled.','summary'));p.append(node('strong','Question context: '));}else p.append(node('strong',summaryLabel+': '));if(r.category==='funding'&&!/\$[\d]/.test(summary))p.append('A monetary amount is not established in this record. ');p.append(excerpt(summary,280));if(summary.length>280)p.append(' Full context in details.');m.append(p);}
   const caveats=cautionList(r);if(caveats.length){const label=r.category==='questions'?'What remains open':r.category==='updates'?'Remaining limits':'Key caveat';let p=paragraph(undefined,'caution');p.append(node('strong',label+': '),excerpt(caveats[0],280));if(caveats[0].length>280)p.append(' Full qualification in details.');m.append(p);}else m.append(paragraph(r.category==='questions'?'What remains open: see the question and evidence needs in details.':'Limits: no separate qualification is stated here; read the full record.','caution'));
   let detail=node('details',undefined,'record-detail'),summaryControl=node('summary','Full record, dates & source notes');detail.append(summaryControl);let detailBody=body(r);detailBody.className='detail-body';detail.append(detailBody);
-  const source=standard.original(r),warning=r.linkWarnings?.some(w=>w.url===source.url);let actions=node('div',undefined,'card-actions');actions.append(link(r.correctedSourceUrl?'Open corrected source ↗':warning?'Inspect mismatched source link ↗':standard.isExternalEvidence(source.url)?'Original source ↗':'Source / evidence ↗',source.url));if(caveats.length>1)actions.append(node('span',`${caveats.length-1} more qualification${caveats.length>2?'s':''} in details`,'count'));m.append(actions,detail);a.append(m);return a;
+  const source=standard.original(r),warning=r.linkWarnings?.some(w=>w.url===source.url);let actions=node('div',undefined,'card-actions');actions.append(link(r.correctedSourceUrl?'Open corrected source ↗':warning?'Inspect mismatched source link ↗':standard.isExternalEvidence(source.url)?'Original source ↗':'Source / evidence ↗',source.url));if(caveats.length>1)actions.append(node('span',`${caveats.length-1} more qualification${caveats.length>2?'s':''} in details`,'count'));m.append(actions,detail);a.append(m);
+  if (r.scope==='tucson' && r.category==='funding') fundingLinks(a,r);
+  return a;
 }
 function appendPrintFields(a,r){
  const fields=node('dl',undefined,'print-fields');
@@ -171,8 +185,13 @@ function renderAnnualCoverage() {
  const planned=node('ul');planned.append(add(region.separate_plan));details.append(planned);
  $('coverage-audit').append(details);
 }
-function render(focus=false){options.clearLink();
+function render(focus=false,enteredQuery=false){options.clearLink();
   const matches = core.categoryResults(records,state);
+  // The initial Sources tab does not contain every document cited by the Explorer.
+  // Resolve exact IDs on entry only. Explicit category and filter changes still win.
+  if (enteredQuery && initialCategory && state.scope==='tucson' && state.category==='sources' &&
+      !state.sourceType && !matches.sources.length && matches.funding.length &&
+      /^(?:fund-pub|src|f|q)-\d+$/i.test(state.query)) state.category='funding';
   found = matches[state.category];
   updateFilter();page=Math.min(page,Math.max(1,Math.ceil(found.length/pageSize)));document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===state.scope)));document.querySelectorAll('[data-category]').forEach(button => {
     const category = button.dataset.category;
@@ -186,6 +205,7 @@ let p=paragraph(text);if(item.url){p.append(' ',link('Open public page ↗',item
 function reset(){options.reset();state.query='';state.year='';state.sourceType='';state.subject='';$('query').value='';page=1;render();}
 document.querySelectorAll('[data-scope]').forEach(b=>b.addEventListener('click',()=>{state.scope=b.dataset.scope;reset();navigation?.commit();}));document.querySelectorAll('[data-category]').forEach(button => {
   button.addEventListener('click', () => {
+    initialCategory = false;
     if (state.category === button.dataset.category) return;
     state.category = button.dataset.category;
     state.year = state.sourceType = state.subject = '';
@@ -194,7 +214,12 @@ document.querySelectorAll('[data-scope]').forEach(b=>b.addEventListener('click',
     navigation?.commit();
   });
 });
-$('search-form').addEventListener('submit',e=>{e.preventDefault();state.query=$('query').value.trim();page=1;render();navigation?.commit();});$('query').addEventListener('input',()=>{state.query=$('query').value.trim();page=1;render();navigation?.commit('typing');});$('category-filter').addEventListener('change',()=>{const filter=filterSpec();if (!filter) return;state[filter.key]=$('category-filter').value;page=1;render();navigation?.commit();});for(const id of ['reset','empty-reset'])$(id).addEventListener('click',()=>{reset();navigation?.commit();$('query').focus();});$('next').addEventListener('click',()=>{page++;render(true);navigation?.commit();$('results-title').scrollIntoView({block:'start'});});$('previous').addEventListener('click',()=>{page--;render(true);navigation?.commit();$('results-title').scrollIntoView({block:'start'});});$('print').addEventListener('click',()=>{printMode='full';printScope=printScopeSelect.value;printReturnFocus=$('print');preparePrint();document.body.classList.add('show-print-view');window.scrollTo({top:0,left:0,behavior:'instant'});$('print-sheet').querySelector('button').focus();});$('print-compact').addEventListener('click',()=>{printMode='compact';printScope=printScopeSelect.value;printReturnFocus=$('print-compact');preparePrint();document.body.classList.add('show-print-view');window.scrollTo({top:0,left:0,behavior:'instant'});$('print-sheet').querySelector('button').focus();});window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('show-print-view')){printMode='full';printScope='all';printReturnFocus=document.activeElement;preparePrint();}});window.addEventListener('afterprint',()=>{if(!document.body.classList.contains('show-print-view')){$('print-sheet').replaceChildren();options.leavePrint();printReturnFocus?.focus({preventScroll:true});}});
+$('search-form').addEventListener('submit',e=>{e.preventDefault();state.query=$('query').value.trim();page=1;render(false,true);navigation?.commit();});$('query').addEventListener('input',()=>{state.query=$('query').value.trim();page=1;render(false,true);navigation?.commit('typing');});$('category-filter').addEventListener('change',()=>{const filter=filterSpec();if (!filter) return;state[filter.key]=$('category-filter').value;page=1;render();navigation?.commit();});for(const id of ['reset','empty-reset'])$(id).addEventListener('click',()=>{reset();navigation?.commit();$('query').focus();});$('next').addEventListener('click',()=>{page++;render(true);navigation?.commit();$('results-title').scrollIntoView({block:'start'});});$('previous').addEventListener('click',()=>{page--;render(true);navigation?.commit();$('results-title').scrollIntoView({block:'start'});});$('print').addEventListener('click',()=>{printMode='full';printScope=printScopeSelect.value;printReturnFocus=$('print');preparePrint();document.body.classList.add('show-print-view');window.scrollTo({top:0,left:0,behavior:'instant'});$('print-sheet').querySelector('button').focus();});$('print-compact').addEventListener('click',()=>{printMode='compact';printScope=printScopeSelect.value;printReturnFocus=$('print-compact');preparePrint();document.body.classList.add('show-print-view');window.scrollTo({top:0,left:0,behavior:'instant'});$('print-sheet').querySelector('button').focus();});window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('show-print-view')){printMode='full';printScope='all';printReturnFocus=document.activeElement;preparePrint();}});window.addEventListener('afterprint',()=>{if(!document.body.classList.contains('show-print-view')){$('print-sheet').replaceChildren();options.leavePrint();printReturnFocus?.focus({preventScroll:true});}});
 render();
+const returnLink=history.state?.['hap-list-category-tucson']?.__focus;
 navigation=window.HAPListBrowser.history({key:'category-'+state.scope,state:()=>({...state,page}),restore:s=>{if(['tucson','phoenix'].includes(s.scope))state.scope=s.scope;applyShared(s);render();}});
+if (returnLink?.startsWith('funding-link-') && performance.getEntriesByType('navigation')[0]?.type==='back_forward') {
+  $(returnLink)?.focus({preventScroll:true});
+  navigation.replace();
+}
 })();
