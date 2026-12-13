@@ -1,0 +1,24 @@
+#phx-amounts {
+  margin-block: 1.5rem;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#phx-amount-heading {scroll-margin-top: 6rem; margin-bottom: .35rem}
+#phx-amount-heading:focus-visible {outline: 3px solid #9b4f19; outline-offset: 4px}
+#phx-amounts .phx-actions {display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center}
+#phx-amounts button {padding: .55rem .8rem; font-size: .9rem}
+#phx-amounts a {font-weight: 650}
+#phx-amounts a:first-child {display: block; font-size: 1.05rem; line-height: 1.45}
+#phx-amounts .phx-amount-list a:not(:first-child) {display: block; font-size: .88rem; font-weight: 500; padding-block: .35rem}
+.phx-amount-list a {display: block}
+.phx-amount-list {list-style: none; padding: 0; margin: 1rem 0; overflow-wrap: anywhere}
+.phx-amount-list li {padding-block: .9rem; border-top: 1px solid #adc6c0}
+.phx-amount-list li p {margin: .3rem 0; font-size: .93rem; line-height: 1.45; color: #304e50}
+#phx-amount-pages {margin-block: .5rem; justify-content: center; font-size: .9rem}
+@media print {
+  .phx-amount-list li {break-inside: avoid; padding-block: 6pt}
+  .phx-amount-list li p {font-size: 10pt; color: black}
+}
