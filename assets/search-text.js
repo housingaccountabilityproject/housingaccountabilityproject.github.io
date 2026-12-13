@@ -77,7 +77,7 @@
       fragment.append(before);
       for (const after of parts) {
         const link = doc.createElement('a');
-        link.href = '/hud-coc-funding-court-tracker.html#dec7-first-circuit-order';
+        link.href = 'https://housingaccountabilityproject.org/hud-coc-funding-court-tracker.html#dec7-first-circuit-order';
         link.textContent = label;
         fragment.append(link, after);
       }
