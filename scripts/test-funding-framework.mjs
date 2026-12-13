@@ -40,6 +40,21 @@ const yearsById={
 };
 for(const {id,years} of approvedPhoenixSourceYearMatches)yearsById[id]=years;
 for(const row of approvedLists.periodAdditions)if(row.years.length)yearsById[row.id]=row.years;
+// The Explorer filters on the reported label. Category search also supports
+// calendar overlap for legacy dated periods, checked independently above.
+const tucson=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
+const previous=JSON.parse(readFileSync(new URL('./fixtures/six-entry-baseline.json',import.meta.url)));
+const legacy=previous.registers['funding-explorer.html'][0].map(row=>row.id);
+const contextual=Object.keys(tucson.register).filter(id=>!legacy.includes(id));
+const additional=tucson.records.map(row=>row.id.toLowerCase());
+const explorerOrder=[...legacy,...additional,...contextual];
+const cardId=id=>contextual.includes(id)?'summary-'+id:id;
+const explorerYears=new Map(Object.entries(tucson.register).map(([id,row])=>[id,row.periods.map(pair=>pair[1])]));
+for(const row of tucson.records){
+ assert(!yearsById[row.id],'Funding IDs must be distinct');
+ yearsById[row.id]=[row.year];
+ explorerYears.set(row.id.toLowerCase(),[row.year]);
+}
 const normalize=id=>id.startsWith('fund-pub-')?id.toUpperCase():id;
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
@@ -85,11 +100,13 @@ async function primary(width,scope){
  if(phx)await page.getByRole('button',{name:'Funding',exact:true}).click();
  const cards=page.locator(phx?'.record-card[data-group="funding"]':'[data-catalog-entry]');
  const ids=await cards.evaluateAll(ns=>ns.map(n=>n.id));
- assert.equal(ids.length,phx?expectedPhoenixFunding.length:7);
- if(phx){assert.deepEqual(ids,expectedPhoenixFunding,'Independent approved Funding order');assert.equal(new Set(ids).size,expectedPhoenixFunding.length,'Unique approved Funding IDs');}
- const expectedIds=phx?expectedPhoenixFunding:ids;
- assert.equal(await cards.locator(':scope > .funding-period').count(),expectedIds.length,'period on every Funding record');
- assert.equal(await cards.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),phx ? expectedPhoenixReviewedPeriodCount : expectedIds.length);
+ const expectedIds=phx?expectedPhoenixFunding:explorerOrder;
+ assert.deepEqual(ids,phx?expectedIds:expectedIds.map(cardId),'Independent approved Funding order');
+ assert.equal(new Set(ids).size,expectedIds.length,'Unique approved Funding IDs');
+ const originals=phx?cards:page.locator(expectedIds.map(id=>'#'+id).join(','));
+ assert.equal(await originals.locator(':scope > .funding-period').count(),expectedIds.length,'period on every Funding record');
+ assert.equal(await originals.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),phx ? expectedPhoenixReviewedPeriodCount : expectedIds.length);
+ const matchesYear=(id,year)=>phx?match(id,year):!year||explorerYears.get(id).includes(year);
  if(phx)for(const id of reconciliationRecordIds){
   const row=page.locator('#'+id+' > .funding-period');
   const periodText=await row.textContent();
@@ -115,19 +132,23 @@ async function primary(width,scope){
  }
  assert.equal(await select.getAttribute('aria-describedby'),phx?'funding-year-help':'catalog-funding-help');
  const ax=await page.locator(phx?'#record-filters':'.funding-catalog-panel').ariaSnapshot();
- assert.match(ax,/combobox "Funding year \/ period"/);assert.match(ax,/group "Filters"/);
+ assert.match(ax,phx?/combobox "Funding year \/ period"/:/combobox "Year on record"/);assert.match(ax,/group "Filters"/);
+ if(!phx){
+  assert.match(ax,/combobox "Year basis"/);
+  assert.equal(await page.locator('#catalog-basis').getAttribute('aria-describedby'),'catalog-funding-help');
+ }
  writeFileSync(`${output}/${width}-${surface}-accessibility.txt`,ax);
  const count=page.locator(phx?'#record-count':'#catalog-count'),next=page.locator(phx?'#records-next':'#catalog-next');
  const state=async()=>({query:await input.inputValue(),year:await select.inputValue(),page:await page.locator(phx?'#records-page':'#catalog-page').textContent()});
  async function check(expected,label){
   assert((await count.textContent()).startsWith(`${expected.length} of ${expectedIds.length} `),surface+' '+label+' count');
-  assert.deepEqual(await cards.filter({visible:true}).evaluateAll(ns=>ns.map(n=>n.id)),expected.slice(0,6),surface+' '+label+' records');
+  assert.deepEqual(await cards.filter({visible:true}).evaluateAll(ns=>ns.map(n=>n.id)),(phx?expected:expected.map(cardId)).slice(0,6),surface+' '+label+' records');
   assert.equal(await page.locator(phx?'#record-empty':'#catalog-empty').isVisible(),!expected.length);
   await fits(page,surface);note(width,surface,label,expected.length);
  }
  await check(expectedIds,'initial');
  for(const value of await select.locator('option').evaluateAll(ns=>ns.map(n=>n.value))){
-  await select.selectOption(value);await check(expectedIds.filter(id=>match(id,value)),'period='+value);
+  await select.selectOption(value);await check(expectedIds.filter(id=>matchesYear(id,value)),'period='+value);
  }
  const year=phx?'2028':'2025';
  await select.selectOption(year);
@@ -141,19 +162,29 @@ async function primary(width,scope){
  await select.focus();await select.press('Home');await select.press('ArrowDown');
  const keyboardYear=await select.locator('option').nth(1).getAttribute('value');
  assert.equal(await select.inputValue(),keyboardYear,'native keyboard selection changes the funding filter');
- await check(expectedIds.filter(id=>match(id,keyboardYear)),'native keyboard year selection');
+ await check(expectedIds.filter(id=>matchesYear(id,keyboardYear)),'native keyboard year selection');
  await clear.press('Enter');if(phx)await page.getByRole('button',{name:'Funding',exact:true}).press('Enter');
  // Topic, year and query work together, including zero-count options that retain the selection.
  const topic=page.locator(phx?'#record-topic':'#catalog-filter');
  await select.selectOption(phx?'2027':'2025');await topic.selectOption(phx?'county':'home');
- const withTopic=phx?['MC-HOME-WEB-001']:['fund-pub-003','fund-pub-004','fund-pub-005'];
- await check(withTopic,'topic plus year');await input.fill(withTopic[0]);await check([withTopic[0]],'topic plus year plus search');
+ const withTopic=phx?['MC-HOME-WEB-001']:['fund-pub-004','fund-pub-005',...tucson.records.filter(row=>row.program==='HOME'&&row.year==='2025').map(row=>row.id.toLowerCase())];
+ await check(withTopic,'topic plus year');
+ if(!phx){
+  const basis=page.locator('#catalog-basis');
+  await input.fill('F-009');
+  await basis.selectOption('Federal fiscal year');await check([],'federal year excludes both carryforwards');
+  await basis.selectOption('HUD program year');await check(['fund-pub-004','fund-pub-005'],'carryforwards use program year');
+  await input.fill('FUND-PUB-005');await check(['fund-pub-005'],'recaptured funds only');
+  await select.selectOption('2024');await input.fill('fund-pub-003');await check(['fund-pub-003'],'PY2024 HOME retains its reported label');
+  await select.selectOption('2025');
+ }
+ await input.fill(withTopic[0]);await check([withTopic[0]],'topic plus year plus search');
  await clear.click();if(phx)await page.getByRole('button',{name:'Funding',exact:true}).click();
  // Full pagination preserves every record exactly once.
  const paged=[];do{paged.push(...await cards.filter({visible:true}).evaluateAll(ns=>ns.map(n=>n.id)));if(await next.isDisabled())break;await next.click();}while(true);
- assert.deepEqual(paged,expectedIds);note(width,surface,'complete pagination',paged.length);
+ assert.deepEqual(paged,phx?expectedIds:expectedIds.map(cardId));note(width,surface,'complete pagination',paged.length);
  await select.selectOption(phx?'__unknown':'2025');
- const selected=expectedIds.filter(id=>match(id,phx?'__unknown':'2025'));
+ const selected=expectedIds.filter(id=>matchesYear(id,phx?'__unknown':'2025'));
  if(phx)await next.press('Enter');
  const saved=await state();
  await share(page,{fundingYear:saved.year,page:phx?2:1});
@@ -163,7 +194,8 @@ async function primary(width,scope){
  // Tab order includes the same search/reset row and native period control.
  await input.focus();await input.press('Tab');assert(await focus(clear));
  await page.keyboard.press('Tab');assert(await focus(topic));
- if(phx)await page.keyboard.press('Tab');
+ await page.keyboard.press('Tab');
+ if(!phx)assert(await focus(page.locator('#catalog-basis')));
  await page.keyboard.press('Tab');assert(await focus(select));
  assert.equal(await select.evaluate(n=>getComputedStyle(n).outlineStyle),'solid');
  assert.equal(await select.evaluate(n=>n.getBoundingClientRect().height),48);
@@ -199,9 +231,10 @@ async function primary(width,scope){
   assert(await select.isHidden());assert(await page.getByLabel('Reporting / event year',{exact:true}).isVisible());
   assert((await page.locator('#source-year-help').textContent()).includes('separate from'));
  }else{
-  assert.equal(await page.locator('.funding-period').count(),12,'all seven catalog and five contextual sections annotated');
-  await select.selectOption('__unknown');await check([],'catalog explicitly has zero unknowns');
-  assert((await page.locator('#catalog-funding-help').textContent()).includes('12 Tucson Funding entries'));
+  assert.equal(await page.locator('.funding-period').count(),expectedIds.length,'every original annotated exactly once');
+  await page.locator('#catalog-basis').selectOption('Year not established');
+  await check(['craycroft-financing-2026'],'only the undated financing context lacks a funding year');
+  assert.match(await page.locator('#catalog-funding-help').textContent(),/basis.*program year/);
  }
  assert.equal(new URL(page.url()).search,'');await page.close();
 }
@@ -215,7 +248,9 @@ async function category(width,scope){
   const expectedPhoenixCategoryFundingIds=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
   assert.deepEqual(ids,expectedPhoenixCategoryFundingIds,'Phoenix Funding category retains protected-main order plus exactly four reviewed IDs');
   assert.equal(rows.length,23,'19 protected-main records plus exactly four reviewed-period additions');
- }else assert.equal(rows.length,12);
+ }else{
+  assert.deepEqual(ids,[...legacy.map(normalize),...contextual,...additional.map(normalize)],'Tucson originals and distinct annual records in order');
+ }
  if(scope==='phoenix'){
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');
@@ -299,7 +334,7 @@ async function pdf01TucsonCompact(){
   assert.equal(await card.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in the search record');
   assert(await card.locator('.card-fields dd').evaluateAll((nodes,wording)=>nodes.some(n=>n.firstElementChild?.textContent===wording&&n.firstElementChild.nextSibling?.textContent.startsWith('County FY2027')) ,priceExplanation),'PRICE explanation immediately precedes search periods');
   await fits(search,'PRICE search record');
-  await card.screenshot({path:`${output}/${width}-price-search-record.png`});
+  await card.filter({hasText:priceExplanation}).screenshot({path:`${output}/${width}-price-search-record.png`});
   note(width,'tucson-PRICE-explanation','exact wording once before periods in canonical and search records',1);
   await search.close();
  }
@@ -307,13 +342,16 @@ async function pdf01TucsonCompact(){
  await page.locator('[data-category="funding"]').click();
  await page.locator('#category-filter').selectOption('2025');
  await page.locator('#next').click();
- assert.equal(await page.locator('#page-count').textContent(),'Page 2 of 2');
- assert((await page.locator('#count').textContent()).startsWith('7 matches'));
+ const matches=dataset.records.filter(r=>r.scope==='tucson'&&r.category==='funding'&&match(r.id,'2025'));
+ const current=matches.slice(6,12);
+ assert.equal(current[0].id,id,'PRICE still leads the second page after the six earlier matches');
+ assert.equal(await page.locator('#page-count').textContent(),'Page 2 of '+Math.ceil(matches.length/6));
+ assert((await page.locator('#count').textContent()).startsWith(matches.length+' matches'));
  await page.locator('#print-record-scope').selectOption('current');
  await page.locator('#print-compact').press('Enter');
  const report=page.locator('#print-sheet'),records=report.locator('.print-record');
- assert.equal(await records.count(),1,'PDF-01 prints one current-page record, not all seven matches');
- assert.equal(await records.getAttribute('data-record-key'),'tucson:funding-explorer.html#'+id);
+ assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.recordKey)),current.map(row=>row.key),'PDF-01 prints only the current page');
+ assert.equal(await records.first().getAttribute('data-record-key'),'tucson:funding-explorer.html#'+id);
  assert.equal(await records.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in Compact');
  const terms=[
   'PRICE home-repair packet agreement term: July 1, 2026–June 30, 2029',
@@ -324,14 +362,14 @@ async function pdf01TucsonCompact(){
  assert((await report.textContent()).includes(cityPeriod),'PDF-01 retains the separate City award period');
  const name='tucson-2025-page2-compact-pdf01';
  // Match the saved Chromebook sample's A4 paper; other existing PDF cases retain Letter.
- await pdf(page,name,[id],'A4');
+ await pdf(page,name,current.map(row=>row.id),'A4');
  const text=execPDF('pdftotext',[`${output}/${name}.pdf`,'-'],{encoding:'utf8',maxBuffer:8*1024*1024});
  const compact=text.replace(/\s+/g,'');
  assert.equal(compact.split(priceExplanation.replace(/\s+/g,'')).length-1,1,'PRICE explanation appears once in Compact PDF');
  assert(compact.indexOf(priceExplanation.replace(/\s+/g,''))<compact.indexOf('CountyFY2027'),'PRICE explanation precedes formal Compact periods');
  for(const term of [...terms,cityPeriod])assert(compact.includes(term.replace(/\s+/g,'')),'PDF-01 dates retained in exported PDF');
  assert.equal((text.match(/Record ID:\s*county-price-funding-2026/g)||[]).length,1,'PDF-01 one primary record in PDF');
- assert(compact.includes('7matchingrecords.Currentpageonly:1records.'),'PDF-01 separates total matches from printed count');
+ assert(compact.includes(matches.length+'matchingrecords.Currentpageonly:'+current.length+'records.'),'PDF-01 separates total matches from printed count');
  for(const qualification of [
   'County FY2027 housing allocations',
   'does not prove spending or services in every included year',
@@ -340,13 +378,13 @@ async function pdf01TucsonCompact(){
   'The September figure does not establish Pima County spending or what services were delivered.',
   'Later spending and the current available balance remain unverified.'
  ])assert(compact.includes(qualification.replace(/\s+/g,'')),'PDF-01 retains period scope and qualifications');
- note(1280,'tucson-PDF-01','2025 page two / Current page / Compact; both exact County agreement terms; separate City period; one primary record',1);
+ note(1280,'tucson-PDF-01','2025 page two / Current page / Compact; both exact County agreement terms; separate City period; one PRICE record',current.length);
  await page.getByRole('button',{name:'← Back to search',exact:true}).click();
  await page.locator('#print').press('Enter');
- assert.equal(await records.count(),1,'Full prints the same single current-page record');
+ assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.recordKey)),current.map(row=>row.key),'Full prints the same current page');
  assert.equal(await records.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in Full');
  const fullName='tucson-2025-page2-full-price-context';
- await pdf(page,fullName,[id],'A4');
+ await pdf(page,fullName,current.map(row=>row.id),'A4');
  const fullText=execPDF('pdftotext',[`${output}/${fullName}.pdf`,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,'');
  assert.equal(fullText.split(priceExplanation.replace(/\s+/g,'')).length-1,1,'PRICE explanation appears once in Full PDF');
  assert(fullText.indexOf(priceExplanation.replace(/\s+/g,''))<fullText.indexOf('CountyFY2027'),'PRICE explanation precedes formal Full periods');

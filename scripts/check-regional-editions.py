@@ -803,7 +803,9 @@ original_keys = Counter(record['key'] for record in original_records)
 # Check the one exact new identity, then retain the historical addition checks
 # against the verified pre-P-CHIP catalog. The full live catalog is pinned above.
 pchip_previous_catalog = json.loads(pchip_preserved_bytes('data/category-search.json'))['records']
-assert Counter(record['key'] for record in api['CATALOG']) == Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
+funding_records = json.loads((ROOT / '_data/tucson_funding.json').read_text())['records']
+funding_keys = Counter('tucson:funding-explorer.html#' + r['id'].lower() for r in funding_records)
+assert Counter(record['key'] for record in api['CATALOG']) == funding_keys + Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
  'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127',
  'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
  'phoenix:PHX-HCV-001', 'tucson:arizona-housing-research-2026-11-14',

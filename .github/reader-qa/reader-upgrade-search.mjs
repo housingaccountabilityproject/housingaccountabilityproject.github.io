@@ -267,9 +267,9 @@ try {
         assert.equal(await guide.getAttribute('href'), 'evidence.html#source-excerpts');
       }
       const coverage = await page.locator('#coverage-audit').textContent();
-      assert(coverage.includes('256 unique records and 259 regional placements'));
-      assert(coverage.includes('231 records have at least one indexed year, and 25 have none.'));
-      assert(coverage.includes('391 overlapping text chunks across 14 pages'));
+      assert(coverage.includes('437 unique records and 440 regional placements'));
+      assert(coverage.includes('412 records have at least one indexed year, and 25 have none.'));
+      assert(coverage.includes('571 overlapping text chunks across 14 pages'));
       await query.fill(queryText);
       await query.press('Enter');
       const row = page.locator(`#results [data-record-key="${record}"]`);

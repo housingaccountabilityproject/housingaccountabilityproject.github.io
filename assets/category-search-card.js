@@ -48,6 +48,11 @@ function summary(r){return r.shortSummary||r.displaySummary||(r.id==='federal-al
 function related(r){return (r.sourceIds||[]).filter(id=>id!==r.id).join(' · ')||'Not separately listed; follow the evidence links';}
 function fields(r,programNames){
  const agency=useful(r.agency)||missing,place=r.place||scopes[r.scope]+' · regional search scope';
+ if(r.tucsonFunding){
+  const citations=r.programPeriod.evidence.map((item,i)=>r.sourceIds[i]+' · '+item.locator);
+  return [['Program',r.programs.join(' · ')],['Recipient / area',r.place],
+          ['Funding year / period',period(r)],['Source',citations.join(' / ')]];
+ }
  if(r.category==='funding')return [['Program',(programNames||r.programs||[]).join(' · ')||missing],['Administering body',agency],['Place / scope',place],['Funding year / period',period(r)],['Period review',root.HAPFundingPeriods?.reviewLabel(root.HAPFundingPeriods.get(r.scope,r.id))||'Published baseline · funding-period review pending']];
  if(r.category==='sources')return [['Issuer',agency],['Document date',documentDate(r)],['Period covered',period(r)],['Status',r.label||missing]];
  if(r.category==='questions')return [['Place / scope',place],['Period',period(r)],['Related evidence',related(r)]];
