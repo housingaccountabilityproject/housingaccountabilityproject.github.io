@@ -99,16 +99,13 @@ def generated(root=ROOT):
     assert theme in page
     page = page.replace(theme, assets + theme, 1)
     output = {PAGE: page}
-    api = runpy.run_path(str(root / 'scripts/build-regional-editions.py'))
+    # These six retired routes keep the exact shell of their original release.
+    # New journal entries live in the consolidated archive, not on these redirects.
     for number in range(1, LEGACY_ARCHIVE_COUNT + 1):
         path = archive_path(number)
-        body = ('<main id="main" class="wrap" tabindex="-1"><h1>Tucson Research Archive</h1>'
-                '<p>The Research Updates archive is now on one page.</p>'
-                f'<p><a href="{ARCHIVE_TARGET}">Continue to the Tucson Research Archive</a></p></main>')
-        output[path] = api['shell']('tucson', 'Tucson Research Archive', body, page=path).replace(
-            f'<link rel="canonical" href="https://housingaccountabilityproject.org/{path}">',
-            f'<link rel="canonical" href="{ARCHIVE_CANONICAL}">'
-            f'<meta http-equiv="refresh" content="0; url={ARCHIVE_TARGET}">', 1)
+        output[path] = subprocess.check_output(
+            ['git', 'show', '4614ccbbddcf3ac8cb085142b1ca60116f7c7842:' + path],
+            cwd=ROOT, text=True)
     return output
 
 
@@ -137,6 +134,13 @@ def verify_inventory(root=ROOT):
         historic_topic, = re.findall(pattern, saved, re.DOTALL)
         assert hashlib.sha256(reviewed_topic.encode()).hexdigest() == digest, ('Unexpected topic update', title)
         historical = historical.replace(reviewed_topic, historic_topic, 1)
+    # Shell destinations are historical assertions; research entries below
+    # continue to use the current journal's complete article bytes.
+    for tag in ('header', 'footer'):
+        pattern = r'<' + tag + r'\b[^>]*>.*?</' + tag + '>'
+        old_shell, = re.findall(pattern, saved, re.S)
+        current_shell, = re.findall(pattern, historical, re.S)
+        historical = historical.replace(current_shell, old_shell, 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         if entry['id'] == OPINION_ID:

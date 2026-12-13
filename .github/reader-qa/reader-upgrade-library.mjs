@@ -67,7 +67,9 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a').count(),29);
+        assert.equal(await page.locator('main a').count(),32);
+        assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
+          ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
           ['library-by-region','library-reports','library-reference']);
         const extras=card.getByText(`More ${region === 'tucson' ? 'Tucson' : 'Phoenix'} research`,{exact:true});

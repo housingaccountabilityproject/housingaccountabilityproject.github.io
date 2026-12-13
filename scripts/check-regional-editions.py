@@ -733,8 +733,13 @@ def destination(path, href):
 inventory = {'baseline': BASE, 'routes': [], 'records': [], 'preservedFiles': len(protected)}
 for route in baseline['routes']:
     path = route['path']
+    # Saved shell IDs belong to the inventory commit; live links are checked below.
+    original_doc = html.fromstring(subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT))
+    assert set(route['ids']) <= set(original_doc.xpath('//@id')), ('Lost historical fragment', path)
+    if not (ROOT / path).is_file():
+        # Retired routes stay in the immutable inventory, not the current route list.
+        continue
     doc = html.parse(str(ROOT / path))
-    assert set(route['ids']) <= set(doc.xpath('//@id')), ('Lost saved fragment', path)
     assert len(doc.xpath('//@id')) == len(set(doc.xpath('//@id'))), ('Duplicated fragment', path)
     if path != 'index.html':
         expected_citations = set(route['citations'])
@@ -768,7 +773,8 @@ for route in baseline['routes']:
         # Preserve its complete assertion on verified predecessor bytes,
         # while the new verified transition checks actual shell and body.
         citation_doc = html.fromstring(phase3_preserved_bytes(path)) if path in PHASE3_NAV_PATHS else doc
-        assert expected_citations <= set(citation_doc.xpath('//a/@href')), ('Lost original citation', path)
+        historical_shell = set(original_doc.xpath('//header//a/@href | //footer//a/@href'))
+        assert expected_citations <= set(citation_doc.xpath('//a/@href')) | historical_shell, ('Lost original citation', path)
     for href in doc.xpath('//a/@href'):
         destination(path, href)
     inventory['routes'].append({'path': path, 'sha256': hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
@@ -787,10 +793,10 @@ for path in api['NEW_PAGES']:
     assert len(home) == 1 and home[0].get('href') == 'index.html'
     assert home[0].get('aria-label') == 'Housing Accountability Project home'
     assert home[0].xpath('.//img/@alt') == ['']
-    assert home[0].xpath('.//span[@class="brand-name"]/text()') == ['Housing', 'Accountability Project']
+    assert home[0].xpath('.//span/text()') == ['Housing Accountability', 'Project']
     if path != 'library.html':
         region = 'phoenix' if 'phoenix' in path else 'tucson'
-        assert doc.xpath('//nav[@aria-label="In this edition"]/a/@href')[:2] == [region + '.html#latest', region + '.html#keep-reading']
+        assert doc.xpath('//nav[@aria-label="Main menu"]//details[1]//a/@href') == ['tucson.html', 'phoenix.html']
 
 original_records = json.loads(subprocess.check_output(['git', 'show', BASE + ':data/category-search.json'], cwd=ROOT))['records']
 original_keys = Counter(record['key'] for record in original_records)

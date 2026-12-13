@@ -5,7 +5,7 @@ import {existsSync, readdirSync, mkdirSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {assertReaderContrast} from './reader-contrast.mjs';
-import {openNavigation,closeNavigation} from './browser-navigation.mjs';
+import {openNavigation,closeNavigation,followLibraryRoute} from './browser-navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = process.env.CITY_TEST_BASE_URL || 'http://127.0.0.1:8768';
@@ -52,31 +52,17 @@ try {
         await assertReaderContrast(page, path);
         continue;
       }
-      if(await page.locator('body[data-editorial-navigation="true"]').count()) {
-        assert.equal(await page.locator('.mast').count(),1,path);
-        assert.equal(await page.locator('.footer').count(),1,path);
-        assert(await page.locator('.footer').getByRole('link',{name:'About',exact:true}).isVisible());
-        assert.equal(await page.locator('.footer').getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
-        assert.equal(await page.locator('nav[aria-label="Regional editions"] a').count(),3);
-        if(width===320)pageIds.set(path,new Set(await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id))));
-        assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),`${path} overflow at ${width}`);
-        await assertReaderContrast(page,path);
-        continue;
-      }
-      assert.equal(await page.locator('.city-header').count(),1,path);
-      assert.equal(await page.locator('.city-footer').count(),1,path);
+      assert.equal(await page.locator('.hap-menu-head').count(),1,path);
+      const footer=page.locator('footer');
+      assert.equal(await footer.count(),1,path);
+      assert.deepEqual(await footer.locator('.hap-utility a').allTextContents(),['About','Contact','Privacy','Updates feed']);
+      assert.equal(await footer.getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
       await openNavigation(page);
-      for(const [region, name] of [['.city-main-nav','About'],['.city-footer','About the project']]) {
-        const about=page.locator(region).getByRole('link',{name,exact:true});
-        if(region==='.city-footer')await closeNavigation(page);
-        assert(await about.isVisible(),`${path}: ${name} is available at ${width}`);
-        assert.equal(await about.evaluate(link=>link.pathname),'/about.html',path);
-      }
+      assert.deepEqual(await page.locator('.hap-primary > details > summary').allTextContents(),['Regions','Housing Help']);
+      assert.deepEqual(await page.locator('.hap-primary > a').allTextContents(),['Research Library']);
+      await closeNavigation(page);
       if(width===320)pageIds.set(path,new Set(await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id))));
       assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),`${path} overflow at ${width}`);
-      if(!['index.html','about.html','contact.html','privacy.html'].includes(path)) {
-        assert.deepEqual(await page.locator('.city-main-nav>a').allTextContents(),['Overview','About','Projects','Funding','Questions','Sources','Search']);
-      }
       await assertReaderContrast(page,path);
     }
     const appearance=[];
@@ -92,7 +78,7 @@ try {
     }
     for(const path of ['tucson/index.html','phoenix/index.html']) {
       await page.goto(base+'/'+path);
-      appearance.push(await page.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,font:getComputedStyle(document.body).fontFamily,heading:getComputedStyle(document.querySelector('h1')).fontFamily,nav:getComputedStyle(document.querySelector('.city-header')).backgroundColor})));
+      appearance.push(await page.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,font:getComputedStyle(document.body).fontFamily,heading:getComputedStyle(document.querySelector('h1')).fontFamily,nav:getComputedStyle(document.querySelector('.hap-menu-head')).backgroundColor})));
       assert.equal(await page.locator('.city-learning-grid>a').count(),4);
       assert.deepEqual(await page.locator('.mockhero nav a').allTextContents(),['Projects','Funding','Questions','Browse the evidence']);
       const overviewDate=page.locator('[data-overview-snapshot]').filter({has:page.locator('time')});
@@ -103,8 +89,8 @@ try {
       assert.equal(await page.locator('.city-project-grid>.city-project-card').count(),2);
       assert.equal(await page.locator('.city-stage-grid>li').count(),4);
       await openNavigation(page);
-      await page.locator('.city-more>summary').click();
-      const menu=await page.locator('.city-more>div').boundingBox();
+      await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
+      const menu=await page.locator('.hap-primary .hap-dropdown').first().locator('div').boundingBox();
       assert(menu.x>=0&&menu.x+menu.width<=width,`${path}: resources menu fits the viewport`);
       await page.keyboard.press('Escape');
       await page.getByRole('button',{name:'Show all research',exact:true}).click();
@@ -117,29 +103,29 @@ try {
     }
     assert.deepEqual(appearance[0],appearance[1],'both cities share a theme');
     await openNavigation(page);
-    await page.locator('.city-switcher').getByRole('link',{name:'Tucson & Pima County',exact:true}).click();
+    await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
+    await page.locator('.hap-primary').getByRole('link',{name:'Tucson & Pima',exact:true}).click();
     assert(page.url().endsWith('/tucson.html'));
-    await page.locator('.landing-remaining > summary').getByText('More research links',{exact:true}).click();
-    await page.getByRole('link',{name:'Older regional overview',exact:true}).click();
+    await followLibraryRoute(page,'tucson','Overview');
     assert(page.url().endsWith('/tucson/index.html'));
     await openNavigation(page);
-    await page.locator('.city-main-nav').getByRole('link',{name:'Search',exact:true}).click();
+    await followLibraryRoute(page,'tucson','Search');
     await page.getByLabel('Search these records',{exact:true}).fill('"El Portal"');
     await page.getByRole('button',{name:'Search',exact:true}).click();
     assert(await page.locator('#results article').count()>0);
     await page.locator('#reset').click();
     assert.equal(await page.locator('#query').inputValue(),'');
     await openNavigation(page);
-    await page.locator('.city-switcher').getByRole('link',{name:'Phoenix & Maricopa County',exact:true}).click();
+    await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
+    await page.locator('.hap-primary').getByRole('link',{name:'Phoenix & Maricopa',exact:true}).click();
     assert(page.url().endsWith('/phoenix.html'));
-    await page.locator('.landing-remaining > summary').getByText('More research links',{exact:true}).click();
-    await page.getByRole('link',{name:'Older regional overview',exact:true}).click();
+    await followLibraryRoute(page,'phoenix','Overview');
     assert(page.url().endsWith('/phoenix/index.html'));
     await openNavigation(page);
-    await page.locator('.city-main-nav').getByRole('link',{name:'Funding',exact:true}).click();
+    await followLibraryRoute(page,'phoenix','Funding');
     await page.locator('[data-view="funding"][aria-pressed="true"]').waitFor();
     await openNavigation(page);
-    await page.locator('.city-main-nav').getByRole('link',{name:'Sources',exact:true}).click();
+    await followLibraryRoute(page,'phoenix','Sources');
     await page.locator('[data-view="source"][aria-pressed="true"]').waitFor();
     await page.locator('#source-program').selectOption('home');
     await page.locator('#source-format').selectOption('dataset-metadata');
@@ -163,7 +149,7 @@ try {
       return result;
     }),{same:true,marks:3,images:0,cleared:true});
     await openNavigation(page);
-    await page.locator('.city-main-nav').getByRole('link',{name:'Projects',exact:true}).click();
+    await followLibraryRoute(page,'phoenix','Projects');
     await page.getByRole('searchbox').fill('Moreland');
     const morelandRecord=page.locator('#project-moreland').getByRole('link',{name:'Read the record for The Moreland',exact:true});
     assert.equal(await morelandRecord.getAttribute('href'),'projects/moreland.html');
@@ -238,9 +224,9 @@ try {
   await noScript.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
   const plain=await noScript.newPage();
   await plain.goto(base+'/');
-  assert(await plain.locator('.city-menu-toggle').isHidden());
-  assert(await plain.locator('.city-menu-close').isHidden(),'inactive drawer controls stay hidden without JavaScript');
-  assert(await plain.getByRole('navigation',{name:'Main navigation'}).isVisible());
+  assert(await plain.locator('.hap-menu-toggle').isHidden());
+  assert.equal(await plain.locator('.city-menu-close').count(),0,'the shared menu needs no drawer close control');
+  assert(await plain.getByRole('navigation',{name:'Main menu',exact:true}).isVisible());
   await plain.locator('.city-home-hero').getByRole('link',{name:'About the project and founder',exact:true}).click();
   assert.equal(new URL(plain.url()).pathname,'/about.html');
   assert(await plain.locator('main h1').isVisible(),'About opens without JavaScript');

@@ -10,7 +10,7 @@ from site_inspection_preservation import ATOM_FEED_ID, verify_atom_feed
 files=[*ROOT.glob('*.html'),*ROOT.glob('reports/*.html')]
 pages={('tucson/index.html' if p.name=='index.html' else p.relative_to(ROOT).as_posix()):html.parse(str(ROOT/'tucson/index.html' if p.name=='index.html' else p)) for p in files if not p.name.startswith('google')}
 for rel,doc in pages.items():
- actual_rel='tucson/index.html' if rel=='index.html' else rel
+ actual_rel=rel
  ids=doc.xpath('//@id');assert len(ids)==len(set(ids)),('duplicate ID',rel)
  assert len(doc.xpath('//h1'))==len(doc.xpath('//main'))==1,('landmarks',rel)
  if rel == '404.html':
@@ -24,8 +24,8 @@ for rel,doc in pages.items():
              and not urlsplit(url).scheme for url in doc.xpath('//@src | //@href'))
   assert not etree.parse(str(ROOT/'sitemap.xml')).xpath(
       '//*[local-name()="loc" and text()="https://housingaccountabilityproject.org/404.html"]')
- else:
-  assert doc.xpath('//nav[@aria-label="Reader tools"]'),('reader tools',rel)
+ elif not doc.xpath('//meta[translate(@http-equiv,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="refresh"]'):
+  assert len(doc.xpath('//header//nav[@id="hap-primary"][@aria-label="Main menu"]'))==1,('main menu',rel)
   assert doc.xpath('//link[@rel="alternate"][@type="application/atom+xml"]'),('feed discovery',rel)
   assert len(doc.xpath('//script[@data-goatcounter]'))==1,('analytics count',rel)
  for href in doc.xpath('//a/@href|//script/@src|//link[@rel="stylesheet"]/@href|//img/@src'):

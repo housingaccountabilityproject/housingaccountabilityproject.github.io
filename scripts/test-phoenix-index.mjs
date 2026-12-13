@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
-import {openNavigation} from './browser-navigation.mjs';
+import {openNavigation,followLibraryRoute} from './browser-navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const approvedLists = JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json', import.meta.url)));
@@ -228,8 +228,7 @@ try {
     await page.getByRole('button', {name: 'Clear filters'}).click();
     assert.equal(await projects.count(), 6); assert.match(await page.locator('#connection-count').textContent(), /^19 of /);
 
-    await openNavigation(page);
-    await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Questions'}).click();
+    await followLibraryRoute(page,'phoenix','Questions');
     await page.waitForURL(base + '/phoenix/questions.html');
     await page.waitForLoadState('load');
     const questions = page.locator('[data-connection-entry]:visible');
@@ -320,10 +319,10 @@ try {
       await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
       assert.equal(await identifiers.getAttribute('open'), null, 'closed screen notes restored after print');
       assert.notEqual(await locator.getAttribute('open'), null, 'already-open source note stays open');
-      const navigation = page.getByRole('navigation', {name: 'Main navigation'});
+      const navigation = page.getByRole('navigation', {name: 'Main menu', exact:true});
       await openNavigation(page);
-      assert.equal(await navigation.getByRole('link').count(), 7);
-      await navigation.getByRole('link', {name: 'Projects'}).click();
+      assert.equal(await navigation.locator('a').count(), 5);
+      await followLibraryRoute(page,'phoenix','Projects');
       assert(page.url().endsWith('/phoenix/projects.html'));
     }
     await page.close();

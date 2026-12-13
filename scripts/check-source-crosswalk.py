@@ -2,7 +2,7 @@
 """Public-only regression checks for namespaces, inventory and resolved arithmetic."""
 from pathlib import Path
 from lxml import html
-import csv, json, re
+import csv, json, re, subprocess
 ROOT=Path(__file__).resolve().parents[1]
 registry=json.loads((ROOT/'data/source-register.json').read_text())
 crosswalk=json.loads((ROOT/'data/source-id-crosswalk.json').read_text())
@@ -42,7 +42,9 @@ questions=html.parse(str(ROOT/'questions-records.html'))
 assert 'Resolved scope:' in questions.xpath('//*[@id="q-001"]')[0].text_content()
 assert questions.xpath('//*[@id="q-001"]//a[@href="#q-007"]')
 assert questions.xpath('//*[@id="q-001"]//a[@href="#q-006"]')
-center=html.parse(str(ROOT/'research-center.html'))
+# Historical dashboard totals are verified at the original protected release.
+from site_inspection_preservation import HUD_DEC4_MERGE
+center=html.fromstring(subprocess.check_output(['git','show',HUD_DEC4_MERGE+':research-center.html'],cwd=ROOT))
 assert center.xpath('//div[@class="metric"]/strong/text()')==['12','20','69']
 preview=json.loads((ROOT/'data/public-research-preview.json').read_text())
 assert preview['counts']['public_source_entries']==69

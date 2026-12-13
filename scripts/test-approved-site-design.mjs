@@ -24,25 +24,25 @@ try{
   for(const width of [320,390,700]){
     const page=await pageFor(width);await page.goto(base+'/phoenix/index.html');
     await openNavigation(page);
-    assert(await page.getByRole('dialog',{name:'Explore the website'}).isVisible());
-    assert(await page.locator('main').evaluate(node=>node.inert));
-    const close=page.getByRole('button',{name:'Close menu',exact:true});
-    assert(await close.evaluate(node=>node===document.activeElement));
-    await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Privacy');
-    await page.keyboard.press('Tab');assert(await close.evaluate(node=>node===document.activeElement));
+    const toggle=page.locator('.hap-menu-toggle');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert(!await page.locator('main').evaluate(node=>node.inert));
+    const regions=page.locator('.hap-primary .hap-dropdown').first();
+    await regions.locator('summary').focus();await page.keyboard.press('Enter');
+    assert.notEqual(await regions.getAttribute('open'),null);
     await assertReaderContrast(page,'open mobile navigation');
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.city-menu-toggle').getAttribute('aria-expanded'),'false');
-    assert(await page.locator('.city-menu-toggle').evaluate(node=>node===document.activeElement));
-    assert(!await page.locator('main').evaluate(node=>node.inert));
+    assert.equal(await regions.getAttribute('open'),null);
+    assert(await regions.locator('summary').evaluate(node=>node===document.activeElement));
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert(await toggle.evaluate(node=>node===document.activeElement));
     await openNavigation(page);await page.setViewportSize({width:1280,height:900});
-    // The viewport update is acknowledged before Chromium dispatches the media query change.
-    await page.waitForFunction(()=>document.querySelector('.city-menu-toggle').getAttribute('aria-expanded')==='false');
-    assert.equal(await page.locator('.city-menu-toggle').getAttribute('aria-expanded'),'false');
-    assert(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Projects',exact:true}).isVisible());
+    await page.waitForFunction(()=>document.querySelector('.hap-menu-toggle').getAttribute('aria-expanded')==='false');
+    assert(await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).isVisible());
     assert(!await page.locator('main').evaluate(node=>node.inert));await page.close();
   }
-  console.log('PASS mobile menu: focus trap, Escape/return focus, inert restoration, contrast and resize.');
+  console.log('PASS mobile menu: keyboard dropdowns, Escape/return focus, ordinary page access, contrast and resize.');
   const page=await pageFor();
   await page.goto(base+'/phoenix/projects.html');
   await page.locator('#city-project-stage').selectOption('planned');

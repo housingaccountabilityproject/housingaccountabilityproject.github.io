@@ -64,11 +64,17 @@ if __name__ == "__main__":
             continue
         styles = doc.xpath('//head/style|//head/link[@rel="stylesheet"]')
         assert any(style.get("href", "").endswith("assets/reader-tools.css") for style in styles), path
-        assert styles[-1].get("href", "").split('?',1)[0].endswith("assets/city-layout.css"), path
+        assert [style.get("href", "").split('?', 1)[0].split('/')[-1]
+                for style in styles[-2:]] == ['city-layout.css', 'site-menu.css'], path
+        menu_css = (ROOT / 'assets/site-menu.css').read_text()
+        assert all(selector.strip().startswith(('.hap-', '.city-footer>.hap-utility'))
+                   for block in re.findall(r'([^{}]+)\{', menu_css)
+                   if not block.strip().startswith('@')
+                   for selector in block.split(',')), 'Menu CSS escapes its shell'
         for panel in panels:
             for element in [panel, *panel.iterdescendants()]:
                 assert not re.search(r"(?:^|;)\s*(?:color|background(?:-color)?)\s*:", element.get("style", "")), (path, "inline panel color requires review")
         panel_count += len(panels)
-    # The Research Center history disclosure uses the same light panel rules.
-    assert panel_count == 9, ("panel inventory changed; review new uses", panel_count)
+    # The retired Research Center no longer contributes a reader callout.
+    assert panel_count == 8, ("panel inventory changed; review new uses", panel_count)
     print(f"PASS: {panel_count} light reader panels; explicit foreground and child/link rules; calculated WCAG contrast {ratios}. Source checks only, not a rendered accessibility audit.")
