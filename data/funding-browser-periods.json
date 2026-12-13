@@ -2333,7 +2333,7 @@
           }
         ],
         "issues": [
-          "FY2025 federal expenditures, FY2026 owner/manager payments and draft approximate $62.8m narrative are different source periods/measures. Unaudited reserves $920,490 and operating-surplus wording still require reconciliation; no source-year error or usable cash inferred."
+          "FY2025 federal expenditures and FY2026 owner/manager payments cover different periods and measures. FY2026 voucher receipts remain unconfirmed. Unaudited reserves $920,490 and operating-surplus wording still require reconciliation; no source-year error or usable cash inferred."
         ],
         "nextSources": [],
         "unknownComponents": []
@@ -2363,7 +2363,7 @@
         "checked_on": "2026-11-13",
         "source_basis": "ID/key/scope reconciled to the evidence-backed regional JSON handoff; period, stage, unknown components and source conflicts retained.",
         "unresolved": [
-          "FY2025 federal expenditures, FY2026 owner/manager payments and draft approximate $62.8m narrative are different source periods/measures. Unaudited reserves $920,490 and operating-surplus wording still require reconciliation; no source-year error or usable cash inferred."
+          "FY2025 federal expenditures and FY2026 owner/manager payments cover different periods and measures. FY2026 voucher receipts remain unconfirmed. Unaudited reserves $920,490 and operating-surplus wording still require reconciliation; no source-year error or usable cash inferred."
         ],
         "handoff_status": "verified"
       }
