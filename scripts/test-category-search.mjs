@@ -56,6 +56,20 @@ function pdfText(path){
 const pdfLinks=path=>execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
 mkdirSync(output,{recursive:true});
 
+// Chromium can reload tab icons on detail/Back navigation. Give the browser
+// the same icon bytes inline so the zero-request check needs no exceptions.
+async function inlineTabIcons(page) {
+ const files=['brand/logo-mark.svg','brand/favicon-32.png','brand/favicon-16.png','phoenix-review/favicon.svg'];
+ for(const icon of await page.locator('head link[rel~="icon"]').all()){
+  const href=await icon.evaluate(link=>link.href);
+  const file=files.find(name=>href===base+'/assets/'+name);
+  assert(file,'Unexpected search tab icon: '+href);
+  const mime=file.endsWith('.svg')?'image/svg+xml':'image/png';
+  const bytes=readFileSync(root+'assets/'+file,'base64');
+  await icon.evaluate((link,src)=>{link.href=src},'data:'+mime+';base64,'+bytes);
+ }
+}
+
 async function inspectPDF(page, scope, category, mode, expected, suffix=''){
  const path=`${output}/${scope}-${category}-${mode}${suffix}.pdf`;
  await page.pdf({path,...pdfOptions});
@@ -91,7 +105,9 @@ try {
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   await page.context().route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
-  await page.goto(base+path);await page.waitForLoadState('networkidle');
+  await page.goto(base+path);
+  await inlineTabIcons(page);
+  await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),scope+' overflow '+width);
   for(const id of ['region','type','facet','program'])assert(await page.locator('#'+id).isVisible(),id+' visible');assert(await page.locator('#more-filters summary').isVisible());await page.locator('#more-filters summary').click();assert(await page.locator('#year').isVisible());assert(await page.locator('#stagewrap').isHidden());
