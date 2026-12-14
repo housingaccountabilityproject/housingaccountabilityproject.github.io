@@ -48,5 +48,23 @@
       "record": "FUND-PUB-006",
       "program": "ESG"
     }
+  ],
+  "SRC-074": [
+    {
+      "record": "FUND-PUB-034",
+      "program": "CDBG"
+    },
+    {
+      "record": "FUND-PUB-103",
+      "program": "HOME"
+    },
+    {
+      "record": "FUND-PUB-076",
+      "program": "ESG"
+    },
+    {
+      "record": "FUND-PUB-131",
+      "program": "HOPWA"
+    }
   ]
 }

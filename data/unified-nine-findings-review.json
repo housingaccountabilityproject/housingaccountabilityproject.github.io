@@ -1,0 +1,449 @@
+[
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-041",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Solana Villas: reported bond authorization and closing",
+    "place": "Phoenix IDA",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2022,
+      2023
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Arizona IDA adopted Resolution 2022-31 on July 21, 2022, granting final approval for up to $33 million in Solana Villas revenue notes. The IDA closed-transactions schedule lists $33 million closed on October 25, 2022.",
+    "limit": "Bond approval and reported closing are financing stages, not project expenditure or payment. Executed bond documents and County draw/payment records are separate evidence.",
+    "url": "https://arizonaida.com/wp-content/uploads/2022/08/FINAL-7-21-2022-AZIDA-Board-Meeting-Minutes-EXECUTED.pdf",
+    "locator": "Arizona IDA · July 21, 2022 executed board minutes, Resolution 2022-31",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-041",
+    "related": [
+      "PHX-ON-PROJECT-102",
+      "PHX-ON-PROJECT-103"
+    ],
+    "terms": "Resolution 2022-18 records Arizona Finance Authority review of the same proceedings; it is not an additional $33 million. The County’s $2 million ARPA award and six-unit designation remain separate assistance records. funding /phoenix/index.html PHX-WEB-041",
+    "program": "Conduit financing",
+    "key": "phoenix:phoenix:PHX-WEB-041",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://arizonaida.com/wp-content/uploads/2022/08/FINAL-7-21-2022-AZIDA-Board-Meeting-Minutes-EXECUTED.pdf",
+        "label": "Arizona IDA · July 21, 2022 executed board minutes, Resolution 2022-31"
+      },
+      {
+        "url": "https://arizonaida.com/about/",
+        "label": "Arizona IDA · closed transactions table · Roers – Solana Villas"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "Resolution 2022-18 records Arizona Finance Authority review of the same proceedings; it is not an additional $33 million. The County’s $2 million ARPA award and six-unit designation remain separate assistance records."
+    ],
+    "filterPairs": [
+      [
+        "Board & council records",
+        "Conduit financing"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Board & council records"
+    ],
+    "filterPrograms": [
+      "Conduit financing"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-042",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "The Moreland Phase I: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-250644 reports $10,000,000.00 in cumulative obligations and $3,188,970.57 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-042",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: not shown in this row. Project/phase: The Moreland Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only; 132 planned units (131 affordable plus one manager). Phase II is a separate 105-unit phase. funding /phoenix/index.html PHX-WEB-042",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-042",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: not shown in this row. Project/phase: The Moreland Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only; 132 planned units (131 affordable plus one manager). Phase II is a separate 105-unit phase."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-044",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Solana Villas: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-125957 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-044",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH06. Project/phase: Solana Villas. The original Treasury workbook hash is recorded in the private crosswalk. Six ARPA-assisted homes are a subset of the 200-home community. funding /phoenix/index.html PHX-WEB-044",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-044",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH06. Project/phase: Solana Villas. The original Treasury workbook hash is recorded in the private crosswalk. Six ARPA-assisted homes are a subset of the 200-home community."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-045",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Alta Vista Ranch: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-126677 reports $2,565,000.00 in cumulative obligations and $2,565,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-045",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH15. Project/phase: Alta Vista Ranch. The original Treasury workbook hash is recorded in the private crosswalk. Homeownership project; this financial row does not establish title transfers or household outcomes. funding /phoenix/index.html PHX-WEB-045",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-045",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH15. Project/phase: Alta Vista Ranch. The original Treasury workbook hash is recorded in the private crosswalk. Homeownership project; this financial row does not establish title transfers or household outcomes."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-046",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "The Cascalote: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-126641 reports $9,500,000.00 in cumulative obligations and $9,500,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-046",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH10. Project/phase: The Cascalote. The original Treasury workbook hash is recorded in the private crosswalk. Treasury’s older description says 144 units; later County/operator records report 148. Do not infer four added units. funding /phoenix/index.html PHX-WEB-046",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-046",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH10. Project/phase: The Cascalote. The original Treasury workbook hash is recorded in the private crosswalk. Treasury’s older description says 144 units; later County/operator records report 148. Do not infer four added units."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-047",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Centerline on Glendale · Phase I: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-125960 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-047",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH08. Project/phase: Centerline on Glendale · Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only: 186 total phase homes; County identifies 13 ARPA-assisted units within that scope. funding /phoenix/index.html PHX-WEB-047",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-047",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH08. Project/phase: Centerline on Glendale · Phase I. The original Treasury workbook hash is recorded in the private crosswalk. Phase I only: 186 total phase homes; County identifies 13 ARPA-assisted units within that scope."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-048",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Centerline on Glendale · Phase II: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-125965 reports $3,000,000.00 in cumulative obligations and $3,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-048",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH09. Project/phase: Centerline on Glendale · Phase II. The original Treasury workbook hash is recorded in the private crosswalk. Phase II only: 182 total phase homes; County identifies 12 ARPA-assisted units within that scope. funding /phoenix/index.html PHX-WEB-048",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-048",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH09. Project/phase: Centerline on Glendale · Phase II. The original Treasury workbook hash is recorded in the private crosswalk. Phase II only: 182 total phase homes; County identifies 12 ARPA-assisted units within that scope."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-050",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Suncrest Vista at Canyon Trails: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-198633 reports $2,000,000.00 in cumulative obligations and $2,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-050",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH35. Project/phase: Suncrest Vista at Canyon Trails. The original Treasury workbook hash is recorded in the private crosswalk. County/City records identify ten ARPA-assisted homes within the reported senior community. funding /phoenix/index.html PHX-WEB-050",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-050",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH35. Project/phase: Suncrest Vista at Canyon Trails. The original Treasury workbook hash is recorded in the private crosswalk. County/City records identify ten ARPA-assisted homes within the reported senior community."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-051",
+    "type": "Funding",
+    "region": "Phoenix & Maricopa County",
+    "title": "Cross Winds at Three Star Pointe: recipient-reported Treasury amounts through March 31, 2026",
+    "place": "U.S. Department of the Treasury",
+    "period": "Reporting-period year, not funding action or current active period.",
+    "years": [
+      2026
+    ],
+    "stage": "Verified source record · qualification retained",
+    "lead": "",
+    "desc": "Treasury’s Q1 2026 project row TPN-232630 reports $10,583,125.00 in cumulative obligations and $2,811,329.76 in cumulative recipient-reported expenditures through March 31, 2026.",
+    "limit": "Cumulative recipient-submitted expenditures are not independently verified vendor payments, final cost, construction completion, occupancy or available homes.",
+    "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+    "locator": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+    "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-051",
+    "related": [
+      "PHX-ON-US-001"
+    ],
+    "terms": "County project ID: 22HDARPH36. Project/phase: Cross Winds at Three Star Pointe. The original Treasury workbook hash is recorded in the private crosswalk. ARPA row only. The separately reported $6,140,196 HOME-ARP amount is not verified paid; the County-hosted signed agreement and reimbursement records remain open. funding /phoenix/index.html PHX-WEB-051",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "key": "phoenix:phoenix:PHX-WEB-051",
+    "unknownPeriod": false,
+    "facetValues": [],
+    "citations": [
+      {
+        "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+        "label": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026"
+      }
+    ],
+    "historicalLinks": [],
+    "evidenceNotes": [
+      "County project ID: 22HDARPH36. Project/phase: Cross Winds at Three Star Pointe. The original Treasury workbook hash is recorded in the private crosswalk. ARPA row only. The separately reported $6,140,196 HOME-ARP amount is not verified paid; the County-hosted signed agreement and reimbursement records remain open."
+    ],
+    "filterPairs": [
+      [
+        "Award tables & datasets",
+        "ARPA / State and Local Fiscal Recovery Funds"
+      ]
+    ],
+    "filterSourceTypes": [
+      "Award tables & datasets"
+    ],
+    "filterPrograms": [
+      "ARPA / State and Local Fiscal Recovery Funds"
+    ]
+  }
+]
