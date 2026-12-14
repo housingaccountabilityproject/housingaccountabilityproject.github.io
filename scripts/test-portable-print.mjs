@@ -21,7 +21,8 @@ function portable(data,label){
  for(const link of targets){assert(!link.file,label+' remote/local file action '+link.file);assert(/^(https:|mailto:)/i.test(link.uri||''),label+' nonportable URI '+link.uri);assert(!/localhost|127\.0\.0\.1/.test(link.uri),label+' preview target');}
  const short=data.pages.map((p,i)=>({page:i+1,text:p.text.trim()})).filter(p=>p.text.length<=25);
  assert.equal(short.length,0,label+' blank/border-only page: '+JSON.stringify({total:data.pages.length,short}));
- assert(!/^(Read in context|Full record in context)/.test(data.pages.at(-1).text.trim()),label+' context-only final page');
+ const lastPage=data.pages.at(-1).text.trim();
+ assert(!/^(Read in context|Full record in context)/.test(lastPage) && lastPage!=='Published HAP record',label+' context-only final page');
  return targets.length;
 }
 async function exportPDF(page,name,format,check){
@@ -116,14 +117,31 @@ try{
    await page.locator('#close-print').click();assert.equal(await page.locator('#'+prefix+'-page').textContent(),state);assert.equal(await page.evaluate(()=>document.activeElement.id),'preview-print');
   }
  }
- // Category searches: both regions, every category and print scope/detail.
- for(const region of ['tucson','phoenix'])for(const category of ['sources','questions','funding','updates'])for(const scope of ['current','all'])for(const detail of ['compact','full']){
-  await page.goto(pathToFileURL(root+(region==='phoenix'?'/phoenix':'')+'/search.html').href);await page.reload();
-  await page.locator('[data-category="'+category+'"]').click();if(await page.locator('#next').isEnabled())await page.locator('#next').click();
-  const state=await page.locator('#page-count').textContent();await page.locator('#print-record-scope').selectOption(scope);await page.locator(detail==='compact'?'#print-compact':'#print').click();
-  const records=await page.locator('.print-record').evaluateAll(ns=>ns.map(n=>({key:n.dataset.recordKey,id:n.querySelector('h2')?.textContent})));
-  await exportPDF(page,`${region}-${category}-${scope}-${detail}`,'Letter',data=>{for(const r of records)assert(norm(data.pages.map(p=>p.text).join(' ')).includes(norm(r.id)),r.key+' title retained');});
-  await page.getByRole('button',{name:'← Back to search',exact:true}).click();assert.equal(await page.locator('#page-count').textContent(),state);assert.equal(await page.evaluate(()=>document.activeElement.id),detail==='compact'?'print-compact':'print');
+ // Export page two and all matches for each Unified Search record type.
+ for(const region of ['tucson','phoenix'])for(const type of ['Sources','Questions','Funding','Updates','Projects'])for(const scope of ['current','all'])for(const detail of ['compact','full']){
+  await page.goto(pathToFileURL(root+(region==='phoenix'?'/phoenix':'')+'/search.html').href);
+  await page.locator('#type').selectOption(type);
+  await page.locator('#next').click();
+  const state=await page.locator('#page-count').innerText();
+  const visible=await page.locator('#groups .card').evaluateAll(cards=>cards.map(card=>card.dataset.recordKey));
+  const allCount=parseInt(await page.locator('#count').innerText(),10);
+  assert(allCount>6,'All matches extend beyond one page');
+  await page.locator('#print-scope').selectOption(scope);
+  const button='print-'+(detail==='compact'?'compact':'full');
+  await page.locator('#'+button).click();
+  const records=await page.locator('#print-sheet .print-record').evaluateAll(nodes=>nodes.map(node=>({
+   key:node.dataset.recordKey,title:node.querySelector('h2').textContent
+  })));
+  assert.equal(new Set(records.map(r=>r.key)).size,scope==='current'?visible.length:allCount);
+  assert.equal(records.length,scope==='current'?visible.length:allCount);
+  if(scope==='current')assert.deepEqual(records.map(r=>r.key),visible,'exact current page');
+  await exportPDF(page,`${region}-${type}-${scope}-${detail}`,'Letter',data=>{
+   const flat=norm(data.pages.map(p=>p.text).join(' '));
+   for(const r of records)assert(flat.includes(norm(r.title)),r.key+' title retained');
+  });
+  await page.locator('#close-print').click();
+  assert.equal(await page.locator('#page-count').innerText(),state);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),button);
  }
  // Actual browser accessibility trees, not a claim of ChromeVox speech.
  const cdp=await page.context().newCDPSession(page);

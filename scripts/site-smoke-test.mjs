@@ -119,12 +119,28 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
-  await page.locator('#category-funding').click();
-  await page.locator('#query').fill('MC-HOME-WEB-001');
-  await page.locator('#query').press('Enter');
-  const home = page.locator('#results [data-record-key="phoenix:MC-HOME-WEB-001"]');
-  await home.getByText('Full record, dates & source notes', {exact:true}).click();
-  const notes = await home.innerText();
+  const unifiedState = await page.evaluate(()=>({
+    rows:Array.isArray(window.HAP_UNIFIED_RECORDS),
+    count:Array.isArray(window.HAP_UNIFIED_RECORDS)?window.HAP_UNIFIED_RECORDS.length:0,
+    formHidden:document.getElementById('search')?.hidden,
+    scripts:[...document.scripts].map(script=>script.src).filter(Boolean)
+  }));
+  console.log('Phoenix unified search state',width,JSON.stringify(unifiedState));
+  if (!unifiedState.rows) throw new Error(`Phoenix unified search index did not load at ${width}px: ${JSON.stringify(unifiedState)}`);
+  await page.getByRole('button',{name:'Funding',exact:true}).click();
+  await page.locator('#q').fill('MC-HOME-WEB-001');
+  if (await page.locator('#type').inputValue()!=='Funding' || await page.locator('#q').inputValue()!=='MC-HOME-WEB-001')
+    failures.push(`Maricopa HOME search controls failed to retain their values at ${width}px`);
+  const home = page.locator('#groups [data-record-key$=":MC-HOME-WEB-001"]');
+  await home.getByRole('link',{name:/Read the record/}).click();
+  if (!await page.locator('#detail').getByText('MC-HOME-WEB-001',{exact:true}).isVisible())
+    failures.push(`Maricopa HOME exact search result failed to open at ${width}px`);
+  const notes = await page.evaluate(async()=>{
+    const response=await fetch('../data/category-search.json');
+    const data=await response.json();
+    const record=data.records.find(row=>row.id==='MC-HOME-WEB-001');
+    return [record?.yearSourceCheck,record?.programPeriod?.explanation,record?.searchText].filter(Boolean).join(' ');
+  });
   if (!notes.includes('The November 10, 2026, review covered the County notice and packet listing.') ||
       !notes.includes('On December 3, 2026, HAP checked PDF page 2 of both application packets') ||
       notes.includes('the application packet bodies remain unverified')) {

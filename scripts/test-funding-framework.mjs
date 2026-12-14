@@ -1,5 +1,6 @@
 /* Browser checks of the draft UI and explicitly synthetic edge cases. No period research is verified here. */
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +12,7 @@ const base=process.env.FUNDING_TEST_BASE_URL||'http://127.0.0.1:8773';
 const output=process.env.FUNDING_TEST_OUTPUT||'/tmp/hap-funding-framework';
 const server=process.env.FUNDING_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8773','--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});
 mkdirSync(output,{recursive:true});
-const dataset=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url)));
+const phoenixRegister=JSON.parse(readFileSync(new URL('../_data/phoenix_funding.json',import.meta.url))).rows;
 const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
 const reconciliationRecordIds=Array.from({length:13},(_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
 const approvedPhoenixSourceYearMatches=[
@@ -40,7 +41,9 @@ const yearsById={
 };
 for(const {id,years} of approvedPhoenixSourceYearMatches)yearsById[id]=years;
 for(const row of approvedLists.periodAdditions)if(row.years.length)yearsById[row.id]=row.years;
-// The Explorer filters on the reported label. Category search also supports
+// These six joint reports identify two fiscal years, not a single award year.
+for(const {id,year} of phoenixRegister)if(/^\d{4}$/.test(year))yearsById[id]=[year];
+// The Explorer filters on the reported label. Unified Search also supports
 // calendar overlap for legacy dated periods, checked independently above.
 const tucson=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
 const previous=JSON.parse(readFileSync(new URL('./fixtures/six-entry-baseline.json',import.meta.url)));
@@ -56,6 +59,12 @@ for(const row of tucson.records){
  explorerYears.set(row.id.toLowerCase(),[row.year]);
 }
 const normalize=id=>id.startsWith('fund-pub-')?id.toUpperCase():id;
+const phoenixNarratives=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
+const approvedSearchIds={
+ tucson:[...legacy.map(normalize),...contextual,...additional.map(normalize)],
+ phoenix:[...phoenixNarratives,...phoenixRegister.map(row=>row.id)]
+};
+const reviewDate='Funding-period evidence checked: 2026-11-13.';
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
 const note=(width,surface,label,matches)=>log.push({width,surface,label,...(matches===undefined?{}:{matches}),passed:true});
@@ -78,12 +87,18 @@ async function share(page,expected){
  await page.goto(base+url.pathname+url.hash);
  await page.reload(); // An explicit shared URL must also survive a fresh document load.
 }
-async function pdf(page,name,ids,format='Letter'){
+async function pdf(page,name,ids,format='Letter',period=''){
  const path=`${output}/${name}.pdf`;
  await page.pdf({path,format,printBackground:false,tagged:true,timeout:90000});
  const text=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,' ');
- assert(text.includes('Funding year / period'),name+' period label in PDF');
- assert(text.includes('Period evidence checked')||text.includes('funding-period review pending'),name+' period review status in PDF');
+ if(period){
+  assert(text.includes(period),name+' correct period and year basis in PDF');
+  // PDF extraction inserts whitespace when Chromium wraps an ISO date after a hyphen.
+  assert(text.replace(/(\d-)[ ]+(?=\d)/g,'$1').includes(reviewDate),name+' dated period review in PDF');
+ }else{
+  assert(text.includes('Funding year / period'),name+' period label in PDF');
+  assert(text.includes('Period evidence checked')||text.includes('funding-period review pending'),name+' period review status in PDF');
+ }
  for(const id of ids)assert(text.includes('Record ID: '+id),name+' retains '+id);
  const links=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
  const audit=JSON.parse(execPDF('audit',[path],{encoding:'utf8',maxBuffer:80*1024*1024}));
@@ -238,159 +253,256 @@ async function primary(width,scope){
  }
  assert.equal(new URL(page.url()).search,'');await page.close();
 }
-async function category(width,scope){
- const surface=scope+'-funding-search',page=await open(width,scope==='tucson'?'/search.html':'/phoenix/search.html');
- await page.locator('[data-category="funding"]').click();
- const rows=dataset.records.filter(r=>r.scope===scope&&r.category==='funding'),ids=rows.map(r=>r.id);
- const select=page.locator('#category-filter'),input=page.locator('#query');
- assert.equal(await page.locator('#filter-label').textContent(),'Funding year / period');
+const searchPath=scope=>scope==='tucson'?'/search.html':'/phoenix/search.html';
+const cardIds=page=>page.locator('#groups article.card').evaluateAll(ns=>ns.map(n=>n.querySelector('p.meta:last-of-type').innerText));
+async function fundingSearch(width,scope){
+ const page=await open(width,searchPath(scope));
+ await page.getByRole('button',{name:'Funding',exact:true}).click();
+ await page.locator('#more-filters summary').click();
+ assert.equal(await page.locator('#type').inputValue(),'Funding','shortcut visibly selects Funding');
+ return page;
+}
+async function clearFunding(page){
+ await page.locator('#clear').press('Enter');
+ assert.equal(await page.locator('#type').inputValue(),'','Clear filters clears Record type');
+ assert.equal(await page.locator('#q').inputValue(),'','Clear filters clears the query');
+ assert.equal(await page.locator('#year').inputValue(),'','Clear filters clears the year');
+ assert(await focus(page.locator('#q')),'Clear filters returns focus to search');
+ await page.getByRole('button',{name:'Funding',exact:true}).click();
+ assert.equal(await page.locator('#type').inputValue(),'Funding','Funding is explicitly reselected');
+}
+async function indexCoverage(scope){
+ const page=await open(1280,searchPath(scope));
+ const rows=await page.evaluate(scope=>window.HAP_UNIFIED_RECORDS
+  .filter(r=>r.scope===scope&&r.type==='Funding')
+  .map(({id,key,live,years,unknownPeriod,notApplicable})=>({id,key,live,years,unknownPeriod,notApplicable})),scope);
+ const ids=rows.map(r=>r.id),expected=approvedSearchIds[scope];
+ assert.equal(new Set(ids).size,ids.length,scope+' unique Funding IDs in Unified Search');
+ assert.equal(new Set(rows.map(r=>r.key)).size,ids.length,scope+' unique Funding keys');
  if(scope==='phoenix'){
-  const expectedPhoenixCategoryFundingIds=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
-  assert.deepEqual(ids,expectedPhoenixCategoryFundingIds,'Phoenix Funding category retains protected-main order plus exactly four reviewed IDs');
-  assert.equal(rows.length,23,'19 protected-main records plus exactly four reviewed-period additions');
- }else{
-  assert.deepEqual(ids,[...legacy.map(normalize),...contextual,...additional.map(normalize)],'Tucson originals and distinct annual records in order');
- }
- if(scope==='phoenix'){
+  assert.equal(phoenixNarratives.length,23,'19 protected-main IDs plus exactly four reviewed-period additions');
+  assert.deepEqual(ids.filter(id=>phoenixNarratives.includes(id)),phoenixNarratives,'original Phoenix records by ID in register order');
+  // Approved PR head 749ab1e, UTF-8 IDs in lexical order, LF separators, no trailing LF.
+  assert.equal(createHash('sha256').update([...ids].sort().join('\n')).digest('hex'),
+   '3c2767263191019f6b343e7d0a5f9cedf83d816bf7dbc85e217cb4502aaa3bdb','approved expanded Phoenix Funding inventory');
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');
-  assert.equal(notices[0].url,'https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09');
+  assert.equal(notices[0].live,'https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09');
  }
- async function check(expected,label){
-  assert((await page.locator('#count').textContent()).startsWith(expected.length+' match'),surface+' '+label);
-  assert.equal(await page.locator('#results article.card').count(),Math.min(6,expected.length));
-  await fits(page,surface);note(width,surface,label,expected.length);
+ assert.deepEqual(ids,expected,scope+' original and annual records in approved index order');
+ for(const row of rows){
+  assert.deepEqual(row.years.map(String),yearsById[row.id]||[],row.id+' reviewed funding years');
+  assert.equal(row.unknownPeriod,match(row.id,'__unindexed'),row.id+' unknown-period classification');
+  assert.equal(Boolean(row.notApplicable),match(row.id,'__not_applicable'),row.id+' not-applicable classification');
  }
+ note(1280,scope+'-funding-search','approved index IDs, order, unique keys and year basis',ids.length);
+ await page.close();
+}
+async function pagination(width,scope){
+ const page=await fundingSearch(width,scope),expected=approvedSearchIds[scope];
+ const paged=[],titles=[],keys=[];
+ for(let i=0;i<expected.length;i+=6){
+  const cards=page.locator('#groups article.card');
+  assert.equal(await cards.count(),Math.min(6,expected.length-i),'cards on page '+(i/6+1));
+  paged.push(...await cardIds(page));
+  titles.push(...await cards.locator('h3').allInnerTexts());
+  keys.push(...await cards.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)));
+  const next=page.locator('#next');
+  assert.equal(await next.isDisabled(),i+6>=expected.length,'Next disabled only on final page');
+  if(i+6<expected.length)await next.press('Enter');
+ }
+ assert.equal(new Set(paged).size,paged.length,'complete pagination has no duplicate IDs');
+ assert.deepEqual([...paged].sort(),[...expected].sort(),'complete pagination retains every approved funding record');
+ const ordered=await page.evaluate(scope=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===scope&&r.type==='Funding')
+  .sort((a,b)=>a.title.localeCompare(b.title)).map(({key,id,title})=>({key,id,title})),scope);
+ assert.deepEqual(keys,ordered.map(r=>r.key),'paginated Funding keys in title order');
+ assert.deepEqual(paged,ordered.map(r=>r.id),'visible IDs agree with their indexed keys');
+ assert.deepEqual(titles,ordered.map(r=>r.title),'visible titles agree with their indexed keys');
+ note(width,scope+'-funding-search','complete pagination',paged.length);
+ await page.close();
+}
+async function checkSearch(page,width,scope,expected,label){
+ const surface=scope+'-funding-search';
+ assert.equal(Number((await page.locator('#count').innerText()).match(/^\d+/)?.[0]),expected.length,surface+' '+label);
+ const visible=await cardIds(page);
+ assert.equal(visible.length,Math.min(6,expected.length));
+ for(const id of visible)assert(expected.includes(id),surface+' '+label+' unexpected visible ID '+id);
+ if(expected.length<=6)assert.deepEqual([...visible].sort(),[...expected].sort(),surface+' '+label+' exact IDs');
+ await fits(page,surface);note(width,surface,label,expected.length);
+}
+async function category(width,scope){
+ const page=await fundingSearch(width,scope),ids=approvedSearchIds[scope];
+ const select=page.locator('#year'),input=page.locator('#q');
+ const check=(expected,label)=>checkSearch(page,width,scope,expected,label);
+ assert.equal(await page.locator('label[for="year"]').innerText(),'Year');
  await check(ids,'initial');
  if(scope==='phoenix'){
   await select.selectOption('__unindexed');
   await input.fill('CFI FY27-086-09');
   await check(['phoenix-home-rental-cfi-fy27-086-09'],'new HOME solicitation without an established funding period');
-  assert.equal(await page.locator('#results article.card').getAttribute('data-record-key'),'phoenix:phoenix-home-rental-cfi-fy27-086-09');
-  await page.locator('#reset').press('Enter');
+  await clearFunding(page);
  }
- // All four category tabs retain search and their existing filter; period is a Funding-only concept.
- for(const category of ['sources','questions','updates','funding']){
-  await page.locator(`[data-category="${category}"]`).press('Enter');
+ for(const category of ['Sources','Questions','Updates','Projects','Funding']){
+  await page.locator('#type').selectOption(category);
   assert(await input.isVisible());assert(await select.isVisible());assert.equal(await select.inputValue(),'');
-  if(width===390||width===1280){await page.locator('#search-panel').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:`${output}/${width}-${scope}-category-${category}.png`});}
+  assert.equal(await page.locator('#stagewrap').isVisible(),category==='Funding','Funding stage belongs only to Funding');
+  if(width===390||width===1280){await page.locator('#search').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:`${output}/${width}-${scope}-category-${category}.png`});}
  }
  const values=await select.locator('option').evaluateAll(ns=>ns.map(n=>n.value));
+ const years=[...new Set(ids.flatMap(id=>yearsById[id]||[]))].sort().reverse();
+ assert.deepEqual(values,['',...years,'__unindexed',...(scope==='phoenix'?['__not_applicable']:[])],'all and only funding years');
  for(const value of values){await select.selectOption(value);await check(ids.filter(id=>match(id,value)),'period='+value);}
  const wanted=scope==='tucson'?'2028':'2027';await select.selectOption(wanted);
  const target=scope==='tucson'?'county-price-funding-2026':'MC-HOME-WEB-001';
  await input.fill(target);await check([target],'year plus search');
  await input.fill('no-funding-record-68937');await check([],'year plus no matches');assert.equal(await select.inputValue(),wanted);
- await page.locator('#reset').press('Enter');assert.equal(await select.inputValue(),'');assert(await focus(input));
+ await clearFunding(page);
  await select.focus();await select.press('Home');await select.press('ArrowDown');
  const keyboardYear=await select.locator('option').nth(1).getAttribute('value');
  assert.equal(await select.inputValue(),keyboardYear,'native keyboard selection changes the regional Funding filter');
  await check(ids.filter(id=>match(id,keyboardYear)),'native keyboard year selection');
- await page.locator('#reset').press('Enter');
- const paged=[];do{paged.push(...await page.locator('#results article').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)));if(await page.locator('#next').isDisabled())break;await page.locator('#next').press('Enter');}while(true);
- assert.deepEqual(paged,rows.map(r=>r.key));note(width,surface,'complete pagination',paged.length);
- const year=scope==='tucson'?'__unindexed':'2028';await select.selectOption(year);
- const selected=ids.filter(id=>match(id,year));
- await share(page,{scope,category:'funding',year,page:1});
- assert.equal(await select.inputValue(),year);await check(selected,'shared filter restored');
- const card=page.locator('#results article.card').first();
- assert((await card.textContent()).includes('Funding year / period'));
- assert((await card.textContent()).includes('Period evidence checked: 2026-11-13'));
- if(scope==='tucson')assert((await card.textContent()).includes('Unknown / not established'));
+ await clearFunding(page);await check(ids,'clear and reselect restores full Funding scope');
+ if(width===390||width===1280){await page.locator('#search').scrollIntoViewIfNeeded();await page.screenshot({path:`${output}/${width}-${scope}-funding-search.png`});}
+ await page.locator('#type').selectOption('Sources');
+ assert(await page.locator('#stagewrap').isHidden(),'funding stage is absent for source records');
+ const sourceId=scope==='tucson'?'SRC-108':'PHX-CITY-027';
+ await input.fill(sourceId);await select.selectOption('2025');
+ await check([sourceId],'source reporting period');
+ assert((await page.locator('#groups article .meta').first().innerText()).includes('2025'),'source reporting period is visible');
+ await select.selectOption('2026');await check([],'auditor signature date is not the reporting period');
+ await page.close();
+}
+async function searchPrint(width,scope){
+ const page=await fundingSearch(width,scope),surface=scope+'-funding-search';
+ const select=page.locator('#year'),year=scope==='tucson'?'__unindexed':'2028';
+ await select.selectOption(year);
+ const selected=approvedSearchIds[scope].filter(id=>match(id,year));
+ await share(page,{region:scope==='tucson'?'Tucson & Pima County':'Phoenix & Maricopa County',type:'Funding',year,page:1});
+ assert.equal(await select.inputValue(),year);
+ await checkSearch(page,width,scope,selected,'shared filter restored');
+ if(await page.locator('#more-filters').getAttribute('open')===null)await page.locator('#more-filters summary').click();
+ const card=page.locator('#groups article.card').first();
+ const period=scope==='tucson'?'Unknown / not established':'HUD PY2027–2028 HOME competitions';
+ assert((await card.locator('.meta').first().innerText()).includes(period),'visible period matches the chosen year basis');
+ assert((await card.innerText()).includes(reviewDate),'period evidence review date remains distinct from action dates');
  if(width===390||width===1280)await card.screenshot({path:`${output}/${width}-${scope}-search-selected-record.png`});
- const ax=await page.locator('#search-panel').ariaSnapshot();assert.match(ax,/combobox "Funding year \/ period"/);writeFileSync(`${output}/${width}-${surface}-accessibility.txt`,ax);
+ const ax=await page.locator('#search').ariaSnapshot();assert.match(ax,/combobox "Year"/);writeFileSync(`${output}/${width}-${surface}-accessibility.txt`,ax);
  await select.focus();assert.equal(await select.evaluate(n=>getComputedStyle(n).outlineStyle),'solid');
  for(const mode of ['compact','full']){
-  const button=page.locator(mode==='full'?'#print':'#print-compact');await button.press('Enter');
-  assert.equal(await page.locator('#print-sheet .print-record').count(),selected.length);
-  assert((await page.locator('#print-sheet').textContent()).includes('Funding year / period'));
-  if(width===1280)await pdf(page,`${scope}-search-${mode}`,selected);
-  await page.getByRole('button',{name:'← Back to search',exact:true}).press('Enter');
+  const button=page.locator('#print-'+mode);await button.press('Enter');
+  const printed=page.locator('#print-sheet .print-record');
+  assert.equal(await printed.count(),selected.length);
+  for(const id of selected)assert((await printed.innerText()).includes('Record ID: '+id+' ·'),'exact selected ID in print');
+  assert((await printed.innerText()).includes(period),'print retains the chosen period basis');
+  assert((await printed.innerText()).includes(reviewDate),'print retains the review date');
+  if(width===1280)await pdf(page,`${scope}-search-${mode}`,selected,'Letter',period);
+  await page.locator('#close-print').press('Enter');
   assert(await focus(button));assert.equal(await select.inputValue(),year);
   note(width,surface,mode+' print and return',selected.length);
  }
  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#print-sheet .print-record').count(),selected.length);
  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert.equal(await select.inputValue(),year);
- await page.locator('#reset').click();await check(ids,'clear restores full Funding scope');
- if(width===390||width===1280){await page.locator('#search-panel').scrollIntoViewIfNeeded();await page.screenshot({path:`${output}/${width}-${scope}-funding-search.png`});}
- await page.locator('[data-category="sources"]').click();assert((await page.locator('#filter-help').textContent()).includes('reporting / event years'));
+ await clearFunding(page);await checkSearch(page,width,scope,approvedSearchIds[scope],'clear and reselect after print');
  await page.close();
 }
-async function pdf01TucsonCompact(){
- for(const width of [390,1280]){
-  const canonical=await open(width,'/funding-explorer.html');
-  const annotation=canonical.locator('#county-price-funding-2026 > .funding-period');
-  assert.equal(await annotation.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in the canonical record');
-  assert.equal(await annotation.locator(':scope > p').first().textContent(),priceExplanation);
-  assert((await annotation.locator(':scope > p').nth(1).textContent()).startsWith('Funding year / period: '),'PRICE explanation immediately precedes canonical periods');
-  await fits(canonical,'PRICE canonical record');
-  await annotation.screenshot({path:`${output}/${width}-price-canonical-explanation.png`});
-  await canonical.close();
-  const search=await open(width,'/search.html');
-  await search.locator('[data-category="funding"]').click();
-  await search.locator('#category-filter').selectOption('2025');
-  await search.locator('#next').click();
-  const card=search.locator('#results article.card');
-  assert.equal(await card.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in the search record');
-  assert(await card.locator('.card-fields dd').evaluateAll((nodes,wording)=>nodes.some(n=>n.firstElementChild?.textContent===wording&&n.firstElementChild.nextSibling?.textContent.startsWith('County FY2027')) ,priceExplanation),'PRICE explanation immediately precedes search periods');
-  await fits(search,'PRICE search record');
-  await card.filter({hasText:priceExplanation}).screenshot({path:`${output}/${width}-price-search-record.png`});
-  note(width,'tucson-PRICE-explanation','exact wording once before periods in canonical and search records',1);
-  await search.close();
- }
- const page=await open(1280,'/search.html'),id='county-price-funding-2026';
- await page.locator('[data-category="funding"]').click();
- await page.locator('#category-filter').selectOption('2025');
- await page.locator('#next').click();
- const matches=dataset.records.filter(r=>r.scope==='tucson'&&r.category==='funding'&&match(r.id,'2025'));
- const current=matches.slice(6,12);
- assert.equal(current[0].id,id,'PRICE still leads the second page after the six earlier matches');
- assert.equal(await page.locator('#page-count').textContent(),'Page 2 of '+Math.ceil(matches.length/6));
- assert((await page.locator('#count').textContent()).startsWith(matches.length+' matches'));
- await page.locator('#print-record-scope').selectOption('current');
- await page.locator('#print-compact').press('Enter');
- const report=page.locator('#print-sheet'),records=report.locator('.print-record');
- assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.recordKey)),current.map(row=>row.key),'PDF-01 prints only the current page');
- assert.equal(await records.first().getAttribute('data-record-key'),'tucson:funding-explorer.html#'+id);
- assert.equal(await records.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in Compact');
- const terms=[
-  'PRICE home-repair packet agreement term: July 1, 2026–June 30, 2029',
-  'PRICE eviction-prevention/legal-services packet agreement term: July 1, 2026–June 30, 2029'
- ];
- for(const term of terms)assert.equal(await report.getByText(term,{exact:true}).count(),1,'PDF-01 exact agreement dates appear once per component');
- const cityPeriod='City of Tucson full federal PRICE award: January 15, 2025–September 20, 2032';
- assert((await report.textContent()).includes(cityPeriod),'PDF-01 retains the separate City award period');
- const name='tucson-2025-page2-compact-pdf01';
+const priceId='county-price-funding-2026';
+const priceTerms=[
+ 'PRICE home-repair packet agreement term: July 1, 2026–June 30, 2029',
+ 'PRICE eviction-prevention/legal-services packet agreement term: July 1, 2026–June 30, 2029'
+];
+const cityPeriod='City of Tucson full federal PRICE award: January 15, 2025–September 20, 2032';
+function checkPrice(text,label){
+ const compact=text.replace(/\s+/g,'');
+ const wording=priceExplanation.replace(/\s+/g,'');
+ assert.equal(compact.split(wording).length-1,1,label+' one PRICE explanation');
+ const terms=priceTerms.map(term=>term.replace(/\s+/g,''));
+ for(const term of terms)assert.equal(compact.split(term).length-1,1,label+' exact dated agreement term once per component');
+ assert(compact.includes(wording+terms.join('')+cityPeriod.replace(/\s+/g,'')),label+' explanation immediately precedes both County terms and separate City award dates');
+}
+async function priceCards(width){
+ const canonical=await open(width,'/funding-explorer.html');
+ const annotation=canonical.locator('#county-price-funding-2026 > .funding-period');
+ assert.equal(await annotation.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in the canonical record');
+ assert.equal(await annotation.locator(':scope > p').first().textContent(),priceExplanation);
+ assert((await annotation.locator(':scope > p').nth(1).textContent()).startsWith('Funding year / period: '),'PRICE explanation immediately precedes canonical periods');
+ await fits(canonical,'PRICE canonical record');
+ await annotation.screenshot({path:`${output}/${width}-price-canonical-explanation.png`});
+ await canonical.close();
+ const search=await fundingSearch(width,'tucson');
+ await search.locator('#year').selectOption('2025');
+ const card=search.locator('#groups article.card').filter({has:search.getByText(priceId,{exact:true})});
+ assert.equal(await card.count(),1,'one PRICE card on the title-ordered first page');
+ checkPrice(await card.innerText(),'PRICE search');
+ await fits(search,'PRICE search record');
+ await card.screenshot({path:`${output}/${width}-price-search-record.png`});
+ note(width,'tucson-PRICE-explanation','exact wording once before periods in canonical and search records',1);
+ await search.close();
+}
+async function pricePrint(mode){
+ const page=await fundingSearch(1280,'tucson');
+ await page.locator('#year').selectOption('2025');
+ const matches=approvedSearchIds.tucson.filter(id=>match(id,'2025'));
+ const pages=Math.ceil(matches.length/6);
+ assert.equal(await page.locator('#page-count').innerText(),'Page 1 of '+pages);
+ assert((await page.locator('#count').innerText()).startsWith(matches.length+' of '));
+ await page.locator('#print-scope').selectOption('current');
+ const button=page.locator('#print-'+mode),report=page.locator('#print-sheet'),records=report.locator('.print-record');
+ // Unified Search sorts by title. Exercise a later page independently of PRICE's new first-page position.
+ await page.locator('#next').press('Enter');
+ assert.equal(await page.locator('#page-count').innerText(),'Page 2 of '+pages);
+ const secondPage=await cardIds(page);
+ assert.equal(secondPage.length,6);
+ assert(!secondPage.includes(priceId));
+ await button.press('Enter');
+ assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),secondPage.map(id=>'tucson:tucson:funding-explorer.html#'+id.toLowerCase()),mode+' prints only the current second page');
+ await page.locator('#close-print').press('Enter');
+ assert.equal(await page.locator('#page-count').innerText(),'Page 2 of '+pages);
+ await page.locator('#previous').press('Enter');
+ const current=await cardIds(page);
+ assert.deepEqual(current,['FUND-PUB-001','FUND-PUB-033',priceId,'FUND-PUB-006','FUND-PUB-075','FUND-PUB-004'],'title-ordered 2025 page containing PRICE');
+ await button.press('Enter');
+ assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),current.map(id=>'tucson:tucson:funding-explorer.html#'+id.toLowerCase()),mode+' prints only the current PRICE page');
+ checkPrice(await report.innerText(),mode+' preview');
+ const name='tucson-2025-price-'+mode;
  // Match the saved Chromebook sample's A4 paper; other existing PDF cases retain Letter.
- await pdf(page,name,current.map(row=>row.id),'A4');
+ await pdf(page,name,current,'A4','County FY2027 housing allocations');
  const text=execPDF('pdftotext',[`${output}/${name}.pdf`,'-'],{encoding:'utf8',maxBuffer:8*1024*1024});
  const compact=text.replace(/\s+/g,'');
- assert.equal(compact.split(priceExplanation.replace(/\s+/g,'')).length-1,1,'PRICE explanation appears once in Compact PDF');
- assert(compact.indexOf(priceExplanation.replace(/\s+/g,''))<compact.indexOf('CountyFY2027'),'PRICE explanation precedes formal Compact periods');
- for(const term of [...terms,cityPeriod])assert(compact.includes(term.replace(/\s+/g,'')),'PDF-01 dates retained in exported PDF');
- assert.equal((text.match(/Record ID:\s*county-price-funding-2026/g)||[]).length,1,'PDF-01 one primary record in PDF');
- assert(compact.includes(matches.length+'matchingrecords.Currentpageonly:'+current.length+'records.'),'PDF-01 separates total matches from printed count');
+ checkPrice(text,mode+' A4 PDF');
+ assert.equal((compact.match(/RecordID:county-price-funding-2026/g)||[]).length,1,mode+' one primary PRICE record in PDF');
+ assert(compact.includes(matches.length+'matchingrecords·'+current.length+'printed'),mode+' separates total matches from printed count');
  for(const qualification of [
   'County FY2027 housing allocations',
   'does not prove spending or services in every included year',
   'Reporting cutoff: September 2026 (FY2026 month 12), checked November 19, 2026.',
   'November 8 article · August snapshot',
   'The September figure does not establish Pima County spending or what services were delivered.',
-  'Later spending and the current available balance remain unverified.'
- ])assert(compact.includes(qualification.replace(/\s+/g,'')),'PDF-01 retains period scope and qualifications');
- note(1280,'tucson-PDF-01','2025 page two / Current page / Compact; both exact County agreement terms; separate City period; one PRICE record',current.length);
- await page.getByRole('button',{name:'← Back to search',exact:true}).click();
- await page.locator('#print').press('Enter');
- assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.recordKey)),current.map(row=>row.key),'Full prints the same current page');
- assert.equal(await records.getByText(priceExplanation,{exact:true}).count(),1,'PRICE explanation appears once in Full');
- const fullName='tucson-2025-page2-full-price-context';
- await pdf(page,fullName,current.map(row=>row.id),'A4');
- const fullText=execPDF('pdftotext',[`${output}/${fullName}.pdf`,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,'');
- assert.equal(fullText.split(priceExplanation.replace(/\s+/g,'')).length-1,1,'PRICE explanation appears once in Full PDF');
- assert(fullText.indexOf(priceExplanation.replace(/\s+/g,''))<fullText.indexOf('CountyFY2027'),'PRICE explanation precedes formal Full periods');
- assert.equal((fullText.match(/RecordID:county-price-funding-2026/g)||[]).length,1,'Full one primary record in PDF');
- for(const qualification of ['does not prove spending or services in every included year','full signatures, reimbursements and actual outcomes remain unverified'])assert(fullText.includes(qualification.replace(/\s+/g,'')),'Full retains existing funding and execution qualifications');
- note(1280,'tucson-PRICE-explanation','Full: exact wording once before periods, one primary record and existing qualifications',1);
+  'Later spending and the current available balance remain unverified.',
+  'Full execution, reimbursements and actual household outcomes remain unverified.'
+ ])assert(compact.includes(qualification.replace(/\s+/g,'')),mode+' retains '+qualification);
+ note(1280,'tucson-PDF-01',mode+' current page and A4: both County terms, separate City period, one PRICE record and qualifications',current.length);
+ await page.locator('#close-print').press('Enter');
+ assert.equal(await page.locator('#year').inputValue(),'2025');
+ assert.deepEqual(await cardIds(page),current);
+ await page.close();
+}
+async function unifiedPricePeriods(width){
+ const page=await open(width,'/search.html');
+ await page.locator('#q').fill('county-price-funding-2026');
+ const card=page.locator('#groups article').filter({hasText:'county-price-funding-2026'});
+ assert.equal(await card.count(),1,'one exact PRICE result');
+ const required=[priceExplanation,
+  'PRICE home-repair packet agreement term: July 1, 2026–June 30, 2029',
+  'PRICE eviction-prevention/legal-services packet agreement term: July 1, 2026–June 30, 2029',
+  'City of Tucson full federal PRICE award: January 15, 2025–September 20, 2032'];
+ for(const text of required)assert((await card.innerText()).includes(text),'PRICE result retains '+text);
+ for(const mode of ['compact','full']){
+  await page.locator(mode==='compact'?'#print-compact':'#print-full').click();
+  const report=page.locator('#print-sheet');
+  for(const text of required)assert((await report.innerText()).includes(text),mode+' retains '+text);
+  assert.equal(await report.locator('.print-record').count(),1,'one exact PRICE record in '+mode);
+  await page.locator('#close-print').click();
+ }
  await page.close();
 }
 async function synthetic(width){
@@ -414,46 +526,81 @@ async function synthetic(width){
  await page.close();
 }
 async function handoffPlumbing(scope){
- // Instrumented test copy only: no production data file is written, accepted or published.
- const copy=JSON.parse(readFileSync(new URL('../data/funding-browser-periods.json',import.meta.url)));
+ // Replace one row of the delivered index in this browser context only.
  const id=scope==='tucson'?'craycroft-financing-2026':'PHX-WEB-009';
- const row=copy.records.find(r=>r.scope===scope&&r.id===id);
+ const key=scope+':'+JSON.parse(readFileSync(new URL('../data/funding-browser-periods.json',import.meta.url)))
+  .records.find(r=>r.scope===scope&&r.id===id).key;
  const testURL='https://example.invalid/hap-pr30/TEST-ONLY-period-evidence';
- row.review={status:'test_only'};
- row.programPeriod={label:'TEST DATA ONLY · grant fiscal year 2042',years:['2042'],status:'test_only',explanation:'SYNTHETIC handoff plumbing check; not a verified funding finding.',evidence:[{url:testURL,locator:'TEST source reference · not research'}]};
- row.knownDates=[...(row.knownDates||[]),{date:'2099-01-01',years:['2099'],label:'TEST source/event 2099 · excluded from Funding years'}];
- const page=await open(1280,scope==='tucson'?'/search.html':'/phoenix/search.html');
- await page.route('**/assets/funding-periods-data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.HAP_FUNDING_PERIODS_DATA='+JSON.stringify(copy).replaceAll('<','\\u003c')+';'}));
- await page.reload();await page.locator('[data-category="funding"]').click();
- assert.equal(await page.locator('#category-filter option[value="2099"]').count(),0,'test event date never becomes a funding year');
- await page.locator('#category-filter').selectOption('2042');
- assert((await page.locator('#count').textContent()).startsWith('1 match'));
- assert.equal(await page.locator('#results article').getAttribute('data-record-key'),row.key);
- assert((await page.locator('#results article').textContent()).includes('TEST DATA — not verified research'));
+ const testFields={
+  period:'TEST DATA ONLY · grant fiscal year 2042',years:[2042],unknownPeriod:false,notApplicable:false,
+  desc:'TEST DATA — not verified research',
+  periodExplanation:'SYNTHETIC handoff plumbing check; not a verified funding finding.',
+  knownDates:['2099-01-01 TEST source/event 2099 · excluded from Funding years'],
+  citations:[{url:testURL,label:'TEST source reference · not research'}]
+ };
+ const page=await open(1280,searchPath(scope));
+ await page.route('**/assets/unified-search-data.js',async route=>{
+  const response=await route.fetch();
+  const body=await response.text()+'\nObject.assign(window.HAP_UNIFIED_RECORDS.find(r=>r.key==='+JSON.stringify(key)+'),'+JSON.stringify(testFields)+');';
+  await route.fulfill({response,body});
+ });
+ await page.reload();
+ await page.getByRole('button',{name:'Funding',exact:true}).click();
+ await page.locator('#more-filters summary').click();
+ assert.equal(await page.locator('#year option[value="2099"]').count(),0,'test event date never becomes a funding year');
+ await page.locator('#year').selectOption('2042');
+ await checkSearch(page,1280,scope,[id],'synthetic period handoff');
+ assert.equal(await page.locator('#groups article').getAttribute('data-record-key'),key);
+ assert((await page.locator('#groups article').innerText()).includes(testFields.desc));
  for(const mode of ['compact','full']){
-  await page.locator(mode==='compact'?'#print-compact':'#print').click();
+  await page.locator('#print-'+mode).click();
   const report=page.locator('#print-sheet');
-  assert((await report.textContent()).includes('TEST DATA ONLY · grant fiscal year 2042'));
-  assert((await report.textContent()).includes('TEST DATA — not verified research'));
-  assert((await report.textContent()).includes('TEST source/event 2099'));
+  assert((await report.innerText()).includes(testFields.period));
+  assert((await report.innerText()).includes(testFields.desc));
+  assert((await report.innerText()).includes('TEST source/event 2099'));
   assert(await report.locator(`a[href="${testURL}"]`).count()>0,'current test period evidence reaches '+mode+' print');
-  await page.getByRole('button',{name:'← Back to search',exact:true}).click();
-  assert.equal(await page.locator('#category-filter').inputValue(),'2042');
+  await page.locator('#close-print').click();
+  assert.equal(await page.locator('#year').inputValue(),'2042');
   note(1280,scope+'-TEST-ONLY-handoff-plumbing',mode+' current period, event distinction and evidence reference',1);
  }
  await page.close();
 }
+const failures=[];
+async function group(name,run){
+ try{
+  await run();
+  console.log('PASS',name);
+ }catch(error){
+  failures.push({name,message:error.message,stack:error.stack});
+  console.error('FAIL',name,error.stack);
+  for(const [i,page] of browser.contexts().flatMap(c=>c.pages()).entries()){
+   await page.screenshot({path:`${output}/failure-${failures.length}-${i}.png`}).catch(()=>{});
+  }
+ }finally{
+  for(const context of browser.contexts())await context.close();
+ }
+}
 try{
  for(let i=0;i<50;i++){try{assert((await fetch(base+'/search.html')).ok);break;}catch(e){if(i===49)throw e;await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)});
- for(const width of [320,390,768,1280]){
-  for(const scope of ['tucson','phoenix']){await primary(width,scope);await category(width,scope);}
-  await synthetic(width);
+ for(const scope of ['tucson','phoenix']){
+  await group(scope+' funding inventory',()=>indexCoverage(scope));
+  await group(scope+' synthetic period handoff',()=>handoffPlumbing(scope));
  }
- await pdf01TucsonCompact();
- for(const scope of ['tucson','phoenix'])await handoffPlumbing(scope);
- assert.deepEqual(errors,[],'no browser errors');
+ for(const width of [390,1280]){
+  await group(width+' PRICE exact lookup',()=>unifiedPricePeriods(width));
+  await group(width+' PRICE canonical and filtered cards',()=>priceCards(width));
+ }
+ for(const mode of ['compact','full'])await group('PRICE '+mode+' A4',()=>pricePrint(mode));
+ for(const width of [320,390,768,1280]){
+  for(const scope of ['tucson','phoenix']){
+   for(const test of [primary,category,pagination,searchPrint])await group(`${width} ${scope} ${test.name}`,()=>test(width,scope));
+  }
+  await group(width+' synthetic fixture',()=>synthetic(width));
+ }
+ await group('no browser errors',()=>assert.deepEqual(errors,[]));
+ assert.equal(failures.length,0,'Failed groups: '+failures.map(f=>f.name).join(', '));
  writeFileSync(`${output}/results.json`,JSON.stringify({status:'passed',researchHandoffsAccepted:30,supplementalScopeRecord:1,syntheticDataIsNotResearch:true,checks:log,pdfs,errors},null,2));
  console.log(`PASS ${log.length} regional UI states at 320/390/768/1280px; ${pdfs.length} PDFs. Thirty research handoff records plus one scope check; synthetic edge cases remain test-only.`);
-}catch(error){writeFileSync(`${output}/failure.json`,JSON.stringify({message:error.message,stack:error.stack,checks:log,errors},null,2));for(const [i,p] of (browser?.contexts().flatMap(c=>c.pages())||[]).entries())await p.screenshot({path:`${output}/failure-${i}.png`}).catch(()=>{});throw error;}
+}catch(error){writeFileSync(`${output}/failure.json`,JSON.stringify({message:error.message,stack:error.stack,failures,checks:log,pdfs,errors},null,2));throw error;}
 finally{await browser?.close();server?.kill();}

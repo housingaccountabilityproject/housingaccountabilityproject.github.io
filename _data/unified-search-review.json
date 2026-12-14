@@ -1,0 +1,73 @@
+{
+  "PHX-WEB-027": {
+    "desc": "The draft performance report contains inconsistent rehabilitation counts; the correct count is not established.",
+    "terms": "Phoenix rehabilitation CAPER audit performance question",
+    "limit": "The draft narrative and the separate annual outcome table have not been reconciled. A final corrected report and a matched activity universe are unverified."
+  },
+  "PHX-WEB-002": {
+    "desc": "A draft performance report lists several developments as completed. The reported unit figures are excluded from this index.",
+    "terms": "25th Bell Pueblo Garfield Falcon Harmony Phoenix CAPER developments completion",
+    "limit": "Draft reported completion and HOME designations do not establish independently verified completion, occupancy, exclusive funding or HUD acceptance."
+  },
+  "PHX-CFP-WEB-003": {
+    "desc": "A proposed Capital Fund plan presents planned uses; the source-year labels conflict.",
+    "period": "Draft 2026–2030 plan; funding-period match unresolved",
+    "terms": "Phoenix Capital Fund plan proposed uses"
+  },
+  "BELL-01": {
+    "desc": "Phoenix's draft CAPER reports Bell completed. The draft-only apartment figure is excluded from this index.",
+    "terms": "25th Bell completion CAPER"
+  },
+  "BELL-05": {
+    "desc": "The draft CAPER contains a Bell affordability designation. The draft-only designation figure is excluded from this index.",
+    "terms": "25th Bell HOME affordability set aside"
+  },
+  "PHX-CITY-002": {
+    "desc": "Draft performance report. Rehabilitation narrative and a separate table have unresolved differences.",
+    "terms": "Phoenix CAPER annual performance draft Bell rehabilitation",
+    "limit": "The rehabilitation wording discrepancy remains unresolved. It does not establish misuse of funds. The draft is not a verified certificate of occupancy or proof of HUD acceptance."
+  },
+  "PHX-CITY-013": {
+    "period": "Draft 2026–2030 plan; the funding-period match and source-year labels remain unresolved.",
+    "terms": "Phoenix Capital Fund plan proposed uses"
+  },
+  "Q-008": {
+    "title": "Are the reported construction unit counts comparable?",
+    "desc": "The draft construction list includes existing apartments being rehabilitated. Current permit records show continuing construction. A comparable completed-new-home total remains unverified.",
+    "terms": "construction units Casa del Pueblo Lariat Shasta completion CAPER"
+  },
+  "SRC-088": {
+    "limit": "The policy is a review and approval draft. Its effective date and expansion are proposed; adoption is not established.",
+    "terms": "El Portal operating policies review approval draft"
+  },
+  "MC-PLAN-WEB-001": {
+    "desc": "The County notice proposes changes in consortium membership, HOME assistance and ESG goals. Adoption is unverified.",
+    "limit": "A final adopted table, funding changes and households actually assisted remain unverified.",
+    "terms": "Maricopa County proposed plan amendment HOME ESG Tempe Goodyear Buckeye Cave Creek"
+  },
+  "project-bell": {
+    "desc": "The draft annual report lists the development as completed; draft-only unit figures are excluded.",
+    "terms": "25th Bell HOME ARPA completion"
+  },
+  "project-pueblo": {
+    "desc": "The County reported an opening; the City also describes completion in a draft report.",
+    "terms": "Ascent Broadway Pueblo County opening HOME"
+  },
+  "project-garfield-ii": {
+    "desc": "The City draft report describes completion; the draft-only apartment figure is excluded.",
+    "terms": "Garfield II HOME Phoenix development"
+  },
+  "project-harmony": {
+    "desc": "The City draft report describes completion; the draft-only apartment figure is excluded.",
+    "terms": "Harmony Park Phoenix development",
+    "limit": "Do not add the draft completion count to the separately reported property inventory."
+  },
+  "project-falcon-park": {
+    "desc": "The City draft report describes completion; the draft-only apartment figure is excluded.",
+    "terms": "Residences Falcon Park HOME Phoenix"
+  },
+  "project-suncrest-vista": {
+    "desc": "The County reported a ribbon cutting; Goodyear also describes the property in a draft plan.",
+    "terms": "Suncrest Vista Canyon Trails Goodyear senior housing"
+  }
+}

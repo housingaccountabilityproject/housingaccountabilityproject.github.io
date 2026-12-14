@@ -232,30 +232,32 @@ try{
  for(const phrase of ['Let Readers Check the Evidence','SRC-125','Q-020','Website and Workbook Source-ID Crosswalk','Methodology, Source Quality'])assert(completeText.includes(phrase),phrase);
  assert(completeText.split('\f').filter(p=>p.trim()).every(p=>p.trim().length>25));
  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert.equal(await page.locator('#sources tbody tr:visible').count(),6);
- // Category search keeps existing complete reports and adds optional page scope.
+ // Unified search retains independent category orders, all/current print scopes,
+ // Back/Forward, optional terms and explicit sharing using the new selects.
  const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url))).records;
  for(const path of ['search.html','phoenix/search.html']){
   await page.goto(base+'/'+path);const region=path.startsWith('phoenix/')?'phoenix':'tucson';
-  for(const category of ['sources','questions','funding','updates']){
-   await page.locator('[data-category="'+category+'"]').click();const expected=region==='phoenix'&&category==='updates'?expectedPhoenixUpdates:data.filter(r=>r.scope===region&&r.category===category).map(r=>r.key),seen=[];
-   do{seen.push(...await page.locator('#results article').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)));if(await page.locator('#next').isDisabled())break;await page.locator('#next').click();}while(seen.length<expected.length+6);
+  for(const category of ['Sources','Questions','Funding','Updates','Projects']){
+   await page.locator('#type').selectOption(category);
+   const expected=await page.evaluate(({region,category})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===region&&r.type===category).sort((a,b)=>a.title.localeCompare(b.title)).map(r=>r.key),{region,category});const seen=[];
+   do{seen.push(...await page.locator('#groups article.card').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)));if(await page.locator('#next').isDisabled())break;await page.locator('#next').click();}while(seen.length<expected.length+6);
    assert.deepEqual(seen,expected);
-   if(region==='phoenix'&&category==='updates')assert.equal(new Set(seen).size,expected.length,'All independently approved Phoenix Updates appear once');
+   if(region==='phoenix'&&category==='Updates'){for(const id of expectedPhoenixUpdates)assert(seen.some(k=>k.endsWith(id)),id+' remains in Phoenix Updates');assert.equal(new Set(seen).size,seen.length);}
    const current=expected.slice(Math.floor((expected.length-1)/6)*6);
    for(const scope of ['all','current'])for(const mode of ['compact','full']){
-    await page.locator('#print-record-scope').selectOption(scope);await page.locator(mode==='compact'?'#print-compact':'#print').click();
-    await scopeHeaderVisible(page,'.print-header h1');
-    assert.deepEqual(await page.locator('.print-record').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),scope==='all'?expected:current);
-    assert(!(await page.locator('.print-header').textContent()).includes('Search:'));
-    await page.getByRole('button',{name:'← Back to search',exact:true}).click();
+    await page.locator('#print-scope').selectOption(scope);await page.locator(mode==='compact'?'#print-compact':'#print-full').click();
+    await scopeHeaderVisible(page,'#print-sheet h1');
+    assert.deepEqual(await page.locator('#print-sheet .print-record').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),scope==='all'?expected:current);
+    assert(!(await page.locator('#print-sheet').textContent()).includes('Search: “'));
+    await page.locator('#close-print').click();
    }
-   await page.locator('#query').fill('no-match-74389');assert(await page.locator('#empty').isVisible());assert(await page.locator('#print').isDisabled());
-   await page.locator('#reset').click();assert.match(await page.locator('#page-count').textContent(),/^Page 1 /);
+   await page.locator('#q').fill('no-match-74389');assert(await page.locator('#widen').isVisible());assert(await page.locator('#print-full').isDisabled());
+   await page.locator('#clear').click();assert.match(await page.locator('#page-count').textContent(),/^Page 1 /);
   }
-  await page.locator('[data-category="sources"]').click();await page.locator('#query').fill(region==='tucson'?'Craycroft':'HOME');await page.locator('#next').click();
+  await page.locator('#type').selectOption('Sources');await page.locator('#q').fill(region==='tucson'?'Craycroft':'HOME');await page.locator('#next').click();
   const before=await page.locator('#page-count').textContent();await page.locator('#previous').click();await page.goBack();assert.equal(await page.locator('#page-count').textContent(),before);
-  await page.locator('#include-search-terms').check();await page.locator('#print-compact').click();assert((await page.locator('.print-header').textContent()).includes('Search:'));
-  await page.getByRole('button',{name:'← Back to search',exact:true}).click();await page.locator('.search-options summary').click();await page.locator('#create-search-link').click();
+  await page.locator('#include-search-terms').check();await page.locator('#print-compact').click();assert((await page.locator('#print-sheet').textContent()).includes('Search: “'));
+  await page.locator('#close-print').click();await page.locator('.search-options summary').click();await page.locator('#create-search-link').click();
   const share=await page.locator('#shared-search-link').inputValue();const local=new URL(share);await page.goto(base+local.pathname+local.hash);
   assert(!await page.locator('#include-search-terms').isChecked());assert.equal(await page.locator('#page-count').textContent(),before);
   await page.reload();assert(!await page.locator('#include-search-terms').isChecked());assert.equal(await page.locator('#page-count').textContent(),before);

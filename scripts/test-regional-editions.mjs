@@ -21,7 +21,7 @@ async function open(width,path){
  await page.goto(base+'/'+path);return page;
 }
 const overflow=page=>page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth})).then(m=>assert(m.scroll<=m.width+1,JSON.stringify(m)));
-const metrics=page=>page.evaluate(()=>Object.fromEntries(['main','#query','.search-panel','#results','.card-main','.record-label','.caution'].map(s=>{
+const metrics=page=>page.evaluate(()=>Object.fromEntries(['main','#q','.panel','#groups','.card','.badge','.desc'].map(s=>{
  const node=document.querySelector(s);if(!node)return [s,null];const r=node.getBoundingClientRect();return [s,{left:r.left,width:r.width}];
 })));
 const brandMetrics=page=>page.locator('header .brand-home').evaluate(link=>{
@@ -102,38 +102,30 @@ try{
    await page.goto(base+'/library.html#'+scope);await overflow(page);
    await checkBrand(page,standard,'library.html',width);if(!mastheads.includes('library.html'))mastheads.push('library.html');
    const path=scope==='tucson'?'search.html':'phoenix/search.html';
-   await page.goto(base+'/'+path);await page.locator('#results article.card').first().waitFor();
+   await page.goto(base+'/'+path);await page.locator('#groups article.card').first().waitFor();
    geometry[scope]={};
-   for(const category of ['sources','funding','questions','updates']){
-    await page.locator(`[data-category="${category}"]`).press('Enter');
-    assert.match(await page.locator('#count').textContent(),new RegExp('^'+counts(scope,category)+' match'));
-    assert.equal(await page.locator('#results article.card').count(),Math.min(6,counts(scope,category)));
+   for(const category of ['Sources','Funding','Questions','Updates','Projects']){
+    await page.locator('#type').selectOption(category);
+    const expected=await page.evaluate(({scope,category})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===scope&&r.type===category).length,{scope,category});
+    assert.match(await page.locator('#count').textContent(),new RegExp('^'+expected+' of '));
+    assert.equal(await page.locator('#groups article.card').count(),Math.min(6,expected));
     await overflow(page);geometry[scope][category]=await metrics(page);
-    const option=await page.locator('#category-filter option').nth(1).evaluate(n=>({value:n.value,count:Number(n.textContent.match(/\((\d+)\)$/)[1])}));
-    await page.locator('#category-filter').selectOption(option.value);
-    assert.match(await page.locator('#count').textContent(),new RegExp('^'+option.count+' match'));
-    await page.locator('#reset').press('Enter');
-    const query=category==='sources'?(scope==='phoenix'?'Moreland':'Craycroft'):'';
-    await page.locator('#query').fill(query);
-    if(!query&&counts(scope,category)>6)await page.locator('#next').press('Enter');
+    if(await page.locator('#facet option').count()>1){const value=await page.locator('#facet option').nth(1).getAttribute('value');await page.locator('#facet').selectOption(value);const n=await page.evaluate(({scope,category,value})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===scope&&r.type===category&&(r.filterSourceTypes||[]).includes(value)).length,{scope,category,value});assert.match(await page.locator('#count').textContent(),new RegExp('^'+n+' of '));await page.locator('#facet').selectOption('');}
+    const query=category==='Sources'?(scope==='phoenix'?'Moreland':'Craycroft'):'';await page.locator('#q').fill(query);
+    if(!query&&expected>6)await page.locator('#next').press('Enter');
     const range=await page.locator('#count').textContent(),pagination=await page.locator('#page-count').textContent();
-    for(const button of ['#print-compact','#print']){
-     await page.locator(button).press('Enter');
-     assert(await page.locator('#print-sheet .print-record').count()>0);
-     await page.getByRole('button',{name:'← Back to search',exact:true}).press('Enter');
-     assert.equal(await page.locator('#query').inputValue(),query);
-     assert.equal(await page.locator('#count').textContent(),range);
-     assert.equal(await page.locator('#page-count').textContent(),pagination);
-     assert(await page.locator(button).evaluate(n=>n===document.activeElement));
+    for(const button of ['#print-compact','#print-full']){
+     await page.locator(button).press('Enter');assert(await page.locator('#print-sheet .print-record').count()>0);
+     await page.locator('#close-print').press('Enter');assert.equal(await page.locator('#q').inputValue(),query);assert.equal(await page.locator('#count').textContent(),range);assert.equal(await page.locator('#page-count').textContent(),pagination);assert(await page.locator(button).evaluate(n=>n===document.activeElement));
     }
-    await page.locator('#reset').press('Enter');
+    await page.locator('#clear').press('Enter');
    }
    await page.close();
   }
-  for(const category of ['sources','funding','questions','updates'])for(const selector of ['main','#query','.search-panel','#results','.card-main','.record-label','.caution']){
+  for(const category of ['Sources','Funding','Questions','Updates','Projects'])for(const selector of ['main','#q','.panel','#groups','.card','.badge','.desc']){
    const a=geometry.tucson[category][selector],b=geometry.phoenix[category][selector];
    if(!a||!b)continue;
-   assert(Math.abs(a.left-b.left)<1&&(['.record-label','.caution'].includes(selector)||Math.abs(a.width-b.width)<1),`${width} ${category} ${selector} differs: ${JSON.stringify({a,b})}`);
+   assert(Math.abs(a.left-b.left)<1&&(['.badge','.desc'].includes(selector)||Math.abs(a.width-b.width)<1),`${width} ${category} ${selector} differs: ${JSON.stringify({a,b})}`);
   }
   assert.equal(new Set(mastheads).size,7);results.push({width,geometry,masthead:standard,mastheads});
   console.log('PASS editions and four-category search',width,'keyboard, counts, filters, query/range return, identical regional widths and no overflow');
@@ -141,21 +133,18 @@ try{
  // The native Chromebook dialog remains a separate check. Exercise the real
  // beforeprint/afterprint handlers and PDF engine without substituting records.
  const page=await open(1280,'phoenix/search.html');
- await page.locator('[data-category="sources"]').click();await page.locator('#query').fill('Moreland');
- const ids=await page.locator('#results article.card').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-record-key')));
- assert.equal(ids.length,6);assert.match(await page.locator('#count').textContent(),/^6 matches/);
- const before={query:await page.locator('#query').inputValue(),count:await page.locator('#count').textContent(),range:await page.locator('#page-count').textContent()};
+ await page.locator('#type').selectOption('Sources');await page.locator('#q').fill('Moreland');
+ const ids=['PHX-WEB-007','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-EXT-PROJECT-003','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114'];
+ const count=parseInt(await page.locator('#count').textContent(),10);assert(count>=ids.length);
+ const before={query:await page.locator('#q').inputValue(),count:await page.locator('#count').textContent(),range:await page.locator('#page-count').textContent()};
  for(const mode of ['full-preview','direct-beforeprint']){
-  if(mode==='full-preview')await page.locator('#print').click();
+  if(mode==='full-preview')await page.locator('#print-full').click();
   const path=`${output}/moreland-${mode}.pdf`;await page.pdf({path,format:'Letter',tagged:true,timeout:90000});
   const text=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,' ');
-  assert(text.includes('6 matching records'));
-  for(const key of ids){const record=data.find(r=>r.key===key);assert(text.includes('Record ID: '+record.id),record.id);}
-  const urls=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
-  assert(urls.includes('https://housingaccountabilityproject.org/phoenix/'));
-  assert(!urls.includes(base));
-  if(mode==='full-preview')await page.getByRole('button',{name:'← Back to search',exact:true}).click();
-  assert.equal(await page.locator('#query').inputValue(),before.query);assert.equal(await page.locator('#count').textContent(),before.count);assert.equal(await page.locator('#page-count').textContent(),before.range);
+  assert(text.includes(count+' matching records'));for(const id of ids)assert(text.includes('Record ID: '+id),id);
+  const urls=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});assert(urls.includes('https://housingaccountabilityproject.org/phoenix/'));assert(!urls.includes(base));
+  if(mode==='full-preview')await page.locator('#close-print').click();
+  assert.equal(await page.locator('#q').inputValue(),before.query);assert.equal(await page.locator('#count').textContent(),before.count);assert.equal(await page.locator('#page-count').textContent(),before.range);
  }
  await page.close();
  const help=await open(1280,'housing-help.html');

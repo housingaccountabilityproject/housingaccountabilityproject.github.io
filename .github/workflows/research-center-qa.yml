@@ -30,7 +30,15 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
       - name: Check responsive rendering and interaction
-        run: node scripts/site-smoke-test.mjs
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/hap-site-smoke-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in {1..20}; do
+            curl --fail --silent http://127.0.0.1:4173/phoenix/search.html >/dev/null && break
+            sleep 0.25
+          done
+          SITE_TEST_BASE_URL=http://127.0.0.1:4173 node scripts/site-smoke-test.mjs
       - name: Save screenshots for review
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Build the unified public search projection from the published site inventories."""
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+from collections import Counter
+import json,re
+from lxml import html
+ROOT=Path(__file__).resolve().parents[1]
+SITE='https://housingaccountabilityproject.org/'
+def load(name): return json.loads((ROOT/name).read_text())
+def clean(v):
+    if isinstance(v,list): return ' '.join(clean(x) for x in v)
+    if isinstance(v,dict): return ' '.join(clean(x) for x in v.values())
+    return str(v or '').strip()
+def safe(v):
+    # Omit sentences pairing a draft with an amount: do not surface tentative figures.
+    return ' '.join(s for s in re.split(r'(?<=[.!?])\s+',clean(v)) if not (re.search(r'\bdraft\b',s,re.I) and re.search(r'(?:\$\s*[\d,]|\b\d[\d,]*\s*(?:units|apartments|households|homes|people|%|percent)\b|\(\d+\s+CDBG)',s,re.I)))
+def absolute(u,base=SITE): return urljoin(base,u or '')
+def textnode(n,selector):
+    found=n.xpath(selector);return ' '.join(' '.join(e.itertext()).strip() if hasattr(e,'itertext') else str(e).strip() for e in found).strip()
+def mk(scope,id,typ,title,place='',period='',years=None,stage='',lead='',desc='',limit='',url='',locator='',live='',related=None,terms='',program='',key=''):
+    return dict(scope=scope,id=id,type=typ,region=('Tucson & Pima County' if scope=='tucson' else 'Phoenix & Maricopa County'),title=safe(title),place=safe(place),period=safe(period),years=years or [],stage=safe(stage),lead=safe(lead),desc=safe(desc),limit=safe(limit),url=url,locator=safe(locator),live=live,related=related or [],terms=safe(terms),program=safe(program),key=key or scope+':'+id)
+rows=[]; omitted=[]
+category_data=load('data/category-search.json')
+source=category_data['records']
+periods={x['scope']+':'+x['id']:x for x in load('data/funding-browser-periods.json')['records']}
+for r in source:
+    if r['category'] not in ('funding','questions','sources','updates'): continue
+    originals=r.get('originals',[]); external=[x for x in originals if urlparse(x.get('url','')).hostname not in (None,'housingaccountabilityproject.org','housingaccountabilityproject.github.io')]
+    original=({'url':r['correctedSourceUrl'],'title':'Corrected official source'} if r.get('correctedSourceUrl') else (external or originals or [{'url':r['url'],'title':'Published HAP record'}])[0])
+    typ={'funding':'Funding','questions':'Questions','sources':'Sources','updates':'Updates'}[r['category']]
+    scopes=r.get('regionalScopes',[r['scope']])
+    for scope in scopes:
+        period=r.get('programPeriod',{}).get('label') or r.get('yearNote') or r.get('yearBasis') or 'Period not established'
+        rawsummary=' '.join(r.get('summary',[])); lead=rawsummary if r.get('tucsonFunding') else ''
+        rows.append(mk(scope,r['id'],typ,r['title'],r.get('place') or r.get('agency',''),period,[int(y) for y in (r.get('programPeriod',{}).get('years',[]) if r['category']=='funding' else r.get('years',[])) if str(y).isdigit()],r.get('label') or r.get('kind',''),lead,rawsummary,r.get('caveats',[]),original.get('url',''),original.get('title',''),r['url'],r.get('sourceIds',[]),' '.join(map(clean,[r.get('aliases',[]),r.get('notes',[]),r.get('metadata',[]),r.get('topics',[])])), ' · '.join(r.get('programs',[])),scope+':'+r['key']))
+# Source register includes official documents referenced by other Phoenix records.
+p=load('data/phoenix-records.json');existing={(r['scope'],r['id']) for r in rows}
+for s in p['sources']:
+    if ('phoenix',s['id']) in existing: continue
+    meta=s.get('metadata',{}); years=[int(y) for y in meta.get('reporting_years',[]) if str(y).isdigit()]
+    rows.append(mk('phoenix',s['id'],'Sources',s['title'],meta.get('agency',''),meta.get('date_basis',''),years,'Official source','',s.get('note',''),'Source metadata and any limits remain attached to the linked HAP record.',s['url'],s.get('note',''),absolute(s.get('page_url',''),SITE+'phoenix/'),[],clean(meta),clean(meta.get('programs',[]))))
+# The funding register contains official source IDs that are not in the 69-row narrative crosswalk.
+for sid, item in load('_data/tucson_funding.json')['sources'].items():
+    if ('tucson',sid) in existing: continue
+    rows.append(mk('tucson',sid,'Sources',item['title'], 'Tucson / Pima County', 'See source for period', [], 'Official source', '', 'Published funding source document.', 'Follow the related funding record for the exact row or cell and measure.', item['url'], item['title'], item['url']))
+# Phoenix's public funding explorer has a distinct detailed register.
+funding=load('_data/phoenix_funding.json')
+for row in funding['rows']:
+    doc=funding['documents'][row['source']]
+    raw=row.get('amount','')
+    try:
+        from decimal import Decimal
+        amount=Decimal(str(raw))
+        display=('$'+format(amount,',.2f')) if amount%1 else ('$'+format(amount,',.0f'))
+    except Exception: display=''
+    href=doc['url']
+    if row.get('fragment'): href += row['fragment'] if row['fragment'].startswith('#') else '#'+row['fragment']
+    record=mk('phoenix',row['id'],'Funding',row['program']+' · '+row['period'],row['area'],row['period']+' · '+row.get('basis','')+((' · Grant FY'+str(row['grantYear'])) if row.get('grantYear') else ''),[int(row['year'])] if str(row.get('year','')).isdigit() else [],row['stage'],display,row.get('detail',''),row.get('note',''),href,row.get('locator',''),SITE+'phoenix/records.html#'+row['id'],[row['source']]+[c['source'] for c in row.get('also',[])],clean([row.get('agency',''),row.get('evidence',''),doc.get('aliases','')]),row['program'])
+    record['extraSources']=[{'url':c['url'],'locator':c['locator'],'id':c['source']} for c in row.get('also',[])]
+    rows.append(record)
+for sid,doc in funding['documents'].items():
+    if any(r['scope']=='phoenix' and r['id']==sid and r['type']=='Sources' for r in rows): continue
+    rows.append(mk('phoenix',sid,'Sources',doc.get('title') or 'Funding source '+sid,'Phoenix / Maricopa County','See cited record for period',[],'Official source','','Public document referenced by the funding register.','Follow a related funding record for its exact row or cell.',doc['url'],doc.get('title') or sid,doc['url'],[],doc.get('aliases','')))
+# Published project directory cards are the project inventory; no inferred IDs.
+for scope,path in [('tucson','housing-projects.html'),('phoenix','phoenix/projects.html')]:
+    doc=html.parse(str(ROOT/path));base=SITE+path
+    for a in doc.xpath('//article[@id]'):
+        rid=a.get('id'); title=textnode(a,'./h2|./h3');place=textnode(a,'.//*[contains(concat(" ",normalize-space(@class)," ")," project-record-place ")]'); status=textnode(a,'.//*[contains(concat(" ",normalize-space(@class)," ")," project-record-status ")]'); desc=textnode(a,'.//*[contains(concat(" ",normalize-space(@class)," ")," project-record-homes ")]'); limit=textnode(a,'.//*[contains(concat(" ",normalize-space(@class)," ")," project-record-limit ")]');
+        links=[x for x in a.xpath('.//a[@href]') if x.get('href') and not x.get('href').startswith('#')]; official=[x for x in links if urlparse(absolute(x.get('href'),base)).hostname not in ('housingaccountabilityproject.org','housingaccountabilityproject.github.io')]
+        o=official[0] if official else None
+        # Do not assign source IDs to Girasol until its separate mapping is resolved.
+        related=[] if 'girasol' in rid else re.findall(r'\b(?:SRC-\d+|PHX-[A-Z]+-\d+|BELL-\d+|Q-\d+)\b',' '.join(a.itertext()))
+        project_text=safe(' '.join(a.itertext())); years=sorted({int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b',project_text)})
+        rows.append(mk(scope,rid,'Projects',title,place,'See record for dated milestones',years,status,'',desc,limit,absolute(o.get('href'),base) if o is not None else absolute('#'+rid,base),textnode(o,'.') if o is not None else 'See the public project record for its evidence',absolute('#'+rid,base),list(dict.fromkeys(related)),project_text))
+# Reviewed field-specific exclusions preserve records while withholding figures
+# found only in drafts. The original sources remain linked and unchanged.
+review=load('_data/unified-search-review.json')
+for r in rows:
+    for key,value in review.get(r['id'],{}).items(): r[key]=value
+    if r['scope']=='phoenix' and r['type']=='Sources' and r['id'] in ('PHX-R4-001','PHX-R4-002'):
+        manor=next(x for x in p['records'] if x['id']=='PHX-WEB-028')
+        assert r['id'] in manor['source_ids']
+        r['related']=list(dict.fromkeys([*r['related'],manor['id']]))
+    if r['scope']=='phoenix' and r['id']=='PHX-WEB-040' and r['type']=='Funding':
+        r['desc'] += ' The project’s actual HOME funding year remains unestablished. The separate LIHTC award is not project spending.'
+    if r['id'] in review: r['lead']=''
+    annotation=periods.get(r['scope']+':'+r['id']) if r['type']=='Funding' else None
+    if annotation:
+        pp=annotation.get('programPeriod',{})
+        # The period review is separate from council action, reporting and application dates.
+        if (r['scope'],r['id']) in {('tucson','craycroft-financing-2026'),
+                                   ('tucson','county-price-funding-2026'),
+                                   ('phoenix','MC-HOME-WEB-001')}:
+            r['desc'] += ' Funding-period evidence checked: '+annotation['review']['checked_on']+'.'
+        if r['scope']=='tucson' and r['id']=='county-price-funding-2026':
+            reviewed=annotation['readerExplanation']
+            components=pp['periods'][1:4]
+            dates=' '.join([f"{p['label']}: July 1, 2026–June 30, 2029" for p in components[:2]]+[components[2]['label']])
+            r['desc']=safe(reviewed+' '+dates+' '+r['desc'])
+        r['years']=[int(y) for y in pp.get('years',[]) if str(y).isdigit()]
+        r['period']=safe(pp.get('label') or r['period'])
+        r['notApplicable']=pp.get('status')=='not_applicable'
+        r['unknownPeriod']=pp.get('status')!='not_applicable' and (not r['years'] or bool(pp.get('hasUnknownComponent')))
+        if r['unknownPeriod'] and 'unknown' not in r['period'].lower(): r['period']+=' · Unknown / not established component'
+        if r['id'] not in review:
+            r['periodExplanation']=safe(pp.get('explanation',''))
+            r['knownDates']=[safe(clean([x.get('date'),x.get('label'),x.get('explanation')])) for x in annotation.get('knownDates',[])]
+        else:
+            r['periodExplanation']=''; r['knownDates']=[]
+    elif r['type']=='Funding': r['unknownPeriod']=not r['years']
+    # Preserve available public citations and context without importing raw workbook fields.
+    original=next((x for x in source if x['id']==r['id'] and x['scope']==r['scope']),None)
+    if original: r['terms']+=' '+safe(urlparse(original.get('contextUrl','')).path)+' '+safe(urlparse(original.get('contextUrl','')).fragment)
+    r['facetValues']=([original.get('sourceType')] if r['type']=='Sources' and original and original.get('sourceType') else (original.get('topics',[]) if r['type']=='Questions' and original else []))
+    warnings={x.get('url') for x in (original or {}).get('linkWarnings',[])}
+    refs=(original or {}).get('originals',[])
+    r['citations']=[{'url':x['url'],'label':safe(x.get('title','Source'))} for x in refs if x.get('url') and x['url'] not in warnings]
+    if r['url'] not in [x['url'] for x in r['citations']]: r['citations'].insert(0,{'url':r['url'],'label':r['locator'] or 'Source'})
+    r['historicalLinks']=[x for x in warnings if x]
+    draft_update=r['type']=='Updates' and bool(re.search(r'\bdraft\b',clean((original or {}).get('notes',[])),re.I))
+    if draft_update: r['terms']=safe(clean([(original or {}).get('aliases',[]),(original or {}).get('topics',[])]))
+    r['evidenceNotes']=[] if r['id'] in review or draft_update else [safe(x) for x in (original or {}).get('notes',[]) if safe(x)]
+
+# Preserve the existing verified .org destination transition.
+link_js=(ROOT/'assets/category-link-targets.js').read_text()
+verified=set(json.loads(re.search(r'new Set\((\[.*?\])\)',link_js,re.S).group(1)))
+def canonical(u):
+    parsed=urlparse(u or '')
+    target=parsed.path+(('#'+parsed.fragment) if parsed.fragment else '')
+    return u.replace('https://housingaccountabilityproject.github.io/','https://housingaccountabilityproject.org/',1) if parsed.hostname=='housingaccountabilityproject.github.io' and target in verified else u
+for r in rows:
+    r['url']=canonical(r['url']);r['live']=canonical(r['live'])
+    for c in r.get('citations',[]): c['url']=canonical(c['url'])
+    for c in r.get('extraSources',[]): c['url']=canonical(c['url'])
+# The project directory already connects these two distinct public documents to
+# Girasol Three. Add the verified board results to its existing evidence card;
+# the City Council file remains a separate citation, never an alias.
+girasol=next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-WEB-020')
+project=next(r for r in rows if r['scope']=='phoenix' and r['id']=='project-girasol')
+board='https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2'
+assert project['url']==board
+girasol['citations'].append({'url':board,'label':'Phoenix IDA · October 15, 2026 Board results · PDF p. 2, item 6'})
+# When a directory card explicitly connects to an existing public record,
+# reuse that record's official source if the card itself has no external link.
+by_scope_id={(r['scope'],r['id']):r for r in rows}
+for r in rows:
+    if r['type']!='Projects' or 'girasol' in r['id'].lower(): continue
+    if urlparse(r['url']).hostname not in ('housingaccountabilityproject.org','housingaccountabilityproject.github.io'): continue
+    for linked_id in r['related']:
+        linked=by_scope_id.get((r['scope'],linked_id))
+        if linked and urlparse(linked['url']).hostname not in (None,'housingaccountabilityproject.org','housingaccountabilityproject.github.io'):
+            r['url']=linked['url'];r['locator']=linked['locator'] or ('Official source for related record '+linked_id)
+            r['citations'].insert(0,{'url':r['url'],'label':r['locator']})
+            break
+from unified_filter_metadata import apply as apply_filter_metadata
+source_catalog={('tucson',x['public_id']) for x in load('data/source-register.json')['sources']}
+source_catalog.update(('tucson',x) for x in load('_data/tucson_funding.json')['sources'])
+source_catalog.update(('phoenix',x['id']) for x in p['sources'])
+source_catalog.update(('phoenix',x) for x in funding['documents'])
+apply_filter_metadata(rows,source_catalog)
+# Reviewed entries use exact registered documents and the public HAP record
+# references recorded alongside them; the URL rule is not widened or normalized.
+from unified_filter_metadata import doc_url
+reviewed=load('data/unified-source-program-review.json')
+registry={s['id']:s for s in p['sources']}
+public_records={r['id']:r for r in p['records']}
+for r in rows:
+    if r['scope']!='phoenix' or r['type']!='Sources' or r['id'] not in reviewed: continue
+    item=reviewed[r['id']]; registered=registry[r['id']]
+    assert item['url']==registered['url'] and item['record']==registered['metadata']['date_basis_url']
+    assert r['id'] in public_records[item['linked_record_id']]['source_ids']
+    assert {doc_url(c['url']) for c in r['citations']}=={doc_url(item['url'])}
+    r['filterPrograms']=sorted(set(r['filterPrograms']+[item['program']]),key=str.casefold)
+    for category in r['filterSourceTypes']:
+        pair=[category,item['program']]
+        if pair not in r['filterPairs']: r['filterPairs'].append(pair)
+    r['filterPairs'].sort()
+# The Tucson public explorer's older summary cards explicitly cite these
+# website source IDs and identify their programs on the published card.
+tucson_review=load('data/unified-tucson-source-program-review.json')
+funding_doc=html.parse(str(ROOT/'funding-explorer.html'))
+tucson_sources={r['id']:r for r in rows if r['scope']=='tucson' and r['type']=='Sources'}
+tucson_funding={r['id']:r for r in rows if r['scope']=='tucson' and r['type']=='Funding'}
+for sid,entries in tucson_review.items():
+    r=tucson_sources[sid]
+    assert len(r['citations'])==1
+    for entry in entries:
+        f=tucson_funding[entry['record']];program=entry['program']
+        card=funding_doc.xpath('//article[@id=$id]',id=entry['record'].lower())
+        assert len(card)==1 and card[0].get('data-group','').lower()==program.lower()
+        assert sid in f['related'] and sid in ' '.join(card[0].itertext())
+        if program not in r['filterPrograms']: r['filterPrograms'].append(program)
+        for category in r['filterSourceTypes']:
+            pair=[category,program]
+            if pair not in r['filterPairs']: r['filterPairs'].append(pair)
+    r['filterPrograms'].sort(key=str.casefold);r['filterPairs'].sort()
+# Existing Phoenix question cards contain direct official COFO certificate links.
+# They support this document-type filter only; do not infer a funding program or
+# alter any previously published record text, source links, or findings.
+question_cards=load('_data/phoenix_question_cards.json')
+for r in rows:
+    if r['scope']!='phoenix' or r['type']!='Questions': continue
+    known=question_cards.get(r['id'],{}).get('known','')
+    if re.search(r'certificates? of occupancy',known,re.I) and re.search(r'https://apps-secure\.phoenix\.gov/[^ )]+ReportType=COFO',known,re.I):
+        if 'Certificates & inspections' not in r['filterSourceTypes']: r['filterSourceTypes'].append('Certificates & inspections')
+# These reviewed period citations support the four cards and their printouts.
+# Append after classification so they do not create new program associations.
+for rid,count in [('PHX-WEB-039',2),('PHX-WEB-040',2),('PHX-WEB-043',1),('PHX-WEB-049',1)]:
+    record=by_scope_id['phoenix',rid]
+    annotation=periods['phoenix:'+rid]
+    assert record['type']=='Funding' and record['key']=='phoenix:'+annotation['key']
+    assert annotation['review']['batch_id']=='HAP-PHX-FUNDING-YEARS-01' and annotation['review']['handoff_status']=='verified'
+    evidence=annotation['programPeriod']['evidence']
+    assert len(evidence)==count
+    for item in evidence:
+        assert item['checkedOn']=='2026-12-05' and item['url'] not in {c['url'] for c in record['citations']}
+        record['citations'].append({'url':item['url'],'label':item['locator']})
+# Only public fields above are serialized; raw/private workbook data are never copied.
+encoded=json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
+(ROOT/'assets/unified-search-data.js').write_text('/* Generated by scripts/build-unified-search.py */\nwindow.HAP_UNIFIED_RECORDS='+encoded+';\nwindow.HAP_UNIFIED_META='+json.dumps({'researchSnapshots':category_data.get('researchSnapshots',{})},ensure_ascii=False,separators=(',',':'))+';\n')
+counts=Counter((r['scope'],r['type']) for r in rows)
+print('Rows:',len(rows));print('\n'.join(f'{s} {t}: {n}' for (s,t),n in sorted(counts.items())));print('Excluded:',omitted)
+fragment=(ROOT/'assets/unified-search-fragment.txt').read_text()
+for file,prefix in [('search.html',''),('phoenix/search.html','../')]:
+    path=ROOT/file; page=path.read_text(); start='<!-- UNIFIED SEARCH START -->'; end='<!-- UNIFIED SEARCH END -->'
+    block=start+'\n<link rel="stylesheet" href="'+prefix+'assets/unified-search.css">\n'+fragment+'\n<link rel="stylesheet" href="'+prefix+'assets/search-options.css"><script src="'+prefix+'assets/search-options.js"></script><script src="'+prefix+'assets/unified-search-data.js"></script><script src="'+prefix+'assets/unified-search.js"></script>\n'+end
+    if start in page:
+        before,tail=page.split(start,1);_,after=tail.split(end,1);page=before+block+after
+    else:
+        before,tail=page.split('<main id="main"',1); _,after=tail.split('<footer class="city-footer">',1);page=before+block+'<footer class="city-footer">'+after
+    path.write_text(page)

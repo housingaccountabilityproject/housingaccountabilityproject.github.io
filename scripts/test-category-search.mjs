@@ -4,6 +4,7 @@ import {spawn,execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import vm from 'node:vm';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const base=process.env.CATEGORY_TEST_BASE_URL||'http://127.0.0.1:8767';
@@ -11,8 +12,9 @@ const server=process.env.CATEGORY_TEST_BASE_URL?null:spawn('python3',['-m','http
 const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url)));
 const funding=JSON.parse(readFileSync(new URL('../data/funding-browser-periods.json',import.meta.url)));
 const output=process.env.CATEGORY_TEST_OUTPUT||'/tmp/hap-category-search';
-const categories=['funding','sources','questions','updates'];
-const countText=n=>new RegExp('^'+n+' match');
+const categories=['Funding','Sources','Questions','Updates','Projects'];
+const sandbox={window:{}};vm.runInNewContext(readFileSync(new URL('../assets/unified-search-data.js',import.meta.url),'utf8'),sandbox);const records=sandbox.window.HAP_UNIFIED_RECORDS;
+const countText=n=>new RegExp('^'+n+' of ');
 const homeSolicitationId='phoenix-home-rental-cfi-fy27-086-09';
 function years(record) {
  if(record.category!=='funding')return record.years;
@@ -54,6 +56,20 @@ function pdfText(path){
 const pdfLinks=path=>execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
 mkdirSync(output,{recursive:true});
 
+// Chromium can reload tab icons on detail/Back navigation. Give the browser
+// the same icon bytes inline so the zero-request check needs no exceptions.
+async function inlineTabIcons(page) {
+ const files=['brand/logo-mark.svg','brand/favicon-32.png','brand/favicon-16.png','phoenix-review/favicon.svg'];
+ for(const icon of await page.locator('head link[rel~="icon"]').all()){
+  const href=await icon.evaluate(link=>link.href);
+  const file=files.find(name=>href===base+'/assets/'+name);
+  assert(file,'Unexpected search tab icon: '+href);
+  const mime=file.endsWith('.svg')?'image/svg+xml':'image/png';
+  const bytes=readFileSync(root+'assets/'+file,'base64');
+  await icon.evaluate((link,src)=>{link.href=src},'data:'+mime+';base64,'+bytes);
+ }
+}
+
 async function inspectPDF(page, scope, category, mode, expected, suffix=''){
  const path=`${output}/${scope}-${category}-${mode}${suffix}.pdf`;
  await page.pdf({path,...pdfOptions});
@@ -73,148 +89,88 @@ async function inspectPDF(page, scope, category, mode, expected, suffix=''){
  if(scope==='phoenix'&&category==='sources'){
   for(const fact of ['450 existing','preservation','household outcomes','April 25, 2024'])assert(text.includes(fact),fact);
  }
- const source=expected.find(r=>r.correctedSourceUrl)||expected.find(r=>r.originals.length);
- if(source)assert(pdfLinks(path).includes(source.correctedSourceUrl||source.originals[0].url),'PDF has a clickable source link');
+ const source=expected.find(r=>r.citations?.some(c=>c.url));
+ if(source)assert(pdfLinks(path).includes(source.citations[0].url),'PDF has a clickable source link');
 }
 
+// Migrated from category buttons to unified selects. The previous categories,
+// year/unknown behavior, full-result print IDs and historical evidence checks
+// remain asserted; Projects and the detailed Phoenix funding rows are additive.
 let browser;
-try{
- for(let i=0;i<50;i++){
-  try{assert((await fetch(base+'/search.html')).ok);break}
-  catch(e){if(i===49)throw e;await new Promise(r=>setTimeout(r,100))}
- }
+try {
+ for(let i=0;i<50;i++){try{assert((await fetch(base+'/search.html')).ok);break}catch(e){if(i===49)throw e;await new Promise(r=>setTimeout(r,100))}}
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)});
  for(const width of [320,390,768,1280])for(const scope of ['tucson','phoenix']){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   await page.context().route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
-  await page.goto(base+path);await page.waitForLoadState('networkidle');
+  await page.goto(base+path);
+  await inlineTabIcons(page);
+  await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
-  assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),`${scope} overflow ${width}`);
-  assert.equal(await page.locator('main #category-filter:visible').count(),1);
-  const initialRequests=requests.length;
-  const input=page.locator('#query'),select=page.locator('#category-filter');
+  assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),scope+' overflow '+width);
+  for(const id of ['region','type','facet','program'])assert(await page.locator('#'+id).isVisible(),id+' visible');assert(await page.locator('#more-filters summary').isVisible());await page.locator('#more-filters summary').click();assert(await page.locator('#year').isVisible());assert(await page.locator('#stagewrap').isHidden());
+  const initialRequests=requests.length;const input=page.locator('#q'),type=page.locator('#type');
   for(const category of categories){
-   const button=page.locator(`[data-category="${category}"]`);
-   await button.press('Enter');
-   assert.equal(await button.getAttribute('aria-pressed'),'true');
-   const expected=data.records.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))&&r.category===category);
-   await recordCount(page,expected.length);
-   assert.equal(await page.locator('#results article.card').count(),Math.min(6,expected.length));
-   assert.equal(await page.locator('main #category-filter:visible').count(),1);
-   const choice=await select.locator('option').nth(1).evaluate(el=>({value:el.value,count:Number(el.textContent.match(/\((\d+)\)$/)[1])}));
-   await select.selectOption(choice.value);await recordCount(page,choice.count);
-   await page.locator('#reset').press('Enter');assert(await focusOn(input));
-
-   await input.fill(expected[0].id);await input.press('Enter');
-   const first=page.locator('#results article.card').first();
-   assert.equal(await first.getAttribute('data-record-key'),expected[0].key);
-   const details=first.locator('details');
-   await details.locator('summary').press('Enter');assert.equal(await details.getAttribute('open'),'');
-   await details.locator('summary').press('Enter');assert.equal(await details.getAttribute('open'),null);
-   await page.locator('#reset').press('Enter');
-   const year=expected.flatMap(years)[0];
-   await input.fill('year:'+(year||'unknown'));
-   await recordCount(page,expected.filter(r=>year?years(r).includes(year):!years(r).length&&r.programPeriod?.status!=='not_applicable').length);
-   await page.locator('#reset').press('Enter');
-
-   await input.fill('no-record-439623');
-   assert(await page.locator('#empty').isVisible());
-   assert(await page.locator('#print').isDisabled());assert(await page.locator('#print-compact').isDisabled());
-   await page.locator('#empty-reset').press('Enter');assert.equal(await input.inputValue(),'');assert(await focusOn(input));
-   if(expected.length>6){
-    await page.locator('#next').press('Enter');assert.match(await page.locator('#page-count').textContent(),/^Page 2/);
-    assert(await focusOn(page.locator('#results-title')));
-   }
+   await type.selectOption(category);const expected=records.filter(r=>r.scope===scope&&r.type===category);assert.equal(await page.locator('#stagewrap').isVisible(),category==='Funding');
+   await recordCount(page,expected.length);assert.equal(await page.locator('#groups article.card').count(),Math.min(6,expected.length));
+   const year=expected.flatMap(r=>r.years)[0];
+   if(year){await page.locator('#year').selectOption(String(year));await recordCount(page,expected.filter(r=>r.years.includes(year)).length);await page.locator('#year').selectOption('');}
+   const facet=await page.locator('#facet option').count();
+   if(facet>1){const value=await page.locator('#facet option').nth(1).getAttribute('value');await page.locator('#facet').selectOption(value);await recordCount(page,expected.filter(r=>(r.filterSourceTypes||[]).includes(value)).length);await page.locator('#facet').selectOption('');}
+   const target=expected.find(r=>r.id&&/^(FUND-PUB-|PHX-FUND-|Q-|question-|SRC-|PHX-|project-)/i.test(r.id))||expected[0];
+   await input.fill(target.id);const link=page.locator('[data-open]').first();assert((await page.locator('#groups').textContent()).includes(target.id));await link.press('Enter');
+   assert(await page.locator('#detail').isVisible());assert((await page.locator('#detail').textContent()).includes(target.id));assert(!page.url().includes(encodeURIComponent(target.id)+'%20'), 'ordinary query not exposed');
+   await page.locator('#back').press('Enter');assert(await page.locator('#list').isVisible());assert.equal(await input.inputValue(),target.id);
+   await page.locator('#clear').press('Enter');assert(await focusOn(input));await type.selectOption(category);
+   await input.fill('year:unknown');await recordCount(page,expected.filter(r=>category==='Funding'?r.unknownPeriod:!r.years.length).length);
+   await page.locator('#clear').press('Enter');await type.selectOption(category);await input.fill('no-record-439623');
+   assert(await page.locator('#widen').isVisible());assert(await page.locator('#print-full').isDisabled());assert(await page.locator('#print-compact').isDisabled());
+   await page.locator('#widen').press('Enter');assert.equal(await input.inputValue(),'no-record-439623');assert.equal(await page.locator('#region').inputValue(),scope==='tucson'?'Tucson & Pima County':'Phoenix & Maricopa County');await page.locator('#clear').press('Enter');await type.selectOption(category);
+   if(expected.length>6){await page.locator('#next').press('Enter');assert.match(await page.locator('#page-count').textContent(),/^Page 2/);assert(await focusOn(page.locator('#list-title')));}
    for(const mode of ['compact','full']){
-    const printButton=page.locator(mode==='compact'?'#print-compact':'#print');
-    await printButton.press('Enter');
-    assert.equal(await page.locator('#print-sheet .print-record').count(),expected.length);
-    assert(await page.locator('main').isHidden());
-    if(width===1280)await inspectPDF(page,scope,category,mode,expected);
-    await page.getByRole('button',{name:'← Back to search',exact:true}).press('Enter');
-    assert(await page.locator('main').isVisible());
-    assert.equal(await page.locator('#print-sheet .print-record').count(),0);
-    assert(await focusOn(printButton));
+    const button=page.locator(mode==='compact'?'#print-compact':'#print-full');await button.press('Enter');
+    assert.equal(await page.locator('#print-sheet .print-record').count(),expected.length);assert(await page.locator('main').isHidden());
+    if(width===1280)await inspectPDF(page,scope,category.toLowerCase(),mode,expected);
+    await page.locator('#close-print').press('Enter');assert(await page.locator('main').isVisible());assert.equal(await page.locator('#print-sheet .print-record').count(),0);assert(await focusOn(button));
    }
-   if(expected.length>6)await page.locator('#previous').press('Enter');
+   await page.locator('#clear').click();
   }
-
-  await page.locator('[data-category="funding"]').click();
-  await select.selectOption('__unindexed');
-  assert((await page.locator('#results').textContent()).includes('Unknown / not established'));
-  await page.locator('[data-category="sources"]').click();assert.equal(await select.inputValue(),'');
-  await input.fill(scope==='tucson'?'"Craycroft/Lee Street"':'"Phoenix Manor"');
-  assert(await page.locator('#results article').count()>0,'Quoted phrase finds regional evidence');
-  await page.locator('#print-compact').click();
-  assert(!(await page.locator('#print-sheet .print-header').textContent()).includes('Search:'),'Printed results omit the typed query');
-  await page.getByRole('button',{name:'← Back to search',exact:true}).click();
-  await input.fill('<img src=x onerror=alert(1)>');
-  assert.equal(await page.locator('#results article').count(),0);assert.equal(await page.locator('#results img').count(),0);
-  await page.locator('#reset').click();
-
+  await type.selectOption('Funding');await page.locator('#year').selectOption('__unindexed');
+  assert((await page.locator('#groups').textContent()).match(/unknown|not established|not verified/i));
+  await type.selectOption('Sources');assert.equal(await page.locator('#facet').inputValue(),'');await page.locator('#year').selectOption('');
+  await input.fill(scope==='tucson'?'"Craycroft/Lee Street"':'"Phoenix Manor"');assert(await page.locator('#groups article').count()>0,'Quoted phrase finds regional evidence');
+  await page.locator('#print-compact').click();assert(!(await page.locator('#print-sheet').textContent()).includes('Search: “'));await page.locator('#close-print').click();
+  await input.fill('<img src=x onerror=alert(1)>');assert.equal(await page.locator('#groups article').count(),0);assert.equal(await page.locator('#groups img').count(),0);await page.locator('#clear').click();
   if(width===1280){
-   const {category,query,ids}=printSearches[scope];
-   const expected=data.records.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))&&r.category===category&&ids.includes(r.id));
-   assert.equal(expected.length,ids.length);
-   await page.locator(`[data-category="${category}"]`).click();
-   await input.fill(query);await recordCount(page,ids.length);
-   await page.locator('#next').click();
+   const {category,query,ids}=printSearches[scope];await type.selectOption(category==='funding'?'Funding':'Sources');await input.fill(query);
+   const count=parseInt(await page.locator('#count').textContent(),10);assert(count>=ids.length);await page.locator('#next').click();
    for(const mode of ['compact','full']){
-    assert.match(await page.locator('#page-count').textContent(),/^Page 2/);
-    await page.locator(mode==='compact'?'#print-compact':'#print').click();
-    await inspectPDF(page,scope,category,mode,expected,'-filtered');
-    await page.getByRole('button',{name:'← Back to search',exact:true}).click();
+    assert.match(await page.locator('#page-count').textContent(),/^Page 2/);await page.locator(mode==='compact'?'#print-compact':'#print-full').click();
+    const pathOut=output+'/'+scope+'-filtered-'+mode+'.pdf';await page.pdf({path:pathOut,...pdfOptions});const text=pdfText(pathOut);
+    for(const id of ids)assert(text.includes('Record ID: '+id),id+' retained in filtered print');
+    assert(text.includes(count+' matching records'));await page.locator('#close-print').click();
    }
-   await page.locator('#reset').click();
+   await page.locator('#clear').click();
   }
-
   if(width===1280&&scope==='tucson'){
-   await input.fill('SRC-100');
-   const source=data.records.find(r=>r.id==='SRC-100');
-   assert(source?.correctedSourceUrl,'SRC-100 has a verified HUD source URL');
-   const historicalUrl=source.linkWarnings[0]?.url;
-   assert(historicalUrl&&historicalUrl!==source.correctedSourceUrl,'SRC-100 has a distinct historical HUD URL');
-   const screenLinks=await page.locator('#results a[href]').evaluateAll(links=>links.map(a=>a.href));
-   assert(screenLinks.includes(source.correctedSourceUrl),'On-screen results link to the verified HUD source');
-   assert(!screenLinks.includes(historicalUrl),'On-screen results do not link to the obsolete HUD source');
+   await input.fill('SRC-100');const source=data.records.find(r=>r.id==='SRC-100');const historicalUrl=source.linkWarnings[0].url;
+   await page.locator('[data-open]').first().click();const screenLinks=await page.locator('#detail a[href]').evaluateAll(links=>links.map(a=>a.href));
+   assert(screenLinks.includes(source.correctedSourceUrl));assert(!screenLinks.includes(historicalUrl));await page.locator('#back').click();
    for(const mode of ['compact','full']){
-    await page.locator(mode==='compact'?'#print-compact':'#print').click();
-    const path=`${output}/src100-${mode}.pdf`;
-    await page.pdf({path,...pdfOptions});
-    const text=pdfText(path);
+    await page.locator(mode==='compact'?'#print-compact':'#print-full').click();const out=output+'/src100-'+mode+'.pdf';await page.pdf({path:out,...pdfOptions});const text=pdfText(out);
     for(const fact of ['Solera','August 11, 2026','September 1, 2026','posting end','separate final signed','occupancy'])assert(text.includes(fact),fact);
-    const urls=pdfLinks(path);
-    assert(urls.includes(source.correctedSourceUrl),'PDF links to the verified HUD source');
-    assert(!urls.includes(historicalUrl),'PDF does not link to the obsolete HUD source');
-    // The extracted PDF may insert whitespace at a visual line wrap inside the URL.
-    assert(text.replace(/\s+/g,'').includes(historicalUrl),'PDF retains the exact obsolete HUD URL as text');
-    await page.getByRole('button',{name:'← Back to search',exact:true}).click();
+    const urls=pdfLinks(out);assert(urls.includes(source.correctedSourceUrl));assert(!urls.includes(historicalUrl));assert(text.replace(/\s+/g,'').includes(historicalUrl));await page.locator('#close-print').click();
    }
-   await page.locator('#reset').click();
+   await page.locator('#clear').click();
   }
-  assert.deepEqual(requests.slice(initialRequests),[],'Local-only search');
-  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  assert.equal(page.url(),base+path);
-  assert.deepEqual(errors,[]);
-  const fallback=page.locator('#full-search'),fallbackPath=scope==='tucson'?'/search-all.html':'/phoenix/records.html';
-  await fallback.locator('xpath=ancestor::details/summary').press('Enter');
-  const [popup]=await Promise.all([page.waitForEvent('popup'),fallback.press('Enter')]);
-  await popup.waitForURL(base+fallbackPath);
-  if(scope==='tucson'){
-   for(const [query,dest] of [['William Connell','about.html'],['Contact','contact.html']]){
-    await popup.locator('#site-query').fill(query);
-    await popup.locator('#site-query').press('Enter');
-    assert(await popup.locator(`#search-results a[href*="${dest}"]`).count()>0,`Broader search finds ${dest}`);
-   }
-  }
-  await popup.close();
-  await page.screenshot({path:`${output}/${scope}-${width}.png`,fullPage:true});
-  await page.close();
-  console.log(`PASS category search ${scope} ${width}: categories, filters, ID/year/phrase, keyboard, details, empty/reset, pagination, all-match print, fallback and query privacy.`);
+  assert.deepEqual(requests.slice(initialRequests),[],'Local-only search');assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.deepEqual(errors,[]);
+  assert((await page.locator('#full-search').getAttribute('href')).includes(scope==='tucson'?'search-all.html':'phoenix/records.html'));
+  if(scope==='tucson'){const broader=await browser.newPage();await broader.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());await broader.goto(base+'/search-all.html');for(const [query,dest] of [['William Connell','about.html'],['Contact','contact.html']]){await broader.locator('#site-query').fill(query);await broader.locator('#site-query').press('Enter');assert(await broader.locator('#search-results a[href*="'+dest+'"]').count()>0)}await broader.close()}
+  await page.screenshot({path:output+'/'+scope+'-'+width+'.png',fullPage:true});await page.close();
+  console.log('PASS unified search',scope,width,'categories, filters, ID/year/phrase, keyboard, detail, empty, pagination, all-match print, fallback and privacy');
  }
- console.log('PASS 22 Chromium Letter PDFs, including filtered results and SRC-100: matching IDs, amounts, dates, qualifications, clickable sources and no empty pages.');
+ console.log('PASS unified Chromium PDFs: matching IDs, amounts, dates, qualifications, clickable sources and no empty pages.');
 }finally{await browser?.close();server?.kill()}
-
-await import("./test-search-options.mjs");
+await import('./test-search-options.mjs');
