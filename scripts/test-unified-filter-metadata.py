@@ -21,7 +21,12 @@ print('PASS document-specific program links, URL collision guard and Girasol hol
 import hashlib,json
 root=Path(__file__).resolve().parents[1]
 rows=json.loads((root/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0])
-original=[{k:v for k,v in row.items() if k not in {'filterPairs','filterSourceTypes','filterPrograms'}} for row in rows]
+nine=json.loads((root/'data/unified-nine-findings-review.json').read_text())
+nine_ids={r['id'] for r in nine}
+assert len(nine_ids)==9
+for finding in nine:
+ assert [r for r in rows if r['scope']=='phoenix' and r['id']==finding['id']]==[finding]
+original=[{k:v for k,v in row.items() if k not in {'filterPairs','filterSourceTypes','filterPrograms'}} for row in rows if not (row['scope']=='phoenix' and row['id'] in nine_ids)]
 gir=next(r for r in original if r['scope']=='phoenix' and r['id']=='PHX-WEB-020')
 board='https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2'
 assert gir['citations'][-1]=={'url':board,'label':'Phoenix IDA · October 15, 2026 Board results · PDF p. 2, item 6'}
@@ -65,6 +70,7 @@ reviewed=json.loads((root/'data/unified-source-program-review.json').read_text()
 registry={r['id']:r for r in json.loads((root/'data/phoenix-records.json').read_text())['sources']}
 public_records={r['id']:r for r in json.loads((root/'data/phoenix-records.json').read_text())['records']}
 tucson_review=json.loads((root/'data/unified-tucson-source-program-review.json').read_text())
+assert tucson_review['SRC-074']==[{'record':'FUND-PUB-034','program':'CDBG'},{'record':'FUND-PUB-103','program':'HOME'},{'record':'FUND-PUB-076','program':'ESG'},{'record':'FUND-PUB-131','program':'HOPWA'}]
 from lxml import html
 funding_doc=html.parse(str(root/'funding-explorer.html'))
 for row in rows:
@@ -77,15 +83,20 @@ for row in rows:
   from_tucson=False
   for item in tucson_review.get(row['id'],[]) if row['scope']=='tucson' else []:
    card=funding_doc.xpath('//article[@id=$id]',id=item['record'].lower())
-   if item['program']==program and len(card)==1 and card[0].get('data-group','').lower()==program.lower() and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
+   if len(card)==1:
+    matches=card[0].get('data-group','').lower()==program.lower()
+    if row['id']=='SRC-074':
+     matches=' '.join(card[0].xpath('.//h3')[0].itertext()).strip()==program+' · HUD formula allocation'
+     assert any(a.get('href')=='https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx' for a in card[0].xpath('.//a[@href]'))
+    if item['program']==program and matches and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
   assert from_funding or from_registry or from_tucson,(row['id'],program)
 print('PASS 1,867 original records preserved except verified Girasol and Manor links, Falcon Park caveat, reviewed PRICE periods, three review dates and six Phoenix citations; all source-program links supported')
-assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==[]
+assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==['CDBG','ESG','HOME','HOPWA']
 assert next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-CITY-027')['filterPrograms']==['Public Housing Capital Fund']
 assert len(reviewed)==18
-assert len(tucson_review)==7
+assert len(tucson_review)==8
 assert set(next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-023')['filterPrograms'])=={'CDBG','HOME','ESG'}
-print('PASS SRC-074 remains unlinked pending path identity; Phoenix audit has only its explicitly cited program')
+print('PASS SRC-074 has exactly four verified programs; Phoenix audit has only its explicitly cited program')
 bell=next(r for r in rows if r['scope']=='phoenix' and r['id']=='question-bell-06')
 assert 'Certificates & inspections' in bell['filterSourceTypes']
 assert not bell['filterPrograms'] and not bell['filterPairs']

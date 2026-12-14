@@ -52,6 +52,12 @@ const reviewed = [
   ]},
 ];
 
+// Nine reviewed Phoenix public findings added after the 749ab1e index baseline.
+const cleanupPhoenixIds = [
+  'PHX-WEB-041','PHX-WEB-042','PHX-WEB-044','PHX-WEB-045','PHX-WEB-046',
+  'PHX-WEB-047','PHX-WEB-048','PHX-WEB-050','PHX-WEB-051',
+];
+
 // Ranked ID lists from the approved 749ab1e index. Do not call the matcher
 // under test to calculate its own expected results.
 const regions = [
@@ -66,18 +72,18 @@ const regions = [
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1455, dated:1272,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1464, dated:1281,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
-    'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
+    'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
    ]},
 ];
 const types = ['Funding','Projects','Questions','Sources','Updates'];
 const phoenix = regions[1];
 const yearIds = {
   2021:['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'],
-  2022:reviewed.map(row=>row.id),
-  2023:['PHX-WEB-040'],
+  2022:[...reviewed.map(row=>row.id),'PHX-WEB-041'],
+  2023:['PHX-WEB-040','PHX-WEB-041'],
 };
 function expectedFunding(year) {
   const register = JSON.parse(readFileSync(new URL('../../_data/phoenix_funding.json',import.meta.url)));
@@ -228,13 +234,20 @@ try {
       assert.equal(rows.filter(r=>!r.years.length).length,total-dated);
       assert.equal(await count(page),total);
       await page.locator('#region').selectOption('');
-      assert.match(await page.locator('#count').innerText(),/^1867 of 1867 indexed records · All regions/);
+      assert.match(await page.locator('#count').innerText(),/^1876 of 1876 indexed records · All regions/);
       assert(await page.getByText(/PDF text is not indexed/).isVisible());
       const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
-      assert.equal(new Set(all.map(([key])=>key)).size,1867,'unique placement keys');
+      assert.equal(all.length,1876,'complete index includes the nine reviewed Phoenix findings');
+      assert.equal(new Set(all.map(([key])=>key)).size,1876,'unique placement keys');
+      const additions=all.filter(([,id,scope])=>scope==='phoenix'&&cleanupPhoenixIds.includes(id));
+      assert.deepEqual(additions.map(([,id])=>id).sort(),[...cleanupPhoenixIds].sort(),'exact nine reviewed Phoenix additions, each indexed once');
+      const baseline=all.filter(([,id,scope])=>scope!=='phoenix'||!cleanupPhoenixIds.includes(id));
+      assert.equal(baseline.length,1867,'749ab1e baseline records remain present');
       // Only double-prefixed keys carry a separate original namespace.
-      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared regional records');
-      const digest=createHash('sha256').update(all.map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
+      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1873,'three shared regional records');
+      assert.equal(new Set(baseline.map(([key])=>key)).size,1867,'no duplicate baseline keys');
+      assert.equal(new Set(baseline.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared baseline regional records');
+      const digest=createHash('sha256').update(baseline.map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
       assert.equal(digest,'532be137fd6264c655f2fba74c351e7e23340de5e33c50e28bea364624dc07a0',
         '749ab1e IDs, regional keys, types, destinations, original sources and indexed years');
     },390);

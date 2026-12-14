@@ -15,6 +15,9 @@ mkdirSync(output,{recursive:true});
 const phoenixRegister=JSON.parse(readFileSync(new URL('../_data/phoenix_funding.json',import.meta.url))).rows;
 const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
 const reconciliationRecordIds=Array.from({length:13},(_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
+const reviewedCleanupIds=['PHX-WEB-041','PHX-WEB-042','PHX-WEB-044','PHX-WEB-045','PHX-WEB-046','PHX-WEB-047','PHX-WEB-048','PHX-WEB-050','PHX-WEB-051'];
+const cleanupReview=JSON.parse(readFileSync(new URL('../data/unified-nine-findings-review.json',import.meta.url)));
+assert.deepEqual(cleanupReview.map(row=>row.id).sort(),[...reviewedCleanupIds].sort(),'exact nine approved Phoenix cleanup findings');
 const approvedPhoenixSourceYearMatches=[
  {id:'PHX-WEB-039',years:['2021','2022'],unknown:true},
  {id:'PHX-WEB-040',years:['2022','2023'],unknown:true},
@@ -39,10 +42,20 @@ const yearsById={
  'county-price-funding-2026':['2025','2026','2027','2028','2029','2030','2031','2032'],'county-funding-fy27-q1':['2026','2027'],
  'federal-allocations-2026':['2026','2027'],'coc-request-2026':['2026']
 };
+const cleanupYears={
+ 'PHX-WEB-041':['2022','2023'],'PHX-WEB-042':['2026'],'PHX-WEB-044':['2026'],
+ 'PHX-WEB-045':['2026'],'PHX-WEB-046':['2026'],'PHX-WEB-047':['2026'],
+ 'PHX-WEB-048':['2026'],'PHX-WEB-050':['2026'],'PHX-WEB-051':['2026'],
+};
 for(const {id,years} of approvedPhoenixSourceYearMatches)yearsById[id]=years;
 for(const row of approvedLists.periodAdditions)if(row.years.length)yearsById[row.id]=row.years;
 // These six joint reports identify two fiscal years, not a single award year.
 for(const {id,year} of phoenixRegister)if(/^\d{4}$/.test(year))yearsById[id]=[year];
+// Search uses reviewed reporting-period years for the nine added findings.
+// The older records page has separate funding-period annotations; keep its
+// expected values independent so a reporting year is not treated as an award year.
+const fundingPageYearsById={...yearsById};
+for(const [id,years] of Object.entries(cleanupYears))yearsById[id]=years;
 // The Explorer filters on the reported label. Unified Search also supports
 // calendar overlap for legacy dated periods, checked independently above.
 const tucson=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
@@ -62,11 +75,12 @@ const normalize=id=>id.startsWith('fund-pub-')?id.toUpperCase():id;
 const phoenixNarratives=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
 const approvedSearchIds={
  tucson:[...legacy.map(normalize),...contextual,...additional.map(normalize)],
- phoenix:[...phoenixNarratives,...phoenixRegister.map(row=>row.id)]
+ phoenix:[...phoenixNarratives,...phoenixRegister.map(row=>row.id),...reviewedCleanupIds]
 };
 const reviewDate='Funding-period evidence checked: 2026-11-13.';
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
+function matchFundingPage(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!fundingPageYearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(fundingPageYearsById[id]||[]).includes(value));}
 const note=(width,surface,label,matches)=>log.push({width,surface,label,...(matches===undefined?{}:{matches}),passed:true});
 const focus=locator=>locator.evaluate(n=>n===document.activeElement);
 let browser;
@@ -121,7 +135,7 @@ async function primary(width,scope){
  const originals=phx?cards:page.locator(expectedIds.map(id=>'#'+id).join(','));
  assert.equal(await originals.locator(':scope > .funding-period').count(),expectedIds.length,'period on every Funding record');
  assert.equal(await originals.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),phx ? expectedPhoenixReviewedPeriodCount : expectedIds.length);
- const matchesYear=(id,year)=>phx?match(id,year):!year||explorerYears.get(id).includes(year);
+ const matchesYear=(id,year)=>phx?matchFundingPage(id,year):!year||explorerYears.get(id).includes(year);
  if(phx)for(const id of reconciliationRecordIds){
   const row=page.locator('#'+id+' > .funding-period');
   const periodText=await row.textContent();
@@ -284,7 +298,7 @@ async function indexCoverage(scope){
   assert.deepEqual(ids.filter(id=>phoenixNarratives.includes(id)),phoenixNarratives,'original Phoenix records by ID in register order');
   // Approved PR head 749ab1e, UTF-8 IDs in lexical order, LF separators, no trailing LF.
   assert.equal(createHash('sha256').update([...ids].sort().join('\n')).digest('hex'),
-   '3c2767263191019f6b343e7d0a5f9cedf83d816bf7dbc85e217cb4502aaa3bdb','approved expanded Phoenix Funding inventory');
+   '9a208c5afdc5ba78850e8ac438360afc437eff559d34dc91b1399f4600a2f5bd','approved expanded Phoenix Funding inventory including exactly nine reviewed findings');
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');
   assert.equal(notices[0].live,'https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09');
