@@ -119,7 +119,7 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
-  await page.locator('#category-funding').click();
+  await page.locator('#type').selectOption('Funding');
   await page.locator('#query').fill('MC-HOME-WEB-001');
   await page.locator('#query').press('Enter');
   const home = page.locator('#results [data-record-key="phoenix:MC-HOME-WEB-001"]');
