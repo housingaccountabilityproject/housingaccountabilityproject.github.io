@@ -119,12 +119,18 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
-  await page.locator('#type').selectOption('Funding');
-  await page.locator('#query').fill('MC-HOME-WEB-001');
-  await page.locator('#query').press('Enter');
-  const home = page.locator('#results [data-record-key="phoenix:MC-HOME-WEB-001"]');
-  await home.getByText('Full record, dates & source notes', {exact:true}).click();
-  const notes = await home.innerText();
+  await page.getByRole('button',{name:'Funding',exact:true}).click();
+  await page.locator('#q').fill('MC-HOME-WEB-001');
+  await page.locator('#q').press('Enter');
+  const home = page.locator('#groups [data-record-key$=":MC-HOME-WEB-001"]');
+  await home.getByRole('link',{name:/Read the record/}).click();
+  if (!await page.locator('#detail').getByText('MC-HOME-WEB-001',{exact:true}).isVisible())
+    failures.push(`Maricopa HOME exact search result failed to open at ${width}px`);
+  await page.goto(localPageUrl('phoenix/records.html')+'#MC-HOME-WEB-001');
+  const publishedHome = page.locator('#MC-HOME-WEB-001');
+  const disclosure = publishedHome.locator('details');
+  if (await disclosure.count() && !await disclosure.getAttribute('open')) await disclosure.locator('summary').click();
+  const notes = await publishedHome.innerText();
   if (!notes.includes('The November 10, 2026, review covered the County notice and packet listing.') ||
       !notes.includes('On December 3, 2026, HAP checked PDF page 2 of both application packets') ||
       notes.includes('the application packet bodies remain unverified')) {
