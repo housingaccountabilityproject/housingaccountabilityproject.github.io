@@ -1,32 +1,95 @@
 import { execPDF } from '../../scripts/pdf-tools.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
 
-const manorDestination = 'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-028';
+const site = 'https://housingaccountabilityproject.org';
+const manorDestination = site+'/phoenix/records.html#PHX-WEB-028';
 const expectedManorMatches = [
-  {key:'phoenix:PHX-WEB-028', destination:manorDestination, crossReference:false},
-  {key:'phoenix:source-PHX-R4-001', destination:'https://housingaccountabilityproject.org/phoenix/records.html#source-PHX-R4-001', crossReference:true},
-  {key:'phoenix:source-PHX-R4-002', destination:'https://housingaccountabilityproject.org/phoenix/records.html#source-PHX-R4-002', crossReference:true},
-  {key:'phoenix:project-counts-and-shelter-funding', destination:'https://housingaccountabilityproject.org/phoenix/index.html#project-counts-and-shelter-funding', crossReference:true},
-];
-const phoenixFundingYearExcerpts = [
-  {id:'PHX-WEB-039', text:'Council report: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round; Garfield II’s HOME year/draw is unestablished. Auditor General lists a separate 2022 federal LIHTC award; not HOME spending or equity received.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-039'},
-  {id:'PHX-WEB-040', text:'Council: FY2022 HOME funds and a forward allocation of FY2023 HOME funds were available to the round; Falcon Park’s actual HOME year, draw and agreement term remain unestablished. Auditor General lists a separate 2022 4% LIHTC award; not project spending.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-040'},
-  {id:'PHX-WEB-043', text:'Council item 44: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round; this does not establish which pool funded Ascent/Pueblo or its draw, split, or payment.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-043'},
-  {id:'PHX-WEB-049', text:'Council item 41: 2021 HOME funds and a forward allocation of 2022 HOME funds were available to the call-for-interest round for Bret Tarver Terrace / UMOM Housing 9 LLC. Crosswalk ties it to La Esperanza Terrace; actual use, draw, split, and payment remain unestablished.', href:'https://housingaccountabilityproject.org/phoenix/records.html#PHX-WEB-049'},
+  {key:'phoenix:phoenix:PHX-WEB-028', destination:manorDestination, crossReference:false},
+  {key:'phoenix:phoenix:source-PHX-R4-001', destination:site+'/phoenix/records.html#source-PHX-R4-001', crossReference:true},
+  {key:'phoenix:phoenix:source-PHX-R4-002', destination:site+'/phoenix/records.html#source-PHX-R4-002', crossReference:true},
+  {key:'phoenix:phoenix:project-counts-and-shelter-funding', destination:site+'/phoenix/index.html#project-counts-and-shelter-funding', crossReference:true},
+  {key:'phoenix:project-phoenix-manor', destination:site+'/phoenix/projects.html#project-phoenix-manor', crossReference:true},
 ];
 
+// Pin the visible facts and qualifications separately from the exact public URL.
+// Loan ceilings and recipient-reported Treasury amounts are not HOME draws.
+const pool = '2021 HOME funds and a forward allocation of 2022 HOME funds';
+const agenda = 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf';
+const audit = 'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf';
+const falcon = 'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D';
+const reviewed = [
+  {id:'PHX-WEB-039', sources:[agenda,audit], facts:[
+    'authorizing up to $1 million in federal HOME loan funds for Garfield Veterans Housing II',
+    'Council report says '+pool+' were available to the call-for-interest round',
+    'does not establish which year funded Garfield II or any split, draw, payment, or agreement term',
+    'Auditor General separately lists Garfield Veterans Housing II, LLC for a 2022 federal LIHTC award',
+    'tax-credit award is not HOME spending or equity received',
+  ]},
+  {id:'PHX-WEB-040', sources:[falcon,audit], facts:[
+    'authorizing up to $1,034,346 in federal HOME loan funds for Residences at Falcon Park',
+    'Council report identifies FY2022 HOME funds and a forward allocation of FY2023 HOME funds as available to the round',
+    'not as proof of this project’s draw or agreement term',
+    'Auditor General report 26-118 separately lists Residences at Falcon Park / Falon Park, LLC for a 2022 4% LIHTC award',
+    'actual HOME funding year remains unestablished', 'separate LIHTC award is not project spending',
+  ]},
+  {id:'PHX-WEB-043', sources:[agenda], facts:[
+    '$1,600,000.00 in cumulative obligations and $1,600,000.00 in cumulative recipient-reported expenditures through March 31, 2026',
+    'Council context: item 44 identifies '+pool+' available to the call-for-interest round',
+    'does not show which pool funded Ascent/Pueblo or its draw, split, or payment',
+  ]},
+  {id:'PHX-WEB-049', sources:[agenda], facts:[
+    '$6,000,000.00 in cumulative obligations and $6,000,000.00 in cumulative recipient-reported expenditures through March 31, 2026',
+    'Council context: item 41 identifies '+pool+' available to the call-for-interest round for Bret Tarver Terrace / UMOM Housing 9 LLC',
+    'County project crosswalk ties this to La Esperanza Terrace',
+    'pool labels do not establish the project’s actual HOME year, draw, split, or payment',
+  ]},
+];
+
+// Ranked ID lists from the approved 749ab1e index. Do not call the matcher
+// under test to calculate its own expected results.
+const regions = [
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:412, dated:335,
+   term:'Tucson House', ids:[
+    'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110','SRC-115',
+    'county-price-funding-2026','Q-012','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
+    'FUND-PUB-006','FUND-PUB-005','federal-allocations-2026','lariat-village','limberlost-family-flats',
+    'payments-projects-outcomes-2026-11-07','records-clarified-2026-11-07','verified-funding-2026-11-05',
+    'SRC-106','County FY27 Q1 memo','SRC-126','SRC-127','SRC-121','SRC-120','county-housing-fy27-q1-2026-11-06',
+    'pima-heat-relief-budget-2026-11-19','privacy-correction-2026-11-06','rincon-manor-phase-i','sugar-hill-on-stone',
+    'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
+    'Q-003','upcoming-housing-measures-2026-11-07',
+   ]},
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1455, dated:1272,
+   term:'Moreland', ids:[
+    'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
+    'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
+   ]},
+];
+const types = ['Funding','Projects','Questions','Sources','Updates'];
+const phoenix = regions[1];
+const yearIds = {
+  2021:['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'],
+  2022:reviewed.map(row=>row.id),
+  2023:['PHX-WEB-040'],
+};
+function expectedFunding(year) {
+  const register = JSON.parse(readFileSync(new URL('../../_data/phoenix_funding.json',import.meta.url)));
+  return [...yearIds[year],...register.rows.filter(row=>String(row.year)===year).map(row=>row.id)];
+}
+
 function assertPhoenixManorMatches(rows) {
-  assert.equal(rows.length, expectedManorMatches.length, 'PHX-WEB-028 query has four distinct canonical or cross-reference results');
+  assert.equal(rows.length, expectedManorMatches.length, 'PHX-WEB-028 query has five distinct canonical or cross-reference results');
   const keys = rows.map(row => row.key);
   assert.equal(new Set(keys).size, expectedManorMatches.length, 'PHX-WEB-028 results have unique record keys');
-  assert.deepEqual([...keys].sort(), expectedManorMatches.map(row => row.key).sort(), 'PHX-WEB-028 returns the approved canonical record and three linked cross-references');
-  const canonical = rows.filter(row => row.key === 'phoenix:PHX-WEB-028');
+  assert.deepEqual([...keys].sort(), expectedManorMatches.map(row => row.key).sort(), 'PHX-WEB-028 returns the approved canonical record and four linked cross-references');
+  const canonical = rows.filter(row => row.key === 'phoenix:phoenix:PHX-WEB-028');
   assert.equal(canonical.length, 1, 'exactly one canonical Manor result');
   assert.equal(canonical[0].destination, manorDestination, 'canonical Manor result destination');
   for (const expected of expectedManorMatches) {
@@ -45,11 +108,14 @@ if (process.argv[2] === '--assertion-self-test') {
   }));
   assert.doesNotThrow(() => assertPhoenixManorMatches(valid));
   const wrongDestination = structuredClone(valid);
-  wrongDestination.find(row => row.key === 'phoenix:PHX-WEB-028').destination = 'https://housingaccountabilityproject.org/phoenix/records.html#wrong';
+  wrongDestination.find(row => row.key === 'phoenix:phoenix:PHX-WEB-028').destination = 'https://housingaccountabilityproject.org/phoenix/records.html#wrong';
   assert.throws(() => assertPhoenixManorMatches(wrongDestination), /canonical Manor result destination/);
   const duplicate = structuredClone(valid);
   duplicate[1] = structuredClone(duplicate[0]);
   assert.throws(() => assertPhoenixManorMatches(duplicate), /unique record keys/);
+  const unlinked = structuredClone(valid);
+  unlinked[1].links = [];
+  assert.throws(() => assertPhoenixManorMatches(unlinked), /linked cross-reference/);
   console.log('Phoenix Manor exact-key, destination, cross-reference and duplicate controls passed.');
   process.exit(0);
 }
@@ -62,7 +128,7 @@ mkdirSync(output, { recursive:true });
 const server = spawn('python3', ['-u','-m','http.server','0','--bind','127.0.0.1','--directory',built],
   {stdio:['ignore','pipe','inherit']});
 let browser;
-const cases = {};
+const cases = {}, failures = {};
 const clean = s => s.replace(/\s+/g,' ').trim();
 try {
   const [line] = await once(server.stdout,'data');
@@ -70,255 +136,397 @@ try {
   assert(port,String(line));
   const origin = 'http://127.0.0.1:' + port;
   browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.route('**/*', route => new URL(route.request().url()).origin === origin
-    ? route.continue() : route.abort());
-  const open = async path => assert((await page.goto(origin + path)).ok(), path);
-  const fits = async () => {
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      'Page overflows horizontally');
-  };
-  const run = async (id, check) => {
-    cases[id] = 'FAIL';
-    await check();
-    cases[id] = 'PASS';
-  };
+  // A fresh document and history per group keep later checks independent.
+  async function run(name, {path,region}, check, width=1280) {
+    let page;
+    try {
+      page = await browser.newPage({viewport:{width,height:850}});
+      const errors = [];
+      page.on('pageerror', error=>errors.push(error.message));
+      await page.route('**/*', route=>new URL(route.request().url()).origin===origin
+        ? route.continue() : route.abort());
+      assert((await page.goto(origin+path)).ok(),path);
+      assert.equal(await page.locator('#region').inputValue(),region);
+      await check(page);
+      assert.deepEqual(errors,[],'no browser errors');
+      cases[name] = 'PASS';
+      console.log('PASS',name);
+    } catch(error) {
+      cases[name] = 'FAIL';
+      failures[name] = error.stack || String(error);
+      console.error('FAIL',name,failures[name]);
+    } finally {
+      await page?.close();
+    }
+  }
   const full = process.argv[4] === 'all';
-  const categories = ['funding','sources','questions','updates'];
-  const query = page.locator('#query');
-  const select = key => page.locator(`[data-category="${key}"]`);
-  const keys = () => page.locator('#results article').evaluateAll(rows => rows.map(r=>r.dataset.recordKey));
-  const count = () => page.locator('#count').innerText().then(s=>Number(s.match(/^\d+/)?.[0]));
-  for (const [scope,path,term] of [
-    ['tucson','/search.html','Tucson House'],
-    ['phoenix','/phoenix/search.html','Moreland'],
-  ]) {
-    await run(scope, async () => {
-      await page.setViewportSize({width:1280,height:850});
-      await open(path);
-      await query.fill(term);
-      await query.press('Enter');
-      const evidence = await page.evaluate(() => Object.fromEntries(
-        window.HAP_CATEGORY_SEARCH_DATA.records.map(row => [row.key, {id: row.id, links:row.originals.map(x=>x.url)}])));
-      const expected = await page.evaluate(({scope,term,categories})=>Object.fromEntries(categories.map(category=>[
-        category,window.HAPPreviewCore.search(window.HAP_CATEGORY_SEARCH_DATA.records,
-          {scope,query:term,category,year:'',sourceType:'',subject:''}).map(r=>r.key),
-      ])),{scope,term,categories});
-      assert.equal(await count(),expected.sources.length);
-      await select('funding').press('Enter');
-      assert.equal(await query.evaluate(el=>el.value),term);
-      assert.equal(await count(),expected.funding.length);
-      assert.deepEqual(await keys(),expected.funding.slice(0,6));
+  const count = async page => Number((await page.locator('#count').innerText()).match(/^(\d+) of /)?.[1]);
+  const keys = (page,root='#groups') => page.locator(root+' article').evaluateAll(rows=>rows.map(r=>r.dataset.recordKey));
+  const card = (page,key,root='#groups') => page.locator(root+' article[data-record-key="'+key+'"]');
+  const published = page => page.getByRole('link',{name:/See on the current HAP site/});
+  const fits = async page => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflows horizontally');
+  async function search(page, text) {
+    await page.locator('#q').fill(text);
+    await page.locator('#q').press('Enter');
+  }
+  async function chooseFundingYear(page, year) {
+    await page.getByRole('button',{name:'Funding',exact:true}).press('Enter');
+    assert.equal(await page.locator('#type').inputValue(),'Funding');
+    await page.locator('#more-filters summary').click();
+    await page.locator('#year').selectOption(year);
+    assert.equal(await page.locator('#year').inputValue(),year);
+  }
+  async function detail(page,key) {
+    const link = card(page,key).locator('a[data-open]');
+    assert.equal(await link.count(),1,key+' unique result');
+    assert.equal(new URLSearchParams((await link.getAttribute('href')).slice(1)).get('record'),key);
+    await link.click();
+    assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('record'),key);
+    assert(await published(page).isVisible(),key+' published record link');
+    return published(page).getAttribute('href');
+  }
+  async function back(page,term) {
+    await page.locator('#back').click();
+    await page.locator('#list').waitFor({state:'visible'});
+    assert.equal(await page.locator('#q').inputValue(),term,'Back restores query');
+  }
+  async function pdf(page,name,format='Letter') {
+    const out=join(output,name+'.pdf');
+    await page.pdf({path:out,format,tagged:true});
+    const opts={encoding:'utf8',maxBuffer:8*1024*1024};
+    return {
+      text:clean(execPDF('pdftotext',[out,'-'],opts)),
+      urls:new Set(execPDF('pdfinfo',['-url',out],opts).trim().split('\n').slice(1).map(line=>line.split(' Annotation ')[1])),
+    };
+  }
+  async function index(page,scope) {
+    return page.evaluate(scope=>window.HAP_UNIFIED_RECORDS.filter(row=>row.scope===scope)
+      .map(({id,key,type,live,years,region,citations})=>({id,key,type,live,years,region,links:citations.map(c=>c.url)})),scope);
+  }
+  async function expected(page,{scope,ids}) {
+    const byId=new Map((await index(page,scope)).map(r=>[r.id,r]));
+    return ids.map(id=>{assert(byId.has(id),scope+' missing '+id);return byId.get(id);});
+  }
+  // Ranking determines page boundaries. The screen then groups that page by
+  // record type, while both print layouts retain the ungrouped ranked order.
+  async function checkPage(page,rows,number=1) {
+    assert.equal(await count(page),rows.length);
+    const batch = rows.slice((number-1)*6,number*6);
+    const shown = types.flatMap(type=>batch.filter(row=>row.type===type));
+    assert.deepEqual(await keys(page),shown.map(r=>r.key),'exact visible page '+number);
+    assert.deepEqual(await page.locator('#groups .group h2').allTextContents(),
+      types.filter(type=>batch.some(row=>row.type===type)).map(type=>type+' · '+batch.filter(row=>row.type===type).length));
+  }
+  for (const entry of regions) {
+    const {scope,region,total,dated,term}=entry;
+    await run(scope+'-coverage',entry,async page=>{
+      const rows=await index(page,scope);
+      assert.equal(rows.length,total);
+      assert.equal(new Set(rows.map(r=>r.id)).size,total,'unique IDs within region');
+      assert(rows.every(r=>r.region===region),'regional placements');
+      assert.equal(rows.filter(r=>r.years.length).length,dated);
+      assert.equal(rows.filter(r=>!r.years.length).length,total-dated);
+      assert.equal(await count(page),total);
+      await page.locator('#region').selectOption('');
+      assert.match(await page.locator('#count').innerText(),/^1867 of 1867 indexed records · All regions/);
+      assert(await page.getByText(/PDF text is not indexed/).isVisible());
+      const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
+      assert.equal(new Set(all.map(([key])=>key)).size,1867,'unique placement keys');
+      // Only double-prefixed keys carry a separate original namespace.
+      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared regional records');
+      const digest=createHash('sha256').update(all.map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
+      assert.equal(digest,'532be137fd6264c655f2fba74c351e7e23340de5e33c50e28bea364624dc07a0',
+        '749ab1e IDs, regional keys, types, destinations, original sources and indexed years');
+    },390);
+    await run(scope+'-broader-index',entry,async page=>{
+      const link=page.locator('#full-search');
+      const dest=scope==='tucson'?'/search-all.html':'/phoenix/records.html';
+      assert(await link.isVisible());
+      assert.equal(await link.getAttribute('href'),site+dest);
+      assert((await page.goto(origin+dest)).ok(),dest);
+      if(scope==='phoenix') {
+        assert(await page.locator('#record-query').isVisible());
+        return;
+      }
+      // The separate full-page index still measures overlapping text chunks.
+      assert.deepEqual(await page.evaluate(()=>[window.HAP_SEARCH_INDEX.records.length,window.HAP_SEARCH_INDEX.coverage.length]),[571,14]);
+      assert.match(await page.locator('#search-status').innerText(),/Search 14 published/);
+      await page.locator('#site-query').fill('"Let Readers Check the Evidence"');
+      await page.locator('#site-query').press('Enter');
+      const guide=page.locator('#search-results a[href="evidence.html#source-excerpts"]').first();
+      assert(await guide.isVisible(),'visible link to the Tucson evidence guide');
+      await guide.click();
+      assert.equal(new URL(page.url()).hash,'#source-excerpts');
+      assert(await page.locator('#source-excerpts').isVisible());
+    },390);
+    await run(scope+'-history',entry,async page=>{
+      const rows=await expected(page,entry);
+      const sources=rows.filter(r=>r.type==='Sources'), funds=rows.filter(r=>r.type==='Funding');
+      const type=page.locator('#type');
+      await search(page,term);
+      await type.selectOption('Sources');
+      await checkPage(page,sources);
+      // Unified history entries are created by pagination and opening a record.
+      await page.locator('#next').press('Enter');
+      await checkPage(page,sources,2);
+      await type.focus();
+      await type.press('Home');
+      await type.press('ArrowDown');
+      assert.equal(await type.inputValue(),'Funding');
+      assert.equal(await page.locator('#q').inputValue(),term);
+      await checkPage(page,funds);
+      assert.equal(await detail(page,funds[0].key),funds[0].live);
+      await back(page,term);
+      await checkPage(page,funds);
       await page.goBack();
-      assert.equal(await select('sources').getAttribute('aria-pressed'),'true');
-      assert.equal(await query.evaluate(el=>el.value),term);
+      assert.equal(await type.inputValue(),'Sources');
+      assert.equal(await page.locator('#q').inputValue(),term);
+      await checkPage(page,sources);
       await page.goForward();
-      assert.equal(await select('funding').getAttribute('aria-pressed'),'true');
-      assert.equal(await query.evaluate(el=>el.value),term);
-      if (full) {
-        const combined = [...new Set(categories.flatMap(key=>expected[key]))];
-        for (const key of categories)
-          assert.equal(await select(key).locator('.category-count').textContent(),`(${expected[key].length})`);
-        await select('all').press('Space');
-        assert.equal(await count(),combined.length);
-        assert.deepEqual(await keys(),combined.slice(0,6));
-        assert.equal(await page.locator('#category-filter').isVisible(),false);
-        for (const [mode,control] of [['compact','#print-compact'],['full','#print']]) {
-          await page.locator('#print-record-scope').selectOption(mode==='compact'?'all':'current');
-          await page.locator(control).click();
-          const wanted = mode==='compact' ? combined : combined.slice(0,6);
-          const printed=await page.locator('#print-sheet article').evaluateAll(rows=>rows.map(r=>r.dataset.recordKey));
-          assert.deepEqual(printed,wanted);
-          const out=join(output,`${scope}-all-${mode}.pdf`);
-          await page.pdf({path:out,format:'Letter',tagged:true});
-          const pdf=clean(execPDF('pdftotext',[out,'-'],{encoding:'utf8'}));
-          for (const key of wanted) assert(pdf.includes('Record ID: '+evidence[key].id),key);
-          const urls=execPDF('pdfinfo',['-url',out],{encoding:'utf8'});
-          assert(wanted.some(key=>evidence[key].links.some(link=>urls.includes(link))), 'PDF contains a clickable citation from a selected record');
-          await page.getByRole('button',{name:/Back to search/}).click();
-          assert.equal(await select('all').getAttribute('aria-pressed'),'true');
-          assert.equal(await query.evaluate(el=>el.value),term);
+      assert.equal(await type.inputValue(),'Funding');
+      assert.equal(await page.locator('#q').inputValue(),term);
+      await checkPage(page,funds);
+    });
+    if(full) {
+      await run(scope+'-types',entry,async page=>{
+        const rows=await expected(page,entry);
+        await search(page,term);
+        for(const type of [...types,'']) {
+          await page.locator('#type').selectOption(type);
+          assert.equal(await page.locator('#q').inputValue(),term);
+          const subset=rows.filter(r=>!type||r.type===type);
+          await checkPage(page,subset);
+          for(let n=2;n<=Math.ceil(subset.length/6);n++) {
+            await page.locator('#next').press('Enter');
+            await checkPage(page,subset,n);
+          }
         }
-      }
-      await query.fill('zz-hap-no-result-80137');
-      assert.equal(await count(),0);
-      assert.equal(await page.locator('#print').isEnabled(),false);
-      await page.locator('#empty-reset').press('Enter');
-      assert.equal(await query.evaluate(el=>el.value),'');
-      assert(await count()>0);
-      for (const width of [320,390]) {
+        await page.locator('#more-filters summary').click();
+        for (const id of ['#stagewrap','#subjectwrap']) assert(await page.locator(id).isHidden());
+      });
+      for (const mode of ['compact','full']) await run(scope+'-'+mode,entry,async page=>{
+        const rows=await expected(page,entry);
+        await search(page,term);
+        await checkPage(page,rows);
+        const wanted=mode==='compact'?rows:rows.slice(0,6);
+        await page.locator('#print-scope').selectOption(mode==='compact'?'all':'current');
+        await page.locator('#print-'+mode).press('Enter');
+        assert.deepEqual(await keys(page,'#print-sheet'),wanted.map(r=>r.key));
+        const {text,urls}=await pdf(page,scope+'-all-'+mode);
+        for(const row of wanted) assert(text.includes('Record ID: '+row.id+' ·'),row.key+' in PDF');
+        assert(wanted.some(row=>row.links.some(link=>urls.has(link))),'clickable citation from a selected record');
+        await page.locator('#close-print').click();
+        assert.equal(await page.locator('#type').inputValue(),'');
+        assert.equal(await page.locator('#q').inputValue(),term);
+        await checkPage(page,rows);
+      });
+    }
+    await run(scope+'-empty-and-mobile',entry,async page=>{
+      const none='zz-hap-no-result-80137';
+      await page.locator('#type').selectOption('Funding');
+      await search(page,none);
+      assert.equal(await count(page),0);
+      for(const mode of ['compact','full']) assert(await page.locator('#print-'+mode).isDisabled());
+      await page.locator('#widen').press('Enter');
+      assert.equal(await page.locator('#type').inputValue(),'');
+      assert.equal(await page.locator('#q').inputValue(),none);
+      assert.equal(await page.locator('#region').inputValue(),region);
+      assert.equal(await count(page),0);
+      await page.locator('#clear').press('Enter');
+      assert.equal(await page.locator('#q').inputValue(),'');
+      assert.equal(await page.locator('#region').inputValue(),region);
+      assert.equal(await count(page),total);
+      for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
-        await fits();
+        await fits(page);
       }
-      await page.screenshot({path:join(output,`${scope}-search-phone.png`)});
+      await page.screenshot({path:join(output,scope+'-search-phone.png')});
     });
   }
-  await run('phoenix-funding-year-filter', async () => {
-    await page.setViewportSize({width:1280,height:850});
-    await open('/phoenix/search.html');
-    await select('funding').press('Enter');
-    const year=page.locator('#category-filter');
-    const checkYears=async(value,expected)=>{
-      await year.selectOption(value);
-      await page.locator('#query').fill('');
-      await page.locator('#query').press('Enter');
-      assert.equal(await count(),expected.length,'Phoenix Funding year '+value+' result count');
-      assert.deepEqual(await keys(),expected.map(id=>'phoenix:'+id),'Phoenix Funding year '+value+' identities');
-    };
-    await checkYears('2021',['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049']);
-    await checkYears('2022',['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']);
-    await checkYears('2023',['PHX-WEB-040']);
-    await year.selectOption('__unindexed');
-    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049']){
-      await page.locator('#query').fill(id);await page.locator('#query').press('Enter');
-      assert.equal(await count(),1,id+' retains an Unknown / not established component');
-      assert.deepEqual(await keys(),['phoenix:'+id]);
+  for(const year of Object.keys(yearIds)) await run('phoenix-funding-year-'+year,phoenix,async page=>{
+    const ids=expectedFunding(year);
+    await chooseFundingYear(page,year);
+    assert.equal(await count(page),ids.length,'all Phoenix Funding matches for '+year);
+    const shown=[];
+    for(let offset=0;offset<ids.length;offset+=6) {
+      if(offset) await page.locator('#next').press('Enter');
+      shown.push(...await page.locator('#groups article').evaluateAll(cards=>cards.map(c=>c.querySelector('p.meta:last-of-type').innerText)));
+    }
+    assert.deepEqual(shown.sort(),ids.sort(),'reviewed source years plus exactly the matching register rows');
+  });
+  await run('phoenix-funding-unknown',phoenix,async page=>{
+    await chooseFundingYear(page,'__unindexed');
+    for(const {id} of reviewed) {
+      await search(page,id);
+      assert.equal(await count(page),1,id+' retains an unknown component');
+      assert.deepEqual(await keys(page),['phoenix:phoenix:'+id]);
     }
   });
-  await run('phoenix-manor-funding-year-exclusion', async () => {
-    await page.setViewportSize({width:1280,height:850});
-    await open('/phoenix/search.html');
-    await select('funding').press('Enter');
-    await page.locator('#category-filter').selectOption('2023');
-    await page.locator('#query').fill('PHX-WEB-028');await page.locator('#query').press('Enter');
-    assert.equal(await count(),0,'Phoenix Manor remains outside Funding-year results');
-    assert.deepEqual(await keys(),[],'Phoenix Manor card-only year has no Funding-year result');
+  await run('phoenix-manor-funding-year-exclusion',phoenix,async page=>{
+    await chooseFundingYear(page,'2023');
+    await search(page,'PHX-WEB-028');
+    assert.equal(await count(page),0,'Manor remains outside Funding-year results');
+    assert.deepEqual(await keys(page),[]);
   });
-  await run('phoenix-manor-search', async () => {
-    await page.setViewportSize({width:1280,height:850});
-    await open('/phoenix/search.html');
-    await select('all').press('Enter');
-    await page.locator('#query').fill('PHX-WEB-028');await page.locator('#query').press('Enter');
-    assert.equal(await count(),4,'Manor query returns the canonical finding and three valid cross-references');
-    const matches=await page.locator('#results article').evaluateAll(rows=>rows.map(row=>({
-      key:row.dataset.recordKey,
-      destination:row.querySelector('.record-id')?.href,
-      links:[...row.querySelectorAll('a[href]')].map(link=>link.href),
-    })));
+  for(const [id,source] of [
+    ['PHX-R4-001','https://r4cap.com/featured-properties/phoenix-manor/'],
+    ['PHX-R4-002','https://www.linkedin.com/posts/r4-capital-llc_r4-capital-recently-celebrated-the-grand-activity-7309942844494917633-PNhR'],
+  ]) await run('phoenix-manor-'+id,phoenix,async page=>{
+    await search(page,'PHX-WEB-028');
+    const row=page.locator('#groups article').filter({has:page.getByText(id,{exact:true})});
+    assert.equal(await row.count(),1,id+' is a unique source cross-reference');
+    assert.equal(await detail(page,'phoenix:phoenix:source-'+id),site+'/phoenix/records.html#source-'+id);
+    assert.equal(await page.locator('#detail .sourceblock a').first().getAttribute('href'),source,id+' original source');
+    assert(await page.locator('#detail a[data-related="phoenix:phoenix:PHX-WEB-028"]').isVisible());
+    await back(page,'PHX-WEB-028');
+  },390);
+  await run('phoenix-manor-search',phoenix,async page=>{
+    await search(page,'PHX-WEB-028');
+    assert.equal(await count(page),expectedManorMatches.length);
+    const matches=[];
+    for(const key of await keys(page)) {
+      const destination=await detail(page,key);
+      const links=await page.locator('#detail a[href]').evaluateAll(ns=>ns.map(a=>a.href));
+      const related=page.locator('#detail a[data-related="phoenix:phoenix:PHX-WEB-028"]');
+      if(await related.count()) {
+        await related.click();
+        assert.equal(await published(page).getAttribute('href'),manorDestination,key+' related record opens Manor');
+        links.push(manorDestination);
+      }
+      matches.push({key,destination,links});
+      // Related links replace the detail history entry. Start each lookup from the list.
+      await page.goto(origin+phoenix.path);
+      await search(page,'PHX-WEB-028');
+    }
     assertPhoenixManorMatches(matches);
   });
-  await run('phoenix-funding-year-2022-pdf', async () => {
-    await page.setViewportSize({width:1280,height:850});
-    await open('/phoenix/search.html');
-    await select('funding').press('Enter');
-    const year=page.locator('#category-filter');
-    await year.selectOption('2022');await page.locator('#query').fill('');await page.locator('#query').press('Enter');
-    await page.locator('#print-record-scope').selectOption('all');
-    await page.locator('#print').press('Enter');
-    const printed=await page.locator('#print-sheet [data-record-key]').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey));
-    assert.deepEqual(printed,['phoenix:PHX-WEB-039','phoenix:PHX-WEB-040','phoenix:PHX-WEB-043','phoenix:PHX-WEB-049']);
-    const pdfPath=join(output,'phoenix-funding-years-2022.pdf');
-    await page.pdf({path:pdfPath,format:'Letter',tagged:true});
-    const pdf=clean(execPDF('pdftotext',[pdfPath,'-'],{encoding:'utf8'}));
-    for(const id of ['PHX-WEB-039','PHX-WEB-040','PHX-WEB-043','PHX-WEB-049'])assert(pdf.includes('Record ID: '+id),id+' appears in year-filter PDF');
-    assert(pdf.includes('available to the round'),'PDF preserves HOME pool meaning');
-    assert(pdf.includes('Unknown / not established'),'PDF preserves unresolved period qualification');
-    const urls=execPDF('pdfinfo',['-url',pdfPath],{encoding:'utf8'});
-    for(const row of phoenixFundingYearExcerpts){
-      assert(pdf.includes('Record ID: '+row.id),row.id+' appears in year-filter PDF');
-      assert(urls.includes(row.href),row.id+' canonical record citation survives in year-filter PDF');
-    }
-    for(const source of [
-      'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf',
-      'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf',
-      'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D',
-    ]) assert(urls.includes(source),'year-filter PDF retains reviewed citation '+source);
-  });
-  for(const width of [320,390]){
-    await run(`phoenix-funding-year-excerpts-${width}`,async()=>{
-      await page.setViewportSize({width,height:850});
-      await open('/phoenix/search.html');
-      await select('all').press('Enter');
-      const failures=[];
-      for(const expected of phoenixFundingYearExcerpts){
-        try{
-          await page.locator('#query').fill(expected.id);await page.locator('#query').press('Enter');
-          assert.equal(await count(),1,expected.id+' exact source-backed result');
-          assert.deepEqual(await keys(),['phoenix:'+expected.id],expected.id+' unique search identity');
-          const row=page.locator(`#results [data-record-key="phoenix:${expected.id}"]`);
-          assert.equal(await row.locator('.record-id').getAttribute('href'),expected.href,expected.id+' canonical destination');
-          const summary=row.locator('.summary');
-          assert(await summary.isVisible(),expected.id+' funding statement is visible without opening details');
-          assert.equal(clean(await summary.innerText()),'Amount & what it represents: A monetary amount is not established in this record. '+expected.text,expected.id+' exact reviewed funding-year excerpt and qualification');
-          const geometry=await summary.evaluate(el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
-          assert(geometry.scrollHeight<=geometry.clientHeight+1,expected.id+' excerpt is not vertically clipped at '+width+'px');
-          assert(geometry.scrollWidth<=geometry.clientWidth+1,expected.id+' excerpt is not horizontally clipped at '+width+'px');
-          assert.equal(await row.locator('details[open]').count(),0,expected.id+' qualification does not require opening details');
-          await fits();
-        }catch(error){failures.push(`${expected.id}: ${error.stack||error}`);}
+  await run('phoenix-funding-year-2022-pdf',phoenix,async page=>{
+    await chooseFundingYear(page,'2022');
+    const ids=expectedFunding('2022');
+    await page.locator('#print-scope').selectOption('all');
+    await page.locator('#print-full').press('Enter');
+    const printed=await keys(page,'#print-sheet');
+    const rows=await expected(page,{scope:'phoenix',ids});
+    assert.deepEqual(printed.sort(),rows.map(r=>r.key).sort(),'all and only 2022 Funding IDs');
+    const {text,urls}=await pdf(page,'phoenix-funding-years-2022');
+    const missing=[];
+    for(const id of ids) if(!text.includes('Record ID: '+id+' ·')) missing.push(id+' missing in PDF');
+    for(const {id,sources} of reviewed) {
+      const row=card(page,'phoenix:phoenix:'+id,'#print-sheet');
+      const links=await row.locator('a[href]').evaluateAll(ns=>ns.map(a=>a.href));
+      const statement=clean(await row.innerText());
+      for(const phrase of ['active term or allocation unknown','a filter match is not proof of draw, payment, or spending']) {
+        if(!statement.includes(phrase)||!text.includes(phrase)) missing.push(id+' unresolved qualification: '+phrase);
       }
-      assert.deepEqual(failures,[],`all four reviewed excerpts at ${width}px`);
-    });
+      if(!/available to the (call-for-interest )?round/.test(statement)) missing.push(id+' HOME pool availability');
+      for(const url of [site+'/phoenix/records.html#'+id,...sources]) {
+        if(!links.includes(url)) missing.push(id+' print citation: '+url);
+        if(!urls.has(url)) missing.push(id+' PDF annotation: '+url);
+      }
+    }
+    if(!text.includes('available to the round')) missing.push('PDF missing HOME pool meaning');
+    assert.deepEqual(missing,[],'missing reviewed 2022 evidence');
+  });
+  for(const {id,sources} of reviewed) await run('phoenix-period-citations-'+id,phoenix,async page=>{
+    const periods=JSON.parse(readFileSync(new URL('../../data/funding-browser-periods.json',import.meta.url)));
+    const evidence=periods.records.find(r=>r.scope==='phoenix' && r.id===id).programPeriod.evidence;
+    assert.deepEqual(evidence.map(item=>item.url),sources,id+' approved documents');
+    await search(page,id);
+    const key='phoenix:phoenix:'+id;
+    assert.equal(await detail(page,key),site+'/phoenix/records.html#'+id);
+    const checkLinks=async root=>{
+      for(const {url,locator} of evidence) {
+        const link=root.locator('a[href="'+url+'"]');
+        assert.equal(await link.count(),1,id+' one link per reviewed document');
+        assert(await link.isVisible(),id+' visible citation');
+        assert.equal(clean(await link.innerText()),locator,id+' exact reviewed locator');
+      }
+    };
+    await checkLinks(page.locator('#detail .sourceblock'));
+    await back(page,id);
+    for(const mode of ['compact','full']) {
+      await page.locator('#print-'+mode).press('Enter');
+      assert.deepEqual(await keys(page,'#print-sheet'),[key]);
+      await checkLinks(card(page,key,'#print-sheet'));
+      const {text,urls}=await pdf(page,id+'-'+mode);
+      assert(text.includes('Record ID: '+id+' ·'));
+      for(const {url,locator} of evidence) {
+        assert(urls.has(url),id+' clickable '+mode+' PDF citation '+url);
+        assert(text.replace(/\s/g,'').includes(locator.replace(/\s/g,'')),id+' '+mode+' PDF locator '+locator);
+      }
+      await page.locator('#close-print').click();
+    }
+  },390);
+  for(const width of [320,390]) {
+    for(const {id,facts} of reviewed) await run('phoenix-excerpt-'+id+'-'+width,phoenix,async page=>{
+      await search(page,id);
+      const key='phoenix:phoenix:'+id;
+      assert.equal(await count(page),1,id+' exact source-backed result');
+      assert.deepEqual(await keys(page),[key]);
+      const row=card(page,key),summary=row.locator('.desc');
+      assert(await summary.isVisible(),id+' statement is visible without opening details');
+      assert.equal(await row.locator('details[open]').count(),0);
+      const text=clean(await summary.innerText());
+      for(const fact of facts) assert(text.includes(fact),id+' missing visible fact: '+fact);
+      const box=await summary.evaluate(el=>({h:el.scrollHeight,H:el.clientHeight,w:el.scrollWidth,W:el.clientWidth}));
+      assert(box.h<=box.H+1,id+' excerpt not vertically clipped');
+      assert(box.w<=box.W+1,id+' excerpt not horizontally clipped');
+      await fits(page);
+      assert.equal(await detail(page,key),site+'/phoenix/records.html#'+id,id+' canonical destination');
+    },width);
   }
-  for (const [region, path, queryText, record, target, original] of [
-    ['tucson', '/search.html', 'SRC-109', 'tucson:evidence.html#src-109',
-      'https://housingaccountabilityproject.org/evidence.html#src-109',
+  for (const [entry,id,key,target,original] of [
+    [regions[0],'SRC-109','tucson:tucson:evidence.html#src-109',site+'/evidence.html#src-109',
       'https://pro.tucsonaz.gov/permitdetails/TC-CFO-1026-00207/'],
-    ['phoenix', '/phoenix/search.html', 'MC-HAMC-WEB-001', 'phoenix:MC-HAMC-WEB-001',
-      'https://housingaccountabilityproject.org/phoenix/records.html#MC-HAMC-WEB-001',
+    [phoenix,'MC-HAMC-WEB-001','phoenix:phoenix:MC-HAMC-WEB-001',site+'/phoenix/records.html#MC-HAMC-WEB-001',
       'https://maricopahousing.org/wp-content/uploads/2026/10/Public-Notice-Arizona-Republic-10.15.2026.pdf#page=1'],
   ]) {
-    await run(`canonical-${region}`, async () => {
-      await page.setViewportSize({width: 390, height: 850});
-      await open(path);
-      if (region === 'tucson') {
-        const guide = page.getByRole('link', {name: 'Read the Tucson and Pima County evidence guide'});
-        assert(await guide.isVisible());
-        assert.equal(await guide.getAttribute('href'), 'evidence.html#source-excerpts');
-      }
-      const coverage = await page.locator('#coverage-audit').textContent();
-      assert(coverage.includes('437 unique records and 440 regional placements'));
-      assert(coverage.includes('412 records have at least one indexed year, and 25 have none.'));
-      assert(coverage.includes('571 overlapping text chunks across 14 pages'));
-      await query.fill(queryText);
-      await query.press('Enter');
-      const row = page.locator(`#results [data-record-key="${record}"]`);
-      assert.equal(await row.locator('.record-id').getAttribute('href'), target);
-      assert.equal(await row.getByRole('link', {name: 'Original source ↗'}).getAttribute('href'), original);
-
-      await page.locator('#print').press('Enter');
-      const printRow = page.locator(`#print-sheet [data-record-key="${record}"]`);
-      for (const url of [target, original])
-        assert(await printRow.locator(`a[href="${url}"]`).count(), url);
-      const pdf = join(output, `${region}-canonical.pdf`);
-      await page.pdf({path: pdf, format: 'Letter', tagged: true});
-      assert(clean(execPDF('pdftotext', [pdf, '-'], {encoding: 'utf8'})).includes(`Record ID: ${queryText}`));
-      const links = execPDF('pdfinfo', ['-url', pdf], {encoding: 'utf8'});
-      for (const url of [target, original]) assert(links.includes(url), url);
-
-      const destination = new URL(target);
-      const response = await page.request.get(origin + destination.pathname);
-      assert(response.ok(), target);
-      assert((await response.text()).includes(`id="${destination.hash.slice(1)}"`), target);
-    });
+    await run('canonical-'+entry.scope,entry,async page=>{
+      await search(page,id);
+      assert.equal(await detail(page,key),target);
+      assert.equal(await page.locator('#detail .sourceblock a').first().getAttribute('href'),original);
+      const destination=new URL(target);
+      const response=await page.request.get(origin+destination.pathname);
+      assert(response.ok(),target);
+      assert((await response.text()).includes('id="'+destination.hash.slice(1)+'"'),target);
+      await back(page,id);
+      await page.locator('#print-full').press('Enter');
+      const row=card(page,key,'#print-sheet');
+      for (const url of [target,original]) assert(await row.locator('a[href="'+url+'"]').count(),url);
+      const {text,urls}=await pdf(page,entry.scope+'-canonical');
+      assert(text.includes('Record ID: '+id+' ·'));
+      for(const url of [target,original]) assert(urls.has(url),url);
+    },390);
   }
-  for (const [region, path] of [['tucson','/search.html'], ['phoenix','/phoenix/search.html']]) {
-    await run(`shared-arizona-report-${region}`, async () => {
-      await page.setViewportSize({width:390,height:850});
-      await open(path);
-      await select('updates').press('Enter');
-      await query.fill('"Arizona housing research update"');
-      await query.press('Enter');
-      assert.equal(await count(),1);
-      assert.deepEqual(await keys(),['tucson:arizona-housing-research-2026-11-14']);
-      const reportUrl='https://housingaccountabilityproject.org/updates/2026-11-14-arizona-housing-research.html';
-      assert.equal(await page.locator('#results .record-id').getAttribute('href'),reportUrl);
-      assert((await page.locator('#results').textContent()).includes('November 14, 2026'));
-      await page.locator('#print').press('Enter');
-      assert.equal(await page.locator('#print-sheet article').count(),1);
-      const pdf=join(output,`${region}-shared-arizona-report.pdf`);
-      await page.pdf({path:pdf,format:'A4',tagged:true});
-      assert(execPDF('pdfinfo',['-url',pdf],{encoding:'utf8'}).includes(reportUrl));
-      const response=await page.request.get(origin+new URL(reportUrl).pathname);
+  for(const entry of regions) {
+    await run('shared-arizona-report-'+entry.scope,entry,async page=>{
+      const term='"Arizona housing research update"';
+      await page.locator('#type').selectOption('Updates');
+      await search(page,term);
+      assert.equal(await count(page),1);
+      const key=entry.scope+':tucson:arizona-housing-research-2026-11-14';
+      assert.deepEqual(await keys(page),[key]);
+      const url=site+'/updates/2026-11-14-arizona-housing-research.html';
+      assert((await card(page,key).innerText()).includes('November 14, 2026'));
+      assert.equal(await detail(page,key),url);
+      await back(page,term);
+      assert.equal(await page.locator('#type').inputValue(),'Updates');
+      await page.locator('#print-full').press('Enter');
+      assert.deepEqual(await keys(page,'#print-sheet'),[key]);
+      const {urls}=await pdf(page,entry.scope+'-shared-arizona-report','A4');
+      assert(urls.has(url),url);
+      const response=await page.request.get(origin+new URL(url).pathname);
       assert(response.ok());
       const html=await response.text();
-      for (const locator of [163,176,180]) assert(html.includes(`#page=${locator}"`));
-    });
+      for(const locator of [163,176,180]) assert(html.includes('#page='+locator+'"'));
+    },390);
   }
+  if(Object.keys(failures).length) process.exitCode=1;
+  console.log(Object.values(cases).filter(x=>x==='PASS').length+' / '+Object.keys(cases).length+' groups passed');
 } finally {
   writeFileSync(join(output,'results.json'), JSON.stringify({
-    revision: process.env.GITHUB_SHA, chromium: browser?.version(), cases,
-  }, null, 2));
+    revision:process.env.GITHUB_SHA, chromium:browser?.version(), cases, failures,
+  },null,2));
   await browser?.close();
   server.kill();
 }

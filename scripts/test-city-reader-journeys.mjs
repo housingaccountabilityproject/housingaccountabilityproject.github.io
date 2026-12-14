@@ -110,11 +110,13 @@ try {
     assert(page.url().endsWith('/tucson/index.html'));
     await openNavigation(page);
     await followLibraryRoute(page,'tucson','Search');
-    await page.getByLabel('Search these records',{exact:true}).fill('"El Portal"');
+    await page.waitForLoadState('load');
+    await page.waitForFunction(()=>document.querySelector('#count')?.textContent.includes('indexed records'));
+    await page.getByLabel('Search by keyword, amount, address, or ID',{exact:true}).fill('"El Portal"');
     await page.getByRole('button',{name:'Search',exact:true}).click();
-    assert(await page.locator('#results article').count()>0);
-    await page.locator('#reset').click();
-    assert.equal(await page.locator('#query').inputValue(),'');
+    assert(await page.locator('#groups article').count()>0,`El Portal results at ${page.url()}: ${await page.locator('#count').innerText()}`);
+    await page.locator('#clear').click();
+    assert.equal(await page.locator('#q').inputValue(),'');
     await openNavigation(page);
     await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
     await page.locator('.hap-primary').getByRole('link',{name:'Phoenix & Maricopa',exact:true}).click();

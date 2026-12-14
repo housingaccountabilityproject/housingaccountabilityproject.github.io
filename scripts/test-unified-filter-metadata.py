@@ -26,6 +26,38 @@ gir=next(r for r in original if r['scope']=='phoenix' and r['id']=='PHX-WEB-020'
 board='https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2'
 assert gir['citations'][-1]=={'url':board,'label':'Phoenix IDA · October 15, 2026 Board results · PDF p. 2, item 6'}
 gir['citations']=gir['citations'][:-1]
+falcon=next(r for r in original if r['scope']=='phoenix' and r['id']=='PHX-WEB-040' and r['type']=='Funding')
+suffix=' The project’s actual HOME funding year remains unestablished. The separate LIHTC award is not project spending.'
+assert falcon['desc'].endswith(suffix)
+falcon['desc']=falcon['desc'][:-len(suffix)]
+price=next(r for r in original if r['scope']=='tucson' and r['id']=='county-price-funding-2026' and r['type']=='Funding')
+annotations=json.loads((root/'data/funding-browser-periods.json').read_text())['records']
+# Pin the six approved URL/locator pairs to their specific records before
+# comparing the remaining fields with the original preservation checksum.
+added={}
+for rid,count in [('PHX-WEB-039',2),('PHX-WEB-040',2),('PHX-WEB-043',1),('PHX-WEB-049',1)]:
+ record=next(r for r in original if r['scope']=='phoenix' and r['type']=='Funding' and r['id']==rid)
+ evidence=next(a for a in annotations if a['scope']=='phoenix' and a['id']==rid)['programPeriod']['evidence']
+ added[rid]=record['citations'][-count:]
+ assert added[rid]==[{'url':e['url'],'label':e['locator']} for e in evidence]
+ record['citations']=record['citations'][:-count]
+assert hashlib.sha256(json.dumps(added,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='c65bf97f0528b977f163bc37f7532684839f400ff35ee1d7a57c36a677487abd'
+annotation=next(r for r in annotations if r['scope']=='tucson' and r['id']=='county-price-funding-2026')
+parts=annotation['programPeriod']['periods'][1:4]
+prefix=annotation['readerExplanation']+' '+' '.join([f"{p['label']}: July 1, 2026–June 30, 2029" for p in parts[:2]]+[parts[2]['label']])+' '
+assert price['desc'].startswith(prefix)
+price['desc']=price['desc'][len(prefix):]
+for scope,rid in [('tucson','craycroft-financing-2026'),('tucson','county-price-funding-2026'),('phoenix','MC-HOME-WEB-001')]:
+ record=next(r for r in original if r['scope']==scope and r['id']==rid and r['type']=='Funding')
+ checked=next(r for r in annotations if r['scope']==scope and r['id']==rid)['review']['checked_on']
+ assert checked=='2026-11-13'
+ suffix=' Funding-period evidence checked: '+checked+'.'
+ assert record['desc'].endswith(suffix)
+ record['desc']=record['desc'][:-len(suffix)]
+for sid in ('PHX-R4-001','PHX-R4-002'):
+ source=next(r for r in original if r['scope']=='phoenix' and r['id']==sid and r['type']=='Sources')
+ assert source['related'][-1]=='PHX-WEB-028'
+ source['related']=source['related'][:-1]
 assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='d434d31b380eec434ae7ddf348d32d734b568266946293b3919c6c9ce505b9f3'
 funding=[r for r in rows if r['type']=='Funding']
 from unified_filter_metadata import doc_url
@@ -47,7 +79,7 @@ for row in rows:
    card=funding_doc.xpath('//article[@id=$id]',id=item['record'].lower())
    if item['program']==program and len(card)==1 and card[0].get('data-group','').lower()==program.lower() and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
   assert from_funding or from_registry or from_tucson,(row['id'],program)
-print('PASS 1,867 original records preserved except the verified Girasol citation; all source-program links supported')
+print('PASS 1,867 original records preserved except verified Girasol and Manor links, Falcon Park caveat, reviewed PRICE periods, three review dates and six Phoenix citations; all source-program links supported')
 assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==[]
 assert next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-CITY-027')['filterPrograms']==['Public Housing Capital Fund']
 assert len(reviewed)==18
