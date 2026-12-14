@@ -119,8 +119,8 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
-  await page.locator('#type').evaluate(select=>{select.value='Funding';select.dispatchEvent(new Event('change',{bubbles:true}));});
-  await page.locator('#q').evaluate(input=>{input.value='MC-HOME-WEB-001';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.getByRole('button',{name:'Funding',exact:true}).click();
+  await page.locator('#q').fill('MC-HOME-WEB-001');
   if (await page.locator('#type').inputValue()!=='Funding' || await page.locator('#q').inputValue()!=='MC-HOME-WEB-001')
     failures.push(`Maricopa HOME search controls failed to retain their values at ${width}px`);
   const home = page.locator('#groups [data-record-key$=":MC-HOME-WEB-001"]');
