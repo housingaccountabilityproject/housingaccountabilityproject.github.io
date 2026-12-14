@@ -119,6 +119,14 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
+  const unifiedState = await page.evaluate(()=>({
+    rows:Array.isArray(window.HAP_UNIFIED_RECORDS),
+    count:Array.isArray(window.HAP_UNIFIED_RECORDS)?window.HAP_UNIFIED_RECORDS.length:0,
+    formHidden:document.getElementById('search')?.hidden,
+    scripts:[...document.scripts].map(script=>script.src).filter(Boolean)
+  }));
+  console.log('Phoenix unified search state',width,JSON.stringify(unifiedState));
+  if (!unifiedState.rows) throw new Error(`Phoenix unified search index did not load at ${width}px: ${JSON.stringify(unifiedState)}`);
   await page.getByRole('button',{name:'Funding',exact:true}).click();
   await page.locator('#q').fill('MC-HOME-WEB-001');
   if (await page.locator('#type').inputValue()!=='Funding' || await page.locator('#q').inputValue()!=='MC-HOME-WEB-001')
