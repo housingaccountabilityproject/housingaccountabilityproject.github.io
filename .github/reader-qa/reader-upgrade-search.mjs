@@ -75,8 +75,7 @@ const regions = [
   {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1464, dated:1281,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
-    'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
-    'PHX-WEB-042',
+    'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
    ]},
 ];
 const types = ['Funding','Projects','Questions','Sources','Updates'];
