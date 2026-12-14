@@ -47,11 +47,15 @@ const cleanupYears={
  'PHX-WEB-045':['2026'],'PHX-WEB-046':['2026'],'PHX-WEB-047':['2026'],
  'PHX-WEB-048':['2026'],'PHX-WEB-050':['2026'],'PHX-WEB-051':['2026'],
 };
-for(const [id,years] of Object.entries(cleanupYears))yearsById[id]=years;
 for(const {id,years} of approvedPhoenixSourceYearMatches)yearsById[id]=years;
 for(const row of approvedLists.periodAdditions)if(row.years.length)yearsById[row.id]=row.years;
 // These six joint reports identify two fiscal years, not a single award year.
 for(const {id,year} of phoenixRegister)if(/^\d{4}$/.test(year))yearsById[id]=[year];
+// Search uses reviewed reporting-period years for the nine added findings.
+// The older records page has separate funding-period annotations; keep its
+// expected values independent so a reporting year is not treated as an award year.
+const fundingPageYearsById={...yearsById};
+for(const [id,years] of Object.entries(cleanupYears))yearsById[id]=years;
 // The Explorer filters on the reported label. Unified Search also supports
 // calendar overlap for legacy dated periods, checked independently above.
 const tucson=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
@@ -76,6 +80,7 @@ const approvedSearchIds={
 const reviewDate='Funding-period evidence checked: 2026-11-13.';
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
+function matchFundingPage(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!fundingPageYearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(fundingPageYearsById[id]||[]).includes(value));}
 const note=(width,surface,label,matches)=>log.push({width,surface,label,...(matches===undefined?{}:{matches}),passed:true});
 const focus=locator=>locator.evaluate(n=>n===document.activeElement);
 let browser;
@@ -130,7 +135,7 @@ async function primary(width,scope){
  const originals=phx?cards:page.locator(expectedIds.map(id=>'#'+id).join(','));
  assert.equal(await originals.locator(':scope > .funding-period').count(),expectedIds.length,'period on every Funding record');
  assert.equal(await originals.locator(':scope > .funding-period > p').filter({hasText:'Period evidence checked'}).count(),phx ? expectedPhoenixReviewedPeriodCount : expectedIds.length);
- const matchesYear=(id,year)=>phx?match(id,year):!year||explorerYears.get(id).includes(year);
+ const matchesYear=(id,year)=>phx?matchFundingPage(id,year):!year||explorerYears.get(id).includes(year);
  if(phx)for(const id of reconciliationRecordIds){
   const row=page.locator('#'+id+' > .funding-period');
   const periodText=await row.textContent();

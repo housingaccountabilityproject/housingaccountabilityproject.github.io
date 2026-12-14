@@ -76,14 +76,15 @@ const regions = [
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
+    'PHX-WEB-042',
    ]},
 ];
 const types = ['Funding','Projects','Questions','Sources','Updates'];
 const phoenix = regions[1];
 const yearIds = {
   2021:['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'],
-  2022:reviewed.map(row=>row.id),
-  2023:['PHX-WEB-040'],
+  2022:[...reviewed.map(row=>row.id),'PHX-WEB-041'],
+  2023:['PHX-WEB-040','PHX-WEB-041'],
 };
 function expectedFunding(year) {
   const register = JSON.parse(readFileSync(new URL('../../_data/phoenix_funding.json',import.meta.url)));
