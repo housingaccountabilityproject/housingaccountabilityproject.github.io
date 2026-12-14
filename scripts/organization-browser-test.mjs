@@ -91,8 +91,21 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
   await page.screenshot({path:`organization-qa-screenshots/${file.replace('.html','')}-${width}-full.png`,fullPage:true});
  }
  // The three entry journeys and housing-help route remain explicit and usable.
+ const overview=url('tucson/index.html');
  for(const destination of ['funding-explorer.html','housing-projects.html','questions-records.html']){
-  await page.goto(url('tucson/index.html'));await page.locator(`.mockhero nav a[href$="${destination}"]`).click();assert(page.url().endsWith('/'+destination));await page.goBack();assert(page.url().endsWith('/index.html'));
+  await page.goto(overview);
+  const entry=page.locator(`.mockhero nav a[href$="${destination}"]`);
+  await entry.click();
+  await page.waitForURL(url(destination));
+  assert.equal(page.url(),url(destination));
+  await page.locator('#catalog-search').waitFor();
+  // Exercise Back in the loaded document without querying a detached Chromium target.
+  await Promise.all([
+   page.waitForURL(overview),
+   page.evaluate(()=>window.history.back()),
+  ]);
+  assert.equal(page.url(),overview,`Back from ${destination} returns to the Tucson overview`);
+  await entry.waitFor();
  }
  await openNavigation(page);
  const help=page.locator('.hap-primary .hap-dropdown').filter({has:page.getByText('Housing Help',{exact:true})});
