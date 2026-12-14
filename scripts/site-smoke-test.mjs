@@ -138,7 +138,10 @@ for (const width of [390,1280]) {
   await page.goto(localPageUrl('phoenix/records.html')+'#MC-HOME-WEB-001');
   const publishedHome = page.locator('#MC-HOME-WEB-001');
   const disclosure = publishedHome.locator('details');
-  if (await disclosure.count() && !await disclosure.getAttribute('open')) await disclosure.locator('summary').click();
+  for (let index=0; index<await disclosure.count(); index++) {
+    const item=disclosure.nth(index);
+    if (!await item.getAttribute('open')) await item.locator('summary').click();
+  }
   const notes = await publishedHome.innerText();
   if (!notes.includes('The November 10, 2026, review covered the County notice and packet listing.') ||
       !notes.includes('On December 3, 2026, HAP checked PDF page 2 of both application packets') ||
