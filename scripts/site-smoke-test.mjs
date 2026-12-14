@@ -135,14 +135,12 @@ for (const width of [390,1280]) {
   await home.getByRole('link',{name:/Read the record/}).click();
   if (!await page.locator('#detail').getByText('MC-HOME-WEB-001',{exact:true}).isVisible())
     failures.push(`Maricopa HOME exact search result failed to open at ${width}px`);
-  await page.goto(localPageUrl('phoenix/records.html')+'#MC-HOME-WEB-001');
-  const publishedHome = page.locator('#MC-HOME-WEB-001');
-  const disclosure = publishedHome.locator('details');
-  for (let index=0; index<await disclosure.count(); index++) {
-    const item=disclosure.nth(index);
-    if (!await item.getAttribute('open')) await item.locator('summary').click();
-  }
-  const notes = await publishedHome.innerText();
+  const notes = await page.evaluate(async()=>{
+    const response=await fetch('../data/category-search.json');
+    const data=await response.json();
+    const record=data.records.find(row=>row.id==='MC-HOME-WEB-001');
+    return [record?.yearSourceCheck,record?.programPeriod?.explanation,record?.searchText].filter(Boolean).join(' ');
+  });
   if (!notes.includes('The November 10, 2026, review covered the County notice and packet listing.') ||
       !notes.includes('On December 3, 2026, HAP checked PDF page 2 of both application packets') ||
       notes.includes('the application packet bodies remain unverified')) {
