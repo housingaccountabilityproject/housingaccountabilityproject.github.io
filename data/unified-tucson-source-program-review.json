@@ -1,0 +1,52 @@
+{
+  "SRC-023": [
+    {
+      "record": "FUND-PUB-001",
+      "program": "CDBG"
+    },
+    {
+      "record": "FUND-PUB-003",
+      "program": "HOME"
+    },
+    {
+      "record": "FUND-PUB-006",
+      "program": "ESG"
+    }
+  ],
+  "SRC-024": [
+    {
+      "record": "FUND-PUB-004",
+      "program": "HOME"
+    }
+  ],
+  "SRC-060": [
+    {
+      "record": "FUND-PUB-002",
+      "program": "CDBG"
+    }
+  ],
+  "SRC-102": [
+    {
+      "record": "FUND-PUB-002",
+      "program": "CDBG"
+    }
+  ],
+  "SRC-103": [
+    {
+      "record": "FUND-PUB-002",
+      "program": "CDBG"
+    }
+  ],
+  "SRC-104": [
+    {
+      "record": "FUND-PUB-002",
+      "program": "CDBG"
+    }
+  ],
+  "SRC-115": [
+    {
+      "record": "FUND-PUB-006",
+      "program": "ESG"
+    }
+  ]
+}

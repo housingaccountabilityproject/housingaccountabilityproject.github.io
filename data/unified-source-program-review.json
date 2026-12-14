@@ -1,0 +1,128 @@
+{
+  "MC-HOME-001": {
+    "url": "https://www.maricopa.gov/DocumentCenter/View/124207/NOFA-HOME-Urban-County-Application-Information-Packet-PY27-28",
+    "program": "HOME",
+    "record": "index.html#MC-HOME-WEB-001",
+    "evidence": "MC-HOME-001 · Estimate printed page 2 / PDF page 3; geography printed page 3 / PDF page 4; deadline on cover. Both competitions exclude Phoenix city. Estimated availability, not an award or expenditure. Checked November 9, 2026, 4:11 p.m. MST.",
+    "linked_record_id": "MC-HOME-WEB-001"
+  },
+  "MC-HOME-002": {
+    "url": "https://www.maricopa.gov/DocumentCenter/View/124208/NOFA-HOME-CHDO-Application-Information-Packet-PY27-28",
+    "program": "HOME",
+    "record": "index.html#MC-HOME-WEB-001",
+    "evidence": "MC-HOME-002 · Estimate printed page 2 / PDF page 3; geography printed page 4 / PDF page 5; deadline on cover. Both competitions exclude Phoenix city. Estimated availability, not an award or expenditure. Checked November 9, 2026, 4:11 p.m. MST.",
+    "linked_record_id": "MC-HOME-WEB-001"
+  },
+  "PHX-PROJECT-002": {
+    "url": "https://archives.hud.gov/news/2024/pr24-231.cfm",
+    "program": "Choice Neighborhoods planning",
+    "record": "index.html#PHX-WEB-012",
+    "evidence": "PHX-PROJECT-002 · Official award announcement",
+    "linked_record_id": "PHX-WEB-012"
+  },
+  "PHX-PROJECT-003": {
+    "url": "https://archives.hud.gov/news/2024/FY24_CNI_Planning_Grant_Summaries.pdf",
+    "program": "Choice Neighborhoods planning",
+    "record": "index.html#PHX-WEB-012",
+    "evidence": "PHX-PROJECT-003 · PDF page 5: Phoenix, Marcos de Niza–Grant Park, $500,000. Award fiscal year, not the complete performance period.",
+    "linked_record_id": "PHX-WEB-012"
+  },
+  "PHX-CFP-013": {
+    "url": "https://www.hud.gov/sites/dfiles/PIH/documents/Formula_DDTF_CF_Guidebook_Training2022.pdf",
+    "program": "Public Housing Capital Fund",
+    "record": "capital-fund.html#PHX-CFP-WEB-002",
+    "evidence": "PHX-CFP-013 · Slide 11 / PDF page 4; also slide 36 / PDF page 12",
+    "linked_record_id": "PHX-CFP-WEB-002"
+  },
+  "PHX-CITY-013": {
+    "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2030_Capital_Fund_Program_Annual_and_Five-Year_Plan_Draft.pdf",
+    "program": "Public Housing Capital Fund",
+    "record": "capital-fund.html#PHX-CFP-WEB-003",
+    "evidence": "PHX-CITY-013 · PDF page 1, total under the 2026 column; heading “2026/2027 CFP”",
+    "linked_record_id": "PHX-CFP-WEB-003"
+  },
+  "PHX-CITY-027": {
+    "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/single-audit-report/City-of-Phoenix%2CArizona%20-6-30-25-SA-Report-FINAL.pdf",
+    "program": "Public Housing Capital Fund",
+    "record": "capital-fund.html#PHX-CFP-WEB-004",
+    "evidence": "PHX-CITY-027 · SEFA printed page 1 / PDF page 3, ALN 14.872; Notes 1–2 on printed page 7 / PDF page 9; auditor date January 21, 2026 on printed page 13 / PDF page 15; SEFA printed page 1 / PDF page 3, ALN 14.872",
+    "linked_record_id": "PHX-CFP-WEB-004"
+  },
+  "PHX-CFP-014": {
+    "url": "https://www.hud.gov/sites/dfiles/PIH/documents/OEDCFGuidebookTraining2022.pdf",
+    "program": "Public Housing Capital Fund",
+    "record": "capital-fund.html#PHX-CFP-WEB-006",
+    "evidence": "PHX-CFP-014 · Slides 5–6 / PDF page 2; slide 40 / PDF page 14",
+    "linked_record_id": "PHX-CFP-WEB-006"
+  },
+  "PHX-CFP-009": {
+    "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-Capital-Fund-Processing-Guidance.pdf",
+    "program": "Public Housing Capital Fund",
+    "record": "capital-fund.html#records-needed",
+    "evidence": "PHX-CFP-009 · PDF page 3, “Complete the Necessary Steps in EPIC”",
+    "linked_record_id": "capital-evidence-needed-01"
+  },
+  "PHX-EXT-PROJECT-210": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#HOME-dataset-vintage",
+    "evidence": "PHX-EXT-PROJECT-210 · ID_CHAR 900000001055151 and 900000001039206; ADDRESS and TOTAL_UNITS; ID_CHAR 900000001055151; ID_CHAR 900000001039206",
+    "linked_record_id": "BELL-02"
+  },
+  "PHX-EXT-PROJECT-203": {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3f71ffeddbc34af090cbe1a9974af7cf?f=pjson",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#HOME-dataset-vintage",
+    "evidence": "PHX-EXT-PROJECT-203 · Item 3f71ffeddbc34af090cbe1a9974af7cf: description → Date of Coverage: 09/2026; owner = HUD.Official.Content; title = HOME Program Activity; url identifies the HOME_Program_Activity/FeatureServer.; Item description: Date of Coverage: 09/2026; owner = HUD.Official.Content; url = the HOME_Program_Activity/FeatureServer used by source210.",
+    "linked_record_id": "BELL-02"
+  },
+  "PHX-EXT-PROJECT-209": {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0171cafbb9f249ecb1da3c22beab9e74/data",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#source-PHX-EXT-PROJECT-209",
+    "evidence": "PHX-EXT-PROJECT-209 · Sheet1!A4:B7 and A15:B18 (published field dictionary; actual worksheet name is Sheet1).",
+    "linked_record_id": "BELL-03"
+  },
+  "PHX-PROJECT-024": {
+    "url": "https://webapi.legistar.com/v1/phoenix/matters/15733",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#BELL-06",
+    "evidence": "PHX-PROJECT-024 · Matter 15733: MatterStatusName and MatterPassedDate (adopted status and April 1, 2020 date)",
+    "linked_record_id": "BELL-06"
+  },
+  "PHX-PROJECT-025": {
+    "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#BELL-06",
+    "evidence": "PHX-PROJECT-025 · MatterTextPlain: Description, Procurement Information and Financial Impact",
+    "linked_record_id": "BELL-06"
+  },
+  "PHX-ARPA-001": {
+    "url": "https://home.treasury.gov/system/files/136/City-of-Phoenix-Arizona-2025-Recovery-Plan-SLT-0576.pdf",
+    "program": "ARPA / State and Local Fiscal Recovery Funds",
+    "record": "projects/25th-at-bell.html#BELL-08",
+    "evidence": "PHX-ARPA-001 · PDF/printed p.19; 25th @ Bell bullet",
+    "linked_record_id": "BELL-08"
+  },
+  "PHX-LIHTC-001": {
+    "url": "https://housing.az.gov/sites/default/files/2026-04/LIHTCandBond-Projects.xlsx",
+    "program": "Low-Income Housing Tax Credit (LIHTC)",
+    "record": "projects/25th-at-bell.html#BELL-11",
+    "evidence": "PHX-LIHTC-001 · '9% LIHTC Projects'!A507:O507",
+    "linked_record_id": "BELL-11"
+  },
+  "PHX-EXT-PROJECT-200": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0?f=pjson",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#HOME-dataset-vintage",
+    "evidence": "PHX-EXT-PROJECT-200 · Layer description: Date of Coverage: Up to 12/2025; serviceItemId = 3f71ffeddbc34af090cbe1a9974af7cf.",
+    "linked_record_id": "HOME-dataset-vintage"
+  },
+  "PHX-EXT-PROJECT-201": {
+    "url": "https://catalog.data.gov/dataset/home-program-activity",
+    "program": "HOME",
+    "record": "projects/25th-at-bell.html#HOME-dataset-vintage",
+    "evidence": "PHX-EXT-PROJECT-201 · Dataset description: Date of Coverage: 06/2026; distribution/contentUrl points to the same HOME_Program_Activity/FeatureServer/0.",
+    "linked_record_id": "HOME-dataset-vintage"
+  }
+}

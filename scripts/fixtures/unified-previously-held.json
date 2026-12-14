@@ -1,0 +1,262 @@
+[
+  {
+    "scope": "phoenix",
+    "id": "PHX-CFP-WEB-003",
+    "previous_hold": "draft-only proposed amount"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-027",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-002",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-012",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "BELL-01",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "BELL-05",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "question-bell-06",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-CITY-002",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-FILING-001",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-CITY-013",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-CITY-003",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-024",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-025",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-071",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-074",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-075",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-076",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-077",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-078",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-079",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-080",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-081",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-082",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-083",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-084",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-085",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-086",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-087",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-088",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-089",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-090",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-091",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-092",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-093",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-094",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-105",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "SRC-116",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "FUND-PUB-004",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "FUND-PUB-005",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "Q-008",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "Q-011",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "Q-016",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "tucson",
+    "id": "additional-record-questions-2026",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "MC-PLAN-WEB-001",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "PHX-WEB-039",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "MC-PLAN-002",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-bell",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-pueblo",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-garfield-ii",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-harmony",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-falcon-park",
+    "previous_hold": "draft-related numerical content requires review"
+  },
+  {
+    "scope": "phoenix",
+    "id": "project-suncrest-vista",
+    "previous_hold": "draft-related numerical content requires review"
+  }
+]
