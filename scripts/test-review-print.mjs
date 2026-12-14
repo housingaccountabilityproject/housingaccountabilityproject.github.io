@@ -121,25 +121,30 @@ try{
  // wrapper path in both regions, rather than repeating already confirmed native
  // source-register methods or assuming one report implementation covers another.
  for(const region of ['tucson','phoenix'])for(const detail of ['full','compact']){
-  const f=await load(page,fixed,region==='tucson'?'search.html':'phoenix/search.html','#query');
+  const f=await load(page,fixed,region==='tucson'?'search.html':'phoenix/search.html','#q');
   if(region==='tucson'){
-   await f.locator('#query').fill('HUD');await f.locator('#category-filter').selectOption('Other source records');
+   await f.locator('#type').selectOption('Sources');await f.locator('#q').fill('HUD');
+   await f.locator('#facet').selectOption('Plans & performance reports');
   }else{
-   await f.locator('[data-category="funding"]').click();await f.locator('#query').fill('year:unknown');
+   await f.getByRole('button',{name:'Funding',exact:true}).click();await f.locator('#q').fill('year:unknown');
   }
-  await f.locator('#print-record-scope').selectOption('all');
-  const button=detail==='full'?'print':'print-compact';await f.locator('#'+button).click();
+  await f.locator('#print-scope').selectOption('all');
+  const button=detail==='full'?'print-full':'print-compact';await f.locator('#'+button).click();
   const expected=await f.locator('#print-sheet').evaluate(sheet=>({
-   ids:[...sheet.querySelectorAll('.print-record')].map(n=>[...n.children].find(c=>c.tagName==='P'&&c.textContent.startsWith('Record ID: ')).textContent.slice(11)),
+   ids:[...sheet.querySelectorAll('.print-record')].map(n=>[...n.children].find(c=>c.tagName==='P'&&c.textContent.startsWith('Record ID: ')).textContent.slice(11).split(' · ')[0]),
    texts:[...sheet.querySelectorAll('.print-record')].flatMap(n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode()){const t=w.currentNode.textContent.trim();if(t)a.push(t);}return a;}),
    links:[...sheet.querySelectorAll('.print-record a[href]')].map(a=>a.href)
   }));
-  assert(expected.ids.length>6,'All matches extend beyond the screen page');if(region==='tucson')assert.equal(expected.ids.length,10);
+  assert(expected.ids.length>6,'All matches extend beyond the screen page');if(region==='tucson')assert.deepEqual(expected.ids,['SRC-060','SRC-QC31-06','SRC-036','SRC-027','SRC-105','SRC-026','SRC-075']);
+  else assert.equal(expected.ids.length,23);
   const name=region+'-category-all-'+detail,pdf=join(privateDir,name+'.pdf');
   await page.pdf({path:pdf,format:'Letter',tagged:true,displayHeaderFooter:false});
-  const stats=checkPDF(pdf,expected.ids,expected.texts,expected.links);copyFileSync(pdf,join(verified,name+'.pdf'));
-  await f.locator('#print-sheet .print-controls button').first().click();
-  assert.equal(await f.locator('#query').inputValue(),region==='tucson'?'HUD':'year:unknown');assert.equal(await f.evaluate(()=>document.activeElement.id),button);
+  const stats=checkPDF(pdf,expected.ids,expected.texts,expected.links);
+  const printText=audit(pdf).pages.map(p=>p.text).join(' ');
+  assert(!norm(printText).includes(norm('Browse the broader published record index')),'Only the selected search report is printed');
+  copyFileSync(pdf,join(verified,name+'.pdf'));
+  await f.locator('#close-print').click();
+  assert.equal(await f.locator('#q').inputValue(),region==='tucson'?'HUD':'year:unknown');assert.equal(await f.evaluate(()=>document.activeElement.id),button);
   results.pdfs.push({name,...stats,return_query_focus_preserved:true});
  }
  assert.deepEqual(errors,[]);copyFileSync(fixed,join(verified,'HAP-Embedded-Review.html'));

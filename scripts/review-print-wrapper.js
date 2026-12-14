@@ -27,7 +27,7 @@
       document.head.append(style);active.styles.push(style);
     }
     document.body.className=doc.body.className+' review-printing';
-    const report=doc.getElementById('search-print-output');
+    const report=doc.getElementById('search-print-output') || doc.querySelector('#print-sheet:not([hidden])');
     const content=report?[report]:[...doc.body.children].filter(n=>!['SCRIPT','STYLE'].includes(n.tagName));
     for(const source of content){
       const copy=source.cloneNode(true);copy.dataset.reviewPrintCopy='';
