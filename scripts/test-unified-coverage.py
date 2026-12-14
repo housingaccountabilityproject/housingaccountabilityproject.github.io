@@ -5,7 +5,10 @@ from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 def data(p):return json.loads((ROOT/p).read_text())
-r=json.loads((ROOT/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0]); keys={(x['scope'],x['id']) for x in r}
+source=(ROOT/'assets/unified-search-data.js').read_text()
+r=json.loads(source.split('=',1)[1].split(';\n',1)[0]); keys={(x['scope'],x['id']) for x in r}
+passages=json.loads(source.split('window.HAP_PUBLIC_PASSAGES=',1)[1].split(';\n',1)[0])
+assert passages['cards'] and passages['extensions']
 held=data('scripts/fixtures/unified-previously-held.json')
 assert len(held)==52 and all((x['scope'],x['id']) in keys for x in held)
 base=data('data/category-search.json')['records']
@@ -22,8 +25,9 @@ assert all(('tucson',x['public_id']) in keys for x in data('data/source-register
 assert all(('phoenix',x['id']) in keys for x in data('data/phoenix-records.json')['sources'])
 assert all(('tucson',x) in keys for x in tucson['sources'])
 assert all(('phoenix',x) in keys for x in phoenix['documents'])
+searchable=json.dumps([r,passages],ensure_ascii=False).lower()
 for q in ['2,713,865','556 apartments','53 apartments','Thirty-three (37']:
- assert q.lower() not in json.dumps(r,ensure_ascii=False).lower(),q
+ assert q.lower() not in searchable,q
 assert any(x['id']=='PHX-WEB-012' and '$500,000' in x['desc'] for x in r)
 assert any(x['id']=='Q-011' and '12.5%' in x['terms'] for x in r)
 index={(x['scope'],x['id']):x for x in r}
@@ -32,3 +36,42 @@ assert index['phoenix','project-girasol']['related']==[]
 assert 'phoenixida.com' in index['phoenix','project-girasol']['url']
 print('PASS: 52 previously held IDs, 1,162 Phoenix funding rows,',len(tucson['records']),'Tucson funding rows, selected draft exclusions and verified figures.')
 print(dict(Counter((x['scope'],x['type']) for x in r)))
+
+# Reconcile destinations, not passage counts. Four sections retain a separate
+# historical paragraph at the very same URL. Do not import the old body text.
+from urllib.parse import urlsplit
+def route(url):
+    parts=urlsplit(url)
+    assert parts.netloc in ('','housingaccountabilityproject.org','housingaccountabilityproject.github.io')
+    return parts.path.lstrip('/')+('#'+parts.fragment if parts.fragment else '')
+legacy=json.JSONDecoder().raw_decode((ROOT/'assets/search-index.js').read_text().split('=',1)[1].lstrip())[0]['records']
+original=Counter(route(row['url']) for row in legacy)
+covered={route(row['live']) for row in r if urlsplit(row['live']).netloc in ('','housingaccountabilityproject.org','housingaccountabilityproject.github.io')}
+review=data('_data/unified-public-passages.json')
+assert len(review)==225 and set(review)==set(original)-covered
+assert {url for url,entry in review.items() if entry.get('history')}=={url for url in review if original[url]>1}
+cards=passages['cards']
+assert len({row['key'] for row in r+cards})==len(r)+len(cards)
+assert sorted(row['id'] for row in cards if row['id'])==[f'F-{n:03d}' for n in range(1,13)]
+primary={route(card['live']):card['key'] for card in cards}
+assert set(passages['extensions'])<={row['key'] for row in r}
+routes=list(primary.items())
+for record in cards:
+    routes.extend((route(s['url']),record['key']) for s in record.get('sections',[]))
+for key,extra in passages['extensions'].items():
+    routes.extend((route(s['url']),key) for s in extra.get('sections',[]))
+assert len(routes)==len(dict(routes))==len(review)
+assert dict(routes)=={url:entry.get('record') or primary[entry.get('sectionOf',url)] for url,entry in review.items()}
+for label in ('534,792.63','7,548.34','527,244.29','373,430.46','65,866.33','307,564.13',
+              '5,470,000','5.47 million','44 designated units','378 and 483','nine home activities'):
+    assert label.replace(',','') not in json.dumps(passages).lower().replace(',',''),label
+print('PASS: exact original routes, section assignments, published F-IDs and draft guards.',
+      len(primary),'passages,',len(passages['extensions']),'existing records extended.')
+
+aliases={alias:key for key,extra in passages['extensions'].items() for alias in extra.get('sourceAliases',[])}
+for a,b in [('061','024'),('073','024'),('038','036'),('070','034'),('262','126'),('263','127')]:
+    assert aliases['SRC-'+a]=='tucson:tucson:evidence.html#src-'+b
+history=next(card for card in cards if card['id']=='F-007')
+assert 'Why Two CDBG Reporting Differences Appear' in history['terms']
+assert history['citations'][-1]['url']==history['live']+':~:text=Why%20Two%20CDBG%20Reporting%20Differences%20Appear'
+assert 'Superseded November 6, 2026' in history['citations'][-1]['label']

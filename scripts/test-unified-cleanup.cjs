@@ -8,18 +8,30 @@ const fs = require('node:fs');
   for (const width of [390, 1280]) {
     const tucson = await browser.newPage({viewport: {width, height: 850}});
     await tucson.goto('http://127.0.0.1:8876/search.html');
+    assert.equal(await tucson.locator('#region').inputValue(), '');
     await tucson.locator('#type').selectOption('Sources');
     await tucson.locator('#facet').selectOption('Award tables & datasets');
+    // The same Source ID is registered in both regions. Verify both scoped
+    // keys before applying the Tucson-only checks to the Tucson record.
+    await tucson.locator('#q').fill('SRC-074');
+    const tucsonKey = 'tucson:tucson:evidence.html#src-074';
+    assert.deepEqual(await tucson.locator('.card').evaluateAll(cards =>
+      cards.map(card => card.dataset.recordKey).sort()), ['phoenix:SRC-074', tucsonKey]);
+    await tucson.locator('#region').selectOption('Tucson & Pima County');
     for (const program of ['CDBG', 'HOME', 'ESG', 'HOPWA']) {
       await tucson.locator('#program').selectOption(program);
-      await tucson.locator('#q').fill('SRC-074');
+      assert.equal(await tucson.locator('#q').inputValue(), 'SRC-074');
       assert.equal(await tucson.locator('.card').count(), 1, program);
+      assert.equal(await tucson.locator('.card').getAttribute('data-record-key'), tucsonKey);
       assert((await tucson.locator('.card').innerText()).includes('SRC-074'));
     }
     await tucson.close();
 
     const phoenix = await browser.newPage({viewport: {width, height: 850}});
     await phoenix.goto('http://127.0.0.1:8876/phoenix/search.html');
+    await phoenix.waitForURL('http://127.0.0.1:8876/search.html');
+    assert.equal(await phoenix.locator('#region').inputValue(), '');
+    await phoenix.locator('#region').selectOption('Phoenix & Maricopa County');
     for (const finding of findings) {
       for (const term of [finding.id, finding.title]) {
         await phoenix.locator('#q').fill(term);

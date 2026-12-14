@@ -2,11 +2,11 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 const base=process.env.FILTER_TEST_BASE_URL||'http://127.0.0.1:8876';
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});for(const width of [390,1280]){
  const page=await browser.newPage({viewport:{width,height:850}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/search.html');
- assert.equal(await page.locator('#region').inputValue(),'Tucson & Pima County');assert(await page.locator('#stagewrap').isHidden());assert(await page.locator('#year').isHidden());
+ assert.equal(await page.locator('#region').inputValue(),'');assert.equal(await page.locator('#type').inputValue(),'');assert(await page.locator('#stagewrap').isHidden());assert(await page.locator('#year').isHidden());
  // The same broad query must include these two known records without a region,
  // then retain only the matching jurisdiction when the region changes.
  const tucsonAudit='tucson:tucson:evidence.html#src-108',phoenixAudit='phoenix:phoenix:source-PHX-CITY-027';
- await page.locator('#region').selectOption('');await page.locator('#q').fill('audit');
+ await page.locator('#q').fill('audit');
  const resultKeys=async()=>{await page.locator('#print-full').click();const keys=await page.locator('#print-sheet article').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey));await page.locator('#close-print').click();return keys;};
  let regionKeys=await resultKeys();assert(regionKeys.includes(tucsonAudit)&&regionKeys.includes(phoenixAudit),'all regions includes both known audit sources');
  await page.locator('#region').selectOption('Tucson & Pima County');regionKeys=await resultKeys();assert(regionKeys.includes(tucsonAudit)&&!regionKeys.includes(phoenixAudit),'Tucson keeps Tucson audit and excludes Phoenix audit');

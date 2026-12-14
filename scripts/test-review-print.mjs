@@ -2,6 +2,7 @@
  * CDP printToPDF tests the print/event/layout path, not native keyboard/dialog UI.
  */
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {execFileSync} from 'node:child_process';
 import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -121,7 +122,8 @@ try{
  // wrapper path in both regions, rather than repeating already confirmed native
  // source-register methods or assuming one report implementation covers another.
  for(const region of ['tucson','phoenix'])for(const detail of ['full','compact']){
-  const f=await load(page,fixed,region==='tucson'?'search.html':'phoenix/search.html','#q');
+  const f=await load(page,fixed,'search.html','#q');
+  await selectSearchRegion(f,region);
   if(region==='tucson'){
    await f.locator('#type').selectOption('Sources');await f.locator('#q').fill('HUD');
    await f.locator('#facet').selectOption('Plans & performance reports');

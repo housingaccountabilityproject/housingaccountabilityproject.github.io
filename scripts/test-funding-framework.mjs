@@ -1,5 +1,6 @@
 /* Browser checks of the draft UI and explicitly synthetic edge cases. No period research is verified here. */
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -267,10 +268,15 @@ async function primary(width,scope){
  }
  assert.equal(new URL(page.url()).search,'');await page.close();
 }
-const searchPath=scope=>scope==='tucson'?'/search.html':'/phoenix/search.html';
+async function openSearch(width,scope){
+ const page=await open(width,scope==='tucson'?'/search.html':'/phoenix/search.html');
+ await page.waitForURL(base+'/search.html');
+ await selectSearchRegion(page,scope);
+ return page;
+}
 const cardIds=page=>page.locator('#groups article.card').evaluateAll(ns=>ns.map(n=>n.querySelector('p.meta:last-of-type').innerText));
 async function fundingSearch(width,scope){
- const page=await open(width,searchPath(scope));
+ const page=await openSearch(width,scope);
  await page.getByRole('button',{name:'Funding',exact:true}).click();
  await page.locator('#more-filters summary').click();
  assert.equal(await page.locator('#type').inputValue(),'Funding','shortcut visibly selects Funding');
@@ -286,7 +292,7 @@ async function clearFunding(page){
  assert.equal(await page.locator('#type').inputValue(),'Funding','Funding is explicitly reselected');
 }
 async function indexCoverage(scope){
- const page=await open(1280,searchPath(scope));
+ const page=await openSearch(1280,scope);
  const rows=await page.evaluate(scope=>window.HAP_UNIFIED_RECORDS
   .filter(r=>r.scope===scope&&r.type==='Funding')
   .map(({id,key,live,years,unknownPeriod,notApplicable})=>({id,key,live,years,unknownPeriod,notApplicable})),scope);
@@ -552,13 +558,14 @@ async function handoffPlumbing(scope){
   knownDates:['2099-01-01 TEST source/event 2099 · excluded from Funding years'],
   citations:[{url:testURL,label:'TEST source reference · not research'}]
  };
- const page=await open(1280,searchPath(scope));
+ const page=await openSearch(1280,scope);
  await page.route('**/assets/unified-search-data.js',async route=>{
   const response=await route.fetch();
   const body=await response.text()+'\nObject.assign(window.HAP_UNIFIED_RECORDS.find(r=>r.key==='+JSON.stringify(key)+'),'+JSON.stringify(testFields)+');';
   await route.fulfill({response,body});
  });
  await page.reload();
+ await selectSearchRegion(page,scope);
  await page.getByRole('button',{name:'Funding',exact:true}).click();
  await page.locator('#more-filters summary').click();
  assert.equal(await page.locator('#year option[value="2099"]').count(),0,'test event date never becomes a funding year');

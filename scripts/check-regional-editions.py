@@ -843,11 +843,36 @@ for record in api['CATALOG']:
         doc = html.parse(str(ROOT / ('archive-' + region + '.html')))
         assert len(doc.xpath('//*[@data-record-key=$key]', key=record['key'])) == 1, record['key']
 
-# Every promoted excerpt and limitation is generated from its one entry and
-# remains with that entry in the edition and its regional archive or watchlist.
+# All six featured questions now live directly on the editions. Compare their
+# dates, text, qualifications and destinations with the last published Watchlists.
+for region in api['REGIONS']:
+    retired = f'watch-{region}.html'
+    assert not (ROOT / retired).exists(), retired
+    old = html.fromstring(subprocess.check_output(
+        ['git', 'show', '729d6fefbd0c96830f6094c8d19bbdc4b29be88c:' + retired], cwd=ROOT))
+    edition = html.parse(str(ROOT / (region + '.html')))
+    cards = edition.xpath('//section[contains(@class,"landing-watch")]//article')
+    rows = old.xpath('//div[@class="watch-row"]')
+    assert len(cards) == len(rows) == 3, region
+    for card, row in zip(cards, rows):
+        href, = card.xpath('.//a/@href')
+        assert row.xpath('.//a/@href') == [href] * 3
+        previous, = row.xpath('./article')
+        previous.remove(previous.xpath('./a[@class="storylink"]')[0])  # Repeated record link.
+        assert html.tostring(card) == html.tostring(previous), ('Changed featured question', region)
+        assert row.xpath('./aside/p[2]/text()') == [
+            ' '.join(n.text_content() for n in card.xpath('./p[2] | ./details//p'))]
+
+# Excerpts and qualifications stay with the published story. Questions have
+# one featured card and their existing indexed record in the regional archive.
 for story in stories.values():
     for region, placement in story['placements'].items():
-        paths = ([region + '.html'] if placement != 'archive' else []) + [('watch-' if placement == 'watch' else 'archive-') + region + '.html']
+        paths = [region + '.html'] if placement != 'archive' else []
+        if placement != 'watch':
+            paths.append('archive-' + region + '.html')
+        else:
+            archive = html.parse(str(ROOT / ('archive-' + region + '.html')))
+            assert archive.xpath('//*[@data-record-key=$key]/a/@href', key=story['recordKey']) == [story['source']]
         for path in paths:
             nodes = html.parse(str(ROOT / path)).xpath('//*[@data-story=$key]', key=story['key'])
             assert len(nodes) == 1, (path, story['key'])
@@ -872,7 +897,7 @@ assert front.xpath('//article[@class="lead"]/@data-story') == ['county-housing-f
 assert not front.xpath('//*[@data-story="tucson-house"]')
 assert len(archive.xpath('//*[@data-story="tucson-house"]')) == 1
 changed['tucson-final-report']['placements']['tucson'] = 'archive'
-assert not html.fromstring(api['watch'](changed, 'tucson')).xpath('//*[@data-story="tucson-final-report"]')
+assert not html.fromstring(api['front'](changed, 'tucson')).xpath('//*[@data-story="tucson-final-report"]')
 assert len(html.fromstring(api['archive'](changed, 'tucson')).xpath('//*[@data-story="tucson-final-report"]')) == 1
 
 outputs = ['index.html', *api['NEW_PAGES']]
@@ -883,5 +908,5 @@ if '--inventory' in sys.argv:
     path = Path(sys.argv[sys.argv.index('--inventory') + 1])
     path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + '\n')
 print(f'PASS {len(inventory["routes"])} original routes, {sum(len(r["ids"]) for r in inventory["routes"])} current fragments in those routes, {len(inventory["records"])} research records; destinations, dates, citations and approved research changes enumerated; other original research bytes preserved.')
-print('PASS seven deterministic editorial views; one-entry lead/archive/watch placement; published-only excerpts and qualifications; statewide branding and approved illustration metadata.')
+print('PASS five deterministic editorial views; six preserved questions and one-entry lead/archive/watch placement; published-only excerpts and qualifications; statewide branding and approved illustration metadata.')
 print('Records by region/category:', dict(Counter((r['scope'], r['category']) for r in api['CATALOG'])))

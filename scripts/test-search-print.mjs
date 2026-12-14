@@ -13,7 +13,7 @@ const server = process.env.PRINT_TEST_BASE_URL ? null : spawn('python3', ['-m', 
 let browser;
 try {
   for (let attempt = 0; attempt < 40; attempt++) {
-    try { assert((await fetch(base + '/search-all.html')).ok); break; }
+    try { assert((await fetch(base + '/search.html')).ok); break; }
     catch (error) { if (attempt === 39) throw error; await new Promise(resolve => setTimeout(resolve, 100)); }
   }
   const executablePath = process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
@@ -41,54 +41,119 @@ try {
     return execPDF('pdftotext', [path, '-'], {encoding: 'utf8'}).replace(/\s+/g, ' ');
   }
 
-  await page.goto(base + '/search-all.html');
-  assert(await page.getByRole('button', {name: 'Print search results'}).isDisabled());
-  await page.getByLabel('Search Tucson & Pima County research', {exact: true}).fill('CDBG');
-  await page.getByRole('button', {name: 'Search', exact: true}).click();
-  const expected = Number((await page.locator('#search-status').textContent()).match(/^(\d+)/)[1]);
-  assert(expected > 20);
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(), 6);
-  const statusBefore = await page.locator('#search-status').textContent();
-  await page.getByRole('button', {name: 'Preview print results', exact: true}).click();
-  assert.equal(await page.locator('#search-print-output article').count(), expected);
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(), 6);
-  assert(await page.getByRole('button', {name: 'Return to results'}).isVisible());
-  await page.getByRole('button', {name: 'Return to results'}).click();
-  assert.equal(await page.locator('#search-print-output').count(), 0);
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(), 6);
+  const site = 'https://housingaccountabilityproject.org';
+  const correction = '/research-updates.html#cdbg-review-2026-11-06';
+  const finding = '/findings.html#f-007';
+  const oldHeading = 'Why Two CDBG Reporting Differences Appear';
+  const historyLabel = oldHeading+' — Earlier Wording, Superseded November 6, 2026';
+  const historyLink = site+finding+':~:text='+encodeURIComponent(oldHeading);
+  const caper = 'https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf';
+  const citations = [site + correction, caper + '#page=13', caper + '#page=149',
+    'https://www.whitehouse.gov/wp-content/uploads/2025/05/Part-4-Department-of-Housing-and-Urban-Development-HUD.pdf#page=61',
+    site + '/evidence.html#q-007', site + finding, historyLink];
+  const caution = 'The original section separates historical wording from later corrections.';
+  const qualification = 'The earlier comparison was withdrawn. The difference does not establish missing funds.';
+  const sheet = page.locator('#print-sheet');
+  const printed = sheet.locator('article');
+  const results = page.locator('#groups article');
+  const query = page.getByLabel('Search by keyword, amount, address, or ID', {exact: true});
+  const count = async () => Number((await page.locator('#count').innerText()).match(/^(\d+) of /)[1]);
+  const printEvent = type => page.evaluate(type => window.dispatchEvent(new Event(type)), type);
+  async function closePreview() {
+    await page.locator('#close-print').press('Enter');
+    assert(await sheet.isHidden());
+    assert.equal(await printed.count(), 0);
+    assert(!await page.locator('body').evaluate(el => el.classList.contains('printing-preview')));
+  }
+  async function checkFinding(record) {
+    assert.equal(await record.count(), 1);
+    const text = await record.innerText();
+    for (const fact of ['F-007', 'formula CDBG · PY2024', qualification, caution]) assert(text.includes(fact), fact);
+    const links = await record.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>a.href));
+    for (const target of citations) assert(links.includes(target),target);
+    assert.equal(await record.getByRole('link',{name:historyLabel,exact:true}).getAttribute('href'),historyLink);
+  }
 
-  // Unsubmitted edits must not relabel the results being printed.
-  await page.getByLabel('Search Tucson & Pima County research', {exact: true}).fill('not-the-submitted-query');
-  await clickPrint();
-  assert.equal(await page.locator('#search-print-output article').count(), expected);
-  assert(!(await page.locator('#search-print-output').textContent()).includes('Search: CDBG'),'Typed terms are omitted by default');
-  assert.equal(await page.locator('#search-print-output .historical-result .result-caution').count(), await page.locator('#search-print-output .historical-result').count());
-  assert(await page.locator('#site-search-form').isHidden());
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(), 6);
+  await page.goto(base + '/search.html');
+  await page.locator('#region').selectOption('Tucson & Pima County');
+  const initial = await count();
+  await query.fill('CDBG');
+  await page.getByRole('button', {name: 'Search', exact: true}).click();
+  const expected = await count();
+  assert(expected > 20 && expected < initial);
+  assert.equal(await results.count(), 6);
+  const statusBefore = await page.locator('#count').innerText();
+  await page.locator('#print-full').click();
+  assert.equal(await printed.count(), expected);
+  assert.equal(await results.count(), 6);
+  assert(await page.getByRole('button', {name: 'Return to results'}).isVisible());
+  await closePreview();
+  assert.equal(await results.count(), 6);
+
+  // Unified Search applies edits immediately. An edit without Enter must update
+  // both the print content and the optional query label, never mix two queries.
+  await query.fill('no-match-938476');
+  assert.equal(await count(), 0);
+  for (const mode of ['compact','full']) assert(await page.locator('#print-'+mode).isDisabled());
+  await printEvent('beforeprint');
+  assert.equal(await printed.count(), 0);
+  await printEvent('afterprint');
+  await query.fill('F-007');
+  await page.locator('#include-search-terms').check();
+  await page.locator('#print-compact').press('Enter');
+  assert.equal(await printed.count(), 1);
+  assert((await sheet.innerText()).includes('Search: “F-007”'));
+  assert(!(await sheet.innerText()).includes('Search: “CDBG”'));
+  await checkFinding(printed);
+  await closePreview();
+  await page.locator('#include-search-terms').uncheck();
+  await query.fill('CDBG');
+  await page.locator('#print-full').press('Enter');
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await page.locator('#print-now').press('Enter');
+  await page.emulateMedia({media:'print'});
+  assert.equal(await printed.count(), expected);
+  assert((await sheet.textContent()).includes('Search terms are omitted.'));
+  assert(!(await sheet.textContent()).includes('Search: “CDBG”'));
+  for (const target of [finding, '/evidence.html#methods',
+    '/reports/tucson-housing-funding-outcomes-2026.html#expenditure-comparison-requiring-explanation']) {
+    const historical = sheet.locator('article[data-record-key="tucson:passage:'+target.slice(1)+'"]');
+    assert.equal(await historical.count(), 1, target);
+    assert((await historical.innerText()).includes(caution), target);
+  }
+  assert(await page.locator('#search').isHidden());
+  assert.equal(await results.count(), 6);
   const tucsonPDF = await savePDF('tucson-search-results');
-  assert(tucsonPDF.includes('Tucson & Pima County search results'));
-  assert(tucsonPDF.includes(`${expected} matching results`));
-  assert(tucsonPDF.includes('Historical entry.'));
-  assert(tucsonPDF.includes('https://housingaccountabilityproject.github.io/'));
-  assert(!tucsonPDF.includes(base), 'printed references should use public canonical URLs');
-  await finishPrint();
-  assert.equal(await page.locator('#search-status').textContent(), statusBefore);
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(), 6);
-  await page.locator('#broader-next').click();
-  assert.match(await page.locator('#broader-page').textContent(),/^Page 2/);
-  assert.equal(await page.locator('#search-results article:not([hidden])').count(),6);
-  await page.getByRole('button', {name: 'Clear', exact: true}).click();
-  assert(await page.getByRole('button', {name: 'Print search results'}).isDisabled());
-  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-  assert.equal(await page.locator('#search-print-output article').count(), 0, 'clearing must not print stale results');
-  await finishPrint();
-  await page.locator('#search-category').selectOption('Findings');
-  const categoryMatches = Number((await page.locator('#search-status').textContent()).match(/^(\d+)/)[1]);
-  await clickPrint();
-  assert.equal(await page.locator('#search-print-output article').count(), categoryMatches);
-  assert((await page.locator('#search-print-output').textContent()).includes('Pages: Findings'));
-  await finishPrint();
-  console.log(`PASS Tucson: ${expected} results printed beyond the first six; PDF text, historical cautions, submitted filters and unchanged screen pagination.`);
+  assert(tucsonPDF.includes(expected+' matching records · '+expected+' printed · Tucson & Pima County'));
+  for (const fact of [caution, qualification, historyLabel, 'Record ID: F-007', 'Search terms are omitted.']) assert(tucsonPDF.includes(fact),fact);
+  assert(!tucsonPDF.includes('Search: “CDBG”'));
+  const urls = execPDF('pdfinfo',['-url',output+'/tucson-search-results.pdf'],{encoding:'utf8'});
+  for (const target of citations) assert(urls.includes(target),target);
+  assert(!urls.includes(base) && !tucsonPDF.includes(base),'Print uses public references');
+  await page.emulateMedia({media:'screen'});
+  await closePreview();
+  assert.equal(await page.locator('#count').innerText(), statusBefore);
+  assert.equal(await results.count(), 6);
+  await page.locator('#next').click();
+  assert.match(await page.locator('#page-count').innerText(),/^Page 2/);
+  assert.equal(await results.count(),6);
+  await page.locator('#clear').click();
+  assert.equal(await query.inputValue(),'');
+  assert.equal(await count(),initial);
+  assert.match(await page.locator('#page-count').innerText(),/^Page 1/);
+  // A cleared query browses the full region, so direct print must drop CDBG's subset.
+  await printEvent('beforeprint');
+  assert.equal(await printed.count(),initial);
+  await printEvent('afterprint');
+  assert.equal(await printed.count(),0);
+  await page.locator('#type').selectOption('Findings');
+  const categoryMatches = await count();
+  assert(categoryMatches>6 && categoryMatches<initial);
+  await page.locator('#print-full').click();
+  assert.equal(await printed.count(), categoryMatches);
+  assert((await sheet.innerText()).includes('Filters: Findings'));
+  await closePreview();
+  console.log('PASS Tucson',expected,'CDBG matches, PDF citations and cautions, query integrity and pagination.');
 
   await page.goto(base + '/phoenix/records.html');
   await page.getByRole('button', {name: 'Funding', exact: true}).click();
@@ -180,12 +245,31 @@ try {
     assert(await page.locator('#' + id).isVisible());
   }
   // Keyboard/system print invokes the same complete report without clicking a button.
-  await page.goto(base + '/search-all.html');
-  await page.getByLabel('Search Tucson & Pima County research', {exact: true}).fill('F-007');
-  await page.getByRole('button', {name: 'Search', exact: true}).click();
-  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-  assert(await page.locator('#search-print-output article').count() > 0);
-  await finishPrint();
+  await page.goto(base + '/search.html');
+  await query.fill('F-007');
+  await query.press('Enter');
+  assert.equal(await count(),1);
+  assert.equal(await results.count(),1);
+  await printEvent('beforeprint');
+  await checkFinding(printed);
+  await printEvent('afterprint');
+  assert.equal(await printed.count(),0);
+  assert.equal(await query.inputValue(),'F-007');
+  await results.locator('[data-open]').press('Enter');
+  await checkFinding(page.locator('#detail article'));
+  // Resolve the two canonical HAP links locally, preserving the exact anchors.
+  await page.goto(base + finding);
+  assert((await page.locator('#f-007 .note').innerText()).includes('Correction, November 6, 2026'));
+  const history = page.locator('#f-007 details').filter({hasText:oldHeading});
+  const summary = history.locator('summary');
+  assert.equal(await summary.innerText(),'Earlier Wording, Superseded November 6, 2026');
+  if(await history.getAttribute('open')===null)await summary.press('Enter');
+  assert(await history.getByRole('heading',{name:oldHeading,exact:true}).isVisible());
+  await page.locator('#f-007 .note a').press('Enter');
+  await page.waitForURL(base + correction);
+  const review=page.locator('#cdbg-review-2026-11-06');
+  assert(await review.isVisible());
+  assert((await review.innerText()).includes('Summary revised: November 6, 2026'));
   assert.deepEqual(errors, []);
   console.log(`PASS: Phoenix project/question reports and browser print events. PDF artifacts: ${output}`);
 } finally {

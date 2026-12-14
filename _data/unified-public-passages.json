@@ -1,0 +1,1401 @@
+{
+  "about.html": {
+    "title": "From Personal Experience to Public Accountability",
+    "type": "Guides",
+    "shared": true,
+    "terms": "William Connell About the Project and Founder independent public interest housing research",
+    "page": "About the project"
+  },
+  "contact.html": {
+    "title": "Contact Us",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Questions public-source suggestions factual corrections",
+    "page": "Contact"
+  },
+  "contact.html#contact-heading": {
+    "title": "Email the Project",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Contact email the project public contact address",
+    "page": "Contact"
+  },
+  "contact.html#facebook-heading": {
+    "title": "Follow the Research on Facebook",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Research updates housing explainers community discussion",
+    "page": "Contact"
+  },
+  "contact.html#privacy-heading": {
+    "title": "Privacy and Important Limitations",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Sensitive personal information email public records",
+    "page": "Contact"
+  },
+  "contact.html#about-heading": {
+    "title": "About This Initiative",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Housing Accountability Project independent nonpartisan public-interest research",
+    "page": "Contact"
+  },
+  "evidence.html": {
+    "title": "Browse the evidence",
+    "type": "Guides",
+    "terms": "Funding records original sources procedures Tucson Pima County",
+    "page": "Evidence index"
+  },
+  "evidence.html#sources-section": {
+    "title": "Evidence Register",
+    "type": "Guides",
+    "terms": "Source register public evidence reporting period verification original source link TPCH HUD Pima County citations",
+    "page": "Evidence index"
+  },
+  "evidence.html#verification-key": {
+    "title": "Source-check levels",
+    "type": "Guides",
+    "terms": "Original checked official link identified source quality",
+    "page": "Evidence index",
+    "excerpt": "Original checked means the identified document or original agency notice was inspected for the limited claim described."
+  },
+  "evidence.html#sources": {
+    "title": "Official and Project-Indexed Source Records",
+    "sectionOf": "evidence.html#sources-section",
+    "terms": "Primary source verification public evidence source register"
+  },
+  "evidence.html#questions-section": {
+    "title": "Research Questions — Source-to-Conclusion Crosswalk",
+    "type": "Guides",
+    "terms": "Research questions stable question register evidence IDs current assessment CDBG",
+    "page": "Evidence index"
+  },
+  "evidence.html#resident-privacy": {
+    "title": "Resident privacy",
+    "type": "Guides",
+    "terms": "Aggregate counts reporting periods inclusion rules denominators resident privacy outcomes",
+    "page": "Evidence index",
+    "excerpt": "Resident outcomes are researched through aggregate counts, reporting periods, inclusion rules and denominators."
+  },
+  "evidence.html#questions": {
+    "title": "Stable Question Register with Next Evidence Required",
+    "sectionOf": "evidence.html#questions-section",
+    "terms": "Earlier review summary reported status next records needed"
+  },
+  "evidence.html#q-001": {
+    "title": "Evidence crosswalk · Q-001 · How Is CDBG Program Income Included in Reported Resources?",
+    "record": "tucson:tucson:questions-records.html#q-001",
+    "terms": "Q-001 · How is CDBG program income included in reported resources? CDBG · PY2024"
+  },
+  "evidence.html#q-002": {
+    "title": "Evidence crosswalk · Q-002 · Do HOME Resources Minus Expenditures Show Usable Cash?",
+    "record": "tucson:tucson:questions-records.html#q-002",
+    "terms": "Q-002 · Do HOME resources minus expenditures show usable cash? HOME · PY2024"
+  },
+  "evidence.html#q-003": {
+    "title": "Evidence crosswalk · Q-003 · Why Do Homebuyer Outcome Counts Differ?",
+    "record": "tucson:tucson:questions-records.html#q-003",
+    "terms": "Q-003 · Why do homebuyer reporting counts differ? HOME / CDBG · PY2024"
+  },
+  "evidence.html#q-004": {
+    "title": "Evidence crosswalk · Q-004 · What Explains ESG Rapid-Rehousing Plan Versus Actual?",
+    "record": "tucson:tucson:questions-records.html#q-004",
+    "terms": "Q-004 · What explains ESG rapid-rehousing plan versus actual? ESG · PY2024; PR-91 dated Sep 23, 2025"
+  },
+  "evidence.html#q-005": {
+    "title": "Evidence crosswalk · Q-005 · Where Can the Final PY2025 CAPER and Its Supporting Tables Be Verified?",
+    "record": "tucson:tucson:questions-records.html#q-005",
+    "terms": "Q-005 · Where can the final PY2025 CAPER and its supporting tables be verified? CAPER · PY2025 · City FY2026"
+  },
+  "evidence.html#q-006": {
+    "title": "Evidence crosswalk · Q-006 · Was the $1.5 Million CDBG Transfer New Funding?",
+    "record": "tucson:tucson:questions-records.html#q-006",
+    "terms": "Q-006 · Was the $1.5m CDBG transfer additional money? CDBG · PY2026 · City FY2027"
+  },
+  "evidence.html#q-007": {
+    "title": "Evidence crosswalk · Q-007 · What Still Needs Explaining in CDBG Spending?",
+    "record": "tucson:tucson:questions-records.html#q-007",
+    "terms": "Q-007 · What explains the formula-CDBG expenditure difference? CDBG · PY2024 · corrected November 6, 2026"
+  },
+  "evidence.html#q-008": {
+    "title": "Evidence crosswalk · Q-008 · Are the reported construction unit counts comparable?",
+    "record": "tucson:tucson:questions-records.html#q-008"
+  },
+  "evidence.html#q-009": {
+    "title": "Evidence crosswalk · Q-009 · Do Announced Project-Based Vouchers Represent Vacancies?",
+    "record": "tucson:tucson:questions-records.html#q-009",
+    "terms": "Q-009 · Do announced PBVs represent open apartments? PBV / HCV · 2025–2026 notices"
+  },
+  "evidence.html#q-010": {
+    "title": "Evidence crosswalk · Q-010 · How Should HCV Funding and Payments Be Compared?",
+    "record": "tucson:tucson:questions-records.html#q-010",
+    "terms": "Q-010 · How should HCV funding and owner payments be compared? HCV · FY2026 / PY2025"
+  },
+  "evidence.html#q-011": {
+    "title": "Evidence crosswalk · Q-011 · How Are HOME Matching Credits and Carryforwards Classified?",
+    "record": "tucson:tucson:questions-records.html#q-011",
+    "terms": "Q-011 · How are HOME match credits and program-income carryover classified? HOME · PY2025 draft"
+  },
+  "evidence.html#q-012": {
+    "title": "Evidence crosswalk · Q-012 · How Much Federal Funding Is Documented?",
+    "record": "tucson:tucson:questions-records.html#q-012",
+    "terms": "Q-012 · How much federal funding is documented? FY2026 / City FY2027–PY2026"
+  },
+  "evidence.html#q-013": {
+    "title": "Evidence crosswalk · Q-013 · What Do the Two Craycroft Financing Records Mean?",
+    "record": "tucson:tucson:questions-records.html#q-013",
+    "terms": "Q-013 · What do the two Craycroft financing records mean? 2026"
+  },
+  "evidence.html#q-014": {
+    "title": "Evidence crosswalk · Q-014 · How Much CoC Funding Was Requested?",
+    "record": "tucson:tucson:questions-records.html#q-014",
+    "terms": "Q-014 · How much CoC funding was requested? FY2026"
+  },
+  "evidence.html#q-015": {
+    "title": "Evidence crosswalk · Q-015 · What Is Planned for Craycroft and Lee Street?",
+    "record": "tucson:tucson:questions-records.html#q-015",
+    "terms": "Q-015 · What is planned for Craycroft and Lee Street? 2026"
+  },
+  "evidence.html#q-016": {
+    "title": "Evidence crosswalk · Q-016 · What Assistance Is Authorized for El Portal Homes?",
+    "record": "tucson:tucson:questions-records.html#q-016",
+    "terms": "Q-016 · What assistance is authorized for El Portal homes? 2026–2027 plan years"
+  },
+  "evidence.html#q-017": {
+    "title": "Evidence crosswalk · Q-017 · What Do Housing First’s Results Tell Us?",
+    "record": "tucson:tucson:questions-records.html#q-017",
+    "terms": "Q-017 · What do Housing First’s results tell us? FY2026; measure-specific cohorts"
+  },
+  "evidence.html#q-018": {
+    "title": "Evidence crosswalk · Q-018 · What Explains the Project-Cost Total and Unit Categories?",
+    "record": "tucson:tucson:questions-records.html#q-018",
+    "terms": "Q-018 · What explains the project-cost total and unit categories? November 2026"
+  },
+  "evidence.html#q-019": {
+    "title": "Evidence crosswalk · Q-019 · What Funding Change Is Proposed for Housing First?",
+    "record": "tucson:tucson:questions-records.html#q-019",
+    "terms": "Q-019 · What funding change is proposed for Housing First? FY2026"
+  },
+  "evidence.html#q-020": {
+    "title": "Evidence crosswalk · Q-020 · Which Projects Do the CoC Funding Decisions Concern?",
+    "record": "tucson:tucson:questions-records.html#q-020",
+    "terms": "Q-020 · Which projects do the CoC funding decisions concern? FY2026"
+  },
+  "evidence.html#overview": {
+    "title": "What This Index Does",
+    "type": "Guides",
+    "terms": "Curated evidence index City County Congress records reporting periods CAPER PBV funding verification Pima County",
+    "page": "Evidence index"
+  },
+  "evidence.html#update": {
+    "title": "Important Corrections and New Findings from Source Review",
+    "type": "Updates",
+    "terms": "PY2025 Draft CAPER located corrections public comment validation CDBG HOME PBV HCV HUD funding outcomes expenditures program income grant construction verification Craycroft Amazon Flats Lee Street PY2024 PY2026 FY2027",
+    "page": "Evidence index"
+  },
+  "evidence.html#source-excerpts-title": {
+    "title": "Let Readers Check the Evidence",
+    "sectionOf": "evidence.html#source-excerpts"
+  },
+  "evidence.html#source-excerpts": {
+    "title": "Let Readers Check the Evidence",
+    "type": "Guides",
+    "terms": "Short visible excerpts evidence panels date source page original claim voucher outcomes homelessness financing verification Craycroft Lee Street El Portal",
+    "page": "Evidence index",
+    "excerpt": "Short, visible excerpts connect a claim to its source."
+  },
+  "evidence.html#source-id-crosswalk": {
+    "title": "Website and Workbook Source-ID Crosswalk",
+    "type": "Guides",
+    "terms": "Website workbook identifiers source notes corrections Public Evidence Index v1.0 CDBG CDBG-CV PR-26 PR-91 HOME CAPER PBV CoC TPCH HUD PHA funding construction rehabilitation correction project-based vouchers verification Pima County Craycroft Amazon Flats Lee Street El Portal Pima County Board of Supervisors FY2026 PY2024 PY2025 PY2026 FY2027",
+    "page": "Evidence index"
+  },
+  "evidence.html#methods": {
+    "title": "Methodology, Source Quality and Corrections",
+    "type": "Guides",
+    "history": true,
+    "terms": "Source quality corrections reporting period verification extraction reproducible arithmetic interpretation CDBG PR-26 HOME CAPER PBV CoC HUD funding expenditures construction correction evidence PY2024 PY2025",
+    "page": "Evidence index"
+  },
+  "evidence.html#src-100-citation-correction": {
+    "title": "SRC-100 citation correction",
+    "record": "tucson:tucson:research-updates.html#src-100-citation-correction",
+    "terms": "Craycroft Lee Street HUD environmental review"
+  },
+  "evidence.html#evidence-title-correction-2026-11-09": {
+    "title": "Browser tab title correction",
+    "type": "Updates",
+    "period": "November 9, 2026",
+    "page": "Evidence index"
+  },
+  "findings.html": {
+    "title": "Research Findings",
+    "type": "Findings",
+    "terms": "Tucson Pima County evidence independent public-interest research",
+    "page": "Research Findings"
+  },
+  "findings.html#findings-current-status-title": {
+    "title": "Current Research Status",
+    "sectionOf": "findings.html#findings-current-status"
+  },
+  "findings.html#findings-current-status": {
+    "title": "Current Research Status",
+    "type": "Findings",
+    "period": "Selected records reviewed November 7, 2026",
+    "terms": "Selected records reviewed November 7 2026 correction status CDBG CDBG-CV PR-26 funding outcomes construction financing verification",
+    "page": "Research Findings"
+  },
+  "findings.html#read-first": {
+    "title": "How to Interpret These Findings",
+    "type": "Findings",
+    "terms": "Audit process targeted review interpretation CAPER funding evidence PY2025",
+    "page": "Research Findings"
+  },
+  "findings.html#documented": {
+    "title": "Documented Observations",
+    "type": "Findings",
+    "terms": "Observations PY2025 draft limits evidence sources CAPER",
+    "page": "Research Findings"
+  },
+  "findings.html#f-001": {
+    "title": "City Approved a $1.5 Million CDBG Reallocation",
+    "type": "Findings",
+    "id": "F-001",
+    "stage": "Source reviewed",
+    "period": "CDBG · PY2026",
+    "terms": "CDBG City Council reprogramming transfer previously planned funds",
+    "page": "Research Findings",
+    "excerpt": "The approval reallocates previously planned funds. It does not establish a new federal award."
+  },
+  "findings.html#f-002": {
+    "title": "Amazon Flats: Construction Started; Vouchers Proposed",
+    "type": "Findings",
+    "id": "F-002",
+    "stage": "Source reviewed",
+    "period": "PBV / HOME · 2025–2026",
+    "terms": "Amazon Flats groundbreaking PBV HOME closing voucher contracts",
+    "page": "Research Findings",
+    "excerpt": "Construction and proposed vouchers do not establish a vacancy or an executed voucher contract."
+  },
+  "findings.html#f-003": {
+    "title": "Craycroft and Lee Street: Allocated Vouchers",
+    "type": "Findings",
+    "id": "F-003",
+    "stage": "Source reviewed",
+    "period": "PBV / RAD · August 2026",
+    "terms": "Craycroft Towers Lee Street Duplexes PBV RAD conversion",
+    "page": "Research Findings",
+    "excerpt": "The allocation does not establish completed conversion, occupancy or vacancies."
+  },
+  "findings.html#f-004": {
+    "title": "Milagro on Oracle: Reported Opening, Apartment Count Unverified",
+    "type": "Findings",
+    "id": "F-004",
+    "stage": "Source reviewed",
+    "period": "Housing delivery · 2025",
+    "terms": "Milagro on Oracle City Housing opening bulletin permit descriptions City Planning",
+    "page": "Research Findings",
+    "excerpt": "The opening does not establish current vacancies or occupancy."
+  },
+  "findings.html#f-005": {
+    "title": "PY2025 CAPER: Public-Comment Stage Documented",
+    "type": "Findings",
+    "id": "F-005",
+    "stage": "Source reviewed",
+    "period": "CAPER · PY2025",
+    "terms": "Draft CAPER public notice comments July 2025 through June 2026",
+    "page": "Research Findings",
+    "excerpt": "The public-comment notice does not establish a final report."
+  },
+  "findings.html#f-009": {
+    "title": "HOME Carryforwards: Amounts and Limitations",
+    "type": "Findings",
+    "id": "F-009",
+    "stage": "Draft arithmetic checked",
+    "period": "HOME · PY2025",
+    "terms": "Draft CAPER HOME program income recaptured funds carryforward subsidy balance",
+    "page": "Research Findings",
+    "excerpt": "The draft figures do not establish a current subsidy balance."
+  },
+  "findings.html#f-010": {
+    "title": "HOME Activities: Designated Units",
+    "type": "Findings",
+    "id": "F-010",
+    "stage": "Draft arithmetic checked",
+    "period": "HOME · PY2025",
+    "terms": "Draft CAPER designated HOME units activity amounts occupancy PDF page 26",
+    "page": "Research Findings",
+    "excerpt": "Designated units do not establish occupancy or availability. Activity amounts do not prove spending.",
+    "note": "Draft-only counts and amounts are excluded from search."
+  },
+  "findings.html#f-011": {
+    "title": "Amazon Motel: A Separate 30-Apartment Project",
+    "type": "Findings",
+    "id": "F-011",
+    "stage": "Source reviewed",
+    "period": "Supportive housing · 2025",
+    "terms": "Former Amazon Motel permanent supportive housing studio conversion",
+    "page": "Research Findings",
+    "excerpt": "The conversion does not establish current vacancies or availability for referrals."
+  },
+  "findings.html#f-012": {
+    "title": "Tucson House: Floor-14 Temporary Certificate",
+    "type": "Findings",
+    "id": "F-012",
+    "stage": "Source reviewed",
+    "period": "Housing preservation · City parcel register checked November 29, 2026",
+    "history": true,
+    "terms": "Tucson House temporary certificate of occupancy City parcel register floor 14 inspection",
+    "page": "Research Findings",
+    "excerpt": "The temporary certificate concerns one floor. It does not establish completion of the building."
+  },
+  "findings.html#reconciliation": {
+    "title": "Open Comparisons",
+    "type": "Findings",
+    "terms": "Open comparisons definition reporting period error",
+    "page": "Research Findings"
+  },
+  "findings.html#f-007": {
+    "title": "What Still Needs Explaining in CDBG Spending?",
+    "type": "Findings",
+    "id": "F-007",
+    "stage": "Open transaction reconciliation",
+    "period": "formula CDBG · PY2024 · Corrected November 6, 2026",
+    "history": true,
+    "terms": "Correction November 6 2026 formula-CDBG CDBG-CV narrative PR-26 OMB transaction reconciliation Historical finding earlier wording superseded November 6, 2026 Why Two CDBG Reporting Differences Appear",
+    "page": "Research Findings",
+    "excerpt": "The earlier comparison was withdrawn. The difference does not establish missing funds.",
+    "earlierHeading": "Why Two CDBG Reporting Differences Appear"
+  },
+  "findings.html#f-008": {
+    "title": "Different Construction-Unit Counts",
+    "type": "Findings",
+    "id": "F-008",
+    "stage": "Open draft-report comparison",
+    "period": "Housing production · PY2025",
+    "terms": "Draft CAPER housing production construction completion Casa del Pueblo Lariat Shasta",
+    "page": "Research Findings",
+    "excerpt": "The draft counts do not establish a verified total of completed new homes."
+  },
+  "findings.html#resolved-comparisons": {
+    "title": "Resolved Comparisons",
+    "type": "Findings",
+    "terms": "Arithmetic income commitments restrictions transactions",
+    "page": "Research Findings"
+  },
+  "findings.html#f-006": {
+    "title": "Program Income: Preventing Double Counting",
+    "type": "Findings",
+    "id": "F-006",
+    "stage": "Source arithmetic reproduced November 6, 2026",
+    "period": "CDBG · PY2024",
+    "terms": "Corrected PR-26 annual grant current resources CDBG program income",
+    "page": "Research Findings",
+    "excerpt": "Program income is already included in the resource subtotal."
+  },
+  "findings.html#home-unit-detail": {
+    "title": "HOME Activity Calculation",
+    "sectionOf": "findings.html#f-010",
+    "terms": "PY2025 draft CAPER designated units activities PDF page 26"
+  },
+  "findings.html#construction-detail": {
+    "title": "Construction-Count Crosswalk",
+    "sectionOf": "findings.html#f-008",
+    "terms": "PY2025 draft CAPER construction reporting stage comparison"
+  },
+  "findings.html#project-stages": {
+    "title": "Housing Delivery and Preservation",
+    "type": "Findings",
+    "terms": "Housing construction rehabilitation occupied completion voucher PBV outcomes supportive housing Craycroft Amazon Flats Milagro Lee Street",
+    "page": "Research Findings"
+  },
+  "findings.html#financial-register": {
+    "title": "Financial Reconciliation Register",
+    "type": "Findings",
+    "terms": "Accounting meaning verification status financial amounts CDBG CDBG-CV PR-26 HOME CAPER PBV HUD funding expenditures program income carryforward evidence Amazon Flats PY2024 PY2025",
+    "page": "Research Findings"
+  },
+  "findings.html#next-records": {
+    "title": "What We Need to Verify Next",
+    "type": "Findings",
+    "terms": "Priority Verification Queue records needed final PY2025 CAPER attachments CDBG PR-26 HOME PBV HUD funding outcomes construction PY2024 PY2026",
+    "page": "Research Findings"
+  },
+  "findings.html#glossary-heading": {
+    "title": "Glossary and Research Identifiers",
+    "sectionOf": "findings.html#glossary"
+  },
+  "findings.html#glossary": {
+    "title": "Glossary and Research Identifiers",
+    "type": "Findings",
+    "terms": "Acronyms housing programs financial reporting terminology research identifiers",
+    "page": "Research Findings"
+  },
+  "findings.html#methods": {
+    "title": "Methodology and Correction Policy",
+    "type": "Findings",
+    "terms": "Source quality corrections reporting period verification extraction reproducible arithmetic interpretation CDBG CDBG-CV PR-26 HOME CAPER PBV funding expenditures construction housing assistance financing evidence Craycroft Amazon Flats Milagro PY2025 FY2027",
+    "page": "Research Findings"
+  },
+  "funding-explorer.html": {
+    "title": "Housing Funding Explorer",
+    "sectionOf": "funding-explorer.html#catalog-title"
+  },
+  "funding-explorer.html#catalog-title": {
+    "title": "Find a Funding Record",
+    "type": "Guides",
+    "terms": "Catalog browse",
+    "page": "Housing Funding Explorer"
+  },
+  "funding-explorer.html#funding-context-title": {
+    "title": "What the Funding Records Show",
+    "sectionOf": "funding-explorer.html#funding-in-context"
+  },
+  "funding-explorer.html#funding-in-context": {
+    "title": "What the Funding Records Show",
+    "type": "Guides",
+    "terms": "Program period financial measure allocations financing available money CDBG HOME CAPER HCV HUD PHA expenditures program income carryforward verification Pima County FY2026 PY2025 PY2026 FY2027",
+    "page": "Housing Funding Explorer",
+    "excerpt": "Keep the program, period, financial measure and limits attached to the amount."
+  },
+  "funding-explorer.html#county-price-title": {
+    "title": "County Housing Funding and PRICE: Separate Measures",
+    "record": "tucson:tucson:funding-explorer.html#county-price-funding-2026"
+  },
+  "funding-explorer.html#county-funding-title": {
+    "title": "What Funding Is Involved in the County’s Housing Report?",
+    "record": "tucson:tucson:funding-explorer.html#county-funding-fy27-q1"
+  },
+  "funding-explorer.html#review-title": {
+    "title": "Allocations, Financing and Remaining Questions",
+    "sectionOf": "funding-explorer.html#review-2026-11-06"
+  },
+  "funding-explorer.html#review-2026-11-06": {
+    "title": "Allocations, Financing and Remaining Questions",
+    "type": "Updates",
+    "period": "November 6–7, 2026",
+    "page": "Housing Funding Explorer",
+    "terms": "funding outcomes evidence",
+    "excerpt": "Selected questions updated November 7, 2026."
+  },
+  "funding-explorer.html#research-standards": {
+    "title": "Research Standards",
+    "type": "Guides",
+    "terms": "Plans awards commitments expenditures restricted balances completed housing vacancies evidence",
+    "page": "Housing Funding Explorer"
+  },
+  "glossary.html": {
+    "title": "Glossary & Identifiers",
+    "sectionOf": "glossary.html#glossary"
+  },
+  "glossary.html#glossary-heading": {
+    "title": "Glossary of Terms and Research Identifiers",
+    "sectionOf": "glossary.html#glossary"
+  },
+  "glossary.html#glossary": {
+    "title": "Glossary of Terms and Research Identifiers",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Acronyms housing programs financial reporting terminology research identifiers Craycroft Section 8 Section 18",
+    "page": "Glossary & Identifiers"
+  },
+  "glossary.html#term-pbv": {
+    "title": "PBV · Project-Based Voucher",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "PBV Project-Based Voucher — Section 8 rental assistance associated with specified apartments rather than a household-selected rental elsewhere."
+  },
+  "glossary.html#how-to-read-heading": {
+    "title": "How to Read Housing and Funding Figures",
+    "sectionOf": "glossary.html#how-to-read"
+  },
+  "glossary.html#how-to-read": {
+    "title": "How to Read Housing and Funding Figures",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Allocated Is Not Available award allocation proposed voucher commitment",
+    "page": "Glossary & Identifiers"
+  },
+  "glossary.html#shared-terms-title": {
+    "title": "Additional shared terms and code guidance",
+    "sectionOf": "glossary.html#shared-terms-and-code-guide",
+    "terms": "Additional shared terms and code guidance"
+  },
+  "glossary.html#shared-terms-and-code-guide": {
+    "title": "Additional shared terms and code guidance",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Financial-stage definitions code guide Phoenix Tucson shared terms",
+    "page": "Glossary & Identifiers"
+  },
+  "glossary.html#shared-term-ami": {
+    "title": "AMI · Area median income",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Area median income, an income benchmark used by housing programs. Use the applicable income limits for the household size, year and area; a percentage of AMI is not a percentage of rent."
+  },
+  "glossary.html#shared-term-lihtc": {
+    "title": "LIHTC · Low-Income Housing Tax Credit",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Low-Income Housing Tax Credit. A housing tax-credit financing program. A LIHTC project number is a program record identifier, not a parcel number."
+  },
+  "glossary.html#shared-term-cfp": {
+    "title": "CFP · Public Housing Capital Fund Program",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Public Housing Capital Fund Program. A HUD program for public-housing capital needs. CFP is distinct from CPF, Community Project Funding, a reversed-letter abbreviation appearing in the CAPER."
+  },
+  "glossary.html#shared-term-acc": {
+    "title": "ACC · Annual Contributions Contract",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Annual Contributions Contract. A HUD/PHA agreement. A published award schedule or unexecuted form does not establish a signed agency agreement."
+  },
+  "glossary.html#shared-term-aln": {
+    "title": "ALN · Assistance Listing Number",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Assistance Listing Number. A federal-program identifier used in the SEFA. ALN 14.872 identifies the Public Housing Capital Fund; it is not a transaction ID."
+  },
+  "glossary.html#shared-term-loccs": {
+    "title": "LOCCS · Line of Credit Control System",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Line of Credit Control System. HUD’s grant draw system. Capital Funds vouchered through LOCCS and a PHA payment to a vendor are different steps."
+  },
+  "glossary.html#shared-term-sefa": {
+    "title": "SEFA · Schedule of Expenditures of Federal Awards",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Schedule of Expenditures of Federal Awards. An accounting-period schedule, not a cash-flow statement or a grant-by-grant payment ledger."
+  },
+  "glossary.html#shared-term-acs-moe": {
+    "title": "ACS / MOE · American Community Survey / margin of error",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "American Community Survey / margin of error. ACS values are survey estimates for a stated geography and population. Read the estimate together with its confidence level and MOE."
+  },
+  "glossary.html#shared-term-fy-py-cy": {
+    "title": "FY / PY / CY · Fiscal year / program year / calendar year",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Fiscal year / program year / calendar year. Match the dates stated in each source. City fiscal years, federal grant years and program years are not automatically the same period."
+  },
+  "glossary.html#shared-code-fund-pub": {
+    "title": "FUND-PUB-* · A curated funding-summary card in the public research extract",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "FUND-PUB-* A curated funding-summary card in the public research extract. It is a Housing Accountability Project tracking ID, not an agency grant number or financial statement. Public example: FUND-PUB-001"
+  },
+  "glossary.html#shared-code-project-pub": {
+    "title": "PROJECT-PUB-* · A curated project card in the public research extract",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "PROJECT-PUB-* A curated project card in the public research extract. It does not establish a legal parcel, owner or current vacancy. Public example: PROJECT-PUB-001"
+  },
+  "glossary.html#shared-code-record-pub": {
+    "title": "RECORD-PUB-* · A curated records-request card",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "RECORD-PUB-* A curated records-request card. Its identifier does not establish that a request was sent, answered or approved. Public example: RECORD-PUB-001"
+  },
+  "glossary.html#shared-code-phoenix-phx-labels": {
+    "title": "Phoenix PHX-* labels · Source-reference labels used in the public Phoenix research area",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Phoenix PHX-* labels Source-reference labels used in the public Phoenix research area. They are distinct from Tucson’s public source labels and from official agency identifiers. Public example: PHX-CITY-002 is a source reference in the public Phoenix index."
+  },
+  "glossary.html#shared-source-1": {
+    "title": "Phoenix HOME Unit Fact Sheet and 2026 Income Rent Limits · 2026 income-limit table and preceding sentence, as adjusted for family size; PDF page 1",
+    "sectionOf": "glossary.html#shared-term-ami"
+  },
+  "glossary.html#shared-source-2": {
+    "title": "Draft FY2025–26 CAPER · Other public resources; Low Income Housing Tax Credit Program (LIHTC); PDF page 16",
+    "record": "phoenix:phoenix:source-PHX-CITY-002"
+  },
+  "glossary.html#shared-source-3": {
+    "title": "Arizona LIHTC and bond project dataset · 9% LIHTC Projects worksheet; Bell project 0940 row; October 30, 2026 is embedded file-modification metadata, not a verified edition date",
+    "record": "phoenix:phoenix:source-PHX-LIHTC-001"
+  },
+  "glossary.html#shared-source-4": {
+    "title": "Draft FY2025–26 CAPER · Capital Fund Program subsection; Community Project Funding (CPF) expansion on PDF page 16; PDF page 32",
+    "record": "phoenix:phoenix:source-PHX-CITY-002"
+  },
+  "glossary.html#shared-source-5": {
+    "title": "HUD Capital Fund processing index · FY2026 Capital Fund Program Grant Awards section",
+    "record": "phoenix:phoenix:source-PHX-CFP-001"
+  },
+  "glossary.html#shared-source-6": {
+    "title": "FY2026–27 Annual Agency Plan · PHA Inventory: Annual Contributions Contract (ACC); PDF page 1",
+    "record": "phoenix:phoenix:source-PHX-CITY-010"
+  },
+  "glossary.html#shared-source-7": {
+    "title": "HUD Capital Fund processing index · Instructions to complete and sign the ACC Amendment",
+    "record": "phoenix:phoenix:source-PHX-CFP-001"
+  },
+  "glossary.html#shared-source-8": {
+    "title": "FY2025 Single Audit Report: Schedule of Expenditures of Federal Awards · SEFA ALN column and Public Housing Capital Fund row; printed p.1; PDF page 3",
+    "record": "phoenix:phoenix:source-PHX-CITY-027"
+  },
+  "glossary.html#shared-source-9": {
+    "title": "HUD Capital Fund obligations, expenditures and closeout training, September 25, 2023 · Slide 40: disbursements and expenditures; PDF page 14",
+    "record": "phoenix:phoenix:source-PHX-CFP-014"
+  },
+  "glossary.html#shared-source-10": {
+    "title": "FY2025 Single Audit Report: Schedule of Expenditures of Federal Awards · SEFA table: printed page 1 / PDF page 3; Notes 1–2: printed page 7 / PDF page 9",
+    "record": "phoenix:phoenix:source-PHX-CITY-027"
+  },
+  "glossary.html#shared-source-11": {
+    "title": "Census ACS Sample Size and Data Quality Definitions · Question 4, How does the ACS measure sampling error: published margins of error at the 90 percent confidence level",
+    "sectionOf": "glossary.html#shared-term-acs-moe"
+  },
+  "glossary.html#shared-source-12": {
+    "title": "2025 ACS median gross rent, table B25064 · Original acsdt1y2025-b25064.dat row 1888 including header; table-shell metadata",
+    "sectionOf": "glossary.html#shared-term-acs-moe"
+  },
+  "glossary.html#shared-source-13": {
+    "title": "Draft FY2025–26 CAPER · Executive Summary: July 1, 2025 to June 30, 2026 program period; PDF page 2",
+    "record": "phoenix:phoenix:source-PHX-CITY-002"
+  },
+  "glossary.html#shared-source-14": {
+    "title": "FY2025 Single Audit Report: Schedule of Expenditures of Federal Awards · Year ended June 30, 2025; PDF page 3",
+    "record": "phoenix:phoenix:source-PHX-CITY-027"
+  },
+  "glossary.html#shared-source-15": {
+    "title": "HUD Capital Fund processing index · Federal grant-year headings",
+    "record": "phoenix:phoenix:source-PHX-CFP-001"
+  },
+  "glossary.html#shared-source-16": {
+    "title": "HUD Capital Fund obligations, expenditures and closeout training, September 25, 2023 · Slides 5–6 / PDF page 2; slide 40 / PDF page 14",
+    "record": "phoenix:phoenix:source-PHX-CFP-014"
+  },
+  "glossary.html#shared-source-17": {
+    "title": "FY2025 Single Audit Report: Schedule of Expenditures of Federal Awards · SEFA printed page 1 / PDF page 3, ALN 14.872; Notes 1–2 on printed page 7 / PDF page 9; auditor date January 21, 2026 on printed page 13 / PDF page 15",
+    "record": "phoenix:phoenix:source-PHX-CITY-027"
+  },
+  "glossary.html#about-definitions": {
+    "title": "About These Definitions",
+    "type": "Guides",
+    "shared": true,
+    "page": "Glossary & Identifiers",
+    "excerpt": "Terms are explained for general research literacy."
+  },
+  "housing-help.html": {
+    "title": "Tucson & Pima County housing help",
+    "type": "Housing help",
+    "page": "Housing help"
+  },
+  "housing-help.html#help-links": {
+    "title": "Start with Official Local Resources",
+    "type": "Housing help",
+    "terms": "Tucson Pima Coordinated Entry start a housing assessment shelter rent and utility assistance eviction legal help call for an eligibility screening homelessness Pima County",
+    "page": "Housing help"
+  },
+  "housing-help.html#reviewed-resource-additions": {
+    "title": "More resource contacts",
+    "type": "Housing help",
+    "page": "Housing help"
+  },
+  "housing-help.html#resource-the-haven": {
+    "title": "The Haven · Tucson",
+    "type": "Housing help",
+    "terms": "Substance-use treatment and recovery support residential and outpatient treatment eligibility",
+    "page": "Housing help",
+    "note": "Confirm eligibility and availability with the provider.",
+    "excerpt": "Substance-use treatment and recovery support"
+  },
+  "housing-help.html#resource-aarp-foundation": {
+    "title": "AARP Foundation housing resources",
+    "type": "Housing help",
+    "period": "Guide checked November 21, 2026",
+    "terms": "National housing guides for older adults affordable housing eviction emergency housing",
+    "page": "Housing help",
+    "note": "Confirm eligibility and availability with the provider.",
+    "excerpt": "AARP Foundation publishes guides on affordable housing, eviction and emergency housing for older adults."
+  },
+  "housing-help.html#resource-marana-school-support": {
+    "title": "Marana: School help when housing is unstable",
+    "type": "Housing help",
+    "period": "Guidance checked November 19, 2026",
+    "terms": "District liaison school support eligibility guidance",
+    "page": "Housing help",
+    "note": "Confirm eligibility and availability with the provider.",
+    "excerpt": "School enrollment, stability and transportation · Marana Unified"
+  },
+  "housing-help.html#resource-tep-weatherization": {
+    "title": "Housing Help: Weatherization and home energy upgrades",
+    "type": "Housing help",
+    "terms": "Pima County Home Repair Assistance energy efficiency eligibility TEP funding",
+    "page": "Housing help",
+    "note": "Confirm eligibility and availability with the provider."
+  },
+  "housing-help.html#resource-greater-vail-meals": {
+    "title": "Greater Vail: home-delivered meals",
+    "type": "Housing help",
+    "terms": "Homebound older adults current availability food assistance eligibility",
+    "page": "Housing help",
+    "note": "Confirm eligibility and availability with the provider."
+  },
+  "housing-projects.html": {
+    "title": "Housing Projects & Outcomes",
+    "sectionOf": "housing-projects.html#catalog-title"
+  },
+  "housing-projects.html#project-evidence-title": {
+    "title": "Make Each Project’s Evidence Visible",
+    "sectionOf": "housing-projects.html#project-evidence-timeline"
+  },
+  "housing-projects.html#project-evidence-timeline": {
+    "title": "Make Each Project’s Evidence Visible",
+    "type": "Guides",
+    "terms": "Project evidence timeline questions records November 6–7 2026 review history PBV outcomes Craycroft Lee Street El Portal",
+    "page": "Housing Projects & Outcomes"
+  },
+  "housing-projects.html#review-2026-11-06": {
+    "title": "November 6–7, 2026 review history",
+    "sectionOf": "housing-projects.html#project-evidence-timeline"
+  },
+  "housing-projects.html#review-title": {
+    "title": "Browse the full Questions & Records index",
+    "sectionOf": "housing-projects.html#project-evidence-timeline"
+  },
+  "housing-projects.html#el-portal-review-2026": {
+    "title": "El Portal Homes",
+    "record": "tucson:tucson:questions-records.html#q-016"
+  },
+  "housing-projects.html#craycroft-review-2026": {
+    "title": "Craycroft and Lee Street rehabilitation · Project review",
+    "record": "tucson:tucson:questions-records.html#q-015"
+  },
+  "housing-projects.html#catalog-title": {
+    "title": "Browse projects",
+    "type": "Guides",
+    "terms": "Catalog browse evidence",
+    "page": "Housing Projects & Outcomes"
+  },
+  "housing-projects.html#search-scope": {
+    "title": "Search scope",
+    "sectionOf": "housing-projects.html#catalog-title"
+  },
+  "housing-projects.html#outcome-cohorts-title": {
+    "title": "Program Outcome Cohorts",
+    "sectionOf": "housing-projects.html#outcome-cohorts"
+  },
+  "housing-projects.html#outcome-cohorts": {
+    "title": "Program Outcome Cohorts",
+    "type": "Guides",
+    "terms": "Housing First County One Stop scorecard leavers exits definitions denominators",
+    "page": "Housing Projects & Outcomes",
+    "excerpt": "These dated program outcomes describe specified groups of people and reporting periods, not physical project milestones. Each record retains its own denominator, exclusions and limits. Follow-up seeks aggregate counts, not individual resident records."
+  },
+  "housing-projects.html#housing-first-visual-title": {
+    "title": "Housing First program outcomes · Chart heading",
+    "record": "tucson:tucson:questions-records.html#q-017"
+  },
+  "housing-projects.html#housing-first-visual": {
+    "title": "Housing First program outcomes",
+    "record": "tucson:tucson:questions-records.html#q-017"
+  },
+  "housing-projects.html#housing-first-exits-title": {
+    "title": "Exits to Permanent Housing",
+    "record": "tucson:tucson:questions-records.html#q-017"
+  },
+  "housing-projects.html#county-one-stop-outcomes-2026": {
+    "title": "What Do County One Stop’s Results Tell Us?",
+    "type": "Reports",
+    "period": "FY2026 scorecard",
+    "terms": "TPCH FY2026 scorecard County One Stop rapid rehousing leavers permanent housing exits outcomes homelessness",
+    "page": "Housing Projects & Outcomes"
+  },
+  "housing-projects.html#research-standards": {
+    "title": "Research Standards",
+    "sectionOf": "funding-explorer.html#research-standards",
+    "terms": "Plans awards commitments expenditures restricted balances completed housing vacancies"
+  },
+  "tucson/index.html": {
+    "title": "Tucson & Pima County",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "funding correction"
+  },
+  "tucson/index.html#dash-latest-title": {
+    "title": "Earlier Research Updates",
+    "sectionOf": "tucson/index.html#latest-updates"
+  },
+  "tucson/index.html#latest-updates": {
+    "title": "Earlier Research Updates",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "November 14 Arizona Research Release voucher history funding TPCH HUD outcomes grant Pima County Craycroft Lee Street",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "tucson/index.html#dashboard": {
+    "title": "Research at a Glance",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "Published research snapshot open questions earlier research overview funding outcomes expenditures correction housing assistance financing verification evidence Craycroft Lee Street El Portal",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "excerpt": "Published research snapshot"
+  },
+  "tucson/index.html#dashboard-title": {
+    "title": "Research at a Glance",
+    "sectionOf": "tucson/index.html#dashboard"
+  },
+  "tucson/index.html#dash-records-title": {
+    "title": "Records Still Needed",
+    "sectionOf": "tucson/index.html#dashboard"
+  },
+  "tucson/index.html#dash-how-title": {
+    "title": "How to Check a Research Claim",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "Verification source periods research claim primary sources CDBG PR-26 HOME HUD voucher funding outcomes expenditures exits correction evidence Craycroft El Portal PY2024 FY2027",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "tucson/index.html#correction-history": {
+    "title": "Correction History",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CDBG CDBG-CV Craycroft Lee Street El Portal"
+  },
+  "tucson/index.html#research": {
+    "title": "Our Research Priorities",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "funding outcomes expenditures housing assistance"
+  },
+  "tucson/index.html#findings": {
+    "title": "Historical Notes",
+    "type": "Reports",
+    "period": "October 31, 2026 snapshot",
+    "stage": "Earlier overview",
+    "terms": "October 31 2026 snapshot PY2025 CAPER CDBG",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "tucson/index.html#records": {
+    "title": "Public Records and Primary Sources",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CAPER HUD verification evidence"
+  },
+  "tucson/index.html#methodology": {
+    "title": "Our Research Methodology",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "funding expenditures evidence",
+    "excerpt": "Our research follows a structured evidence and quality-control process."
+  },
+  "tucson/index.html#about": {
+    "title": "From Personal Experience to Public Accountability",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "The story behind the research founder William Connell funding outcomes housing assistance evidence",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "tucson/index.html#founder-title": {
+    "title": "From Personal Experience to Public Accountability",
+    "sectionOf": "tucson/index.html#about"
+  },
+  "tucson/index.html#housing-help-title": {
+    "title": "Looking for Housing Help?",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "Shelter rent utilities assistance eviction legal help Pima County",
+    "page": "Tucson overview",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "privacy.html": {
+    "title": "Visitor Analytics and Privacy",
+    "type": "Guides",
+    "shared": true,
+    "page": "Privacy"
+  },
+  "privacy.html#analytics": {
+    "title": "Visitor Analytics",
+    "type": "Guides",
+    "shared": true,
+    "terms": "GoatCounter website visits referring links campaign parameters",
+    "page": "Privacy"
+  },
+  "privacy.html#search-privacy": {
+    "title": "Website Search",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Local browser search terms privacy",
+    "page": "Privacy"
+  },
+  "privacy.html#research-privacy": {
+    "title": "People in the Research",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Aggregate counts redacted records people",
+    "page": "Privacy"
+  },
+  "privacy.html#search-privacy-choices": {
+    "title": "Optional search links and printed terms",
+    "type": "Guides",
+    "shared": true,
+    "terms": "Optional links sharing search terms filters print privacy",
+    "page": "Privacy"
+  },
+  "questions-records.html": {
+    "title": "Questions & Records Tracker",
+    "sectionOf": "questions-records.html#catalog-title"
+  },
+  "questions-records.html#catalog-title": {
+    "title": "Public Question Register",
+    "type": "Guides",
+    "terms": "Catalog browse evidence",
+    "page": "Questions & Records Tracker"
+  },
+  "questions-records.html#county-questions-title": {
+    "title": "What Needs Clarification in the County’s Housing Report?",
+    "record": "tucson:tucson:questions-records.html#county-questions-fy27-q1"
+  },
+  "questions-records.html#review-title": {
+    "title": "Earlier Review and CDBG Reconciliation Detail",
+    "sectionOf": "questions-records.html#review-2026-11-06"
+  },
+  "questions-records.html#review-2026-11-06": {
+    "title": "Earlier Review and CDBG Reconciliation Detail",
+    "type": "Updates",
+    "period": "November 6–7, 2026",
+    "page": "Questions & Records Tracker",
+    "terms": "CoC funding outcomes evidence Housing First",
+    "excerpt": "Selected questions updated November 7, 2026."
+  },
+  "questions-records.html#cdbg-spending-review-2026": {
+    "title": "What Still Needs Explaining in CDBG Spending?",
+    "record": "tucson:tucson:questions-records.html#q-007"
+  },
+  "questions-records.html#record-request": {
+    "title": "Public Records-Request Activity",
+    "type": "Updates",
+    "period": "November 3, 2026",
+    "terms": "HUD FOIA Request PY2025 Tucson CAPER supporting records",
+    "page": "Questions & Records Tracker",
+    "excerpt": "HUD FOIA Request — PY2025 Tucson CAPER and Supporting Records"
+  },
+  "questions-records.html#research-standards": {
+    "title": "Research Standards",
+    "sectionOf": "funding-explorer.html#research-standards",
+    "terms": "Plans awards commitments expenditures restricted balances completed housing vacancies"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html": {
+    "title": "Tucson Housing Funding and Outcomes",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CDBG ESG HOPWA HOME CAPER expenditures verification"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#report": {
+    "title": "In This Report",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "correction evidence"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#tucson-housing-funding-and-outcomes": {
+    "title": "Tucson Housing Funding and Outcomes",
+    "sectionOf": "reports/tucson-housing-funding-outcomes-2026.html"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#preliminary-public-research-review-first-public-edition": {
+    "title": "Preliminary Public Research Review — First Public Edition",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "housing assistance PY2024 PY2025"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#executive-summary": {
+    "title": "Executive Summary",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "terms": "Housing funding outcomes CDBG HOME ESG HOPWA vouchers CAPER Tucson PR-26 voucher program income carryforward construction PY2024 PY2025",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#1-scope-sources-and-interpretation": {
+    "title": "1. Scope, Sources, and Interpretation",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "terms": "Tucson research periods public records interpretation evidence CAPER HUD",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#2-cdbg-funding-resources-expenditures-and-category-changes": {
+    "title": "2. CDBG: Funding Resources, Expenditures, and Category Changes",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#py2024-resource-presentation": {
+    "title": "PY2024 Resource Presentation",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "terms": "CDBG program income grants PR-26 CAPER",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#expenditure-comparison-requiring-explanation": {
+    "title": "Expenditure Comparison Requiring Explanation",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "history": true,
+    "terms": "Formula CDBG spending correction CDBG-CV PR-26 expenditures",
+    "page": "Tucson Housing Funding and Outcomes",
+    "excerpt": "Read the November 6 correction before consulting the earlier wording.",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#october-2026-cdbg-reallocation": {
+    "title": "October 2026 CDBG Reallocation",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "HUD funding expenditures verification PY2026 FY2027"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#3-home-reporting-categories-carryforwards-and-designated-units": {
+    "title": "3. HOME: Reporting Categories, Carryforwards, and Designated Units",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "terms": "HOME program income draft CAPER calculation expenditures carryforward grant PY2024 PY2025",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#4-esg-and-hopwa-measurable-outcomes-and-supporting-reports": {
+    "title": "4. ESG and HOPWA: Measurable Outcomes and Supporting Reports",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CAPER expenditures housing assistance PY2024"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#5-housing-developments-documented-stages-not-vacancy-estimates": {
+    "title": "5. Housing Developments: Documented Stages, Not Vacancy Estimates",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "voucher outcomes construction rehabilitation supportive housing project-based vouchers Craycroft Amazon Flats Milagro Lee Street"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#6-housing-choice-vouchers-and-separate-accounting-scopes": {
+    "title": "6. Housing Choice Vouchers and Separate Accounting Scopes",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "HCV PHA voucher funding housing assistance eligibility Pima County El Portal"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#7-caper-status-and-outstanding-primary-records": {
+    "title": "7. CAPER Status and Outstanding Primary Records",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "HUD evidence PY2025 FOIA"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#8-priority-verification-questions": {
+    "title": "8. Priority Verification Questions",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CDBG CDBG-CV PR-26 ESG HOPWA HOME CAPER voucher outcomes construction evidence PY2024 PY2025"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#9-research-standards-and-corrections": {
+    "title": "9. Research Standards and Corrections",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "grant construction housing assistance eligibility verification"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#preliminary-conclusion": {
+    "title": "Preliminary Conclusion",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "voucher funding outcomes"
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#sources-and-verification-notes": {
+    "title": "Sources and Verification Notes",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "terms": "Public records primary sources report limitations CDBG CDBG-CV PR-26 ESG HOPWA HOME CAPER HUD funding outcomes expenditures correction evidence Craycroft Amazon Flats Milagro Lee Street PY2024 PY2025 FOIA",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "reports/tucson-housing-funding-outcomes-2026.html#revision-history-november-4-2026": {
+    "title": "Source Correction and Edition Notes — November 4, 2026",
+    "type": "Reports",
+    "period": "November 4, 2026 · First edition",
+    "stage": "Historical report",
+    "page": "Tucson Housing Funding and Outcomes",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods.",
+    "terms": "CDBG CDBG-CV PR-26 HOPWA CAPER PY2024"
+  },
+  "research-updates.html": {
+    "title": "Research Updates and Evidence Notes",
+    "type": "Updates",
+    "page": "Research Updates and Evidence Notes",
+    "terms": "PR-26 expenditures correction"
+  },
+  "research-updates.html#current-research-status-title": {
+    "title": "What We Know / Still Unanswered",
+    "sectionOf": "research-updates.html#current-research-status"
+  },
+  "research-updates.html#current-research-status": {
+    "title": "What We Know / Still Unanswered",
+    "type": "Updates",
+    "terms": "Tucson annual report status county allocation PRICE CDBG CDBG-CV ESG HOME CAPER PBV CoC TPCH HUD voucher funding outcomes program income construction housing assistance financing verification Craycroft Lee Street El Portal Housing First PY2025 FY2027",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "Tucson’s final annual report status was checked November 9, 2026. County allocation and PRICE records were reviewed November 8. Other topics retain their original review dates."
+  },
+  "research-updates.html#tucson-py2025-caper-title": {
+    "title": "What’s Still Needed to Verify Tucson’s 2025 Housing Results?",
+    "record": "tucson:tucson:research-updates.html#tucson-py2025-caper-status"
+  },
+  "research-updates.html#follow-updates": {
+    "title": "Follow Substantive Updates and Corrections",
+    "type": "Updates",
+    "terms": "Atom update feed reader dated research corrections",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "Add the Atom update feed to a feed reader."
+  },
+  "research-updates.html#pima-mortgage-revenue-bonds-2026-11-24": {
+    "title": "Pima County authorizes up to $26 million in mortgage revenue bonds",
+    "type": "Updates",
+    "period": "November 24, 2026",
+    "terms": "Pima County Board of Supervisors File 21039 authorization 2026A single-family mortgage revenue bonds",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "Authorization does not establish issuance, spending or loan disbursement."
+  },
+  "research-updates.html#tep-weatherization-2025": {
+    "title": "Who pays to weatherize existing homes?",
+    "type": "Updates",
+    "period": "2025 · reviewed November 24, 2026",
+    "terms": "Tucson Electric Power energy efficiency housing upgrades HOME HUD funding grant Pima County",
+    "page": "Research Updates and Evidence Notes"
+  },
+  "research-updates.html#craycroft-towers-board-action-title": {
+    "title": "Craycroft Towers: Board authorizes steps toward closing",
+    "sectionOf": "research-updates.html#craycroft-towers-board-action-2026-11-18"
+  },
+  "research-updates.html#craycroft-towers-board-action-2026-11-18": {
+    "title": "Craycroft Towers: Board authorizes steps toward closing",
+    "type": "Updates",
+    "period": "November 18, 2026",
+    "terms": "El Pueblo Housing Development follow-up Council vote Craycroft Towers financing closing",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "Authorization to take steps toward closing does not establish a closing."
+  },
+  "research-updates.html#one-pima-fy27-q1-version-title": {
+    "title": "What changed in Pima County’s first-quarter housing report?",
+    "sectionOf": "research-updates.html#one-pima-fy27-q1-version-comparison"
+  },
+  "research-updates.html#one-pima-fy27-q1-version-comparison": {
+    "title": "What changed in Pima County’s first-quarter housing report?",
+    "type": "Updates",
+    "period": "July–September 2026",
+    "terms": "County housing report July September 2026 revisions original write-up CDBG HOME FY2027",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "Both versions cover the same quarter. The difference alone does not establish missing money."
+  },
+  "research-updates.html#tracker-source-1": {
+    "title": "HUD FY2026 formula allocations · Tracker 1",
+    "record": "tucson:tucson:evidence.html#src-074",
+    "terms": "[1] HUD FY2026 formula allocations . Tucson row 41. HUD fiscal-year allocation file. Evidence index: SRC-074"
+  },
+  "research-updates.html#tracker-source-2": {
+    "title": "Tucson and Pima Annual Action Plan · Tracker 2",
+    "record": "tucson:tucson:evidence.html#src-075",
+    "terms": "[2] Tucson and Pima Annual Action Plan . May 2026; FY2027/PY2026, July 1, 2026–June 30, 2027. Cover and AP-15, PDF pp. 29–32. The URL retains an older filename. Evidence index: SRC-075"
+  },
+  "research-updates.html#tracker-source-3": {
+    "title": "Arizona Finance Authority volume cap tracker · Tracker 3",
+    "record": "tucson:tucson:evidence.html#src-076",
+    "terms": "[3] Arizona Finance Authority volume cap tracker . October 7, 2026; project BX260130022, PDF p. 1. Evidence index: SRC-076"
+  },
+  "research-updates.html#tracker-source-4": {
+    "title": "Tucson Council agenda · Tracker 4",
+    "record": "tucson:tucson:evidence.html#src-077",
+    "terms": "[4] Tucson Council agenda . November 4, 2026; item 7(j), proposed Resolution 24206. Agenda status only. Evidence index: SRC-077"
+  },
+  "research-updates.html#tracker-source-5": {
+    "title": "EPHD Craycroft Towers project page · Tracker 5",
+    "record": "tucson:tucson:evidence.html#src-078",
+    "terms": "[5] EPHD Craycroft Towers project page . Latest dated update reviewed: August 6, 2026. Evidence index: SRC-078"
+  },
+  "research-updates.html#tracker-source-6": {
+    "title": "EPHD project and board presentation · Tracker 6",
+    "record": "tucson:tucson:evidence.html#src-079",
+    "terms": "[6] EPHD project and board presentation . November 5, 2026; PDF pp. 12 and 31. Evidence index: SRC-079"
+  },
+  "research-updates.html#tracker-source-7": {
+    "title": "El Portal operating policies memo · Tracker 7",
+    "record": "tucson:tucson:evidence.html#src-080",
+    "terms": "El Portal operating policies memo October 30, 2026 PDF pp. 1–2 August 18 PHA plan approval"
+  },
+  "research-updates.html#tracker-source-8": {
+    "title": "TPCH FY2026 performance scorecard · Tracker 8",
+    "record": "tucson:tucson:evidence.html#src-081",
+    "terms": "[8] TPCH FY2026 performance scorecard . Final July 13, 2026; Data Back Up D7:H7 (exits), AA7:AC7 (returns), BC7:BF7 (referrals); definitions in rows 3–4. FY 26 Scorecard O18:O21 and T18:T21 (points and exemptions). Evidence index: SRC-081"
+  },
+  "research-updates.html#tracker-source-9": {
+    "title": "TPCH FY2026 competition methodology · Tracker 9",
+    "record": "tucson:tucson:evidence.html#src-082",
+    "terms": "[9] TPCH FY2026 competition methodology . FY2026, version 1; pp. 24–26. Reporting periods differ by measure. Evidence index: SRC-082"
+  },
+  "research-updates.html#tracker-source-10": {
+    "title": "FY2026 CoC consolidated application · Tracker 10",
+    "record": "tucson:tucson:evidence.html#src-083",
+    "terms": "[10] FY2026 CoC consolidated application . September 28, 2026; PDF p. 44. Evidence index: SRC-083"
+  },
+  "research-updates.html#tracker-source-11": {
+    "title": "Tucson PY2024 CAPER · Tracker 11",
+    "record": "tucson:tucson:evidence.html#src-023",
+    "terms": "[11] Tucson PY2024 CAPER . PY2024 reporting; corrected PR-26 dated March 13, 2026. PDF pp. 13 and 148–150. Evidence index: SRC-023"
+  },
+  "research-updates.html#tracker-source-12": {
+    "title": "FY2026 CoC project priority listing · Tracker 12",
+    "record": "tucson:tucson:evidence.html#src-040",
+    "terms": "[12] FY2026 CoC project priority listing . September 28, 2026; Housing First PSH partial reallocation, PDF p. 17, grant AZ0267L9T012501. Total funding request, PDF p. 36. Evidence index: SRC-040 November 7 follow-up: page 8 identifies SAAF AVP-RRH’s initial $792,695 reallocation and subsequent balance reallocation; see updated review ."
+  },
+  "research-updates.html#tracker-source-13": {
+    "title": "TPCH submission confirmation · Tracker 13",
+    "record": "tucson:tucson:evidence.html#src-084",
+    "terms": "[13] TPCH submission confirmation . CoC Priority Listing and CoC Application FY2026 show submission on September 29, 2026. Evidence index: SRC-084"
+  },
+  "research-updates.html#tracker-source-14": {
+    "title": "HUD CoC notice of waiver · Tracker 14",
+    "record": "tucson:tucson:evidence.html#src-085",
+    "terms": "HUD CoC notice of waiver November 3, 2026 Federal Register p. 69268 PDF p. 2"
+  },
+  "research-updates.html#tracker-source-15": {
+    "title": "OMB 2025 Compliance Supplement · Tracker 15",
+    "record": "tucson:tucson:evidence.html#src-086",
+    "terms": "[15] OMB 2025 Compliance Supplement . HUD, CDBG reporting, printed p. 4-14.218-28, PDF p. 61. Separate PR-26 reports for annual formula grants and CARES Act grants. Evidence index: SRC-086"
+  },
+  "research-updates.html#open-questions": {
+    "title": "Open Research Questions",
+    "type": "Updates",
+    "page": "Research Updates and Evidence Notes",
+    "terms": "CDBG-CV PR-26 PBV expenditures",
+    "excerpt": "The following are unresolved and are not allegations of misconduct."
+  },
+  "research-updates.html#method": {
+    "title": "Methodology and Corrections",
+    "type": "Updates",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "We distinguish direct official records, official summaries, secondary accounts, and unresolved questions."
+  },
+  "research-updates.html#hud-oversight-title": {
+    "title": "HUD Oversight: What the Public Record Shows",
+    "sectionOf": "research-updates.html#hud-oversight"
+  },
+  "research-updates.html#hud-oversight": {
+    "title": "HUD Oversight: What the Public Record Shows",
+    "type": "Updates",
+    "terms": "Housing discrimination audits agency reports federal standards GAO workforce report Arizona example settlement outcomes fair housing FOIA",
+    "page": "Research Updates and Evidence Notes",
+    "excerpt": "What happens when someone reports housing discrimination? How does HUD check whether assisted housing meets federal standards?"
+  },
+  "research-updates.html#hud-oversight-arizona-title": {
+    "title": "Arizona example: a settlement, not a finding",
+    "sectionOf": "research-updates.html#hud-oversight"
+  },
+  "research.html": {
+    "title": "Tucson reports & research methods",
+    "type": "Reports",
+    "page": "Tucson research methods",
+    "terms": "CDBG PR-26 funding outcomes grant Pima County"
+  },
+  "research.html#publications": {
+    "title": "Publications and Research Methods",
+    "type": "Reports",
+    "page": "Tucson research methods",
+    "terms": "funding outcomes evidence",
+    "excerpt": "Use this library to find published editions and the standards behind the research."
+  },
+  "research.html#standards": {
+    "title": "Research and Publication Standards",
+    "type": "Guides",
+    "terms": "Evidence classification distinguish official agency statements independently verified facts CDBG expenditures program income",
+    "page": "Tucson research methods"
+  },
+  "research.html#sources": {
+    "title": "Official Sources and Evidence Index",
+    "type": "Guides",
+    "terms": "Primary source verification public evidence source register HUD funding outcomes grant citations",
+    "page": "Tucson research methods"
+  },
+  "research.html#funding": {
+    "title": "Earlier Overview with Later Corrections",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "Initial library edition CDBG correction PR-26 ESG HOME CAPER voucher funding outcomes expenditures program income grant housing assistance verification PY2024",
+    "page": "Tucson research methods",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  },
+  "research.html#questions": {
+    "title": "Earlier Overview: Research Questions and Status",
+    "type": "Reports",
+    "stage": "Earlier overview",
+    "terms": "Earlier review summary reported status next records needed CDBG ESG HOME CAPER PBV CoC funding outcomes correction project-based vouchers evidence PY2025",
+    "page": "Tucson research methods",
+    "note": "This is a dated overview. Consult the cited records for their original reporting periods."
+  }
+}
