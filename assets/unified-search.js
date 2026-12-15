@@ -52,6 +52,8 @@ function updateFilters(announce=false,requested=null){
  if(replaceOptions(subject,'All subjects',questions?topics:[],old.subject))cleared.push('Question subject');
  if(announce)$('filter-notice').textContent=cleared.length?'Cleared incompatible selection'+(cleared.length===1?'':'s')+': '+cleared.join(', ')+'.':'Selections retained.';
 }
+const pageSize=$('page-size');
+let visibleMatches=[];
 let savedScroll=0, returnKey='', cameFromList=false, foundMatches=[], pageNo=1, printReturnFocus, printScroll=0;
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 // Limit spelling help to one letter edit in project titles; IDs, years and amounts remain exact.
@@ -79,13 +81,16 @@ function match(x,tokens,raw,approx=false){
  const heading=x.passage&&norm(x.title)===norm(raw)?1000:x.sections?.some(s=>norm(s.label)===norm(raw))?500:0;
  const why=[...new Set(hits.flat())];return {x,score:heading+hits.reduce((s,h)=>s+(h.includes('Title')?8:0)+(h.includes('Program')?4:0)+(h.includes('Period')?3:0)+1,0),why};
 }
-function filterSnapshot(){return {q:q.value,region:region.value,type:type.value,year:year.value,program:program.value,stage:stage.value,facet:facet.value,subject:subject.value,page:pageNo}}
+function filterSnapshot(){return {q:q.value,region:region.value,type:type.value,year:year.value,program:program.value,stage:stage.value,facet:facet.value,subject:subject.value,page:pageNo,size:Number(pageSize.value)}}
 // Restore the status line's height after a trip to a source without sharing the notice.
 function historyFilters(){return {...filterSnapshot(),notice:$('filter-notice').textContent}}
 function hash(){const p=new URLSearchParams(location.hash.slice(1));return p}
 function link(key){const p=new URLSearchParams();if(key)p.set('record',key);return '#'+p.toString()}
-const options=window.HAPSearchOptions?.register({surface:'unified-search',mount:document.querySelector('.panel'),state:filterSnapshot,restore:shared=>{applyFilters(shared);render()}});
-function applyFilters(f){if(!f)return;for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
+const options=window.HAPSearchOptions?.register({surface:'unified-search',mount:document.querySelector('.panel'),state:filterSnapshot,restore:shared=>{applyFilters(history.state?.hapFilters||shared);render()}});
+function applyFilters(f){
+ if(!f)return;
+ pageSize.value=[6,12,25,50].includes(f.size)?String(f.size):'6';
+ for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
 function reset(){for(const el of [q,type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='';options?.reset()}
 function meta(r){
  return [r.place,r.period].filter(Boolean).map(escape).join(' · ');
@@ -125,6 +130,30 @@ function cardAmount(r) {
 function card({x,why}){
  return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(x.place)+'</span></a></article>'
 }
+// Decorate only rendered card text. Keep the index, links and print data untouched.
+function highlight(root){
+ const term=q.value.trim();
+ if(!term)return;
+ const pattern=new RegExp(term.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&'),'giu');
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(!node.parentElement.closest('.sr,[hidden],[aria-hidden="true"],mark'))nodes.push(node);
+ }
+ for(const node of nodes){
+  const text=node.data;
+  let start=0;
+  const content=document.createDocumentFragment();
+  for(const match of text.matchAll(pattern)){
+   const mark=document.createElement('mark');
+   mark.textContent=match[0];
+   content.append(text.slice(start,match.index),mark);
+   start=match.index+match[0].length;
+  }
+  if(start)node.replaceWith(content,text.slice(start));
+ }
+}
 function render(){
  $('regional-evidence').hidden=!region.value;
  $('phoenix-evidence').hidden=true;
@@ -144,10 +173,22 @@ function render(){
  const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)?{x:r,score:10000,why:['exact ID']}:null):sourceId?(exactId(r.id)===exactId(raw)||r.sourceAliases?.includes(raw.toUpperCase())||(r.related||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:exactId(r.id)===exactId(raw)?10000:100,why:['source ID']}:null):match(r,tokens,raw,approx)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
  let found=collect(), close=false;
  if(!found.length&&!isId&&!sourceId&&!caperRange&&!fundingBrowse){found=collect(true);close=found.length>0}
- foundMatches=found; pageNo=Math.min(pageNo,Math.max(1,Math.ceil(found.length/6)));const visible=found.slice((pageNo-1)*6,pageNo*6);$('page-count').textContent='Page '+pageNo+' of '+Math.max(1,Math.ceil(found.length/6));$('previous').disabled=pageNo===1;$('next').disabled=pageNo*6>=found.length;$('pagination').hidden=!found.length; $('print-compact').disabled=$('print-full').disabled=!found.length;
+ foundMatches=found;
+ const size=Number(pageSize.value);
+ const pages=Math.max(1,Math.ceil(found.length/size));
+ pageNo=Math.min(pageNo,pages);
+ const visible=found.slice((pageNo-1)*size,pageNo*size);
+ // Rank sets the page boundary. Current results prints that page in its displayed category order.
+ visibleMatches=[];
+ $('page-count').textContent='Page '+pageNo+' of '+pages;
+ $('previous').disabled=pageNo===1;
+ $('next').disabled=pageNo===pages;
+ $('pagination').hidden=!found.length;
+ $('print-compact').disabled=$('print-full').disabled=!found.length;
  $('list-title').textContent=fundingBrowse?'Browse funding records':close?'Close matches':raw?'Search results':'Browse records';
  $('count').textContent=found.length+' of '+rows.length+' indexed records · '+(region.value||'All regions')+(raw?' · “'+raw+'”':'')+(fundingBrowse?' · Funding records only':'');
- $('groups').innerHTML=found.length?types.map(t=>{const v=visible.filter(r=>r.x.type===t);return v.length?'<section class="group"><h2>'+t+' · '+v.length+'</h2><div class="cards">'+v.map(x=>card(x)).join('')+'</div></section>':''}).join(''):'<div class="empty"><p>No indexed records match'+(region.value?' in '+escape(region.value):'')+' with these filters. A missing result does not establish whether a final report exists.</p><button class="plain" id="widen">Clear filters in this region</button></div>';
+ $('groups').innerHTML=found.length?types.map(t=>{const v=visible.filter(r=>r.x.type===t);visibleMatches.push(...v);return v.length?'<section class="group"><h2>'+t+' · '+v.length+' on this page</h2><div class="cards">'+v.map(x=>card(x)).join('')+'</div></section>':''}).join(''):'<div class="empty"><p>No indexed records match'+(region.value?' in '+escape(region.value):'')+' with these filters. A missing result does not establish whether a final report exists.</p><button class="plain" id="widen">Clear filters in this region</button></div>';
+ $('groups').querySelectorAll('.card').forEach(highlight);
  const w=$('widen'); if(w)w.onclick=()=>{for(const el of [type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='Filters cleared; search and region retained.';pageNo=1;render()};
 }
 function publishedSections(r){
@@ -169,6 +210,7 @@ function showRecord(x){
  const primary=x.url||x.live;
  const relatives=rows.filter(y=>y.scope===x.scope && y.key!==x.key && (y.id&&x.related.includes(y.id)||x.id&&y.related.includes(x.id))).slice(0,40);
  $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+(x.desc?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+[...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))].filter(c=>c.url&&c.url!==primary).map(c=>'<p><a href="'+escape(c.url)+'">'+escape(c.label||'Source')+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
+ highlight($('detail').querySelector('.record'));
  $('back').onclick=()=>{if(cameFromList)history.back();else {history.replaceState({...history.state,hapFilters:historyFilters()},'',location.pathname+location.search);showList()}};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copymsg').textContent='Record link copied.'}catch{$('copymsg').textContent='Use your browser’s address bar to copy this preview location.'}};
  $('record-title').focus();window.scrollTo(0,0);
@@ -199,10 +241,12 @@ function restore(event){
  const f=saved||incomingSearch();
  $('filter-notice').textContent=saved?.notice||'';
  for(const el of [q,region,type,year,program,stage,facet,subject])el.value='';
+ pageSize.value='6';
  if(f)applyFilters(f);else {updateFilters();pageNo=1}
  savedScroll=entry?.hapScroll||0;returnKey=entry?.hapReturnKey||'';cameFromList=Boolean(entry?.hapFromList);
  const x=byKey.get(hash().get('record'));if(x)showRecord(x);else showList();
 }
+pageSize.onchange=()=>{pageNo=1;render()};
 $('search').onsubmit=e=>{e.preventDefault();pageNo=1;render()};
 q.addEventListener('input',()=>{pageNo=1;if(norm(q.value)==='funding'&&type.value!=='Funding'){type.value='Funding';updateFilters(true);}if(!$('detail').hidden){$('detail').hidden=true;$('list').hidden=false}render()});
 for(const el of [region,type,year,program,stage,facet,subject])el.onchange=()=>{if([region,type,facet,program,year].includes(el))updateFilters(true);pageNo=1;render()};
@@ -221,7 +265,7 @@ function printRecord(r, full) {
  return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(r.desc?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+'<h3>Sources and locators</h3><ul>'+links+'</ul>'+(full?publishedSections(r):'')+history+(r.live&&(!r.passage||!sources.some(s=>s.url===r.live))?'<p><a href="'+escape(r.live)+'">Published HAP record</a></p>':'')+'</article>';
 }
 function preparePrint(full) {
- const sheet=$('print-sheet');const chosen=$('print-scope').value==='current'?foundMatches.slice((pageNo-1)*6,pageNo*6):foundMatches;
+ const sheet=$('print-sheet');const chosen=$('print-scope').value==='current'?visibleMatches:foundMatches;
  sheet.innerHTML='<div class="print-controls"><button id="print-now" type="button">Print / Save PDF</button> <button id="close-print" type="button">Return to results</button></div><h1>Housing Accountability Project</h1><h2>'+(full?'Full evidence':'Compact')+' results</h2><p>'+foundMatches.length+' matching records · '+chosen.length+' printed · '+escape(region.value||'All regions')+'</p><p>Filters: '+[facet.value,program.value,type.value,year.value,stage.value,subject.value].filter(Boolean).map(escape).join(' · ')+'</p>'+(options?.includeTerms()?'<p>Search: “'+escape(q.value)+'”</p>':'')+'<p>Print prepared: '+escape(window.HAPSearchOptions?.preparedAt?.()||'')+'</p>'+((region.value&&window.HAP_UNIFIED_META?.researchSnapshots)?'<p>Research snapshot: '+escape(window.HAP_UNIFIED_META.researchSnapshots[region.value.startsWith('Phoenix')?'phoenix':'tucson']||'Not established')+' (historical baseline); this is not a last-updated date.</p>':'')+'<p>Public records with their periods and qualifications. '+(options?.includeTerms()?'Search terms included by choice.':'Search terms are omitted.')+' PDF text is not indexed.</p>'+chosen.map(m=>printRecord(m.x,full)).join('');
  sheet.hidden=false;options?.showPrint(sheet);document.body.classList.add('printing-preview');
  $('print-now').onclick=()=>window.print();$('close-print').onclick=closePrint;

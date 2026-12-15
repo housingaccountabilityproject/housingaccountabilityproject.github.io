@@ -230,14 +230,14 @@ try {
     return rows;
   }
   // Ranking determines page boundaries. The screen then groups that page by
-  // record type, while both print layouts retain the ungrouped ranked order.
+  // record type. Current results follows the screen. All matches keeps ranked order.
   async function checkPage(page,rows,number=1) {
     assert.equal(await count(page),rows.length);
     const batch = rows.slice((number-1)*6,number*6);
     const shown = types.flatMap(type=>batch.filter(row=>row.type===type));
     assert.deepEqual(await keys(page),shown.map(r=>r.key),'exact visible page '+number);
     assert.deepEqual(await page.locator('#groups .group h2').allTextContents(),
-      types.filter(type=>batch.some(row=>row.type===type)).map(type=>type+' · '+batch.filter(row=>row.type===type).length));
+      types.filter(type=>batch.some(row=>row.type===type)).map(type=>type+' · '+batch.filter(row=>row.type===type).length+' on this page'));
   }
   for (const entry of regions) {
     const {scope,region,total,dated,term}=entry;
@@ -370,7 +370,7 @@ try {
         const rows=await expected(page,entry);
         await search(page,term);
         await checkPage(page,rows);
-        const wanted=mode==='compact'?rows:rows.slice(0,6);
+        const wanted=mode==='compact'?rows:types.flatMap(type=>rows.slice(0,6).filter(row=>row.type===type));
         await page.locator('#print-scope').selectOption(mode==='compact'?'all':'current');
         await page.locator('#print-'+mode).press('Enter');
         assert.deepEqual(await keys(page,'#print-sheet'),wanted.map(r=>r.key));
