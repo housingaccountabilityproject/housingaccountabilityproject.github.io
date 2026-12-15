@@ -90,8 +90,40 @@ function reset(){for(const el of [q,type,year,program,stage,facet,subject])el.va
 function meta(r){
  return [r.place,r.period].filter(Boolean).map(escape).join(' · ');
 }
+// Display only: transcribed from the existing Bell records and their linked evidence.
+// Authorization, HUD activity amounts and recovery-report statements are distinct.
+const bellCardFacts={
+ 'BELL-02':{program:'HOME',recordDate:'2026 · HUD activity administrative completions'},
+ 'BELL-03':{program:'HOME',recordDate:'April 28, 2026 · HUD activity administrative completion',amount:'$1,000,000',meaning:'HUD-reported total HOME funding'},
+ 'BELL-04':{program:'HOME',recordDate:'August 5, 2026 · HUD activity administrative completion',amount:'$1,082,181.40',meaning:'HUD-reported total HOME funding'},
+ 'BELL-06':{program:'HOME',recordDate:'April 1, 2020 · Council authorization',amount:'Up to $1,000,000',meaning:'Authorized, not a verified payment'},
+ 'BELL-07':{program:'ARPA',recordDate:'June 14, 2023 · Council authorization',amount:'Up to $896,564',meaning:'Authorized, not a verified payment'},
+ 'BELL-08':{program:'ARPA',recordDate:'2025 · City recovery report edition',amount:'$896,564',meaning:'City-reported allocation, not a verified payment'}
+};
+function facts(r) {
+ const bell=r.scope==='phoenix' && r.live.endsWith('#'+r.id) &&
+  r.live.startsWith('https://housingaccountabilityproject.org/phoenix/records.html#BELL-') ?
+  bellCardFacts[r.id] : null;
+ const period=r.period==='Unknown / not established' && r.type==='Funding'?
+  'Funding/payment period not established':r.period;
+ return {place:r.place==='Not separately tagged'?(bell?'16801 N. 25th Street · Phoenix':''):r.place,
+  program:bell?.program || r.program || (r.filterPrograms||[]).join(' · '),
+  recordDate:bell?.recordDate || '',period,amount:bell?.amount || r.lead,
+  meaning:bell?.meaning || ''};
+}
+function cardFields(r,detail=false) {
+ const f=facts(r);
+ const rows=[['Place',f.place],['Program',f.program],['Record date',f.recordDate],
+  ...(f.recordDate&&!detail?[]:[['Period / context',f.period]])].filter(([,v])=>v);
+ return rows.length?'<p class="meta">'+rows.map(([k,v])=>'<span><strong>'+k+':</strong> '+escape(v)+'</span>').join('')+'</p>':'';
+}
+function cardAmount(r) {
+ const f=facts(r);
+ return f.amount?'<div class="hero-val">'+escape(f.amount)+'</div>'+
+  (f.meaning?'<p class="meta">'+escape(f.meaning)+'</p>':''):'';
+}
 function card({x,why}){
- return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage)+'</span></div><h3>'+escape(x.title)+'</h3><p class="meta">'+meta(x)+'</p>'+(x.lead?'<div class="hero-val">'+escape(x.lead)+'</div>':'')+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta">'+escape(x.id)+'</p>':'')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(x.place)+'</span></a></article>'
+ return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(x.place)+'</span></a></article>'
 }
 function render(){
  $('regional-evidence').hidden=!region.value;
@@ -125,11 +157,18 @@ function publishedSections(r){
   '<li><a href="'+escape(s.url)+'" rel="noopener noreferrer">'+escape(s.label||r.title)+'</a></li>'
  ).join('')+'</ul></div>';
 }
+function recordDateNotes(x){
+ const dates=facts(x).recordDate?[]:(x.knownDates||[]);
+ if(!dates.length&&!x.periodExplanation)return '';
+ return '<div class="block"><h3>Dates and funding period</h3>'+
+  (dates.length?'<ul>'+dates.map(d=>'<li>'+escape(d)+'</li>').join('')+'</ul>':'')+
+  (x.periodExplanation?'<p>'+escape(x.periodExplanation)+'</p>':'')+'</div>';
+}
 function showRecord(x){
  $('list').hidden=true; $('detail').hidden=false;
  const primary=x.url||x.live;
  const relatives=rows.filter(y=>y.scope===x.scope && y.key!==x.key && (y.id&&x.related.includes(y.id)||x.id&&y.related.includes(x.id))).slice(0,40);
- $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2><p class="meta">'+meta(x)+'</p><span class="badge stage">'+escape(x.stage)+'</span>'+(x.lead?'<div class="hero-val">'+escape(x.lead)+'</div>':'')+(x.desc?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+[...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))].filter(c=>c.url&&c.url!==primary).map(c=>'<p><a href="'+escape(c.url)+'">'+escape(c.label||'Source')+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,x.program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
+ $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+(x.desc?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+[...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))].filter(c=>c.url&&c.url!==primary).map(c=>'<p><a href="'+escape(c.url)+'">'+escape(c.label||'Source')+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
  $('back').onclick=()=>{if(cameFromList)history.back();else {history.replaceState({...history.state,hapFilters:historyFilters()},'',location.pathname+location.search);showList()}};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copymsg').textContent='Record link copied.'}catch{$('copymsg').textContent='Use your browser’s address bar to copy this preview location.'}};
  $('record-title').focus();window.scrollTo(0,0);

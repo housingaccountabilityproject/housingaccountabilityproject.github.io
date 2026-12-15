@@ -29,3 +29,21 @@ body.category-search-page main#main .shell.work{width:100%;max-width:1180px;marg
 @media (max-width: 420px) {
   #search .searchrow { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Card metadata lives on a light surface. The city theme's --soft is a background. */
+body.category-search-page #main #groups .card :is(.meta,.why),
+body.category-search-page #main #detail .record .meta,
+body.category-search-page #main #detail .backrow .meta {
+  color: #385457;
+}
+body.category-search-page #main :is(#groups,#detail) :is(.card,.record) .meta {
+  font-size: .875rem;
+  line-height: 1.5;
+  display: grid;
+  gap: .2rem;
+  margin: .5rem 0;
+}
+body.category-search-page #main :is(#groups,#detail) .card-id {
+  font-weight: 700;
+}
