@@ -1,4 +1,6 @@
 /* One teaching and reading system for both city sections. */
+/* Keep keyboard focus above the shared navigation header (z-index 10). */
+body.city-site > .skip:focus{z-index:11;outline:3px solid #8c371c;outline-offset:2px}
 body.city-site{--navy:#102f37;--teal:#124e52;--mint:#e9f2ee;--ink:#18383c;--paper:#f7f6f0;--bg:#f7f6f0;--soft:#edf2eb;--muted:#526767;--line:#d3ded8;margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 Arial,Helvetica,sans-serif}
 .city-site *{box-sizing:border-box}.city-site a{color:#124e52;text-underline-offset:4px}.city-site a:hover{color:#954522}.city-site :is(a,button,input,select,summary):focus-visible{outline:3px solid #954522;outline-offset:4px}
 .city-site .city-wrap,.city-site .wrap{width:min(1120px,calc(100% - 48px));max-width:1120px;margin-inline:auto}
@@ -310,3 +312,12 @@ body.city-site{--navy:#102f37;--teal:#124e52;--mint:#e9f2ee;--ink:#18383c;--pape
 
 /* Small accent labels need normal-text contrast on the paper background. */
 .city-site .need-section .eyebrow.accent{color:#954522}
+
+/* Light page headers and the dark Phoenix tracker use opposite palettes. */
+@media screen{
+  .city-site.city-design div.hero:not(.regional-evidence-hero) .eyebrow,
+  .city-site.city-glossary-page div.hero .hero-inner a{color:var(--teal)}
+  .city-site.city-phoenix .connections-intro.regional-evidence-hero #research-publication-time,
+  .city-site.city-phoenix .connections-intro.regional-evidence-hero #research-publication-time a{color:#fff4df}
+  .city-site #source-difference .eyebrow.accent{color:#954522}
+}
