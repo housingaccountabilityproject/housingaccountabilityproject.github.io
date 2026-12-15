@@ -176,6 +176,35 @@ for r in rows:
         pair=[category,item['program']]
         if pair not in r['filterPairs']: r['filterPairs'].append(pair)
     r['filterPairs'].sort()
+# Restore reviewed funding memberships after source classification. A program
+# on a funding record need not apply to every source that the record cites.
+funding_names=load('data/funding-program-names.json')
+arpa='ARPA / State and Local Fiscal Recovery Funds'
+program_labels={
+    'Housing Choice Vouchers (HCV)':'Housing Choice Vouchers',
+    'Continuum of Care (CoC)':'Continuum of Care',
+    'ARPA State and Local Fiscal Recovery Funds':arpa,
+    'Choice Neighborhoods Planning Grants':'Choice Neighborhoods planning',
+}
+for r in rows:
+    if r['type']!='Funding' or r['program'] or r['filterPrograms']: continue
+    key=r['key'].removeprefix(r['scope']+':')
+    if key not in funding_names: continue
+    names={program_labels.get(name,name) for name in funding_names[key]}
+    if key=='phoenix:PHX-WEB-009':
+        # Moreland I. The ARPA ceiling is in S-49424. The issuer schedule
+        # covers only conduit financing, also in Council resolution 22343.
+        source_ids=set(public_records[r['id']]['source_ids'])
+        for sid,tag in [('PHX-EXT-PROJECT-005','arpa'),('PHX-EXT-PROJECT-003','conduit-financing'),
+                        ('PHX-EXT-PROJECT-114','conduit-financing')]:
+            assert sid in source_ids and tag in registry[sid]['metadata']['programs']
+            assert any(doc_url(c['url'])==doc_url(registry[sid]['url']) for c in r['citations'])
+        names={arpa,'Conduit financing'}
+    if not names: continue
+    r['filterPrograms']=sorted(names,key=str.casefold)
+    r['filterPairs']=sorted([kind,name] for kind in r['filterSourceTypes'] for name in names
+                            if key!='phoenix:PHX-WEB-009' or name!=arpa or kind=='Board & council records')
+
 # The Tucson public explorer's older summary cards explicitly cite these
 # website source IDs and identify their programs on the published card.
 tucson_review=load('data/unified-tucson-source-program-review.json')

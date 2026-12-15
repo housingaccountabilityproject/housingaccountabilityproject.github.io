@@ -92,8 +92,12 @@ function applyFilters(f){
  pageSize.value=[6,12,25,50].includes(f.size)?String(f.size):'6';
  for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
 function reset(){for(const el of [q,type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='';options?.reset()}
+// Use the verified card address in print and link names. Keep the original place otherwise.
+function referencePlace(r){
+ return facts(r).place || r.place;
+}
 function meta(r){
- return [r.place,r.period].filter(Boolean).map(escape).join(' · ');
+ return [referencePlace(r),r.period].filter(Boolean).map(escape).join(' · ');
 }
 // Display only: transcribed from the existing Bell records and their linked evidence.
 // Authorization, HUD activity amounts and recovery-report statements are distinct.
@@ -128,7 +132,7 @@ function cardAmount(r) {
   (f.meaning?'<p class="meta">'+escape(f.meaning)+'</p>':''):'';
 }
 function card({x,why}){
- return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(x.place)+'</span></a></article>'
+ return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(referencePlace(x))+'</span></a></article>'
 }
 // Decorate only rendered card text. Keep the index, links and print data untouched.
 function highlight(root){
