@@ -79,7 +79,15 @@
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = document.getElementById(id);
-    if (target && guide.contains(target)) {
+    // A cold link may arrive before this generated section exists. Leave a
+    // restored history entry or a newer reader navigation at its own position.
+    if (target === notes && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      requestAnimationFrame(() => {
+        if (location.hash === '#' + notes.id && window.scrollY === 0) {
+          notes.scrollIntoView({block:'start'});
+        }
+      });
+    } else if (target && guide.contains(target)) {
       for (let node = target; node && node !== notes; node = node.parentElement) {
         if (node instanceof HTMLDetailsElement) node.open = true;
       }

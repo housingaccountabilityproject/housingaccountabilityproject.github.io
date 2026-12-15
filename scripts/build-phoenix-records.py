@@ -233,7 +233,8 @@ def render(data):
   for project in connections.get('project_details', []):
    origin_ids = [project['scope_record_id'], *[phase['record_id'] for phase in project['phases']]]
    if r['id'] in origin_ids:
-    connected += f'<p class="record-next"><a href="{escape(project["filename"])}">Read the {escape(project["title"])} project file</a></p>'
+    title = project["title"].removeprefix("The ")
+    connected += f'<p class="record-next"><a href="{escape(project["filename"])}">Read the {escape(title)} project file</a></p>'
   for comparison in connections.get('comparisons', []):
    if r['id'] in comparison['record_ids'] or r['id'] in comparison['question_ids']:
     connected += f'<p class="record-next"><a href="comparisons.html#comparison-{escape(comparison["id"])}">Compare the dated source statements</a></p>'

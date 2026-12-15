@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import hashlib
 import posixpath
+from lxml import html
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +47,38 @@ def footer(page, editorial=False):
             + note + '</div><p>Public Research Website</p></footer>')
 
 
+def share_fields(output):
+    """Supply missing card fields at build time, preserving page-specific overrides."""
+    head = html.fromstring(output.partition('</head>')[0])
+    canonical = head.xpath('//link[@rel="canonical"]/@href')
+    if not canonical:
+        return ''
+    values = {m.get('property') or m.get('name'): m.get('content')
+              for m in head.xpath('//meta[@content]')}
+    image = urlsplit(canonical[0])._replace(path='/assets/brand/social-preview.png',
+                                          query='', fragment='').geturl()
+    fields = {
+        'og:type': 'website',
+        'og:url': canonical[0],
+        'og:title': head.findtext('.//title'),
+        'og:description': values.get('description'),
+        'og:image': image,
+        'twitter:card': 'summary_large_image',
+    }
+    for field in ('title', 'description', 'image'):
+        key = 'og:' + field
+        fields['twitter:' + field] = values.get(key, fields[key])
+    tags = []
+    for key, value in fields.items():
+        if value and key not in values:
+            attr = 'property' if key.startswith('og:') else 'name'
+            tags.append(f'<meta {attr}="{key}" content="{escape(value)}">')
+    return ''.join(tag + '\n' for tag in tags)
+
+
 def assets(output, page):
     output = re.sub(r'<link rel="stylesheet" href="[^"]*assets/site-menu\.css(?:\?[^"]*)?">|<script src="[^"]*assets/site-menu\.js(?:\?[^"]*)?" defer></script>', '', output)
+    output = output.replace('</head>', share_fields(output) + '</head>', 1)
     refs = {}
     for ext in ('css', 'js'):
         target = 'assets/site-menu.' + ext
