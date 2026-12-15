@@ -1,0 +1,169 @@
+{
+  "FUND-PUB-001": {
+    "programs": [
+      "CDBG"
+    ],
+    "types": [
+      "Plans & performance reports"
+    ],
+    "sources": [
+      {
+        "source": "SRC-023",
+        "locator": "PY2024 CAPER · CR-15 Table 3 · CDBG row · PDF p. 13",
+        "page": 13
+      }
+    ]
+  },
+  "FUND-PUB-003": {
+    "programs": [
+      "HOME"
+    ],
+    "types": [
+      "Plans & performance reports"
+    ],
+    "sources": [
+      {
+        "source": "SRC-023",
+        "locator": "PY2024 CAPER · CR-15 Table 3 · HOME row · PDF p. 13",
+        "page": 13
+      }
+    ]
+  },
+  "FUND-PUB-006": {
+    "programs": [
+      "ESG"
+    ],
+    "types": [
+      "Plans & performance reports"
+    ],
+    "sources": [
+      {
+        "source": "SRC-023",
+        "locator": "PY2024 CAPER · CR-05 Table 1 · ESG rapid rehousing · PDF p. 9",
+        "page": 9
+      },
+      {
+        "source": "SRC-023",
+        "locator": "PR-91 · ESG draw snapshot, September 23, 2025 · PDF p. 158",
+        "page": 158
+      },
+      {
+        "source": "SRC-115",
+        "locator": "PY2024 plan · Goal 4 · PDF p. 39",
+        "page": 39
+      },
+      {
+        "source": "SRC-115",
+        "locator": "PY2024 plan · ESG24, project 9 · PDF p. 50",
+        "page": 50
+      },
+      {
+        "source": "SRC-115",
+        "locator": "PY2024 plan · AP-55 · PDF p. 55",
+        "page": 55
+      }
+    ]
+  },
+  "FUND-PUB-007": {
+    "programs": [
+      "Housing Choice Vouchers"
+    ],
+    "types": [
+      "Audits",
+      "Board & council records"
+    ],
+    "sources": [
+      {
+        "source": "SRC-106",
+        "locator": "PHA/OCT20-26-19 · FY2026 Housing Choice Voucher payments · PDF p. 1",
+        "page": 1
+      },
+      {
+        "source": "SRC-106",
+        "locator": "PHA/OCT20-26-19 · carryover context · PDF p. 2",
+        "page": 2
+      },
+      {
+        "source": "SRC-108",
+        "locator": "FY2025 Single Audit · AL 14.871 · PDF p. 5",
+        "page": 5
+      },
+      {
+        "source": "SRC-108",
+        "locator": "FY2025 Single Audit · notes 1–2 · PDF p. 14",
+        "page": 14
+      }
+    ]
+  },
+  "coc-request-2026": {
+    "programs": [
+      "Continuum of Care"
+    ],
+    "types": [
+      "Award tables & datasets"
+    ],
+    "sources": [
+      {
+        "source": "SRC-040",
+        "locator": "TPCH FY2026 AZ-501 priority listing · p. 36, Funding Summary, Total Funding Request",
+        "page": 36
+      },
+      {
+        "source": "SRC-084",
+        "locator": "TPCH e-snaps confirmation · AZ-501 COC_REG_2026_228245, Date Submitted column, highlighted priority listing and application rows"
+      }
+    ]
+  },
+  "county-funding-fy27-q1": {
+    "programs": [
+      "CDBG",
+      "Pima County Affordable Housing Fund"
+    ],
+    "types": [
+      "Plans & performance reports"
+    ],
+    "pages": {
+      "2": "Pima County · One Pima Initiative FY27 Q1 update, November 5, 2026 · p. 2, Table 2, first two repair rows and AHF note · archived original",
+      "3": "Pima County · rapid-rehousing narrative · p. 3 · archived original"
+    }
+  },
+  "federal-allocations-2026": {
+    "programs": [
+      "CDBG",
+      "ESG",
+      "HOME",
+      "HOPWA"
+    ],
+    "types": [
+      "Award tables & datasets",
+      "Plans & performance reports"
+    ],
+    "sources": [
+      {
+        "source": "SRC-074",
+        "locator": "HUD · FY26 CPD Formula Allocations · Tucson AZ, row 41 · CDBG D41, HOME F41, ESG G41, HOPWA H41",
+        "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx"
+      },
+      {
+        "source": "SRC-075",
+        "locator": "FY2027 / PY2026 · AP-15 Table 2 · CDBG · PDF p. 29",
+        "page": 29
+      },
+      {
+        "source": "SRC-075",
+        "locator": "FY2027 / PY2026 · AP-15 Table 2 · HOME · PDF p. 30",
+        "page": 30
+      },
+      {
+        "source": "SRC-075",
+        "locator": "FY2027 / PY2026 · AP-15 Table 2 · HOPWA · PDF p. 31",
+        "page": 31
+      },
+      {
+        "source": "SRC-075",
+        "locator": "FY2027 / PY2026 · AP-15 Table 2 · ESG · PDF p. 32",
+        "page": 32
+      }
+    ]
+  }
+}

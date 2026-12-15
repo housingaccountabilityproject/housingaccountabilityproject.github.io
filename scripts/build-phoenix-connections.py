@@ -209,6 +209,10 @@ def build():
         for record_id in entry['record_ids']:
             record = records[record_id]
             links = ''.join(
+                f'<li><a href="{escape(a["url"], quote=True)}">{escape(a["title"])}</a></li>'
+                for a in record.get('access_links', [])
+            )
+            links += ''.join(
                 f'<li><a href="{escape(cite["url"], quote=True)}">{escape(cite["title"])}</a> · {escape(cite["locator"])}</li>'
                 for cite in record['citations']
             )

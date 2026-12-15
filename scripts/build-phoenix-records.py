@@ -6,7 +6,7 @@ from collections import Counter
 from lxml import html
 import json
 import re
-from urllib.parse import urldefrag
+from urllib.parse import urldefrag, urljoin
 from datetime import date
 from city_layout import apply as city_layout
 from city_reader_guide import replace
@@ -134,6 +134,16 @@ def build():
     citations.append({'source_ids': matches, 'title': text(link), 'url': link.get('href'), 'locator': ' '.join(text(n) for n in notes)})
    aliases = sorted(set(re.findall(r'\b(?:PHX-WEB-\d+|PHX-CFP-WEB-\d+|BELL-\d+)\b', ' '.join(texts(article, ['record-id'])))) - {rid})
    records.append({'id': rid, 'aliases': aliases, 'topic': topic, 'kind': kind, 'title': title, 'labels': texts(article, ['label']), 'summary': summaries, 'context': texts(article, ['claim-meta', 'record-stage', 'record-id']), 'limitations': limitations, 'source_ids': source_ids, 'citations': citations, 'page_url': path.removeprefix('phoenix/') + '#' + rid})
+   # Lookup routes are navigation aids, separate from the registered sources.
+   access = article.xpath('.//a[@data-source-access]')
+   if access:
+    assert rid in ('BELL-02', 'BELL-06')
+    records[-1]['access_links'] = [
+     {'title': text(a), 'url': urljoin(path.removeprefix('phoenix/'), a.get('href'))}
+     for a in access]
+    if rid == 'BELL-06':
+     instructions, = article.xpath('.//*[@data-lookup-instructions]')
+     records[-1]['lookup_instructions'] = text(instructions)
   questions = doc.xpath('//article[' + cls('question-item') + ' or ' + cls('unknown') + ']')
   for i, question in enumerate(questions, 1):
    bell = 'projects/' in path
@@ -197,6 +207,8 @@ def render(data):
   sources = ''.join(f'<li><a href="{esc(source_map[s]["url"], quote=True)}">{esc(source_map[s]["title"])}</a><p>{esc(source_map[s]["note"])}</p><a href="{esc(source_map[s]["page_url"], quote=True)}">Read source notes · {esc(s)}</a></li>' for s in r['source_ids'])
   if r.get('citations'):
    sources = ''.join(f'<li><a href="{esc(c["url"], quote=True)}">{esc(c["title"])}</a><p>{esc(c["locator"])}</p><p>{esc(" · ".join(c["source_ids"]))}</p></li>' for c in r['citations'])
+  if r.get('access_links'):
+   sources = ''.join(f'<li><a href="{esc(a["url"], quote=True)}">{esc(a["title"])}</a></li>' for a in r['access_links']) + sources
   summary = ''.join(f'<p>{esc(p)}</p>' for p in r['summary'])
   limitations = ''.join(f'<p>{esc(p)}</p>' for p in r['limitations'])
   context = ''.join(f'<p>{esc(p)}</p>' for p in r['context'])

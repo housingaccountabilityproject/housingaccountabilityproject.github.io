@@ -228,6 +228,38 @@ for sid,entries in tucson_review.items():
             pair=[category,program]
             if pair not in r['filterPairs']: r['filterPairs'].append(pair)
     r['filterPrograms'].sort(key=str.casefold);r['filterPairs'].sort()
+# Use each reviewed funding card's cited documents without reclassifying the
+# sources or transferring a program to other records sharing the document.
+for rid,entry in load('_data/unified-tucson-funding-sources.json').items():
+    card=tucson_funding[rid]
+    assert card['live']==SITE+'funding-explorer.html#'+rid.lower()
+    assert card['filterPrograms']==entry['programs'] and not card['filterPairs']
+    refs=[]
+    if rid=='county-funding-fy27-q1':
+        # Use the original memo preserved on the Explorer. The County's later
+        # upload is a different revision. Keep the old download URLs as history.
+        section=funding_doc.getroot().get_element_by_id(rid)
+        for page,label in entry['pages'].items():
+            href='docs/reports/one-pima-fy2027-q1-original.pdf#page='+page
+            assert href in section.xpath('.//a/@href')
+            refs.append({'url':absolute(href),'label':label})
+        card['historicalLinks'].extend(c['url'] for c in card['citations'])
+    else:
+        for item in entry['sources']:
+            sid=item['source']
+            assert sid in card['related']
+            url=tucson_sources[sid]['url'].split('#')[0]
+            if 'url' in item:
+                assert sid=='SRC-074' and item['url']==url.replace('/sites/dfiles/','/sites/default/files/')
+                url=item['url']
+            if 'page' in item: url+='#page='+str(item['page'])
+            refs.append({'url':url,'label':sid+' · '+item['locator']})
+    card['url']=refs[0]['url']
+    card['locator']=refs[0]['label']
+    card['citations']=refs
+    card['filterSourceTypes']=entry['types']
+    card['filterPairs']=sorted([kind,name] for kind in entry['types'] for name in entry['programs'])
+
 # Existing Phoenix question cards contain direct official COFO certificate links.
 # They support this document-type filter only; do not infer a funding program or
 # alter any previously published record text, source links, or findings.
@@ -249,6 +281,22 @@ for rid,count in [('PHX-WEB-039',2),('PHX-WEB-040',2),('PHX-WEB-043',1),('PHX-WE
     for item in evidence:
         assert item['checkedOn']=='2026-12-05' and item['url'] not in {c['url'] for c in record['citations']}
         record['citations'].append({'url':item['url'],'label':item['locator']})
+# Use the same Clerk lookups and dataset note as the published Bell articles.
+# Keep the original source IDs and classifications independent of lookup URLs.
+for rid in ('BELL-02','BELL-06'):
+    record=by_scope_id['phoenix',rid]
+    access=[{'url':absolute(a['url'],SITE+'phoenix/'),'label':a['title']}
+            for a in public_records[rid]['access_links']]
+    if rid=='BELL-06':
+        record['url']=access[0]['url']
+        record['locator']=public_records[rid]['lookup_instructions']+' '+access[0]['label']
+        record['citations']=access+record['citations']
+    else:
+        record['citations'].extend(access)
+        query=by_scope_id['phoenix','PHX-EXT-PROJECT-210']
+        assert access[0]['url']==absolute(registry[query['id']]['metadata']['date_basis_url'],SITE+'phoenix/')
+        query['citations'].extend(access)
+
 # Nine reviewed public findings use their existing records and destinations.
 for finding in load('data/unified-nine-findings-review.json'):
     record=public_records[finding['id']]

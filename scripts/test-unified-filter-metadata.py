@@ -63,8 +63,30 @@ for sid in ('PHX-R4-001','PHX-R4-002'):
  source=next(r for r in original if r['scope']=='phoenix' and r['id']==sid and r['type']=='Sources')
  assert source['related'][-1]=='PHX-WEB-028'
  source['related']=source['related'][:-1]
-assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='d434d31b380eec434ae7ddf348d32d734b568266946293b3919c6c9ce505b9f3'
+# The seven Tucson records gained citations, and the two Bell corrections
+# also update the shared coverage note and its activity-query description.
+# Pin every non-filter field, including the reviewed changes, without omissions.
+assert len(original)==1867
+assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='5437c2284474c502208c1890cf59b66fd60051fe1bf9959b82d4116951b8f80e'
 funding=[r for r in rows if r['type']=='Funding']
+# Independently verify each source-type/program pairing on the funding card.
+plans='Plans & performance reports'
+tables='Award tables & datasets'
+expected={
+ 'FUND-PUB-001':([plans],['CDBG']),
+ 'FUND-PUB-003':([plans],['HOME']),
+ 'FUND-PUB-006':([plans],['ESG']),
+ 'FUND-PUB-007':(['Audits','Board & council records'],['Housing Choice Vouchers']),
+ 'coc-request-2026':([tables],['Continuum of Care']),
+ 'county-funding-fy27-q1':([plans],['CDBG','Pima County Affordable Housing Fund']),
+ 'federal-allocations-2026':([tables,plans],['CDBG','ESG','HOME','HOPWA']),
+}
+for rid,(types,programs) in expected.items():
+ card,=[row for row in funding if row['scope']=='tucson' and row['id']==rid]
+ assert card['filterPrograms']==programs and card['filterSourceTypes']==types,rid
+ assert card['filterPairs']==sorted([t,p] for t in types for p in programs),rid
+ assert card['live'].endswith('/funding-explorer.html#'+rid.lower()),rid
+print('PASS 16 exact Tucson pairings, seven retained Explorer destinations')
 from unified_filter_metadata import doc_url
 reviewed=json.loads((root/'data/unified-source-program-review.json').read_text())
 registry={r['id']:r for r in json.loads((root/'data/phoenix-records.json').read_text())['sources']}
@@ -90,7 +112,7 @@ for row in rows:
      assert any(a.get('href')=='https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx' for a in card[0].xpath('.//a[@href]'))
     if item['program']==program and matches and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
   assert from_funding or from_registry or from_tucson,(row['id'],program)
-print('PASS 1,867 original records preserved except verified Girasol and Manor links, Falcon Park caveat, reviewed PRICE periods, three review dates and six Phoenix citations; all source-program links supported')
+print('PASS 1,867 records match the reviewed field checksum and all source-program links are supported')
 assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==['CDBG','ESG','HOME','HOPWA']
 assert next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-CITY-027')['filterPrograms']==['Public Housing Capital Fund']
 assert len(reviewed)==18
