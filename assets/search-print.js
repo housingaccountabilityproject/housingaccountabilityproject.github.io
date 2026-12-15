@@ -60,7 +60,7 @@
         }else if(entry.id && record)copy.prepend(make('p','Record ID: '+entry.id));
         copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
         copy.querySelectorAll('details').forEach(n=>{n.open=true;});
-        copy.querySelectorAll('.search-why,.city-project-permalink,.question-permalink').forEach(n=>n.remove());
+        copy.querySelectorAll('noscript,.search-why,.city-project-permalink,.question-permalink').forEach(n=>n.remove());
         if(mode==='compact')copy.querySelectorAll('.record-connections,.related-records').forEach(n=>n.remove());
         copy.querySelectorAll('details').forEach(n=>{if(!n.textContent.trim() || (n.children.length===1 && n.firstElementChild.tagName==='SUMMARY'))n.remove();});
         const referenceURL=document.querySelector('link[rel="canonical"]')?.href || document.baseURI;
