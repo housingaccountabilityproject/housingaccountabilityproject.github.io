@@ -13,6 +13,7 @@ PROJECT_STAGES = {
     'project-pub-004':'reported', 'project-pub-005':'work inventory',
     'project-bell':'reported', 'project-pueblo':'reported', 'project-garfield-ii':'reported',
     'project-falcon-park':'reported', 'project-harmony':'reported inventory',
+    'project-la-victoria-commons':'reported', 'project-phoenix-manor':'inventory',
     'project-moreland':'planned', 'project-girasol':'planned work', 'project-marcos-grant-park':'planning'
 }
 

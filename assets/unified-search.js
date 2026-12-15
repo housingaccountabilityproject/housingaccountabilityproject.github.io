@@ -20,7 +20,11 @@ const rows=core.concat(passages?.cards||[]).map(r=>{
 const types=[...type.options].map(o=>o.value).filter(Boolean), byKey=new Map(rows.map(r=>[r.key,r]));
 const inSelectedRegion=r=>!region.value||r.scope==='shared'||r.region===region.value;
 const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/fy\s*(\d{4})/g,'$1').replace(/py\s*(\d{4})/g,'$1').replace(/[^a-z0-9]+/g,' ').trim();
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/fy\s*(\d{4})/g,'$1').replace(/py\s*(\d{4})/g,'$1')
+ // Keep a decimal and its cents in one token. A row number cannot supply missing cents.
+ .replace(/(?<!\d)\.|\.(?!\d)|[^a-z0-9.]+/g,' ')
+ .replace(/\b(\d+)\.(\d{1,2})\b/g,(_,whole,cents)=>Number(cents)?whole+'.'+cents.padEnd(2,'0'):whole)
+ .replace(/ +/g,' ').trim();
 const exactId=s=>norm(s).replace(/ /g,'');
 const fillers=new Set(['the','what','where','how','is','was','are','on','in','for','of','a','and','did','do','show','me','spent','spend','find','much','money']);
 const voc=s=>norm(s).split(' ').filter(Boolean).map(w=>({vouchers:'voucher',expenditure:'spending',expenditures:'spending',spend:'spending',spent:'spending',hcv:'voucher'}[w]||w)).filter(w=>!fillers.has(w));
@@ -131,8 +135,11 @@ function cardAmount(r) {
  return f.amount?'<div class="hero-val">'+escape(f.amount)+'</div>'+
   (f.meaning?'<p class="meta">'+escape(f.meaning)+'</p>':''):'';
 }
+function hasDescription(r,shownAmount){
+ return r.desc&&r.desc!==shownAmount;
+}
 function card({x,why}){
- return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(x.desc?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(referencePlace(x))+'</span></a></article>'
+ return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(hasDescription(x,facts(x).amount)?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(referencePlace(x))+'</span></a></article>'
 }
 // Decorate only rendered card text. Keep the index, links and print data untouched.
 function highlight(root){
@@ -159,6 +166,12 @@ function highlight(root){
  }
 }
 function render(){
+ // The search form stays available on a record. Any new search exits that detail.
+ if(!$('detail').hidden){
+  $('detail').hidden=true;$('list').hidden=false;
+  savedScroll=0;returnKey='';cameFromList=false;
+  history.replaceState({hapFilters:historyFilters()},'',location.pathname+location.search);
+ }
  $('regional-evidence').hidden=!region.value;
  $('phoenix-evidence').hidden=true;
  const phoenix=region.value==='Phoenix & Maricopa County';
@@ -213,11 +226,12 @@ function showRecord(x){
  $('list').hidden=true; $('detail').hidden=false;
  const primary=x.url||x.live;
  const relatives=rows.filter(y=>y.scope===x.scope && y.key!==x.key && (y.id&&x.related.includes(y.id)||x.id&&y.related.includes(x.id))).slice(0,40);
- $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+(x.desc?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+[...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))].filter(c=>c.url&&c.url!==primary).map(c=>'<p><a href="'+escape(c.url)+'">'+escape(c.label||'Source')+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
+ $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+(hasDescription(x,facts(x).amount)?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+[...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))].filter(c=>c.url&&c.url!==primary).map(c=>'<p><a href="'+escape(c.url)+'">'+escape(c.label||'Source')+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
  highlight($('detail').querySelector('.record'));
  $('back').onclick=()=>{if(cameFromList)history.back();else {history.replaceState({...history.state,hapFilters:historyFilters()},'',location.pathname+location.search);showList()}};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copymsg').textContent='Record link copied.'}catch{$('copymsg').textContent='Use your browser’s address bar to copy this preview location.'}};
- $('record-title').focus();window.scrollTo(0,0);
+ $('record-title').focus({preventScroll:true});
+ $('detail').scrollIntoView({block:'start',behavior:'instant'});
 }
 function showList(){
  $('detail').hidden=true; $('searcharea').hidden=false; $('list').hidden=false;render();
@@ -252,11 +266,11 @@ function restore(event){
 }
 pageSize.onchange=()=>{pageNo=1;render()};
 $('search').onsubmit=e=>{e.preventDefault();pageNo=1;render()};
-q.addEventListener('input',()=>{pageNo=1;if(norm(q.value)==='funding'&&type.value!=='Funding'){type.value='Funding';updateFilters(true);}if(!$('detail').hidden){$('detail').hidden=true;$('list').hidden=false}render()});
+q.addEventListener('input',()=>{pageNo=1;if(norm(q.value)==='funding'&&type.value!=='Funding'){type.value='Funding';updateFilters(true);}render()});
 for(const el of [region,type,year,program,stage,facet,subject])el.onchange=()=>{if([region,type,facet,program,year].includes(el))updateFilters(true);pageNo=1;render()};
 $('clear').onclick=()=>{reset();pageNo=1;render();q.focus()};
 document.querySelectorAll('.eg').forEach(b=>b.onclick=()=>{if(norm(b.textContent)==='funding'){type.value='Funding';q.value='';updateFilters(true)}else q.value=b.textContent;pageNo=1;render();q.focus()});
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-open],a[data-related]');if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;e.preventDefault();const key=a.dataset.open||a.dataset.related;if(a.dataset.open){savedScroll=window.scrollY;returnKey=key;history.replaceState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:false},'',location.pathname+location.search);history.pushState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:true},'',link(key));cameFromList=true}else history.replaceState(null,'',link(key));showRecord(byKey.get(key))});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-open],a[data-related]');if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;e.preventDefault();const key=a.dataset.open||a.dataset.related;if(a.dataset.open){savedScroll=window.scrollY;returnKey=key;history.replaceState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:false},'',location.pathname+location.search);history.pushState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:true},'',link(key));cameFromList=true}else history.replaceState(history.state,'',link(key));showRecord(byKey.get(key))});
 window.addEventListener('popstate',restore);restore();
 
 function printRecord(r, full) {
@@ -266,11 +280,14 @@ function printRecord(r, full) {
  const notes=(r.evidenceNotes||[]).map(n=>'<p>'+escape(n)+'</p>').join('');
  const related=full&&r.related.length?'<p><strong>Related IDs:</strong> '+escape(r.related.join(' · '))+'</p>':'';
  const history=(r.historicalLinks||[]).map(u=>'<p>Historical URL, retained as text only: '+escape(u)+'</p>').join('');
- return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(r.desc?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+'<h3>Sources and locators</h3><ul>'+links+'</ul>'+(full?publishedSections(r):'')+history+(r.live&&(!r.passage||!sources.some(s=>s.url===r.live))?'<p><a href="'+escape(r.live)+'">Published HAP record</a></p>':'')+'</article>';
+ return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+'<h3>Sources and locators</h3><ul>'+links+'</ul>'+(full?publishedSections(r):'')+history+(r.live&&(!r.passage||!sources.some(s=>s.url===r.live))?'<p><a href="'+escape(r.live)+'">Published HAP record</a></p>':'')+'</article>';
 }
 function preparePrint(full) {
- const sheet=$('print-sheet');const chosen=$('print-scope').value==='current'?visibleMatches:foundMatches;
- sheet.innerHTML='<div class="print-controls"><button id="print-now" type="button">Print / Save PDF</button> <button id="close-print" type="button">Return to results</button></div><h1>Housing Accountability Project</h1><h2>'+(full?'Full evidence':'Compact')+' results</h2><p>'+foundMatches.length+' matching records · '+chosen.length+' printed · '+escape(region.value||'All regions')+'</p><p>Filters: '+[facet.value,program.value,type.value,year.value,stage.value,subject.value].filter(Boolean).map(escape).join(' · ')+'</p>'+(options?.includeTerms()?'<p>Search: “'+escape(q.value)+'”</p>':'')+'<p>Print prepared: '+escape(window.HAPSearchOptions?.preparedAt?.()||'')+'</p>'+((region.value&&window.HAP_UNIFIED_META?.researchSnapshots)?'<p>Research snapshot: '+escape(window.HAP_UNIFIED_META.researchSnapshots[region.value.startsWith('Phoenix')?'phoenix':'tucson']||'Not established')+' (historical baseline); this is not a last-updated date.</p>':'')+'<p>Public records with their periods and qualifications. '+(options?.includeTerms()?'Search terms included by choice.':'Search terms are omitted.')+' PDF text is not indexed.</p>'+chosen.map(m=>printRecord(m.x,full)).join('');
+ const sheet=$('print-sheet');
+ const record=!$('detail').hidden&&byKey.get(hash().get('record'));
+ const chosen=record?[{x:record}]:$('print-scope').value==='current'?visibleMatches:foundMatches;
+ const summary=record?'1 record printed · '+escape(record.region):foundMatches.length+' matching records · '+chosen.length+' printed · '+escape(region.value||'All regions');
+ sheet.innerHTML='<div class="print-controls"><button id="print-now" type="button">Print / Save PDF</button> <button id="close-print" type="button">Return to results</button></div><h1>Housing Accountability Project</h1><h2>'+(full?'Full evidence':'Compact')+(record?' · Open record':' results')+'</h2><p>'+summary+'</p><p>Filters: '+[facet.value,program.value,type.value,year.value,stage.value,subject.value].filter(Boolean).map(escape).join(' · ')+'</p>'+(options?.includeTerms()?'<p>Search: “'+escape(q.value)+'”</p>':'')+'<p>Print prepared: '+escape(window.HAPSearchOptions?.preparedAt?.()||'')+'</p>'+((region.value&&window.HAP_UNIFIED_META?.researchSnapshots)?'<p>Research snapshot: '+escape(window.HAP_UNIFIED_META.researchSnapshots[region.value.startsWith('Phoenix')?'phoenix':'tucson']||'Not established')+' (historical baseline); this is not a last-updated date.</p>':'')+'<p>Public records with their periods and qualifications. '+(options?.includeTerms()?'Search terms included by choice.':'Search terms are omitted.')+' PDF text is not indexed.</p>'+chosen.map(m=>printRecord(m.x,full)).join('');
  sheet.hidden=false;options?.showPrint(sheet);document.body.classList.add('printing-preview');
  $('print-now').onclick=()=>window.print();$('close-print').onclick=closePrint;
 }
