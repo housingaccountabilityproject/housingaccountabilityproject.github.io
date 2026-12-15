@@ -57,7 +57,7 @@ META = {
  'PHX-CFP-WEB-002': ('capital', 'formula', 'Capital Fund: formula-calculation amount'),
  'PHX-CFP-WEB-003': ('capital', 'proposal', 'Capital Fund: draft proposed uses'),
  'PHX-CFP-WEB-004': ('capital', 'expenditure', 'Capital Fund: annual SEFA expenditure'),
- 'PHX-CFP-WEB-005': ('capital', 'difference', 'Capital Fund: unexplained published-source difference'),
+ 'PHX-CFP-WEB-005': ('capital', 'difference', 'Capital Fund adjustment and published amounts'),
  'PHX-CFP-WEB-006': ('capital', 'definitions', 'Capital Fund: obligation, draw and expenditure definitions'),
  'PHX-CFP-WEB-007': ('capital', 'reported', 'Maryvale Parkway Terrace: reported 2025 improvements'),
  'BELL-01': ('bell', 'reported', '25th @ Bell: reported completed apartments'),
@@ -137,7 +137,13 @@ def build():
    # Lookup routes are navigation aids, separate from the registered sources.
    access = article.xpath('.//a[@data-source-access]')
    if access:
-    assert rid in ('BELL-02', 'BELL-06')
+    if rid == 'PHX-CFP-WEB-005':
+     funding = json.loads((ROOT / '_data/phoenix_funding.json').read_text())
+     event, = (r for r in funding['rows'] if r['id'] == 'PHX-FUND-1002')
+     assert event['evidence'] == rid and event['locator'] in text(access[1])
+     assert [a.get('href') for a in access] == ['records.html#' + event['id'], funding['documents'][event['source']]['url']]
+    else:
+     assert rid in ('BELL-02', 'BELL-06')
     records[-1]['access_links'] = [
      {'title': text(a), 'url': urljoin(path.removeprefix('phoenix/'), a.get('href'))}
      for a in access]
@@ -231,6 +237,10 @@ def render(data):
   for comparison in connections.get('comparisons', []):
    if r['id'] in comparison['record_ids'] or r['id'] in comparison['question_ids']:
     connected += f'<p class="record-next"><a href="comparisons.html#comparison-{escape(comparison["id"])}">Compare the dated source statements</a></p>'
+  # The Explorer creates this same destination dynamically when JavaScript is on.
+  if r['id'] == 'PHX-CFP-WEB-005':
+   transaction, evidence = r['access_links']
+   connected += f'<noscript><p id="PHX-FUND-1002">{esc(transaction["title"])}. <a href="{esc(evidence["url"], quote=True)}">{esc(evidence["title"])}</a></p></noscript>'
   if r['id'] == 'PHX-WEB-034':
    connected += '<p class="record-next"><a href="projects.html#laveen-commons-preliminary-bond-financing">Related project: Laveen Commons (separate financing action)</a></p>'
   source_attributes = ''

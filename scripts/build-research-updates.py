@@ -124,6 +124,7 @@ def verify_inventory(root=ROOT):
         ['git', 'show', '70288c8850be3019eff0006869d22d740aab5c81:' + PAGE], cwd=ROOT, text=True)
     notices = {
         'pchip-qa-2026-11-24': '7701c771eb0f5956d1bd2944caee60b3ff91378f3d5b6f610ad61f10679fc034',
+        'pima-rural-csbg-faq-2026-12-02': '7554829c1a7177232762fedec74cd588be1662c86a05ac2145bfa6b3b6b96761',
     }
     for key, digest in notices.items():
         pattern = r'<article id="' + re.escape(key) + r'">.*?</article>'

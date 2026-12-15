@@ -63,10 +63,22 @@
       if(p.yearMatches?.length)details.append(make('p','Year matches: '+p.yearMatches.map(m=>m.year+' ('+(m.basis==='calendar_overlap'?'calendar overlap':m.label||'source year label')+')').join('; ')+'.'));
       if(p.qualification)details.append(make('p',p.qualification));
     }
-    for(const issue of row.programPeriod.issues||[])details.append(make('p','Unresolved source issue: '+issue));
+    for(const issue of row.programPeriod.issues||[]){
+      if(row.id==='PHX-CFP-WEB-005'&&issue.endsWith('transaction, date and reason remain unverified.')){
+        const note=make('p','At the '+row.review.checked_on+' review: '+issue+' ');
+        const update=make('a','See the September 25 increase in HUD’s commitment.');update.href='records.html#PHX-FUND-1002';
+        note.append(update);details.append(note);
+      }else details.append(make('p','Unresolved source issue: '+issue));
+    }
     for(const next of row.programPeriod.nextSources||[])details.append(make('p','Next evidence needed: '+next));
     const evidence=[...(row.programPeriod.evidence||[]),...(row.knownDates||[]).flatMap(d=>(d.evidence||[]).map(e=>({...e,context:'Separate source/event date; excluded from Funding year / period. '})))];
-    if(evidence.length){const list=make('ul'),seen=new Set();for(const e of evidence){const key=e.url+' '+e.locator;if(seen.has(key))continue;seen.add(key);const li=make('li'),link=make('a',(e.context||'')+(e.locator||'Period evidence'));link.href=e.url;li.append(link);list.append(li);}details.append(list);}
+    if(evidence.length){const list=make('ul'),seen=new Set();for(const e of evidence){const key=e.url+' '+e.locator;if(seen.has(key))continue;seen.add(key);const li=make('li');
+      if(row.id==='FUND-PUB-006'&&e.url.endsWith('/funding-explorer.html#fund-pub-006')){
+        li.textContent='See the Important limit below for the September 23, 2025 grant-draw date.';
+      }else{
+        const link=make('a',(e.context||'')+(e.locator||'Period evidence'));link.href=e.url;li.append(link);
+      }
+      list.append(li);}details.append(list);}
     if(row.periodLeads?.length)for(const p of row.periodLeads)details.append(make('p','Unverified period lead, excluded from filtering: '+p.label+'. '+p.explanation));
     box.append(details);
     const heading=target.querySelector(':scope > h2,:scope > h3');
