@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the unified public search projection from the published site inventories."""
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote
 from collections import Counter
 import json,re
 from lxml import html
@@ -230,17 +230,131 @@ for finding in load('data/unified-nine-findings-review.json'):
     assert finding['citations']==[{'url':c['url'],'label':c['title']} for c in record['citations']]
     assert finding['live']==SITE+'phoenix/records.html#'+finding['id']
     rows.append(finding)
+# Only reviewed metadata enters Search. Never ingest unrestricted page text or
+# the bodies of old search results, which can include superseded draft figures.
+def public_sections(core):
+    review=load('_data/unified-public-passages.json')
+    core_by_key={r['key']:r for r in core}
+    pages={}
+    inventory={}
+    cards={}
+    extensions={}
+    for url, entry in review.items():
+        path,_,anchor=url.partition('#')
+        assert re.fullmatch(r'(?:[a-z-]+/)?[a-z0-9-]+\.html',path),url
+        if path not in pages:
+            pages[path]=html.fromstring((ROOT/path).read_text())
+        nodes=pages[path].xpath('//*[@id=$anchor]',anchor=anchor) if anchor else [pages[path]]
+        assert len(nodes)==1,url
+        inventory[url]=nodes[0]
+        assert sum(k in entry for k in ('record','sectionOf','type'))==1,url
+        if 'type' not in entry: continue
+        kind=entry['type']
+        scope='shared' if entry.get('shared') else 'tucson'
+        identifier=entry.get('id','')
+        if identifier:
+            assert identifier==anchor.upper() and re.fullmatch(r'F-\d{3}',identifier),url
+            assert not any(r['id']==identifier for r in core),identifier
+        period=entry.get('period','')
+        years=sorted({int(y) for y in re.findall(r'20\d\d',period)})
+        label=entry['title']
+        page=entry['page']
+        note=entry.get('note','')
+        if entry.get('history'):
+            note+=' The original section separates historical wording from later corrections.'
+        stage=entry.get('stage',{'Guides':'Reference','Findings':'Research context','Reports':'Report section',
+                                  'Updates':'Published update','Housing help':'Resource guide'}[kind])
+        card=mk(scope,identifier,kind,label,page,period,years,stage,
+                desc=entry.get('excerpt',''),limit=note.strip(),url=absolute(url),
+                locator=page+' · '+label,live=absolute(url),terms=entry.get('terms',''),
+                key=scope+':passage:'+url)
+        assert card['title']==label and card['terms']==entry.get('terms',''),url
+        if scope=='shared': card['region']='Both regions'
+        card.update(passage=True,filterPrograms=[],filterSourceTypes=[],filterPairs=[])
+        if identifier:
+            # Retain the published citations, PDF fragments and labels of the
+            # current finding. Earlier versions stay in the original disclosure.
+            citations={}
+            for link in nodes[0].xpath('.//a[@href and not(ancestor::details)]'):
+                target=absolute(link.get('href'),absolute(url))
+                text=' '.join(link.text_content().split())
+                if text and target!=card['live'] and target.startswith('https://'):
+                    citations.setdefault(target,text)
+            if entry.get('earlierHeading'):
+                # An element fallback still selects the right finding on readers
+                # without support for scroll-to-text fragments.
+                heading=entry['earlierHeading']
+                disclosure,=nodes[0].xpath('.//details[.//h3[normalize-space(.)=$title]]',title=heading)
+                summary=disclosure.xpath('normalize-space(summary)')
+                assert 'Superseded November 6, 2026' in summary
+                citations[card['live']+':~:text='+quote(heading)]=heading+' — '+summary
+            card['citations']=[{'url':u,'label':v} for u,v in citations.items()]
+        cards[url]=card
+    for url, entry in review.items():
+        if 'type' in entry: continue
+        label=entry['title']
+        if 'record' in entry:
+            key=entry['record']
+            core_row=core_by_key[key]
+            if url.startswith('evidence.html#q-'): assert core_row['id'].lower()==url.split('#')[1]
+            if '#tracker-source-' in url:
+                assert 'evidence.html#'+core_row['id'].lower() in inventory[url].xpath('.//a/@href')
+            if '#shared-source-' in url:
+                assert core_row['url'].split('#')[0]==inventory[url].xpath('.//a/@href')[0].split('#')[0]
+            group=extensions.setdefault(key,{'sections':[]})
+        else:
+            group=cards[entry['sectionOf']]
+            if label==group['title']: label+=' · '+('Heading' if '#' in url else 'Page')
+        section={'url':absolute(url),'label':label,'terms':entry.get('terms','')}
+        group.setdefault('sections',[]).append(section)
+    # Additional public names on URLs that already had an exact card.
+    # Keep the notice separate from the earlier article. A scheduled session
+    # does not establish that it took place. No feed or source text is edited.
+    archive='tucson:tucson:research-updates.html#housing-plans-2026-11-05-0839'
+    article=pages['research-updates.html'].get_element_by_id(urlparse(core_by_key[archive]['live']).fragment)
+    notice=article.xpath('.//p[@data-feed-exclude="true" and contains(.,"Quincie Douglas")]')
+    assert len(notice)==1 and 'Past scheduled session' in notice[0].text_content()
+    assert 'December 2, 2026' in notice[0].text_content()
+    extensions[archive]={'terms':'Craycroft Figures Need Reconciliation', 'notice':
+        'Past scheduled session · Tucson Community Preference listening session · December 2, 2026 · Quincie Douglas Recreation Center'}
+    reconciliation='tucson:tucson:research-updates.html#cdbg-reconciliation'
+    node=pages['research-updates.html'].get_element_by_id(urlparse(core_by_key[reconciliation]['live']).fragment)
+    extensions[reconciliation]={'terms':node.xpath('normalize-space(.//details/summary)')}
+    # Resolve only public aliases and two explicit, noncolliding crosswalks.
+    # Other workbook IDs can collide with unrelated website IDs.
+    sources={r['public_id']:r for r in load('data/source-register.json')['sources']}
+    crosswalk={'SRC-126':'SRC-262','SRC-127':'SRC-263'}
+    for public,source in sources.items():
+        aliases=list(source.get('aliases',[]))
+        if public in crosswalk:
+            assert crosswalk[public] in source['workbook_source_ids']
+            aliases.append(crosswalk[public])
+        if not aliases: continue
+        key='tucson:tucson:evidence.html#'+public.lower()
+        assert core_by_key[key]['id']==public
+        for alias in aliases:
+            assert alias in core_by_key[key]['terms'] and not any(r['id']==alias for r in core)
+        extensions.setdefault(key,{})['sourceAliases']=aliases
+    return {'cards':list(cards.values()),'extensions':extensions}
+
+passages=public_sections(rows)
+print('Public passages:',len(passages['cards']),'Extended records:',len(passages['extensions']))
+
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
-encoded=json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-(ROOT/'assets/unified-search-data.js').write_text('/* Generated by scripts/build-unified-search.py */\nwindow.HAP_UNIFIED_RECORDS='+encoded+';\nwindow.HAP_UNIFIED_META='+json.dumps({'researchSnapshots':category_data.get('researchSnapshots',{})},ensure_ascii=False,separators=(',',':'))+';\n')
+def serialize(value):
+    return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
+(ROOT/'assets/unified-search-data.js').write_text('/* Generated by scripts/build-unified-search.py */\nwindow.HAP_UNIFIED_RECORDS='+serialize(rows)+';\nwindow.HAP_UNIFIED_META='+json.dumps({'researchSnapshots':category_data.get('researchSnapshots',{})},ensure_ascii=False,separators=(',',':'))+';\nwindow.HAP_PUBLIC_PASSAGES='+serialize(passages)+';\n')
 counts=Counter((r['scope'],r['type']) for r in rows)
 print('Rows:',len(rows));print('\n'.join(f'{s} {t}: {n}' for (s,t),n in sorted(counts.items())));print('Excluded:',omitted)
 fragment=(ROOT/'assets/unified-search-fragment.txt').read_text()
-for file,prefix in [('search.html',''),('phoenix/search.html','../')]:
-    path=ROOT/file; page=path.read_text(); start='<!-- UNIFIED SEARCH START -->'; end='<!-- UNIFIED SEARCH END -->'
-    block=start+'\n<link rel="stylesheet" href="'+prefix+'assets/unified-search.css">\n'+fragment+'\n<link rel="stylesheet" href="'+prefix+'assets/search-options.css"><script src="'+prefix+'assets/search-options.js"></script><script src="'+prefix+'assets/unified-search-data.js"></script><script src="'+prefix+'assets/unified-search.js"></script>\n'+end
-    if start in page:
-        before,tail=page.split(start,1);_,after=tail.split(end,1);page=before+block+after
-    else:
-        before,tail=page.split('<main id="main"',1); _,after=tail.split('<footer class="city-footer">',1);page=before+block+'<footer class="city-footer">'+after
-    path.write_text(page)
+# The Phoenix compatibility page forwards supported fragments to this single UI.
+path=ROOT/'search.html'
+page=path.read_text()
+start='<!-- UNIFIED SEARCH START -->'
+end='<!-- UNIFIED SEARCH END -->'
+assert page.count(start)==page.count(end)==1, 'Missing or duplicate Search template markers'
+before,tail=page.split(start,1)
+_,after=tail.split(end,1)
+block=start+'\n<link rel="stylesheet" href="assets/unified-search.css">\n'+fragment+'\n<link rel="stylesheet" href="assets/search-options.css"><script src="assets/search-options.js"></script><script src="assets/unified-search-data.js"></script><script src="assets/unified-search.js"></script>\n'+end
+path.write_text(before+block+after)

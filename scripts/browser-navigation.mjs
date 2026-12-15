@@ -10,18 +10,45 @@ export async function closeNavigation(page) {
   if(await toggle.getAttribute('aria-expanded')==='true')await toggle.click();
 }
 
-// Follow the published Library route, then the region's actual destination link.
+// Both entry URLs start unfiltered. Exercise the region selector before
+// comparing a regional inventory, report or source against its own baseline.
+export async function selectSearchRegion(page, scope) {
+  const region = {tucson:'Tucson & Pima County', phoenix:'Phoenix & Maricopa County'}[scope];
+  assert(region, 'Known search region');
+  assert.equal(await page.locator('#region').inputValue(), '', 'All regions by default');
+  assert.equal(await page.locator('#type').inputValue(), '', 'All record types by default');
+  await page.locator('#region').selectOption(region);
+  assert.equal(await page.locator('#region').inputValue(), region);
+}
+
+// Readers can still reach each original collection through the regional overview.
 export async function followLibraryRoute(page, region, topic) {
   await openNavigation(page);
   await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).click();
-  const routes = region==='phoenix'
-    ? {Overview:'phoenix/index.html',Projects:'phoenix/projects.html',Funding:'phoenix/records.html#view-funding',Questions:'phoenix/questions.html',Sources:'phoenix/records.html',Search:'phoenix/search.html'}
-    : {Overview:'tucson/index.html',Projects:'housing-projects.html',Funding:'funding-explorer.html',Questions:'questions-records.html',Sources:'evidence.html',Search:'search.html'};
-  assert(routes[topic], 'Known Library route');
-  const link=page.locator('#'+region).locator('a[href="'+routes[topic]+'"]');
-  assert.equal(await link.count(),1, region+' '+topic+' has one Library destination');
-  const disclosure=link.locator('xpath=ancestor::details[1]');
+  await page.waitForURL(url=>url.pathname==='/library.html');
+  if(topic==='Search'){
+    const search=page.getByRole('link',{name:'Search records',exact:true});
+    assert.equal(await search.count(),1);
+    assert.equal(await search.getAttribute('href'),'/search.html');
+    await search.click();
+    await selectSearchRegion(page,region);
+    return;
+  }
+  const overview=page.locator('#'+region+' a[href="'+region+'/index.html"]');
+  assert.equal(await overview.count(),1,region+' has one Library overview');
+  const disclosure=overview.locator('xpath=ancestor::details[1]');
   if(await disclosure.count()&&await disclosure.getAttribute('open')===null)await disclosure.locator(':scope > summary').click();
+  await overview.click();
+  if(topic==='Overview')return;
+  const routes = region==='phoenix'
+    ? {Projects:'projects.html',Funding:'records.html#view-funding',Questions:'questions.html',Sources:'records.html#view-source'}
+    : {Projects:'../housing-projects.html',Funding:'../funding-explorer.html',Questions:'../questions-records.html',Sources:'../evidence.html#sources-section'};
+  assert(routes[topic],'Known collection');
+  if(topic==='Sources')await page.locator('.mocksources > details.mockgroup > summary').click();
+  const group=topic==='Sources'?'.mocksources':'.mockhero nav';
+  const link=page.locator(group+' a[href="'+routes[topic]+'"]').and(page.getByRole('link',{name:topic==='Sources'?'Browse original source records':topic,exact:true}));
+  await link.waitFor();
+  assert.equal(await link.count(),1,region+' '+topic+' has one overview destination');
   await link.click();
   if(region==='phoenix'&&topic==='Sources')await page.locator('.record-views [data-view="source"]').click();
 }

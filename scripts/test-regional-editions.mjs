@@ -4,7 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {checkHousingHelpFullPrint} from './housing-help-print-check.mjs';
-import {openNavigation} from './browser-navigation.mjs';
+import {openNavigation,selectSearchRegion} from './browser-navigation.mjs';
 
 const base=process.env.EDITION_TEST_BASE_URL||'http://127.0.0.1:8794';
 const server=process.env.EDITION_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8794','--bind','127.0.0.1'],{stdio:'ignore'});
@@ -93,9 +93,13 @@ try{
     assert.deepEqual(rendered,{width:1450,height:725,size:13,transform:'none'});
    }
    await page.screenshot({path:`${output}/${scope}-edition-${width}.png`,fullPage:true});
-   await page.goto(base+'/watch-'+scope+'.html');await overflow(page);
-   await checkBrand(page,standard,'watch-'+scope+'.html',width);mastheads.push('watch-'+scope+'.html');
-   assert.equal(await page.locator('.watch-row').count(),3);
+   const questions=page.locator('.landing-watch article');
+   assert.equal(await questions.count(),3);
+   assert.equal(await questions.locator('details.story-sources').count(),3);
+   assert.deepEqual(await questions.locator('h3 a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),scope==='tucson'
+    ? ['questions-records.html#q-005','questions-records.html#q-007','questions-records.html#q-020']
+    : ['phoenix/records.html#question-overview-03','phoenix/records.html#question-overview-04','phoenix/records.html#question-bell-06']);
+   assert.equal((await page.request.get(base+'/watch-'+scope+'.html')).status(),404);
    await page.goto(base+'/archive-'+scope+'.html');await overflow(page);
    await checkBrand(page,standard,'archive-'+scope+'.html',width);mastheads.push('archive-'+scope+'.html');
    assert.equal(await page.locator('[data-record-key]').count(),data.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))).length);
@@ -103,14 +107,15 @@ try{
    await checkBrand(page,standard,'library.html',width);if(!mastheads.includes('library.html'))mastheads.push('library.html');
    const path=scope==='tucson'?'search.html':'phoenix/search.html';
    await page.goto(base+'/'+path);await page.locator('#groups article.card').first().waitFor();
+   await selectSearchRegion(page,scope);
    geometry[scope]={};
    for(const category of ['Sources','Funding','Questions','Updates','Projects']){
     await page.locator('#type').selectOption(category);
-    const expected=await page.evaluate(({scope,category})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===scope&&r.type===category).length,{scope,category});
+    const expected=await page.evaluate(({scope,category})=>window.HAP_UNIFIED_RECORDS.concat(window.HAP_PUBLIC_PASSAGES.cards).filter(r=>(r.scope===scope||r.scope==='shared')&&r.type===category).length,{scope,category});
     assert.match(await page.locator('#count').textContent(),new RegExp('^'+expected+' of '));
     assert.equal(await page.locator('#groups article.card').count(),Math.min(6,expected));
     await overflow(page);geometry[scope][category]=await metrics(page);
-    if(await page.locator('#facet option').count()>1){const value=await page.locator('#facet option').nth(1).getAttribute('value');await page.locator('#facet').selectOption(value);const n=await page.evaluate(({scope,category,value})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===scope&&r.type===category&&(r.filterSourceTypes||[]).includes(value)).length,{scope,category,value});assert.match(await page.locator('#count').textContent(),new RegExp('^'+n+' of '));await page.locator('#facet').selectOption('');}
+    if(await page.locator('#facet option').count()>1){const value=await page.locator('#facet option').nth(1).getAttribute('value');await page.locator('#facet').selectOption(value);const n=await page.evaluate(({scope,category,value})=>window.HAP_UNIFIED_RECORDS.concat(window.HAP_PUBLIC_PASSAGES.cards).filter(r=>(r.scope===scope||r.scope==='shared')&&r.type===category&&(r.filterSourceTypes||[]).includes(value)).length,{scope,category,value});assert.match(await page.locator('#count').textContent(),new RegExp('^'+n+' of '));await page.locator('#facet').selectOption('');}
     const query=category==='Sources'?(scope==='phoenix'?'Moreland':'Craycroft'):'';await page.locator('#q').fill(query);
     if(!query&&expected>6)await page.locator('#next').press('Enter');
     const range=await page.locator('#count').textContent(),pagination=await page.locator('#page-count').textContent();
@@ -127,12 +132,13 @@ try{
    if(!a||!b)continue;
    assert(Math.abs(a.left-b.left)<1&&(['.badge','.desc'].includes(selector)||Math.abs(a.width-b.width)<1),`${width} ${category} ${selector} differs: ${JSON.stringify({a,b})}`);
   }
-  assert.equal(new Set(mastheads).size,7);results.push({width,geometry,masthead:standard,mastheads});
-  console.log('PASS editions and four-category search',width,'keyboard, counts, filters, query/range return, identical regional widths and no overflow');
+  assert.deepEqual(mastheads,['tucson.html','archive-tucson.html','library.html','phoenix.html','archive-phoenix.html']);results.push({width,geometry,masthead:standard,mastheads});
+  console.log('PASS editions and five record types',width,'keyboard, counts, filters, query/range return, identical regional widths and no overflow');
  }
  // The native Chromebook dialog remains a separate check. Exercise the real
  // beforeprint/afterprint handlers and PDF engine without substituting records.
  const page=await open(1280,'phoenix/search.html');
+ await selectSearchRegion(page,'phoenix');
  await page.locator('#type').selectOption('Sources');await page.locator('#q').fill('Moreland');
  const ids=['PHX-WEB-007','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-EXT-PROJECT-003','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114'];
  const count=parseInt(await page.locator('#count').textContent(),10);assert(count>=ids.length);

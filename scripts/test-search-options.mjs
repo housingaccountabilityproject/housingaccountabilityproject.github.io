@@ -1,5 +1,6 @@
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {spawn, execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -61,8 +62,9 @@ try {
     ['phoenix','Funding','year:unknown']
   ]) {
     const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
-    await page.goto(base+path); await page.waitForLoadState('networkidle');
+    await page.goto(base+path); await page.waitForURL(base+'/search.html'); await page.waitForLoadState('networkidle');
     const before=await privacySnapshot(),requestCount=requests.length;
+    await selectSearchRegion(page,scope);
     assert(!(await page.locator('#include-search-terms').isChecked()));
     await page.locator('#include-search-terms').focus();await page.keyboard.press('Space');
     assert(await page.locator('#include-search-terms').isChecked());await page.keyboard.press('Space');
@@ -94,38 +96,51 @@ try {
     assert((await page.locator('#print-sheet').textContent()).includes('Search: “'+query+'”'));await page.locator('#close-print').click();
     await page.getByText('Share this search · optional',{exact:true}).click();await page.locator('#create-search-link').click();
     const link=await page.locator('#shared-search-link').inputValue();assert.equal(new URL(link).search,'');assert(link.includes('#hap-search='));await checkPrivate(before,requestCount);
-    const incoming=new URL(link);await page.goto(base+incoming.pathname+incoming.hash);
+    const incoming=new URL(link);assert.equal(incoming.pathname,'/search.html');
+    await page.goto(base+path+incoming.hash);await page.waitForURL(base+incoming.pathname+incoming.hash);
+    assert.equal(await page.locator('#region').inputValue(),scope==='tucson'?'Tucson & Pima County':'Phoenix & Maricopa County');
     assert.equal(await page.locator('#q').inputValue(),query);assert.equal(await page.locator('#type').inputValue(),category);assert.equal(await page.locator('#page-count').textContent(),state);assert(!(await page.locator('#include-search-terms').isChecked()));
     await page.goto(base+path);await page.locator('#q').fill(query);await page.reload();assert.equal(await page.locator('#q').inputValue(),'');assert(!(await page.locator('#include-search-terms').isChecked()));
     assert.equal(await page.evaluate(()=>HAPSearchOptions.preparedAt(new Date('2026-11-11T00:15:00Z'))),'November 10, 2026 at 5:15:00 PM MST (UTC−7)');
     console.log('PASS unified privacy, optional print terms, explicit sharing, report skip and return state',scope);
   }
-  for (const [path,queryField,submit,preview,back,surface] of [
-    ['/search-all.html','#site-query',true,'#preview-print','#close-print','broader Tucson'],
-    ['/phoenix/records.html','#record-query',false,'#preview-print','#close-print','Phoenix evidence']
+  for (const [path,queryField,preview,report,surface] of [
+    ['/search.html','#q','#print-full','print-sheet','Tucson findings'],
+    ['/phoenix/records.html','#record-query','#preview-print','search-print-output','Phoenix evidence']
   ]) {
     await page.goto(base+path); await page.waitForLoadState('networkidle');
     const before=await privacySnapshot(),requestCount=requests.length;
+    const unified=path==='/search.html',sheet=page.locator('#'+report);
+    if(unified){
+      await selectSearchRegion(page,'tucson');
+      await page.locator('#type').selectOption('Findings');
+    }
     assert(!(await page.locator('#include-search-terms').isChecked()));
     await page.locator(queryField).fill('HOME');
-    if(submit) await page.getByRole('button',{name:'Search',exact:true}).click();
-    await page.locator(preview).click(); await skipTo('search-print-output');
-    assert(!(await page.locator('#search-print-output > p').allTextContents()).some(text=>text.startsWith('Search:')));
-    assert((await page.locator('#search-print-output').textContent()).includes('MST (UTC−7)'));
-    if(!submit) assert((await page.locator('#search-print-output').textContent()).includes('2026-11-10'));
-    await page.locator(back).click();
+    if(unified) await page.getByRole('button',{name:'Search',exact:true}).click();
+    await page.locator(preview).click(); await skipTo(report);
+    assert(!(await sheet.locator(':scope > p').allTextContents()).some(text=>text.startsWith('Search:')));
+    assert((await sheet.textContent()).includes('MST (UTC−7)'));
+    if(unified) assert((await sheet.innerText()).includes('F-009'));
+    else assert((await sheet.textContent()).includes('2026-11-10'));
+    await page.locator('#close-print').click();
     assert.equal(await page.locator(queryField).inputValue(),'HOME');
     assert(await page.locator(preview).evaluate(node=>document.activeElement===node));
     await page.locator('#include-search-terms').check();
     await page.locator(preview).click();
-    assert((await page.locator('#search-print-output > p').allTextContents()).some(text=>text==='Search: HOME'));
-    await page.locator(back).click();
+    assert((await sheet.locator(':scope > p').allTextContents()).includes(unified?'Search: “HOME”':'Search: HOME'));
+    await page.locator('#close-print').click();
     await page.getByText('Share this search · optional',{exact:true}).click();
     await page.locator('#create-search-link').click();
     const link=new URL(await page.locator('#shared-search-link').inputValue());
     await checkPrivate(before,requestCount);
     await page.goto(base+link.pathname+link.hash);
     assert.equal(await page.locator(queryField).inputValue(),'HOME');
+    if(unified){
+      assert.equal(link.pathname,'/search.html');
+      assert.equal(await page.locator('#type').inputValue(),'Findings');
+      assert.equal(await page.locator('#region').inputValue(),'Tucson & Pima County');
+    }
     assert(!(await page.locator('#include-search-terms').isChecked()));
     console.log('PASS default-off terms, explicit sharing, memory-only state and print skip',surface);
   }
@@ -136,6 +151,8 @@ try {
   assert.equal(await failed.locator('#count').getAttribute('role'),'alert');
   assert((await failed.locator('#full-search').getAttribute('href')).endsWith('evidence.html'));
   assert(await failed.locator('#full-search').isVisible());
+  assert.equal(await failed.locator('#phoenix-evidence').getAttribute('href'),'https://housingaccountabilityproject.org/phoenix/records.html');
+  assert(await failed.locator('#phoenix-evidence').isVisible());
   assert.deepEqual(errors,[]);
   console.log('PASS clear search-load failure fallback. DOM/Chromium/PDF automation; native dialogs and a spoken screen reader are separate manual checks.');
 } finally {

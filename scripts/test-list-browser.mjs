@@ -1,5 +1,6 @@
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {spawn,execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -237,9 +238,10 @@ try{
  const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url))).records;
  for(const path of ['search.html','phoenix/search.html']){
   await page.goto(base+'/'+path);const region=path.startsWith('phoenix/')?'phoenix':'tucson';
+  await selectSearchRegion(page,region);
   for(const category of ['Sources','Questions','Funding','Updates','Projects']){
    await page.locator('#type').selectOption(category);
-   const expected=await page.evaluate(({region,category})=>window.HAP_UNIFIED_RECORDS.filter(r=>r.scope===region&&r.type===category).sort((a,b)=>a.title.localeCompare(b.title)).map(r=>r.key),{region,category});const seen=[];
+   const expected=await page.evaluate(({region,category})=>window.HAP_UNIFIED_RECORDS.concat(window.HAP_PUBLIC_PASSAGES.cards).filter(r=>(r.scope===region||r.scope==='shared')&&r.type===category).sort((a,b)=>a.title.localeCompare(b.title)).map(r=>r.key),{region,category});const seen=[];
    do{seen.push(...await page.locator('#groups article.card').evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)));if(await page.locator('#next').isDisabled())break;await page.locator('#next').click();}while(seen.length<expected.length+6);
    assert.deepEqual(seen,expected);
    if(region==='phoenix'&&category==='Updates'){for(const id of expectedPhoenixUpdates)assert(seen.some(k=>k.endsWith(id)),id+' remains in Phoenix Updates');assert.equal(new Set(seen).size,seen.length);}
@@ -263,12 +265,26 @@ try{
   await page.reload();assert(!await page.locator('#include-search-terms').isChecked());assert.equal(await page.locator('#page-count').textContent(),before);
  }
  // Width/zoom reflow and tab access for every list; table scroll regions are intentional.
- for(const width of [320,390,768,1280])for(const path of [...new Set(specs.map(s=>s[0])),'search.html','phoenix/search.html','search-all.html']){
+ for(const width of [320,390,768,1280])for(const path of [...new Set(specs.map(s=>s[0])),'search.html','phoenix/search.html']){
   await page.setViewportSize({width,height:900});await page.goto(base+'/'+path);
+  if(path==='phoenix/search.html')await page.waitForURL(base+'/search.html');
   if(width===1280)await page.evaluate(()=>{document.body.style.zoom='2';});
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),path+' overflow '+width);
   await page.keyboard.press('Tab');assert(await page.locator('.skip').evaluate(n=>document.activeElement===n));
   await page.keyboard.press('Enter');assert(await page.locator('main').evaluate(n=>document.activeElement===n));
+  if(path==='search.html'){
+   await selectSearchRegion(page,'tucson');
+   await page.locator('#type').selectOption('Findings');
+   await page.locator('#q').fill('F-007');
+   const finding=page.locator('#groups article.card:visible');
+   assert.equal(await finding.count(),1);assert.match(await finding.innerText(),/\bF-007\b/);
+   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),'Finding overflow '+width);
+   const open=finding.locator('[data-open]');
+   await open.focus();await page.keyboard.press('Enter');
+   assert(await page.locator('#record-title').evaluate(n=>document.activeElement===n));
+   await page.locator('#back').press('Enter');await open.waitFor();
+   assert(await open.evaluate(n=>document.activeElement===n));
+  }
  }
  assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
  writeFileSync(output+'/results.json',JSON.stringify({baseline:fixture.commit,pdfs:saved,errors},null,2));

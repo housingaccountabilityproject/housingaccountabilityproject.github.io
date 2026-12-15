@@ -23,7 +23,7 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
   assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),`${file}: overflow ${width}/${zoom}`);
   if (file === '404.html') {
     const recovery = page.getByRole('navigation', {name: 'Housing help and research'});
-    const paths = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html', '/phoenix/search.html'];
+    const paths = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html'];
     const links = recovery.getByRole('link');
     assert.equal(await links.count(), paths.length);
     for (const [index, href] of paths.entries()) {

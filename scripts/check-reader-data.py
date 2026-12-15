@@ -17,8 +17,7 @@ for rel,doc in pages.items():
   assert doc.xpath('//h1/text()') == ['Page not found']
   assert doc.xpath('//meta[@name="robots"]/@content') == ['noindex']
   assert not doc.xpath('//script|//meta[translate(@http-equiv,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="refresh"]|//base')
-  links = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html',
-           '/search.html', '/phoenix/search.html']
+  links = ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html']
   assert doc.xpath('//nav[@aria-label="Housing help and research"]//a/@href') == links
   assert all(urlsplit(url).path.startswith('/') and not urlsplit(url).netloc
              and not urlsplit(url).scheme for url in doc.xpath('//@src | //@href'))
@@ -41,7 +40,7 @@ for source_file in ROOT.rglob('*.html'):
  if 'node_modules' in source_file.parts:continue
  scripts=html.parse(str(source_file)).xpath('//script[@src]')
  for position,consumer in enumerate(scripts):
-  if urlsplit(consumer.get('src')).path.split('/')[-1] not in {'category-search.js','site-search.js','phoenix-records.js','search-print.js'}:continue
+  if urlsplit(consumer.get('src')).path.split('/')[-1] not in {'category-search.js','site-search.js','unified-search.js','phoenix-records.js','search-print.js'}:continue
   helpers=[(i,node) for i,node in enumerate(scripts) if urlsplit(node.get('src')).path.endswith('/search-options.js')]
   assert len(helpers)==1,('missing search-choice helper',source_file)
   helper_position,helper=helpers[0]
@@ -53,10 +52,11 @@ index=json.loads(idx)
 # duplicate research results. They still receive all landmark/link checks above.
 editorial={p for p,d in pages.items() if d.xpath('//body[@data-editorial-navigation="true"]')}
 update_archives={p for p in pages if re.fullmatch(r'research-updates-archive(?:-(?:[2-9]|[1-9][0-9]+))?\.html',p)}
-assert editorial == {'tucson.html','phoenix.html','watch-tucson.html','watch-phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html'} | update_archives
+assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html'} | update_archives
 # The cross-regional court tracker has its own publication and is not a
 # Tucson-only search record. Its live links still receive the same checks.
-expected=set(pages)-{'404.html','search.html','search-all.html','hud-coc-funding-court-tracker.html'}-editorial
+assert 'search-all.html' not in pages, 'Retired Classic Search route restored'
+expected=set(pages)-{'404.html','search.html','hud-coc-funding-court-tracker.html'}-editorial
 assert set(x['page'] for x in index['coverage'])==expected
 for r in index['records']:
  path,_,anchor=r['url'].partition('#');assert path in expected

@@ -13,7 +13,7 @@ out=args.output or root/'organization-qa-screenshots/HAP-organization-review.htm
 out.parent.mkdir(exist_ok=True)
 files=sorted([*root.glob('*.html'),*root.glob('reports/*.html'),*root.glob('tucson/*.html'),*root.glob('phoenix/*.html'),*root.glob('phoenix/projects/*.html')],key=lambda p:p.relative_to(root).as_posix())
 if args.lists:
- list_paths={'funding-explorer.html','housing-projects.html','questions-records.html','evidence.html','search.html','phoenix/comparisons.html','phoenix/projects.html','phoenix/questions.html','phoenix/records.html','phoenix/search.html','search-all.html'}
+ list_paths={'funding-explorer.html','housing-projects.html','questions-records.html','evidence.html','search.html','phoenix/comparisons.html','phoenix/projects.html','phoenix/questions.html','phoenix/records.html'}
  files=[f for f in files if f.relative_to(root).as_posix() in list_paths]
 site={}
 for f in files:
@@ -46,6 +46,7 @@ document.addEventListener('click',event=>{
  if(target.hostname==='hap-preview.local'||target.hostname==='housingaccountabilityproject.github.io'){
   let path=target.pathname.replace(/^\\//,'')||'index.html';
   if(path.endsWith('/'))path+='index.html';
+  if(path==='phoenix/search.html')path='search.html';
   if(path.endsWith('.html')){event.preventDefault();if(path===currentPath&&target.hash){location.hash=target.hash;const e=document.getElementById(decodeURIComponent(target.hash.slice(1)));if(e)e.scrollIntoView();}else parent.postMessage({type:'hap-preview-navigate',path,hash:target.hash},'*');return;}
   a.href='https://housingaccountabilityproject.github.io/'+path+target.hash;
  }
@@ -57,9 +58,10 @@ window.addEventListener('message',event=>{if(event.data&&event.data.type==='hap-
  site[rel]=etree.tostring(doc,encoding='unicode',method='html',doctype='<!doctype html>')
 labels={'index.html':'Shared Home','tucson/index.html':'Tucson & Pima County','phoenix/index.html':'Phoenix','phoenix/capital-fund.html':'Capital Fund','phoenix/projects/25th-at-bell.html':'25th at Bell','research-center.html':'Research Center','funding-explorer.html':'Funding','housing-projects.html':'Projects & Outcomes','questions-records.html':'Questions & Records','findings.html':'Findings','evidence.html':'Evidence','research-updates.html':'Updates','research.html':'Library','reports/tucson-housing-funding-outcomes-2026.html':'First Edition','about.html':'About','contact.html':'Contact','glossary.html':'Glossary','search.html':'Search','housing-help.html':'Housing Help','privacy.html':'Privacy'}
 for path,content in site.items():
+ if path=='phoenix/search.html':continue  # Handoff only, no second Search button.
  if path not in labels:labels[path]=('Phoenix · ' if path.startswith('phoenix/') else '')+html.fromstring(content).xpath('//h1')[0].text_content()
 if args.lists:
- labels={'funding-explorer.html':'Tucson · Funding','housing-projects.html':'Tucson · Projects','questions-records.html':'Tucson · Questions','evidence.html':'Tucson · Evidence Index','search.html':'Tucson · Category Search','phoenix/comparisons.html':'Phoenix · Comparisons','phoenix/projects.html':'Phoenix · Projects','phoenix/questions.html':'Phoenix · Questions','phoenix/records.html':'Phoenix · Evidence Browser','phoenix/search.html':'Phoenix · Category Search','search-all.html':'Tucson · Broader Search'}
+ labels={'funding-explorer.html':'Tucson · Funding','housing-projects.html':'Tucson · Projects','questions-records.html':'Tucson · Questions','evidence.html':'Tucson · Evidence Index','search.html':'Search records','phoenix/comparisons.html':'Phoenix · Comparisons','phoenix/projects.html':'Phoenix · Projects','phoenix/questions.html':'Phoenix · Questions','phoenix/records.html':'Phoenix · Evidence Browser'}
 encoded=base64.b64encode(json.dumps(site).encode()).decode()
 buttons=''.join('<button type="button" data-page="'+p+'">'+label.replace('&','&amp;')+'</button>' for p,label in labels.items())
 page='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAP Organization Review · Unpublished Draft</title><style>

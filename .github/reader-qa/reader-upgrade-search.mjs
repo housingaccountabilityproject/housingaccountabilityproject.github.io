@@ -78,7 +78,7 @@ const regions = [
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
    ]},
 ];
-const types = ['Funding','Projects','Questions','Sources','Updates'];
+const types = ['Funding','Projects','Questions','Sources','Updates','Findings','Reports','Guides','Housing help'];
 const phoenix = regions[1];
 const yearIds = {
   2021:['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'],
@@ -152,6 +152,11 @@ try {
       await page.route('**/*', route=>new URL(route.request().url()).origin===origin
         ? route.continue() : route.abort());
       assert((await page.goto(origin+path)).ok(),path);
+      await page.waitForURL(origin+'/search.html');
+      assert.equal(await page.locator('#region').inputValue(),'','All regions by default');
+      assert.equal(await page.locator('#type').inputValue(),'','All record types by default');
+      assert(await page.locator('#full-search').isHidden());
+      await page.locator('#region').selectOption(region);
       assert.equal(await page.locator('#region').inputValue(),region);
       await check(page);
       assert.deepEqual(errors,[],'no browser errors');
@@ -209,9 +214,20 @@ try {
     return page.evaluate(scope=>window.HAP_UNIFIED_RECORDS.filter(row=>row.scope===scope)
       .map(({id,key,type,live,years,region,citations})=>({id,key,type,live,years,region,links:citations.map(c=>c.url)})),scope);
   }
-  async function expected(page,{scope,ids}) {
+  async function publicCards(page,scope) {
+    return page.evaluate(scope=>window.HAP_PUBLIC_PASSAGES.cards.filter(row=>!scope||row.scope==='shared'||row.scope===scope)
+      .map(({id,key,type,live,citations=[]})=>({id,key,type,live,links:citations.map(c=>c.url)})),scope);
+  }
+  async function expected(page,{scope,ids,term}) {
     const byId=new Map((await index(page,scope)).map(r=>[r.id,r]));
-    return ids.map(id=>{assert(byId.has(id),scope+' missing '+id);return byId.get(id);});
+    const rows=ids.map(id=>{assert(byId.has(id),scope+' missing '+id);return byId.get(id);});
+    if(term==='Tucson House'){
+      // F-012 ranks sixth. Keep all 38 original IDs in their approved order.
+      const finding=(await publicCards(page,scope)).find(row=>row.id==='F-012');
+      assert.equal(finding.live,site+'/findings.html#f-012');
+      rows.splice(5,0,finding);
+    }
+    return rows;
   }
   // Ranking determines page boundaries. The screen then groups that page by
   // record type, while both print layouts retain the ungrouped ranked order.
@@ -232,12 +248,18 @@ try {
       assert(rows.every(r=>r.region===region),'regional placements');
       assert.equal(rows.filter(r=>r.years.length).length,dated);
       assert.equal(rows.filter(r=>!r.years.length).length,total-dated);
-      assert.equal(await count(page),total);
+      const regional=await publicCards(page,scope), publicRows=await publicCards(page);
+      const manifest=JSON.parse(readFileSync(new URL('../../_data/unified-public-passages.json',import.meta.url)));
+      const targets=Object.entries(manifest).filter(([,row])=>row.type && (scope==='tucson'||row.shared));
+      assert.deepEqual(regional.map(row=>row.live).sort(),targets.map(([path])=>site+'/'+path).sort(),'every regional passage exactly once');
+      assert.equal(await count(page),total+regional.length);
       await page.locator('#region').selectOption('');
-      assert.match(await page.locator('#count').innerText(),/^1876 of 1876 indexed records · All regions/);
+      const combined=1876+publicRows.length;
+      assert.equal(await page.locator('#count').innerText(),combined+' of '+combined+' indexed records · All regions');
       assert(await page.getByText(/PDF text is not indexed/).isVisible());
       const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
-      assert.equal(all.length,1876,'complete index includes the nine reviewed Phoenix findings');
+      assert.equal(all.length,1876,'core index includes the nine reviewed Phoenix findings');
+      assert.equal(new Set([...all.map(([key])=>key),...publicRows.map(r=>r.key)]).size,combined,'distinct core and passage keys');
       assert.equal(new Set(all.map(([key])=>key)).size,1876,'unique placement keys');
       const additions=all.filter(([,id,scope])=>scope==='phoenix'&&cleanupPhoenixIds.includes(id));
       assert.deepEqual(additions.map(([,id])=>id).sort(),[...cleanupPhoenixIds].sort(),'exact nine reviewed Phoenix additions, each indexed once');
@@ -253,7 +275,7 @@ try {
     },390);
     await run(scope+'-broader-index',entry,async page=>{
       const link=page.locator('#full-search');
-      const dest=scope==='tucson'?'/search-all.html':'/phoenix/records.html';
+      const dest=scope==='tucson'?'/evidence.html':'/phoenix/records.html';
       assert(await link.isVisible());
       assert.equal(await link.getAttribute('href'),site+dest);
       assert((await page.goto(origin+dest)).ok(),dest);
@@ -261,16 +283,43 @@ try {
         assert(await page.locator('#record-query').isVisible());
         return;
       }
-      // The separate full-page index still measures overlapping text chunks.
-      assert.deepEqual(await page.evaluate(()=>[window.HAP_SEARCH_INDEX.records.length,window.HAP_SEARCH_INDEX.coverage.length]),[571,14]);
-      assert.match(await page.locator('#search-status').innerText(),/Search 14 published/);
-      await page.locator('#site-query').fill('"Let Readers Check the Evidence"');
-      await page.locator('#site-query').press('Enter');
-      const guide=page.locator('#search-results a[href="evidence.html#source-excerpts"]').first();
+      assert(await page.locator('#search').isVisible());
+      // Read the original inventory as a QA fixture, never as a second reader index.
+      const raw=readFileSync(join(built,'assets/search-index.js'),'utf8');
+      const legacy=JSON.parse(raw.split('window.HAP_SEARCH_INDEX=')[1].trim().replace(/;$/,''));
+      assert.equal(legacy.records.length,571);
+      assert.equal(new Set(legacy.coverage.map(row=>row.page)).size,14);
+      assert.equal(legacy.coverage.length,14);
+      for(const {page:path,records} of legacy.coverage)
+        assert.equal(legacy.records.filter(r=>r.url.split('#')[0]===path).length,records,path);
+      assert.equal(legacy.records.filter(r=>r.historical).length,16,'historical passages retained');
+      const original=new Set(legacy.records.map(r=>new URL(r.url,site).href));
+      assert.equal(original.size,565);
+      assert((await page.goto(origin+'/search.html')).ok());
+      const {core,sections}=await page.evaluate(()=>{
+        const {cards,extensions}=window.HAP_PUBLIC_PASSAGES;
+        return {
+          core:window.HAP_UNIFIED_RECORDS.map(r=>r.live),
+          sections:[...cards.map(r=>r.live),...[...cards,...Object.values(extensions)]
+            .flatMap(r=>(r.sections||[]).map(s=>s.url))],
+        };
+      });
+      assert.equal(core.length,1876);
+      assert.equal(sections.length,225);
+      assert.deepEqual(sections.sort(),[...original].filter(url=>!core.includes(url)).sort(),
+        'all additional published destinations, including historical context');
+      await search(page,'"Let Readers Check the Evidence"');
+      const result=card(page,'tucson:passage:evidence.html#source-excerpts');
+      assert.equal(await result.count(),1);
+      await result.locator('[data-open]').press('Enter');
+      assert.equal(await page.locator('#record-title').innerText(),'Let Readers Check the Evidence');
+      const guide=page.locator(`#detail a[href="${site}/evidence.html#source-excerpts"]`);
       assert(await guide.isVisible(),'visible link to the Tucson evidence guide');
+      await page.route(site+'/evidence.html',route=>route.fulfill({status:302,headers:{location:origin+'/evidence.html'}}));
       await guide.click();
-      assert.equal(new URL(page.url()).hash,'#source-excerpts');
-      assert(await page.locator('#source-excerpts').isVisible());
+      await page.waitForURL(origin+'/evidence.html#source-excerpts');
+      assert(await page.locator('#source-excerpts:target').isVisible());
+      assert.equal(await page.locator('#source-excerpts-title').innerText(),'Let Readers Check the Evidence');
     },390);
     await run(scope+'-history',entry,async page=>{
       const rows=await expected(page,entry);
@@ -348,7 +397,7 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total);
+      assert.equal(await count(page),total+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);
@@ -409,6 +458,7 @@ try {
       matches.push({key,destination,links});
       // Related links replace the detail history entry. Start each lookup from the list.
       await page.goto(origin+phoenix.path);
+      await page.locator('#region').selectOption(phoenix.region);
       await search(page,'PHX-WEB-028');
     }
     assertPhoenixManorMatches(matches);

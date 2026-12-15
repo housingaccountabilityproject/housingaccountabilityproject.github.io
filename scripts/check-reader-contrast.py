@@ -56,7 +56,7 @@ if __name__ == "__main__":
     for foreground in ['#18383c', '#526767', '#124e52']:
         assert contrast(foreground, '#edf2eb') >= 4.5, ('shared-theme panel contrast', foreground)
     pages = [*ROOT.glob("*.html"), *ROOT.glob("reports/*.html"), ROOT/"tucson/index.html"]
-    panel_count = 0
+    inventory = []
     for path in pages:
         doc = html.parse(str(path))
         panels = doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," current-status ") or contains(concat(" ",normalize-space(@class)," ")," reader-callout ") or contains(concat(" ",normalize-space(@class)," ")," site-search-form ")]')
@@ -72,9 +72,19 @@ if __name__ == "__main__":
                    if not block.strip().startswith('@')
                    for selector in block.split(',')), 'Menu CSS escapes its shell'
         for panel in panels:
+            inventory.append((path.relative_to(ROOT).as_posix(), panel.get("class"),
+                              panel.get("id") or panel.get("aria-labelledby", "")))
             for element in [panel, *panel.iterdescendants()]:
                 assert not re.search(r"(?:^|;)\s*(?:color|background(?:-color)?)\s*:", element.get("style", "")), (path, "inline panel color requires review")
-        panel_count += len(panels)
-    # The retired Research Center no longer contributes a reader callout.
-    assert panel_count == 8, ("panel inventory changed; review new uses", panel_count)
-    print(f"PASS: {panel_count} light reader panels; explicit foreground and child/link rules; calculated WCAG contrast {ratios}. Source checks only, not a rendered accessibility audit.")
+    # Classic Search's form retired with its page. Check each remaining panel, including duplicates.
+    expected = [
+        ("findings.html", "current-status", "findings-current-status"),
+        ("housing-projects.html", "reader-callout", "county-one-stop-outcomes-2026"),
+        ("questions-records.html", "reader-callout", "additional-record-questions-2026"),
+        ("research-updates.html", "current-status", "current-research-status"),
+        ("research-updates.html", "reader-callout", "follow-updates"),
+        ("research.html", "reader-callout", "tucson-inventory-history"),
+        ("tucson/index.html", "reader-callout", "housing-help-title"),
+    ]
+    assert sorted(inventory) == sorted(expected), ("panel inventory changed; review new uses", sorted(inventory))
+    print(f"PASS: {len(inventory)} light reader panels; explicit foreground and child/link rules; calculated WCAG contrast {ratios}. Source checks only, not a rendered accessibility audit.")

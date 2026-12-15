@@ -1,5 +1,6 @@
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {spawn,execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -13,7 +14,8 @@ const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import
 const funding=JSON.parse(readFileSync(new URL('../data/funding-browser-periods.json',import.meta.url)));
 const output=process.env.CATEGORY_TEST_OUTPUT||'/tmp/hap-category-search';
 const categories=['Funding','Sources','Questions','Updates','Projects'];
-const sandbox={window:{}};vm.runInNewContext(readFileSync(new URL('../assets/unified-search-data.js',import.meta.url),'utf8'),sandbox);const records=sandbox.window.HAP_UNIFIED_RECORDS;
+const sandbox={window:{}};vm.runInNewContext(readFileSync(new URL('../assets/unified-search-data.js',import.meta.url),'utf8'),sandbox);
+const records=sandbox.window.HAP_UNIFIED_RECORDS.concat(sandbox.window.HAP_PUBLIC_PASSAGES.cards);
 const countText=n=>new RegExp('^'+n+' of ');
 const homeSolicitationId='phoenix-home-rental-cfi-fy27-086-09';
 function years(record) {
@@ -75,7 +77,10 @@ async function inspectPDF(page, scope, category, mode, expected, suffix=''){
  await page.pdf({path,...pdfOptions});
  const text=pdfText(path);
  assert(text.includes(expected.length+' matching records'));
- for(const r of expected)assert(text.includes('Record ID: '+r.id),`PDF retains ${r.id}`);
+ for(const r of expected){
+  if(r.passage&&!r.id)assert(text.replace(/\s/g,'').includes(r.title.replace(/\s/g,'')),`PDF retains ${r.title}`);
+  else assert(text.includes('Record ID: '+r.id),`PDF retains ${r.id}`);
+ }
  assert(!text.includes('working preview'));
  if(category==='funding'){
   assert(text.includes('Unknown / not established'));
@@ -106,14 +111,16 @@ try {
   await page.context().route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const path=scope==='tucson'?'/search.html':'/phoenix/search.html';
   await page.goto(base+path);
+  await page.waitForURL(base+'/search.html');
   await inlineTabIcons(page);
   await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),scope+' overflow '+width);
   for(const id of ['region','type','facet','program'])assert(await page.locator('#'+id).isVisible(),id+' visible');assert(await page.locator('#more-filters summary').isVisible());await page.locator('#more-filters summary').click();assert(await page.locator('#year').isVisible());assert(await page.locator('#stagewrap').isHidden());
   const initialRequests=requests.length;const input=page.locator('#q'),type=page.locator('#type');
+  await selectSearchRegion(page,scope);
   for(const category of categories){
-   await type.selectOption(category);const expected=records.filter(r=>r.scope===scope&&r.type===category);assert.equal(await page.locator('#stagewrap').isVisible(),category==='Funding');
+   await type.selectOption(category);const expected=records.filter(r=>(r.scope===scope||r.scope==='shared')&&r.type===category);assert.equal(await page.locator('#stagewrap').isVisible(),category==='Funding');
    await recordCount(page,expected.length);assert.equal(await page.locator('#groups article.card').count(),Math.min(6,expected.length));
    const year=expected.flatMap(r=>r.years)[0];
    if(year){await page.locator('#year').selectOption(String(year));await recordCount(page,expected.filter(r=>r.years.includes(year)).length);await page.locator('#year').selectOption('');}
@@ -166,8 +173,30 @@ try {
    await page.locator('#clear').click();
   }
   assert.deepEqual(requests.slice(initialRequests),[],'Local-only search');assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.deepEqual(errors,[]);
-  assert((await page.locator('#full-search').getAttribute('href')).includes(scope==='tucson'?'search-all.html':'phoenix/records.html'));
-  if(scope==='tucson'){const broader=await browser.newPage();await broader.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());await broader.goto(base+'/search-all.html');for(const [query,dest] of [['William Connell','about.html'],['Contact','contact.html']]){await broader.locator('#site-query').fill(query);await broader.locator('#site-query').press('Enter');assert(await broader.locator('#search-results a[href*="'+dest+'"]').count()>0)}await broader.close()}
+  assert.equal(await page.locator('#full-search').getAttribute('href'),'https://housingaccountabilityproject.org/'+(scope==='tucson'?'evidence.html':'phoenix/records.html'));
+  if(scope==='tucson'){
+   const site='https://housingaccountabilityproject.org/';
+   const about='From Personal Experience to Public Accountability';
+   const guides=await browser.newPage({viewport:{width,height:900}});
+   await guides.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+   for(const path of ['about.html','contact.html'])
+    await guides.route(site+path,r=>r.fulfill({status:302,headers:{location:base+'/'+path}}));
+   for(const [query,path,title] of [[about,'about.html',about],['William Connell','about.html',about],['Contact','contact.html','Contact Us']]){
+    assert((await guides.goto(base+'/search.html')).ok());
+    await guides.locator('#q').fill(query);await guides.locator('#q').press('Enter');
+    const result=guides.locator(`#groups article[data-record-key="shared:passage:${path}"]`);
+    assert.equal(await result.count(),1,query+' returns the precise site-wide guide');
+    assert.equal(await result.locator('h3').innerText(),title);
+    await result.locator('[data-open]').press('Enter');
+    assert.equal(await guides.locator('#record-title').innerText(),title);
+    const link=guides.locator(`#detail a[href="${site+path}"]`);
+    assert.equal(await link.count(),1);
+    await link.press('Enter');
+    await guides.waitForURL(base+'/'+path);
+    assert.equal(await guides.locator('h1').innerText(),title);
+   }
+   await guides.close();
+  }
   await page.screenshot({path:output+'/'+scope+'-'+width+'.png',fullPage:true});await page.close();
   console.log('PASS unified search',scope,width,'categories, filters, ID/year/phrase, keyboard, detail, empty, pagination, all-match print, fallback and privacy');
  }

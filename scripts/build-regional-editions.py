@@ -18,7 +18,7 @@ REGIONS = {'tucson': 'Tucson & Pima County', 'phoenix': 'Phoenix & Maricopa Coun
 CATALOG = json.loads((ROOT / 'data/category-search.json').read_text())['records']
 RECORDS = {r['key']: r for r in CATALOG}
 CATALOG_PATH = ROOT / 'data/editorial-stories.json'
-NEW_PAGES = ['tucson.html', 'phoenix.html', 'watch-tucson.html', 'watch-phoenix.html',
+NEW_PAGES = ['tucson.html', 'phoenix.html',
              'archive-tucson.html', 'archive-phoenix.html', 'library.html']
 
 
@@ -157,33 +157,17 @@ def teaser(story, *, deduplicate=False):
     return f'<article data-story="{story["key"]}"><p class="meta">{escape(story["label"])}</p><h3>{link(story["destination"], story["title"])}</h3><p>{escape(story["summary"][0])}</p><details class="story-sources"><summary>Full context &amp; qualifications</summary><div>{''.join('<p>'+escape(p)+'</p>' for p in story['caveats'])}</div></details>{record_cta}</article>'
 
 
-def library_cards(routes):
-    return '<div class="library-cards">' + ''.join(f'<article><h3>{link(u, t)}</h3><p>{escape(note)}</p></article>' for t, u, note in routes) + '</div>'
-
-
-def paths_for(region):
-    if region == 'tucson':
-        return [('Older regional overview', 'tucson/index.html', 'Original reporting, historical notes and dated updates.'),
-                ('Findings', 'findings.html', 'Published findings and the limits of each source.'),
-                ('Housing projects', 'housing-projects.html', 'Project records and separate outcome measures.'),
-                ('Funding & outcomes report', 'reports/tucson-housing-funding-outcomes-2026.html', 'The dated report with its corrections and qualifications.'),
-                ('Search Tucson records', 'search.html', 'Sources, Funding, Questions and Updates, with print tools.')]
-    return [('Older regional overview', 'phoenix/index.html', 'Original reporting, historical notes and dated updates.'),
-            ('Evidence & records', 'phoenix/records.html', 'Published evidence, source references and open questions.'),
-            ('Housing projects', 'phoenix/projects.html', 'Project profiles with dates and financing distinctions.'),
-            ('Questions & records needed', 'phoenix/questions.html', 'Published questions and the evidence needed to answer them.'),
-            ('Funding report', 'phoenix/capital-fund.html', 'The dated Capital Fund review and its limitations.'),
-            ('Search Phoenix records', 'phoenix/search.html', 'Sources, Funding, Questions and Updates, with print tools.')]
-
-
 def front(stories, region):
     lead = picks(stories, region, 'lead')[0]
     reads = picks(stories, region, 'reading')
-    watches = picks(stories, region, 'watch')[:3]
+    watches = picks(stories, region, 'watch')
     is_tucson = region == 'tucson'
-    search_path = 'search.html' if is_tucson else 'phoenix/search.html'
     help_path = 'housing-help.html' if is_tucson else 'phoenix/housing-help.html'
-    intro = '<div class="identity"><div><div class="edition">Regional edition</div><h1>' + escape(REGIONS[region]) + '</h1><p class="deck">One place for current reporting, records, open questions and housing help.</p></div>' + link(search_path, 'Search ' + region.title(), 'landing-search') + '</div>'
+    intro = ('<div class="identity"><div><div class="edition">Regional edition</div>'
+             '<h1>' + escape(REGIONS[region]) + '</h1>'
+             '<p class="deck">Read local reporting and follow the records behind it.</p>'
+             '<p><a href="/search.html" class="landing-search">Search records</a></p>'
+             '<p class="muted">Projects, funding, questions, sources and updates from both regions.</p></div></div>')
     short_leads = {
         'tucson-house': ('The temporary certificate covers only Tucson House’s 14th floor. It does not verify move-ins or completion of the whole building.', 'City parcel register · checked November 29, 2026'),
         'approved-nov19-02': ('The West Valley Housing Assistance Center offers housing assessment and navigation. Family shelter intake is handled off-site; the published unit count is not a vacancy count.', 'Native American Connections · checked November 21, 2026'),
@@ -219,17 +203,7 @@ def front(stories, region):
                 + link(help_path, 'Open Housing Help', 'landing-help-link') + '</aside>')
     if art:
         art = '<details class="landing-illustration"><summary>Story illustration or related record</summary>' + art + '</details>'
-    paths = {
-        'tucson': ('housing-projects.html', 'funding-explorer.html', 'questions-records.html', 'evidence.html'),
-        'phoenix': ('phoenix/projects.html', 'phoenix/records.html#view-funding', 'phoenix/questions.html', 'phoenix/records.html#view-source'),
-    }[region]
-    tasks = zip(('Housing Projects','Funding Records','Questions & Records','Browse the Evidence'), paths, (
-        'See developments and the milestone documented for each.',
-        'Distinguish what was approved from what was paid or spent.',
-        'See what’s verified and what records are still needed.',
-        'Read the original records and what each one supports.'))
     content = intro + '<section aria-labelledby="latest"><div class="bar"><span id="latest">Lead Story</span></div><div class="storygrid">' + lead_body + '<div>' + help_box + art + '</div></div></section>'
-    content += '<section class="edition-library landing-tasks"><header class="section-head"><h2>Explore the research</h2></header>' + library_cards(tasks) + '</section>'
     picks_by_region = {
         'tucson': (
             ('County Housing Funding: What the Records Show', 'research-updates.html#county-housing-funding-2026-11-08', 'Separates approvals from County spending and household outcomes.'),
@@ -261,19 +235,14 @@ def front(stories, region):
                 + '</header><div class="landing-reading">' + ''.join(visible) + '</div>'
                 + '<details class="landing-earlier"><summary>More from this edition</summary>' + legacy + '</details></section>')
     content += ('<section class="following landing-watch"><header class="section-head"><h2>Things We’re Following</h2>'
-                '<p>Open questions and the exact records that could help answer them.</p></header>'
-                + link('watch-' + region + '.html','View the watchlist','storylink')
-                + '<details><summary>Questions featured in this edition</summary>' + ''.join(teaser(s,deduplicate=True) for s in watches) + '</details></section>')
+                '<p>Open questions already in the published research. These are evidence gaps, not findings of wrongdoing.</p></header>'
+                + ''.join(teaser(s,deduplicate=True) for s in watches) + '</section>')
     output = shell(region, REGIONS[region], '<main id="main" class="wrap region-landing" tabindex="-1">' + content + '</main>')
     return output.replace('</head>', '<link rel="stylesheet" href="assets/region-landing.css"></head>')
 
 
 def reading(region, title, content):
-    return shell(region, title + ' · ' + REGIONS[region], '<main id="main" class="wrap reading" tabindex="-1"><p class="breadcrumbs">' + link(region + '.html', 'Current ' + REGIONS[region] + ' edition') + '</p><p class="kicker">' + escape(REGIONS[region]) + '</p><h1>' + escape(title) + '</h1>' + content + '</main>', page=('watch-' if title == 'Things We’re Following' else 'archive-') + region + '.html')
-
-
-def watch(stories, region):
-    return reading(region, 'Things We’re Following', '<p class="summary">Open questions already in the published research. These are evidence gaps, not findings of wrongdoing.</p><div class="watch-desk">' + ''.join('<div class="watch-row">' + teaser(s) + '<aside class="watch-next"><p class="kicker">Next evidence</p><p>' + escape(' '.join(s['summary'] + s['caveats'])) + '</p>' + link(s['source'], 'Read the question & source limits') + '</aside></div>' for s in picks(stories, region, 'watch')) + '</div>')
+    return shell(region, title + ' · ' + REGIONS[region], '<main id="main" class="wrap reading" tabindex="-1"><p class="breadcrumbs">' + link(region + '.html', 'Current ' + REGIONS[region] + ' edition') + '</p><p class="kicker">' + escape(REGIONS[region]) + '</p><h1>' + escape(title) + '</h1>' + content + '</main>', page='archive-' + region + '.html')
 
 
 def tucson_archive_updates(records):
@@ -353,10 +322,8 @@ def library():
 .library-region-card:target{outline:3px solid #17675d;outline-offset:3px}
 .library-region-card>.section-head{margin:-1.1rem -1.1rem 1rem;padding:1rem 1.1rem;background:#edf4f3;border-radius:11px 11px 0 0}
 .library-region-card h3{margin:.1rem 0}
-.library-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
-.library-task-grid a{display:block;min-width:0;min-height:44px;padding:.57em;border:1px solid #b9cec1;border-radius:7px;background:#fff;overflow-wrap:anywhere;text-decoration:none;font-weight:730;color:#145752}
-.library-task-grid a span{text-decoration:underline;text-underline-offset:.2em}
-.library-task-grid small{display:block;color:#40534e;font-size:.8em;font-weight:500;margin-top:.2em}
+.statewide .landing-search{margin-top:1rem;display:inline-flex;align-items:center;min-height:44px;padding:.54rem .8rem;border-radius:5px;background:var(--green);color:var(--white);font-weight:750;text-decoration:none}
+.statewide .landing-search:hover{background:var(--deep);text-decoration:underline}
 .library-region-links{display:flex;flex-wrap:wrap;gap:0 1rem}
 .library-region-card ul{list-style:none;margin:.65rem 0;padding:0}
 .library-region-card li a,.library-research-center a{display:inline-flex;align-items:center;min-height:44px}
@@ -365,7 +332,7 @@ def library():
 .library-region-card a:focus-visible,.library-extra summary:focus-visible,.library-research-center a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
 .library-research-center{margin:.25rem 0;font-weight:700}
 @media(max-width:760px){.library-regions{grid-template-columns:1fr}}
-@media(max-width:480px){.library-shared-grid{grid-template-columns:1fr}.library-task-grid a{font-size:.91rem}}
+@media(max-width:480px){.library-shared-grid{grid-template-columns:1fr}}
 </style>'''
     def shared_section(section_id, heading, cards):
         html = f'<section class="library-shared" aria-labelledby="{section_id}"><h2 id="{section_id}">{heading}</h2>'
@@ -389,42 +356,26 @@ def library():
         ('', 'Phoenix glossary', 'phoenix/glossary.html', 'Terms and identifiers used in Phoenix & Maricopa County records.'),
     ))
     content = ('<p class="edition">Arizona / Research Library</p><h1>Research Library</h1>'
-               '<p class="deck">Pick a region to find its records, or browse the reports and research methods below.</p>'
+               '<p class="deck">Find public records in one place or browse the published reporting by region.</p>'
+               '<a href="/search.html" class="landing-search">Search records</a>'
+               '<p class="muted">Projects, funding, questions, sources and updates from both regions.</p>'
                '<section aria-labelledby="library-by-region"><h2 id="library-by-region">Browse by region</h2>'
                '<div class="library-regions">')
     regions = {
-        'tucson': (
-            [('housing-projects.html', 'Find the Tucson project cards and outcomes.'),
-             ('funding-explorer.html', 'Open the Tucson Funding Explorer.'),
-             ('questions-records.html', 'Read the Tucson questions and records still needed.'),
-             ('evidence.html', 'Open the Tucson Public Evidence Index.')],
-            'search.html',
-            [('Research Updates', 'research-updates.html'), ('Findings', 'findings.html'),
-             ('Watchlist', 'watch-tucson.html'), ('Earlier Regional Overview', 'tucson/index.html')],
-        ),
-        'phoenix': (
-            [('phoenix/projects.html', 'Find the Phoenix project cards and outcomes.'),
-             ('phoenix/records.html#view-funding', 'Open the Funding view of Phoenix Records.'),
-             ('phoenix/questions.html', 'Read the Phoenix questions and records still needed.'),
-             ('phoenix/records.html', 'Open the Phoenix Records and evidence page.')],
-            'phoenix/search.html',
-            [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'),
-             ('Watchlist', 'watch-phoenix.html'), ('Earlier Regional Overview', 'phoenix/index.html')],
-        ),
+        'tucson': [('Research Updates', 'research-updates.html'), ('Findings', 'findings.html'),
+                   ('Earlier Regional Overview', 'tucson/index.html')],
+        'phoenix': [('Capital Fund Guide', 'phoenix/capital-fund.html'), ('Comparisons', 'phoenix/comparisons.html'),
+                    ('Earlier Regional Overview', 'phoenix/index.html')],
     }
-    labels = ('Housing Projects', 'Funding Records', 'Questions & Records', 'Browse the Evidence')
 
     def list_links(entries, css=''):
         attr = f' class="{css}"' if css else ''
         return '<ul' + attr + '>' + ''.join('<li>' + link(url, label) + '</li>' for label, url in entries) + '</ul>'
 
-    for region, (tools, search, extras) in regions.items():
+    for region, extras in regions.items():
         title = escape(REGIONS[region])
-        tool_links = ''.join(f'<a href="{escape(url, quote=True)}"><span>{escape(label)}</span>'
-                             f'<small>{escape(description)}</small></a>'
-                             for label, (url, description) in zip(labels, tools, strict=True))
-        inline = list_links([('Current Edition', f'{region}.html'),
-                             ('Research Archive', f'archive-{region}.html'), ('Search Records', search)],
+        inline = list_links([(f'Browse {REGIONS[region]}', f'{region}.html'),
+                             ('Research Archive', f'archive-{region}.html')],
                             'library-region-links')
         selected_findings = [
             ('$1.5 Million CDBG Reallocation', 'findings.html#f-001'),
@@ -438,7 +389,7 @@ def library():
                       + list_links(extras) + '</details>')
         content += (f'<section class="library-region-card" id="{region}" aria-labelledby="{region}-library-title">'
                     f'<header class="section-head"><h3 id="{region}-library-title">{title}</h3></header>'
-                    f'<div class="library-task-grid">{tool_links}</div>' + inline + center + extra_html + '</section>')
+                    + inline + center + extra_html + '</section>')
     content += '</div></section>' + reports + reference
     page = shell(None, 'Research Library', '<main id="main" class="wrap statewide" tabindex="-1">' + content + '</main>')
     return page.replace('</head>', styles + '</head>', 1)
@@ -452,13 +403,19 @@ def homepage():
     if 'href="library.html"' not in content:
         content = content.replace('<summary>Learn &amp; resources</summary><div>', '<summary>Learn &amp; resources</summary><div><a href="library.html">Research Library</a>', 1)
         content = content.replace('<nav class="reader-tools" aria-label="Reader tools">', '<nav class="reader-tools" aria-label="Reader tools"><a href="library.html">Research Library</a>', 1)
+    if 'href="/search.html"' not in content:
+        hero = '<p class="hero-intro">'
+        assert content.count(hero) == 1
+        end = content.index('</p>', content.index(hero)) + len('</p>')
+        search = ('<p><a class="city-primary-link" href="/search.html">Search records</a></p>'
+                  '<p>Projects, funding, questions, sources and updates from both regions.</p>')
+        content = content[:end] + search + content[end:]
     path.write_text(content)
 
 
 def build(stories):
     for region in REGIONS:
         (ROOT / (region + '.html')).write_text(front(stories, region))
-        (ROOT / ('watch-' + region + '.html')).write_text(watch(stories, region))
         (ROOT / ('archive-' + region + '.html')).write_text(archive(stories, region))
     (ROOT / 'library.html').write_text(library())
     homepage()
@@ -466,4 +423,4 @@ def build(stories):
 
 if __name__ == '__main__':
     build(load_stories(Path(sys.argv[1]) if len(sys.argv) > 1 else CATALOG_PATH))
-    print('Built seven editorial views from canonical story references.')
+    print('Built five editorial views from canonical story references.')

@@ -106,7 +106,7 @@ def apply(output, path):
     if path == 'contact.html':
         return site_menu.apply(output, path)
     city = city_for(path)
-    list_pages = {'evidence.html','questions-records.html','funding-explorer.html','housing-projects.html','search.html','search-all.html','phoenix/search.html','phoenix/records.html','phoenix/questions.html','phoenix/projects.html','phoenix/comparisons.html'}
+    list_pages = {'evidence.html','questions-records.html','funding-explorer.html','housing-projects.html','search.html','phoenix/search.html','phoenix/records.html','phoenix/questions.html','phoenix/projects.html','phoenix/comparisons.html'}
     if path in list_pages:
         # Shared list assets remain present when the generated Phoenix pages are rebuilt.
         if 'assets/list-browser.js' not in output:

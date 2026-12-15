@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from lxml import etree, html
 from org_search_preservation import BASE, MANIFEST, canonical_successor, homepage_wording_successor
 
@@ -18,6 +18,7 @@ ORIGIN = 'https://housingaccountabilityproject.org'
 OLD_ARCHIVES = {'research-updates-archive.html',
                 *(f'research-updates-archive-{n}.html' for n in range(2, 7))}
 CURRENT_ARCHIVE = 'archive-tucson.html'
+RETIRED_ROUTES = {'watch-phoenix.html', 'watch-tucson.html', 'search-all.html'}
 TEST_EXPECTATION_BASE = 'f5935cd29716452c9db5691669b9dab13aa69d09'
 HOMEPAGE_RELEASE_BASE = '1c9d6146757bc03c358cdfb01c7f260b46a82264'
 HOMEPAGE_RELEASE_PATHS = {
@@ -70,12 +71,48 @@ def canonical(content):
     return nodes[0]
 
 
+def check_retired_routes(output):
+    # Historical inventories and QA fixtures may describe old paths. Check the
+    # actual documents and scripts they load, including generated Pages HTML.
+    for name in RETIRED_ROUTES:
+        assert not (output / name).exists() and not (ROOT / name).exists(), name
+    assert (output / '404.html').read_bytes() == (ROOT / '404.html').read_bytes()
+    assert html.parse(str(output / '404.html')).xpath('//main//a[@href="/search.html"]')
+    scripts = set()
+    for page in output.rglob('*.html'):
+        rel = page.relative_to(output)
+        if output == ROOT and ('node_modules' in rel.parts or rel.parts[0].endswith('-qa-screenshots')):
+            continue
+        doc = html.parse(str(page))
+        links = doc.xpath('//@href | //@action | //@src')
+        for tag in doc.xpath('//meta[@http-equiv]'):
+            if tag.get('http-equiv').lower() == 'refresh':
+                links.append(tag.get('content', '').partition('=')[2].strip(" \"'"))
+        for link in links:
+            path = unquote(urlsplit(urljoin(ORIGIN + '/' + rel.as_posix(), link)).path).strip('/')
+            assert path not in RETIRED_ROUTES, ('Active retired route', rel, link)
+        for script in doc.xpath('//script'):
+            src = script.get('src')
+            if not src:
+                assert not any(name in (script.text or '') for name in RETIRED_ROUTES), rel
+                continue
+            url = urlsplit(urljoin(ORIGIN + '/' + rel.as_posix(), src))
+            if url.hostname in ('housingaccountabilityproject.org', 'housingaccountabilityproject.github.io'):
+                scripts.add(unquote(url.path).lstrip('/'))
+    classic = scripts & {'assets/site-search.js', 'assets/search-index.js', 'assets/search-source-urls.js'}
+    assert not classic, ('Retired Classic Search scripts in active pages', sorted(classic))
+    for asset in scripts | {'feed.xml', 'sitemap.xml'}:
+        content = (output / asset).read_text()
+        assert not any(name in content for name in RETIRED_ROUTES), ('Active retired route', asset)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     output = args.output.resolve()
+    check_retired_routes(output)
     transition = json.loads((ROOT / MANIFEST).read_text())
     assert transition['base'] == BASE
     assert json.loads((ROOT / '_data/canonical_origin.json').read_text()) == {'origin': ORIGIN}
@@ -116,20 +153,22 @@ def main():
             assert not doc.xpath('//main//*[@data-update-summary]'), name
             redirects.append(name)
         else:
-            assert current == canonical(expected), ('Built canonical mismatch', name)
+            expected_url = ORIGIN + '/search.html' if name == 'phoenix/search.html' else canonical(expected)
+            assert current == expected_url, ('Built canonical mismatch', name)
             rows.append({'file': name, 'canonical': current})
     assert set(redirects) == OLD_ARCHIVES
     assert html.parse(str(output / CURRENT_ARCHIVE)).xpath('//*[@id="archived-updates"]')
     canonical_urls = {r['canonical'] for r in rows}
-    assert len(canonical_urls) == len(new_urls) + 2
+    # Only the Phoenix compatibility entry shares another page's canonical.
+    assert len(canonical_urls) == len(rows) - 1 == len(new_urls)
+    assert {r['file'] for r in rows if r['canonical'] == ORIGIN + '/search.html'} == {'search.html', 'phoenix/search.html'}
     for url in new_urls:
         path = urlsplit(url).path.lstrip('/')
         name = path + 'index.html' if not path or path.endswith('/') else path
         assert (output / name).is_file(), ('Sitemap destination absent from output', url)
         assert canonical((output / name).read_bytes()) == url, ('Sitemap/canonical disagreement', url)
     existing_exceptions = sorted(canonical_urls - set(new_urls))
-    assert existing_exceptions == [
-        ORIGIN + '/watch-phoenix.html', ORIGIN + '/watch-tucson.html']
+    assert not existing_exceptions, ('Unexpected omission from sitemap', existing_exceptions)
     robots = (output / 'robots.txt').read_text()
     directives = [s.partition(':')[2].strip() for s in robots.splitlines() if s.lower().startswith('sitemap:')]
     assert directives == [ORIGIN + '/sitemap.xml'], 'Wrong or duplicate robots Sitemap directive'
@@ -161,7 +200,7 @@ def main():
         args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS {report["scope"]}: {len(new_urls)} current sitemap paths, {len(canonical_urls)} .org canonicals, '
           'sitemap/canonical agreement, robots directive, exact Atom successor and unchanged verification/config/CNAME.')
-    print('PASS six retired Tucson archive routes redirect; two existing Watchlists remain outside the sitemap.')
+    print('PASS six archive redirects, both Watchlists and Classic Search retired, custom 404 recovery and no retired links.')
 
 
 if __name__ == '__main__':

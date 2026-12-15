@@ -1,6 +1,7 @@
 // Exercise actual local-file exports as well as hosted copies. Never upload an
 // unverified PDF: use a private temporary path, then retain only audited output.
 import assert from 'node:assert/strict';
+import {selectSearchRegion} from './browser-navigation.mjs';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,copyFileSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -120,6 +121,7 @@ try{
  // Export page two and all matches for each Unified Search record type.
  for(const region of ['tucson','phoenix'])for(const type of ['Sources','Questions','Funding','Updates','Projects'])for(const scope of ['current','all'])for(const detail of ['compact','full']){
   await page.goto(pathToFileURL(root+(region==='phoenix'?'/phoenix':'')+'/search.html').href);
+  await selectSearchRegion(page,region);
   await page.locator('#type').selectOption(type);
   await page.locator('#next').click();
   const state=await page.locator('#page-count').innerText();
@@ -146,7 +148,9 @@ try{
  // Actual browser accessibility trees, not a claim of ChromeVox speech.
  const cdp=await page.context().newCDPSession(page);
  for(const path of ['evidence.html','phoenix/records.html','search.html','phoenix/search.html']){
-  await page.goto(pathToFileURL(root+'/'+path).href);await page.reload();const ax=(await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored);
+  await page.goto(pathToFileURL(root+'/'+path).href);
+  if(path==='phoenix/search.html')await page.waitForURL(pathToFileURL(root+'/search.html').href);
+  await page.reload();const ax=(await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored);
   for(const role of ['main','heading','button','combobox'])assert(ax.some(n=>n.role?.value===role),path+' exposes '+role);
   for(const n of ax.filter(n=>['button','combobox','textbox','checkbox'].includes(n.role?.value)))assert(n.name?.value,path+' unnamed control');
   if(path==='evidence.html'){for(const name of ['List to print','Records to print','Evidence detail'])assert(ax.some(n=>n.role?.value==='combobox'&&n.name?.value===name),name);assert(ax.filter(n=>n.role?.value==='status').length>=2,'Independent register status announcements');}

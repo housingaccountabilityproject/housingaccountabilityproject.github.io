@@ -45,12 +45,12 @@ try {
     ['Understand the research','Phoenix glossary','/phoenix/glossary.html'],
   ];
   const extraLabels = {
-    tucson: ['Research Updates','Findings','Watchlist','Earlier Regional Overview'],
-    phoenix: ['Capital Fund Guide','Comparisons','Watchlist','Earlier Regional Overview'],
+    tucson: ['Research Updates','Findings','Earlier Regional Overview'],
+    phoenix: ['Capital Fund Guide','Comparisons','Earlier Regional Overview'],
   };
-  for (const [region, edition, first, search, funding] of [
-    ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','/search.html','/funding-explorer.html'],
-    ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','/phoenix/search.html','/phoenix/records.html#view-funding'],
+  for (const [region, edition, first, browse, funding] of [
+    ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','Browse Tucson & Pima County','/funding-explorer.html'],
+    ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','Browse Phoenix & Maricopa County','/phoenix/records.html#view-funding'],
   ]) {
     await run(region, async () => {
       for (const width of [320,390,768,1024,1440]) {
@@ -58,16 +58,19 @@ try {
         await open('/library.html#'+region);
         await fits();
         const card=page.locator('#'+region);
-        const current=card.getByRole('link',{name:'Current Edition',exact:true});
+        const current=card.getByRole('link',{name:browse,exact:true});
         assert.equal(await current.getAttribute('href'),edition.slice(1));
-        assert.deepEqual(await card.locator('.library-task-grid a span').allTextContents(),
-          ['Housing Projects','Funding Records','Questions & Records','Browse the Evidence']);
+        assert.equal(await page.locator('.library-task-grid').count(),0);
+        const search=page.getByRole('link',{name:'Search records',exact:true});
+        assert.equal(await search.count(),1);
+        assert.equal(await search.getAttribute('href'),'/search.html');
+        assert.equal(await card.getByRole('link',{name:'Research Archive',exact:true}).getAttribute('href'),'archive-'+region+'.html');
         const duplicateCount=await page.locator('main a').evaluateAll(nodes=>{
           const hrefs=nodes.map(a=>a.getAttribute('href'));
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a').count(),32);
+        assert.equal(await page.locator('main a').count(),21);
         assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
           ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
@@ -84,17 +87,37 @@ try {
         }
         await fits();
         const report=sharedLinks.find(([, , target]) => target === first);
-        for (const [name,target,scope] of [['Current Edition',edition,card],
-          [report[1],first,page.getByRole('region',{name:report[0],exact:true})],
-          ['Search Records',search,card],['Funding Records',funding,card]]) {
-          await open('/library.html#'+region);
-          const route=name === 'Funding Records' ? scope.getByRole('link',{name:/^Funding Records /}) : scope.getByRole('link',{name,exact:true});
-          assert.equal(await route.getAttribute('href'),target.slice(1));
+        const enter=async (route,target)=>{
+          assert.equal(await route.evaluate(a=>a.href), origin+target);
           await route.focus();
           assert(await route.evaluate(a=>a.matches(':focus-visible')), 'Link has no visible keyboard focus');
           await route.press('Enter');
           await page.waitForURL(origin+target);
+        };
+        for (const [name,target,scope] of [[browse,edition,card],
+          [report[1],first,page.getByRole('region',{name:report[0],exact:true})],
+          ['Search records','/search.html',page]]) {
+          await open('/library.html#'+region);
+          await enter(scope.getByRole('link',{name,exact:true}),target);
         }
+        assert.equal(await page.locator('#region').inputValue(),'');
+        assert.equal(await page.locator('#type').inputValue(),'');
+        // All four collections remain reachable via the earlier overview.
+        await open('/library.html#'+region);
+        await extras.press('Enter');
+        await enter(card.getByRole('link',{name:'Earlier Regional Overview',exact:true}),'/'+region+'/index.html');
+        const hero=page.locator('.mockhero nav');
+        await hero.waitFor();
+        const paths=region==='tucson'
+          ? ['/housing-projects.html',funding,'/questions-records.html','/evidence.html#sources-section']
+          : ['/phoenix/projects.html',funding,'/phoenix/questions.html','/phoenix/records.html'];
+        const topics=['Projects','Funding','Questions','Browse the evidence'];
+        for(const [i,name] of topics.entries()){
+          const link=(i===3?page.locator('.mocksources'):hero).getByRole('link',{name,exact:true});
+          assert(await link.isVisible(),name);
+          assert.equal(await link.evaluate(a=>a.href),origin+paths[i]);
+        }
+        await enter(hero.getByRole('link',{name:'Funding',exact:true}),funding);
         await open('/library.html#'+region);
         assert.equal(new URL(page.url()).hash,'#'+region);
         assert.equal(await card.getAttribute('id'),region);

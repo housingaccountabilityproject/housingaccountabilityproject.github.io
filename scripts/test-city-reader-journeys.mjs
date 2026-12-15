@@ -31,6 +31,7 @@ try {
     for(const path of all) {
       const response=await page.goto(base+'/'+path);
       assert.equal(response.status(),200,path);
+      if(path==='phoenix/search.html')await page.waitForURL(base+'/search.html');
       if (/^research-updates-archive(?:-[2-6])?\.html$/.test(path)) {
         await page.waitForURL(base+'/archive-tucson.html#archived-updates');
         assert.equal(await page.locator('main h1').count(),1,path);
@@ -42,7 +43,7 @@ try {
         const recovery = page.getByRole('navigation', {name: 'Housing help and research'});
         assert.equal(await page.locator('main h1').innerText(), 'Page not found');
         const paths = await recovery.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')));
-        assert.deepEqual(paths, ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html', '/phoenix/search.html']);
+        assert.deepEqual(paths, ['/housing-help.html', '/phoenix/housing-help.html', '/library.html', '/search.html']);
         for (const href of paths) {
           const response = await page.request.get(new URL(href, base + '/example/deep/missing').href);
           assert.equal(response.status(), 200, href);

@@ -119,6 +119,9 @@ for (const width of [390,1280]) {
     if(await page.locator('.evidence-visual details,.evidence-visual select').count()) failures.push(path+': new visual modules must not add dropdowns');
   }
   await page.goto(localPageUrl('phoenix/search.html'));
+  await page.waitForURL(localPageUrl('search.html'));
+  if(await page.locator('#region').inputValue()!=='')failures.push('Legacy search should start in All regions');
+  await page.locator('#region').selectOption('Phoenix & Maricopa County');
   const unifiedState = await page.evaluate(()=>({
     rows:Array.isArray(window.HAP_UNIFIED_RECORDS),
     count:Array.isArray(window.HAP_UNIFIED_RECORDS)?window.HAP_UNIFIED_RECORDS.length:0,

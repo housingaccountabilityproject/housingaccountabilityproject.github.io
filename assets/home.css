@@ -8,6 +8,10 @@
 .research-home .main-nav a { padding: 12px 4px; font-size: 14px; }
 .research-home .main-nav a:hover { text-decoration: underline; }
 .research-home .hero { padding: 76px 0 64px; }
+/* Fill the taller Home introduction alongside the Search link. */
+@media (min-width: 901px) {
+  .research-home .city-home-hero .city-landscape img { max-height: none; }
+}
 .research-home .home-hero { grid-template-columns: 1.5fr .8fr; gap: 72px; }
 .research-home .home-hero h1 { font-size: clamp(48px, 6vw, 80px); line-height: 1.04; }
 .research-home .eyebrow.accent { color: var(--home-accent); }

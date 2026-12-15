@@ -66,15 +66,27 @@ try {
     });
   }
   await run('tucson-housing-help-search', async () => {
-    await open('/search-all.html');
-    const query = page.locator('#site-query');
+    await open('/search.html');
+    const query = page.locator('#q');
     await query.fill('"call for an eligibility screening"');
     await query.press('Enter');
-    const hit = page.locator('#search-results a[href="housing-help.html#help-links"]');
+    const result = page.locator('#groups a[data-open="tucson:passage:housing-help.html#help-links"]');
+    assert.equal(await result.count(),1);
+    await result.press('Enter');
+    assert.equal(await page.locator('#record-title').innerText(),'Start with Official Local Resources');
+    const official = 'https://housingaccountabilityproject.org/housing-help.html';
+    const hit = page.locator(`#detail a[href="${official}#help-links"]`);
     assert.equal(await hit.count(),1);
+    // Serve the same destination locally. The browser must retain the clicked fragment.
+    await page.route(official,route=>route.fulfill({status:302,headers:{location:origin+'/housing-help.html'}}));
     await hit.press('Enter');
     await page.waitForURL(origin+'/housing-help.html#help-links');
-    assert(await page.getByRole('heading',{name:'Pima County Emergency Services Program'}).count());
+    assert(await page.locator('#help-links:target').isVisible());
+    const program=page.locator('section[aria-labelledby="help-links"] article').filter({
+      has:page.getByRole('heading',{name:'Pima County Emergency Services Program',exact:true})
+    });
+    assert.equal(await program.count(),1);
+    assert.match(clean(await program.innerText()),/call for an eligibility screening/i);
   });
 } finally {
   writeFileSync(join(output,'results.json'), JSON.stringify({
