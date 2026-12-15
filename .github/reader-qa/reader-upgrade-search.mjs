@@ -128,6 +128,35 @@ if (process.argv[2] === '--assertion-self-test') {
 
 verifyPhoenixFundingScopeInCi();
 
+// Validate each reviewed primary source before comparing with the original
+// inventory. Only the source column is restored in the in-memory copy.
+function originalSourceFields(baseline) {
+  const caper='https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf';
+  const explorer='tucson:tucson:funding-explorer.html#';
+  const sources=new Map([
+    [explorer+'fund-pub-001',[caper+'#page=13']],
+    [explorer+'fund-pub-003',[caper+'#page=13']],
+    [explorer+'fund-pub-006',[caper+'#page=9']],
+    [explorer+'fund-pub-007',['https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/MAYOR%20AND%20COUNCIL%20COMMUNICATION_%20PHA_OCT20-26-19.pdf?meetingId=1987&documentType=Agenda&itemId=80473&publishId=206278&isSection=False#page=1']],
+    [explorer+'coc-request-2026',['https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=36']],
+    [explorer+'federal-allocations-2026',['https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx']],
+    [explorer+'county-funding-fy27-q1',[site+'/docs/reports/one-pima-fy2027-q1-original.pdf#page=2',
+      'https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2']],
+    ['phoenix:phoenix:BELL-06',['https://publicrecordssearch.phoenix.gov/#ccaOrdinances',
+      'https://webapi.legistar.com/v1/phoenix/matters/15733']],
+  ]);
+  const original=baseline.map(fields=>{
+    const [key,,,,live,url]=fields;
+    if(!sources.has(key)) return fields;
+    const [expected,prior=live]=sources.get(key);
+    assert.equal(url,expected,key+' reviewed primary source');
+    sources.delete(key);
+    return fields.with(5,prior);
+  });
+  assert.equal(sources.size,0,'all eight reviewed primary sources present');
+  return original;
+}
+
 const [built, output] = process.argv.slice(2);
 assert(built && output);
 mkdirSync(output, { recursive:true });
@@ -269,7 +298,7 @@ try {
       assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1873,'three shared regional records');
       assert.equal(new Set(baseline.map(([key])=>key)).size,1867,'no duplicate baseline keys');
       assert.equal(new Set(baseline.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared baseline regional records');
-      const digest=createHash('sha256').update(baseline.map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
+      const digest=createHash('sha256').update(originalSourceFields(baseline).map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
       assert.equal(digest,'532be137fd6264c655f2fba74c351e7e23340de5e33c50e28bea364624dc07a0',
         '749ab1e IDs, regional keys, types, destinations, original sources and indexed years');
     },390);

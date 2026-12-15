@@ -400,7 +400,7 @@
       "document_type": "activity-data",
       "reporting_years": [],
       "year_status": "unresolved",
-      "date_basis": "HUD item says September 2026 coverage; the service layer says December 2025 and Data.gov says June 2026. Exact data-refresh date is unverified.",
+      "date_basis": "December 15, 2026 update. HUD’s HOME item and Data.gov now describe coverage through September 2026. HUD’s service layer still says December 2025. The actual cutoff and refresh date remain unverified. On November 8, 2026, Data.gov listed June 2026.",
       "date_basis_url": "projects/25th-at-bell.html#HOME-dataset-vintage",
       "retrieved_on": "2026-11-08"
     },

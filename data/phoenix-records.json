@@ -1559,7 +1559,7 @@
         "document_type": "activity-data",
         "reporting_years": [],
         "year_status": "unresolved",
-        "date_basis": "HUD item says September 2026 coverage; the service layer says December 2025 and Data.gov says June 2026. Exact data-refresh date is unverified.",
+        "date_basis": "December 15, 2026 update. HUD’s HOME item and Data.gov now describe coverage through September 2026. HUD’s service layer still says December 2025. The actual cutoff and refresh date remain unverified. On November 8, 2026, Data.gov listed June 2026.",
         "date_basis_url": "projects/25th-at-bell.html#HOME-dataset-vintage",
         "retrieved_on": "2026-11-08"
       }
@@ -3828,7 +3828,8 @@
         "Official activity dataset; matched physical project"
       ],
       "summary": [
-        "The matched HUD City and Arizona activities use the same address, 16801 N 25th St, and each reports 53 total units."
+        "The matched HUD City and Arizona activities use the same address, 16801 N 25th St, and each reports 53 total units.",
+        "December 15, 2026 update. HUD’s HOME item and Data.gov now describe coverage through September 2026. HUD’s service layer still says December 2025. The actual cutoff and refresh date remain unverified."
       ],
       "context": [
         "Period / event date HUD item-stated coverage: September 2026; retrieved November 8, 2026. Project scope 25th @ Bell, 16801 N. 25th Street, Phoenix, Arizona; one physical development",
@@ -3836,7 +3837,7 @@
       ],
       "limitations": [
         "Limit of the record. Two funding activities do not create 106 apartments.",
-        "September 2026 is the official HUD item’s stated coverage, not an independently verified data-refresh date. Other official descriptors give older coverage dates; see the dataset-vintage note."
+        "On November 8, 2026, Data.gov listed June 2026. A coverage label does not verify a refresh date."
       ],
       "source_ids": [
         "PHX-EXT-PROJECT-210",
@@ -3860,7 +3861,13 @@
           "locator": "PHX-EXT-PROJECT-203 · Item 3f71ffeddbc34af090cbe1a9974af7cf: description → Date of Coverage: 09/2026; owner = HUD.Official.Content; title = HOME Program Activity; url identifies the HOME_Program_Activity/FeatureServer."
         }
       ],
-      "page_url": "projects/25th-at-bell.html#BELL-02"
+      "page_url": "projects/25th-at-bell.html#BELL-02",
+      "access_links": [
+        {
+          "title": "Compare the November 8 snapshot and December 15 update",
+          "url": "projects/25th-at-bell.html#HOME-dataset-vintage"
+        }
+      ]
     },
     {
       "id": "BELL-11",
@@ -3924,7 +3931,8 @@
         "Dataset-vintage note · HUD HOME activity records"
       ],
       "summary": [
-        "The official HUD item states coverage of September 2026 and points to the same HOME service used for these activity records. The service-layer description says coverage through December 2025, while the Data.gov description says June 2026. These metadata descriptions disagree. The exact data-refresh date has not been independently established. All retained records were retrieved November 8, 2026."
+        "December 15, 2026 update. HUD’s HOME item and Data.gov now describe coverage through September 2026. HUD’s service layer still says December 2025. The actual cutoff and refresh date remain unverified.",
+        "November 8, 2026 snapshot. The official HUD item states coverage of September 2026 and points to the same HOME service used for these activity records. The service-layer description says coverage through December 2025, while the Data.gov description says June 2026. These metadata descriptions disagree. The exact data-refresh date has not been independently established. All retained records were retrieved November 8, 2026."
       ],
       "context": [],
       "limitations": [
@@ -3958,7 +3966,7 @@
           ],
           "title": "Data.gov coverage description",
           "url": "https://catalog.data.gov/dataset/home-program-activity",
-          "locator": "PHX-EXT-PROJECT-201 · Dataset description: Date of Coverage: 06/2026; distribution/contentUrl points to the same HOME_Program_Activity/FeatureServer/0."
+          "locator": "PHX-EXT-PROJECT-201 · November 8, 2026 snapshot · Dataset description: Date of Coverage: 06/2026; distribution/contentUrl points to the same HOME_Program_Activity/FeatureServer/0."
         }
       ],
       "page_url": "projects/25th-at-bell.html#HOME-dataset-vintage"
@@ -4120,6 +4128,7 @@
       ],
       "context": [
         "Period / event date 2020-04-01 Project scope 25th @ Bell, 16801 N. 25th Street, Phoenix, Arizona; one physical development",
+        "In Phoenix City Clerk Public Records Search, select Document ID, enter the number only and choose the indicated record type. File 20-0592, matter 15733.",
         "BELL-06 · PHX-XP-BELL"
       ],
       "limitations": [
@@ -4134,7 +4143,7 @@
           "source_ids": [
             "PHX-PROJECT-024"
           ],
-          "title": "Council adoption and date metadata",
+          "title": "Original Council adoption and date metadata · 20-0592, matter 15733",
           "url": "https://webapi.legistar.com/v1/phoenix/matters/15733",
           "locator": "PHX-PROJECT-024 · Matter 15733: MatterStatusName and MatterPassedDate (adopted status and April 1, 2020 date)"
         },
@@ -4142,12 +4151,27 @@
           "source_ids": [
             "PHX-PROJECT-025"
           ],
-          "title": "Council authorization terms",
+          "title": "Original Council authorization terms · 20-0592",
           "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=15733&M=R&N=TextL5",
           "locator": "PHX-PROJECT-025 · MatterTextPlain: Description, Procurement Information and Financial Impact"
         }
       ],
-      "page_url": "projects/25th-at-bell.html#BELL-06"
+      "page_url": "projects/25th-at-bell.html#BELL-06",
+      "access_links": [
+        {
+          "title": "Phoenix City Clerk · Ordinances · Document ID 46492 (ORD46492-S) · S-46492, pp. 1–2, §§1–3 and passage date",
+          "url": "https://publicrecordssearch.phoenix.gov/#ccaOrdinances"
+        },
+        {
+          "title": "City Council reports · Document ID 218476 (GEN218476) · item 38, pp. 1–3, Financial Impact on p. 2",
+          "url": "https://publicrecordssearch.phoenix.gov/#ccaCouncilReports"
+        },
+        {
+          "title": "Meeting Minutes · Document ID 174505 (MIN174505) · item 38, pp. 51–53, adoption on p. 53",
+          "url": "https://publicrecordssearch.phoenix.gov/#searchMM"
+        }
+      ],
+      "lookup_instructions": "In Phoenix City Clerk Public Records Search, select Document ID, enter the number only and choose the indicated record type. File 20-0592, matter 15733."
     },
     {
       "id": "BELL-07",
