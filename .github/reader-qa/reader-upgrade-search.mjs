@@ -412,9 +412,9 @@ try {
     const shown=[];
     for(let offset=0;offset<ids.length;offset+=6) {
       if(offset) await page.locator('#next').press('Enter');
-      shown.push(...await page.locator('#groups article').evaluateAll(cards=>cards.map(c=>c.querySelector('p.meta:last-of-type').innerText)));
+      shown.push(...await page.locator('#groups article').evaluateAll(cards=>cards.map(c=>c.querySelector('p.card-id').innerText)));
     }
-    assert.deepEqual(shown.sort(),ids.sort(),'reviewed source years plus exactly the matching register rows');
+    assert.deepEqual(shown.sort(),ids.map(id=>'Record ID: '+id).sort(),'reviewed source years plus exactly the matching register rows');
   });
   await run('phoenix-funding-unknown',phoenix,async page=>{
     await chooseFundingYear(page,'__unindexed');
@@ -435,7 +435,7 @@ try {
     ['PHX-R4-002','https://www.linkedin.com/posts/r4-capital-llc_r4-capital-recently-celebrated-the-grand-activity-7309942844494917633-PNhR'],
   ]) await run('phoenix-manor-'+id,phoenix,async page=>{
     await search(page,'PHX-WEB-028');
-    const row=page.locator('#groups article').filter({has:page.getByText(id,{exact:true})});
+    const row=page.locator('#groups article').filter({has:page.getByText('Record ID: '+id,{exact:true})});
     assert.equal(await row.count(),1,id+' is a unique source cross-reference');
     assert.equal(await detail(page,'phoenix:phoenix:source-'+id),site+'/phoenix/records.html#source-'+id);
     assert.equal(await page.locator('#detail .sourceblock a').first().getAttribute('href'),source,id+' original source');
