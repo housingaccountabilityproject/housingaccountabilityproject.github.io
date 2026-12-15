@@ -274,7 +274,13 @@ async function openSearch(width,scope){
  await selectSearchRegion(page,scope);
  return page;
 }
-const cardIds=page=>page.locator('#groups article.card').evaluateAll(ns=>ns.map(n=>n.querySelector('p.meta:last-of-type').innerText));
+async function cardIds(page){
+ const labels=await page.locator('#groups article.card').evaluateAll(cards=>cards.map(c=>c.querySelector('p.card-id').innerText));
+ return labels.map(label=>{
+  assert.match(label,/^Record ID: \S+$/);
+  return label.slice('Record ID: '.length);
+ });
+}
 async function fundingSearch(width,scope){
  const page=await openSearch(width,scope);
  await page.getByRole('button',{name:'Funding',exact:true}).click();
@@ -403,7 +409,8 @@ async function searchPrint(width,scope){
  if(await page.locator('#more-filters').getAttribute('open')===null)await page.locator('#more-filters summary').click();
  const card=page.locator('#groups article.card').first();
  const period=scope==='tucson'?'Unknown / not established':'HUD PY2027–2028 HOME competitions';
- assert((await card.locator('.meta').first().innerText()).includes(period),'visible period matches the chosen year basis');
+ const cardPeriod=scope==='tucson'?'Funding/payment period not established':period;
+ assert((await card.locator('.meta').first().innerText()).includes(cardPeriod),'visible period matches the chosen year basis');
  assert((await card.innerText()).includes(reviewDate),'period evidence review date remains distinct from action dates');
  if(width===390||width===1280)await card.screenshot({path:`${output}/${width}-${scope}-search-selected-record.png`});
  const ax=await page.locator('#search').ariaSnapshot();assert.match(ax,/combobox "Year"/);writeFileSync(`${output}/${width}-${surface}-accessibility.txt`,ax);
@@ -450,7 +457,7 @@ async function priceCards(width){
  await canonical.close();
  const search=await fundingSearch(width,'tucson');
  await search.locator('#year').selectOption('2025');
- const card=search.locator('#groups article.card').filter({has:search.getByText(priceId,{exact:true})});
+ const card=search.locator('#groups article.card').filter({has:search.getByText('Record ID: '+priceId,{exact:true})});
  assert.equal(await card.count(),1,'one PRICE card on the title-ordered first page');
  checkPrice(await card.innerText(),'PRICE search');
  await fits(search,'PRICE search record');

@@ -7,6 +7,8 @@ on:
       - 'feed.xml'
       - 'assets/search-index.js'
       - 'assets/unified-search-data.js'
+      - 'assets/unified-search.css'
+      - 'assets/unified-search.js'
       - '**.html'
       - 'assets/research-center*'
       - 'scripts/site-smoke-test.mjs'
