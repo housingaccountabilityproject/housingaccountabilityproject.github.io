@@ -67,7 +67,7 @@ for sid in ('PHX-R4-001','PHX-R4-002'):
 # also update the shared coverage note and its activity-query description.
 # Pin every non-filter field, including the reviewed changes, without omissions.
 assert len(original)==1867
-assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='5437c2284474c502208c1890cf59b66fd60051fe1bf9959b82d4116951b8f80e'
+assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='d5a51bf078b8d2e6e51af1d5087370f24685990342b0c1c1d1491c32b5dcc30a'
 funding=[r for r in rows if r['type']=='Funding']
 # Independently verify each source-type/program pairing on the funding card.
 plans='Plans & performance reports'

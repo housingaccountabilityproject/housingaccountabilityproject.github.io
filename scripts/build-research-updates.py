@@ -117,6 +117,21 @@ def verify_inventory(root=ROOT):
     approved_insert = '<p data-feed-exclude="true">Past scheduled session. Tucson Housing and Community Development scheduled a listening session on a potential Community Preference Policy for December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
     assert current.count(approved_insert) == 1, 'Expected exactly one approved listening-session insertion'
     historical = current.replace(approved_insert, '', 1)
+    # Match the exact current notices before applying historical checks.
+    # The original deadline addendum and all inventory assertions still
+    # run below against the pinned pre-correction articles in release #166.
+    initial = subprocess.check_output(
+        ['git', 'show', '70288c8850be3019eff0006869d22d740aab5c81:' + PAGE], cwd=ROOT, text=True)
+    notices = {
+        'pchip-qa-2026-11-24': '7701c771eb0f5956d1bd2944caee60b3ff91378f3d5b6f610ad61f10679fc034',
+    }
+    for key, digest in notices.items():
+        pattern = r'<article id="' + re.escape(key) + r'">.*?</article>'
+        updated, = re.findall(pattern, historical, re.S)
+        previous, = re.findall(pattern, initial, re.S)
+        assert hashlib.sha256(updated.encode()).hexdigest() == digest, ('Unexpected notice change', key)
+        historical = historical.replace(updated, previous, 1)
+    # End current notices.
     deadline_note = '<p>December 4, 2026 is the last day for program questions about CDBG public services and ESG proposals. After that date, the City will answer technical questions about submitting an application, including formatting problems, at HCDGrants@tucsonaz.gov.</p><p>Deadline and submission instructions checked December 4, 2026. <a href="https://tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28_pchip_hcdgrants_qa_dec_1_26-1.pdf">December 1 applicant Q&amp;A</a> · <a href="https://www.tucsonaz.gov/files/sharedassets/public/v/2/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-cdbg-rfp.pdf#page=28">CDBG instructions, page 28</a> · <a href="https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/hub-sites/pchip/pchip-fy28/fy28-cot-p-chip-esg-rfp.pdf#page=34">ESG instructions, page 34</a>.</p>'
     assert historical.count(deadline_note) == 1, 'Expected the dated CDBG and ESG clarification'
     historical = historical.replace(deadline_note, '', 1)
