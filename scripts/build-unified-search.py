@@ -267,8 +267,13 @@ question_cards=load('_data/phoenix_question_cards.json')
 for r in rows:
     if r['scope']!='phoenix' or r['type']!='Questions': continue
     known=question_cards.get(r['id'],{}).get('known','')
-    if re.search(r'certificates? of occupancy',known,re.I) and re.search(r'https://apps-secure\.phoenix\.gov/[^ )]+ReportType=COFO',known,re.I):
+    if re.search(r'certificates? of occupancy',known,re.I) and re.search(r'https://pddonline\.phoenix\.gov/Search/Reports/PDDReport\?PID=289896[34]&ReportType=COFO',known,re.I):
         if 'Certificates & inspections' not in r['filterSourceTypes']: r['filterSourceTypes'].append('Certificates & inspections')
+# The short Bell summary points readers to the full answer and both certificates.
+bell=by_scope_id['phoenix','question-bell-06']
+assert 'Certificates & inspections' in bell['filterSourceTypes']
+bell['citations'].append({'url':SITE+'phoenix/questions.html#need-question-bell-06',
+                          'label':'Bell · Building 1 (COFO-2501197) and Building 2 (COFO-2501198)'})
 # These reviewed period citations support the four cards and their printouts.
 # Append after classification so they do not create new program associations.
 for rid,count in [('PHX-WEB-039',2),('PHX-WEB-040',2),('PHX-WEB-043',1),('PHX-WEB-049',1)]:
@@ -296,6 +301,16 @@ for rid in ('BELL-02','BELL-06'):
         query=by_scope_id['phoenix','PHX-EXT-PROJECT-210']
         assert access[0]['url']==absolute(registry[query['id']]['metadata']['date_basis_url'],SITE+'phoenix/')
         query['citations'].extend(access)
+
+# Link the earlier award snapshot to the existing adjustment and its transaction.
+# These are reading links only, not new rows or filter memberships.
+capital=by_scope_id['phoenix','PHX-CFP-WEB-005']
+adjustment=by_scope_id['phoenix','PHX-FUND-1002']
+access=[{'url':absolute(a['url'],SITE+'phoenix/'),'label':a['title']}
+        for a in public_records['PHX-CFP-WEB-005']['access_links']]
+assert [c['url'] for c in access]==[adjustment['live'],adjustment['url']]
+assert adjustment['locator'] in access[1]['label']
+capital['citations'].extend(access)
 
 # Nine reviewed public findings use their existing records and destinations.
 for finding in load('data/unified-nine-findings-review.json'):

@@ -3603,20 +3603,20 @@
       "aliases": [],
       "topic": "capital",
       "kind": "difference",
-      "title": "Capital Fund: unexplained published-source difference",
+      "title": "Capital Fund adjustment and published amounts",
       "labels": [
-        "Unexplained published-source discrepancy · Not a cash transaction"
+        "Increase in HUD’s commitment · Reason unverified"
       ],
       "summary": [
-        "The current master ACC amount is $28,849 higher than the separately published 2026 formula workbook total. The reviewed records do not explain the transaction, date or reason linking the two amounts."
+        "December 15, 2026 update. On September 25, 2026, HUD increased its federal commitment to Phoenix by $28,849. The increase accounts for the difference between the $2,813,904 formula amount and the $2,842,753 master ACC schedule."
       ],
       "context": [
         "Scope Phoenix AZ001, federal grant year 2026; current master ACC schedule versus the separately published formula workbook. Period and source date Formula effective-date cell: April 1, 2026. Current master ACC file: index marked updated September 28, 2026. Both retrieved November 8, 2026.",
-        "Financial stage: Arithmetic difference between two published source amounts, not a verified revision transaction.",
+        "Financial stage: Increase in federal commitment already included in the updated schedule.",
         "PHX-CFP-WEB-005 · Arithmetic: 2,842,753 − 2,813,904 = 28,849"
       ],
       "limitations": [
-        "What this does not show This is not evidence of missing money, a cash receipt or a verified award revision. A published file-update date is not a Phoenix transaction date."
+        "What this does not show The reason for the adjustment, City receipt and spending remain unverified. The difference alone does not establish missing money."
       ],
       "source_ids": [
         "PHX-CFP-011",
@@ -3649,7 +3649,17 @@
           "locator": "PHX-CFP-001 · FY2026 section: “2026 ACC Amendments (MS Excel) (UPDATED AS OF 9/28/2026 )”; retained extraction line 18"
         }
       ],
-      "page_url": "capital-fund.html#PHX-CFP-WEB-005"
+      "page_url": "capital-fund.html#PHX-CFP-WEB-005",
+      "access_links": [
+        {
+          "title": "PHX-FUND-1002 · September 25, 2026 increase in HUD’s commitment",
+          "url": "records.html#PHX-FUND-1002"
+        },
+        {
+          "title": "USAspending · Award AZ20P00150126, transaction 2026-09-25262680093747",
+          "url": "https://www.usaspending.gov/award/ASST_NON_AZ20P00150126_086"
+        }
+      ]
     },
     {
       "id": "PHX-CFP-WEB-006",
