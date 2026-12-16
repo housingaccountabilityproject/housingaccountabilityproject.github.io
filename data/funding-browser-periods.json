@@ -3852,8 +3852,8 @@
             "matchingBasis": "literal source-stated funding or award year; not an active period or spending date",
             "evidence": [
               {
-                "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D",
-                "locator": "Item 75, S-49820, Financial Impact, printed p. 286",
+                "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/6-14-23%20formal%20minutes.pdf#page=82",
+                "locator": "Council minutes, item 75, S-49820, Financial Impact, PDF p. 82",
                 "basis": "The Council report says these pools were available to the round; it does not establish project use, allocation split, draw, payment, or agreement term.",
                 "checkedOn": "2026-12-05"
               }
@@ -3892,8 +3892,8 @@
         "explanation": "Supported year labels are retained as stated. Unknown project allocation, active agreement term, or other components remain unknown; a filter match is not proof of draw, payment, or spending.",
         "evidence": [
           {
-            "url": "https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D",
-            "locator": "Item 75, S-49820, Financial Impact, printed p. 286",
+            "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/6-14-23%20formal%20minutes.pdf#page=82",
+            "locator": "Council minutes, item 75, S-49820, Financial Impact, PDF p. 82",
             "basis": "The Council report says these pools were available to the round; it does not establish project use, allocation split, draw, payment, or agreement term.",
             "checkedOn": "2026-12-05"
           },

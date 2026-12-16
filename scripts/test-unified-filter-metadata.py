@@ -46,7 +46,7 @@ for rid,count in [('PHX-WEB-039',2),('PHX-WEB-040',2),('PHX-WEB-043',1),('PHX-WE
  added[rid]=record['citations'][-count:]
  assert added[rid]==[{'url':e['url'],'label':e['locator']} for e in evidence]
  record['citations']=record['citations'][:-count]
-assert hashlib.sha256(json.dumps(added,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='c65bf97f0528b977f163bc37f7532684839f400ff35ee1d7a57c36a677487abd'
+assert hashlib.sha256(json.dumps(added,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='a01dcae74a5f9e6056425003e85ebf3a87d4c5a9df012703c0c64ccc83238d33'
 annotation=next(r for r in annotations if r['scope']=='tucson' and r['id']=='county-price-funding-2026')
 parts=annotation['programPeriod']['periods'][1:4]
 prefix=annotation['readerExplanation']+' '+' '.join([f"{p['label']}: July 1, 2026–June 30, 2029" for p in parts[:2]]+[parts[2]['label']])+' '
@@ -67,7 +67,7 @@ for sid in ('PHX-R4-001','PHX-R4-002'):
 # also update the shared coverage note and its activity-query description.
 # Pin every non-filter field, including the reviewed changes, without omissions.
 assert len(original)==1867
-assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='824096b50ed5818b3274f2d8eccb313cd593364cb017215f6f06c361c6a3e2e4'
+assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='99664aed904ac59363d5dcf47afd7c171f64a1eaa96d95f8a6183230050b27f6'
 funding=[r for r in rows if r['type']=='Funding']
 # Independently verify each source-type/program pairing on the funding card.
 plans='Plans & performance reports'

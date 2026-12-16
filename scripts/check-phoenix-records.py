@@ -18,7 +18,7 @@ sources = {s['id']: s for s in data['sources']}
 assert len(sources) == len(data['sources']) == 76
 metadata = json.loads((ROOT / 'data/phoenix-source-metadata.json').read_text())
 assert set(metadata['sources']) == set(sources), 'Every indexed source needs explicit navigation metadata'
-assert metadata['source_record_scopes'] == {'PHX-AZ-003': ['PHX-WEB-029']}, 'Auditor report source is scoped to the approved La Victoria finding only'
+assert metadata['source_record_scopes'] == {'PHX-AZ-003': ['PHX-WEB-029'], 'PHX-SHELTER-001': ['PHX-WEB-030']}, 'Shared documents retain their existing La Victoria and shelter source identities'
 for sid, source in sources.items():
     value = source['metadata']
     assert value == metadata['sources'][sid]
@@ -205,7 +205,8 @@ moreland = html.parse(str(ROOT / 'phoenix/projects/moreland.html'))
 phase_one = record_map['PHX-WEB-009']
 phase_one_pdf, = [item for item in phase_one['citations'] if item['source_ids'] == ['PHX-EXT-PROJECT-005']]
 assert 'S-49424' in phase_one['summary'][0] and 'planned 132-unit' in phase_one['summary'][0]
-assert phase_one_pdf['url'].startswith('https://apps-secure.phoenix.gov/PublicRecordsSearch/') and phase_one_pdf['url'].endswith('#page=1')
+assert phase_one_pdf['url'] == 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/2-15-23%20formal%20agenda%20-%20final.pdf#page=96'
+assert 'Council agenda' in phase_one_pdf['title'] and 'S-49424' in phase_one_pdf['title']
 assert moreland.xpath('//*[@id="sources"]//a[@href=$url]', url=phase_one_pdf['url'])
 for rid in ['PHX-WEB-007','PHX-WEB-009','PHX-WEB-010']:
     panel = moreland.xpath('//*[@data-origin-record=$id]', id=rid)[0]

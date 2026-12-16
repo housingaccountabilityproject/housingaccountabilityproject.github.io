@@ -1225,6 +1225,9 @@
   "source_record_scopes": {
     "PHX-AZ-003": [
       "PHX-WEB-029"
+    ],
+    "PHX-SHELTER-001": [
+      "PHX-WEB-030"
     ]
   }
 }
