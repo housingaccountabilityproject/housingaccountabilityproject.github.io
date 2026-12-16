@@ -9259,6 +9259,1862 @@
         "checked_on": "2026-12-12",
         "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
       }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2008-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, PIMA COUNTY row, CDBG column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2008-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, PIMA COUNTY row, ESG column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-PIMA-COUNTY-HOME",
+      "key": "tucson:FFY2008-PIMA-COUNTY-HOME",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, PIMA COUNTY row, HOME column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-TUCSON-CDBG",
+      "key": "tucson:FFY2008-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, TUCSON row, CDBG column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-TUCSON-ESG",
+      "key": "tucson:FFY2008-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, TUCSON row, ESG column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-TUCSON-HOME",
+      "key": "tucson:FFY2008-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, TUCSON row, HOME column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2008-TUCSON-HOPWA",
+      "key": "tucson:FFY2008-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2008"
+        ],
+        "label": "Federal FY2008",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 81 (printed 71), Table 9.1, TUCSON row, HOPWA column. Source credited to HUD.",
+            "url": "https://capla.arizona.edu/sites/default/files/Housing%20Arizona%20-%20Arizona%20Town%20Hall%20Background%20Report%202008_0.pdf#page=81"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2009-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Pima County row / CDBG column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2009-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Pima County row / ESG column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-PIMA-COUNTY-HOME",
+      "key": "tucson:FFY2009-PIMA-COUNTY-HOME",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Pima County row / HOME column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-PIMA-COUNTY-HOPWA",
+      "key": "tucson:FFY2009-PIMA-COUNTY-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Pima County row / HOPWA column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-TUCSON-CDBG",
+      "key": "tucson:FFY2009-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Tucson row / CDBG column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-TUCSON-ESG",
+      "key": "tucson:FFY2009-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Tucson row / ESG column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-TUCSON-HOME",
+      "key": "tucson:FFY2009-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Tucson row / HOME column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2009-TUCSON-HOPWA",
+      "key": "tucson:FFY2009-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2009"
+        ],
+        "label": "Federal FY2009",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p.64. printed b-i. Table 6. Tucson row / HOPWA column",
+            "url": "https://www.azauditor.gov/sites/default/files/2023-11/10-05Report_0.pdf#page=64"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2010-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2010-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2010"
+        ],
+        "label": "Federal FY2010",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2010 Funds, 2010 CDBG Allocation. HUD reporting window 2010-07-01 through 2011-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2010.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2011-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2011-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2011"
+        ],
+        "label": "Federal FY2011",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2011 Funds, 2011 CDBG Allocation. HUD reporting window 2011-07-01 through 2012-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2011.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2012-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2012-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2012"
+        ],
+        "label": "Federal FY2012",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2012 Funds, 2012 CDBG Allocation. HUD reporting window 2012-07-01 through 2013-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2012.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2013-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2013-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2013"
+        ],
+        "label": "Federal FY2013",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2013 Funds, 2013 CDBG Allocation. HUD reporting window 2013-07-01 through 2014-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2013.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2014-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2014-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2014"
+        ],
+        "label": "Federal FY2014",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2014 Funds, 2014 CDBG Allocation. HUD reporting window 2014-07-01 through 2015-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2014.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2014-TUCSON-CDBG",
+      "key": "tucson:FFY2014-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2014"
+        ],
+        "label": "Federal FY2014",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, TUCSON,AZ, Program Year 2014 Funds, 2014 CDBG Allocation. HUD reporting window 2014-07-01 through 2015-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_TUCS-AZ_AZ_2014.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2014-TUCSON-ESG",
+      "key": "tucson:FFY2014-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2014"
+        ],
+        "label": "Federal FY2014",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 5, Five Year History, PY 2014, ESG column. HUD grant year separately matched to the federal award.",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/human_services_plan_may_2016.pdf#page=5"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2014-TUCSON-HOPWA",
+      "key": "tucson:FFY2014-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2014"
+        ],
+        "label": "Federal FY2014",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 5, Five Year History, PY 2014, HOPWA column. HUD grant year separately matched to the federal award.",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/human_services_plan_may_2016.pdf#page=5"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2015-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2015 Funds, 2015 CDBG Allocation. HUD reporting window 2015-07-01 through 2016-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2015.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2015-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 1610 · Pima County PY2015 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/1610?fileName=20152015201607281608AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-TUCSON-CDBG",
+      "key": "tucson:FFY2015-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, TUCSON,AZ, Program Year 2015 Funds, 2015 CDBG Allocation. HUD reporting window 2015-07-01 through 2016-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_TUCS-AZ_AZ_2015.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-TUCSON-ESG",
+      "key": "tucson:FFY2015-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 1611 · Tucson PY2015 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/1611?fileName=20152015201607281608AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-TUCSON-HOME",
+      "key": "tucson:FFY2015-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 1611 · Tucson PY2015 Annual Action Plan · AP-15 Expected Resources, HOME public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/1611?fileName=20152015201607281608AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2015-TUCSON-HOPWA",
+      "key": "tucson:FFY2015-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 1611 · Tucson PY2015 Annual Action Plan · AP-15 Expected Resources, HOPWA public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/1611?fileName=20152015201607281608AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2016-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Pima County KEY 049019, CDBG16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2016-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Pima County KEY 049019, ESG16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-PIMA-COUNTY-HOME",
+      "key": "tucson:FFY2016-PIMA-COUNTY-HOME",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Pima County KEY 049019, HOME16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-PIMA-COUNTY-HOPWA",
+      "key": "tucson:FFY2016-PIMA-COUNTY-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Pima County KEY 049019, HOPWA16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-TUCSON-CDBG",
+      "key": "tucson:FFY2016-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Tucson KEY 040492, CDBG16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-TUCSON-ESG",
+      "key": "tucson:FFY2016-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Tucson KEY 040492, ESG16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-TUCSON-HOME",
+      "key": "tucson:FFY2016-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Tucson KEY 040492, HOME16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2016-TUCSON-HOPWA",
+      "key": "tucson:FFY2016-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, FY16 ALLOCATIONS - AZ, Tucson KEY 040492, HOPWA16",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2017caper_references-cdbg-home-esg-hopwa.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2017-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2017-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2017"
+        ],
+        "label": "Federal FY2017",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2017 Funds, 2017 CDBG Allocation. HUD reporting window 2017-07-01 through 2018-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2017.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2017-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2017-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2017"
+        ],
+        "label": "Federal FY2017",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 7516 · Pima County PY2017 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/7516?fileName=20172017201710201336AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2018-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2018 Funds, 2018 CDBG Allocation. HUD reporting window 2018-07-01 through 2019-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2018.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2018-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 8195 · Pima County PY2018 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/8195?fileName=20182018201809281406AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-TUCSON-CDBG",
+      "key": "tucson:FFY2018-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, TUCSON,AZ, Program Year 2018 Funds, 2018 CDBG Allocation. HUD reporting window 2018-07-01 through 2019-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_TUCS-AZ_AZ_2018.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-TUCSON-ESG",
+      "key": "tucson:FFY2018-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 8196 · Tucson PY2018 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/8196?fileName=20182018201809281406AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-TUCSON-HOME",
+      "key": "tucson:FFY2018-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 8196 · Tucson PY2018 Annual Action Plan · AP-15 Expected Resources, HOME public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/8196?fileName=20182018201809281406AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2018-TUCSON-HOPWA",
+      "key": "tucson:FFY2018-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 8196 · Tucson PY2018 Annual Action Plan · AP-15 Expected Resources, HOPWA public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/8196?fileName=20182018201809281406AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-PIMA-COUNTY-CDBG",
+      "key": "tucson:FFY2019-PIMA-COUNTY-CDBG",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, PIMA COUNTY,AZ, Program Year 2019 Funds, 2019 CDBG Allocation. HUD reporting window 2019-07-01 through 2020-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_PIMA-AZ_AZ_2019.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-PIMA-COUNTY-ESG",
+      "key": "tucson:FFY2019-PIMA-COUNTY-ESG",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 10676 · Pima County PY2019 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10676?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-TUCSON-CDBG",
+      "key": "tucson:FFY2019-TUCSON-CDBG",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1, TUCSON,AZ, Program Year 2019 Funds, 2019 CDBG Allocation. HUD reporting window 2019-07-01 through 2020-06-30.",
+            "url": "https://files.hudexchange.info/reports/published/CDBG_Perform_Grantee_TUCS-AZ_AZ_2019.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-TUCSON-ESG",
+      "key": "tucson:FFY2019-TUCSON-ESG",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 7090 · Tucson PY2019 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/7090?fileName=20192019202305031254AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-TUCSON-HOME",
+      "key": "tucson:FFY2019-TUCSON-HOME",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 7090 · Tucson PY2019 Annual Action Plan · AP-15 Expected Resources, HOME public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/7090?fileName=20192019202305031254AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "FFY2019-TUCSON-HOPWA",
+      "key": "tucson:FFY2019-TUCSON-HOPWA",
+      "programPeriod": {
+        "years": [
+          "2019"
+        ],
+        "label": "Federal FY2019",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "HUD CPD 7090 · Tucson PY2019 Annual Action Plan · AP-15 Expected Resources, HOPWA public federal row, Annual Allocation column.",
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/7090?fileName=20192019202305031254AAPCPCNSRT000000000013090000000000013090072450869XXXXTUCSONAZ.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2003",
+      "key": "tucson:CFP-AZ004-2003",
+      "programPeriod": {
+        "years": [
+          "2003"
+        ],
+        "label": "Federal FY2003",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "Arizona, district 7, AZ004, TOTAL CFP $",
+            "url": "https://archives.hud.gov/funding/phcapfund/AZ03.html"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2006",
+      "key": "tucson:CFP-AZ004-2006",
+      "programPeriod": {
+        "years": [
+          "2006"
+        ],
+        "label": "HUD award schedule 2006",
+        "kind": "HUD annual award schedule year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the hud annual award schedule year shown on the record.",
+        "evidence": [
+          {
+            "locator": "Funding Awards By State, AZ, Community Services Department of Tucson, Amount · HUD 06-061",
+            "url": "https://archives.hud.gov/news/2006/capfundrpt061.cfm#az"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2010",
+      "key": "tucson:CFP-AZ004-2010",
+      "programPeriod": {
+        "years": [
+          "2010"
+        ],
+        "label": "HUD award schedule 2010",
+        "kind": "HUD annual award schedule year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the hud annual award schedule year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 6, Arizona, Community Services Department of Tucson, Amount Granted · HUD 10-126",
+            "url": "https://archives.hud.gov/news/2010/DOC_4450.pdf#page=6"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2011",
+      "key": "tucson:CFP-AZ004-2011",
+      "programPeriod": {
+        "years": [
+          "2011"
+        ],
+        "label": "HUD award schedule 2011",
+        "kind": "HUD annual award schedule year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the hud annual award schedule year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 9, Arizona, Community Services Department of Tucson, Funding · HUD 11-143",
+            "url": "https://archives.hud.gov/news/2011/Capfund2011Chart.pdf#page=9"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2012",
+      "key": "tucson:CFP-AZ004-2012",
+      "programPeriod": {
+        "years": [
+          "2012"
+        ],
+        "label": "HUD award schedule 2012",
+        "kind": "HUD annual award schedule year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the hud annual award schedule year shown on the record.",
+        "evidence": [
+          {
+            "locator": "Sheet1 B258:D258, AZ004, Total Award Amount · HUD 12-025",
+            "url": "https://archives.hud.gov/news/2012/OCI2012GrAwrdByStPHA.xls"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2013",
+      "key": "tucson:CFP-AZ004-2013",
+      "programPeriod": {
+        "years": [
+          "2013"
+        ],
+        "label": "HUD award schedule 2013",
+        "kind": "HUD annual award schedule year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the hud annual award schedule year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 4, Arizona, Housing and Community Development Tucson, 2013 Capital Funding · HUD 13-120",
+            "url": "https://archives.hud.gov/news/2013/CAPFUND2013.pdf#page=4"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2014",
+      "key": "tucson:CFP-AZ004-2014",
+      "programPeriod": {
+        "years": [
+          "2014"
+        ],
+        "label": "Federal FY2014",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 6, Arizona, Housing And Community Development Tucson, allocation · HUD 14-023",
+            "url": "https://archives.hud.gov/news/2014/pr14-023-FY14CapFundGrantChart.pdf#page=6"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2015",
+      "key": "tucson:CFP-AZ004-2015",
+      "programPeriod": {
+        "years": [
+          "2015"
+        ],
+        "label": "Federal FY2015",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 7, Arizona, Housing And Community Development Tucson, allocation · HUD 15-017",
+            "url": "https://archives.hud.gov/news/2015/pr15-017-FY2015CapFundAlloca.pdf#page=7"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2016",
+      "key": "tucson:CFP-AZ004-2016",
+      "programPeriod": {
+        "years": [
+          "2016"
+        ],
+        "label": "Federal FY2016",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "FY 2016 Capital Fund Allocations, Arizona, table 1 row 259 including title, Housing and Community Development Tucson, Amount · HUD 16-017",
+            "url": "https://archives.hud.gov/news/2016/pr16-017-FY2016CapFundAlctns.docx"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2018",
+      "key": "tucson:CFP-AZ004-2018",
+      "programPeriod": {
+        "years": [
+          "2018"
+        ],
+        "label": "Federal FY2018",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 6, Arizona, Housing and Community Development Tucson, allocation · HUD 18-045",
+            "url": "https://archives.hud.gov/news/2018/CAP1.pdf#page=6"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2020",
+      "key": "tucson:CFP-AZ004-2020",
+      "programPeriod": {
+        "years": [
+          "2020"
+        ],
+        "label": "Federal FY2020",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 6, Arizona, Housing and Community Development Tucson, allocation · HUD 20-028",
+            "url": "https://archives.hud.gov/news/2020/Doc2.10.20.pdf#page=6"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2021",
+      "key": "tucson:CFP-AZ004-2021",
+      "programPeriod": {
+        "years": [
+          "2021"
+        ],
+        "label": "Federal FY2021",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 6, Arizona, Housing and Community Development Tucson, allocation · HUD 21-030",
+            "url": "https://archives.hud.gov/news/2021/2021CAPFUND.pdf#page=6"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "CFP-AZ004-2023",
+      "key": "tucson:CFP-AZ004-2023",
+      "programPeriod": {
+        "years": [
+          "2023"
+        ],
+        "label": "Federal FY2023",
+        "kind": "Federal fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the federal fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 5, Arizona, Housing and Community Development Tucson, allocation · HUD 23-038",
+            "url": "https://archives.hud.gov/news/2023/PA_Report_2023_02102023.pdf#page=5"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-FUNDING-TUCSON-20261215",
+        "checked_on": "2026-12-15",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
     }
   ],
   "review_state": "Existing ID-reconciled handoff records and browser supplement retained, with four focused legacy Phoenix period annotations. Unknowns, source fiscal-year labels and explicit intervals remain distinct.",
@@ -9306,6 +11162,14 @@
       "records": 181,
       "handoff_sha256": "65e3a36bc76516725ff68a8eeecae3634eb7e3a46db11145249f279c66a52160",
       "scope": "tucson"
+    },
+    {
+      "id": "HAP-FUNDING-TUCSON-20261215",
+      "checked_on": "2026-12-15",
+      "records": 64,
+      "handoff_sha256": "1f2324af74276e1d2c204d5e5c2e254eaf587389ab28f2966de88855eef7c13f",
+      "scope": "tucson",
+      "digest_basis": "Canonical JSON of reviewed records in register order"
     }
   ],
   "matching_rule": "Both regions match supported source FY/PY/vintage year labels OR calendar years overlapping an explicitly dated supported period. Each match retains its basis; no calendar coverage is inferred from a fiscal label alone. Unknown components additionally match Unknown; guidance matches Not applicable only.",

@@ -34,7 +34,7 @@ index={(x['scope'],x['id']):x for x in r}
 assert index['phoenix','project-bell']['url']==index['phoenix','BELL-01']['url']
 assert index['phoenix','project-girasol']['related']==[]
 assert 'phoenixida.com' in index['phoenix','project-girasol']['url']
-print('PASS: 52 previously held IDs, 1,162 Phoenix funding rows,',len(tucson['records']),'Tucson funding rows, selected draft exclusions and verified figures.')
+print('PASS: 52 previously held IDs, 1,278 Phoenix funding rows,',len(tucson['records']),'Tucson funding rows, selected draft exclusions and verified figures.')
 print(dict(Counter((x['scope'],x['type']) for x in r)))
 
 # Reconcile destinations, not passage counts. Four sections retain a separate

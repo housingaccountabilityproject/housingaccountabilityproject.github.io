@@ -72,7 +72,8 @@ for(const row of tucson.records){
  yearsById[row.id]=[row.year];
  explorerYears.set(row.id.toLowerCase(),[row.year]);
 }
-const normalize=id=>id.startsWith('fund-pub-')?id.toUpperCase():id;
+const addedIds=new Map(tucson.records.map(row=>[row.id.toLowerCase(),row.id]));
+const normalize=id=>addedIds.get(id)||(id.startsWith('fund-pub-')?id.toUpperCase():id);
 const phoenixNarratives=[...approvedLists.phoenixCategoryFundingBaselineIds,...approvedPhoenixSourceYearMatches.map(row=>row.id)];
 const approvedSearchIds={
  tucson:[...legacy.map(normalize),...contextual,...additional.map(normalize)],
@@ -309,7 +310,11 @@ async function indexCoverage(scope){
   assert.equal(phoenixNarratives.length,23,'19 protected-main IDs plus exactly four reviewed-period additions');
   assert.deepEqual(ids.filter(id=>phoenixNarratives.includes(id)),phoenixNarratives,'original Phoenix records by ID in register order');
   // Approved PR head 749ab1e, UTF-8 IDs in lexical order, LF separators, no trailing LF.
-  assert.equal(createHash('sha256').update([...ids].sort().join('\n')).digest('hex'),
+  const expansion=ids.filter(id=>/^(?:FFY\d{4}-|CFP-AZ|HCV-AZ)/.test(id));
+  assert.equal(expansion.length,116);
+  assert.equal(createHash('sha256').update(expansion.sort().join('\n')).digest('hex'),
+   'a8af78f9a5a0598a7987bc8f67b51909f637780275b02642c1957f5a40d9fd3d','exact additional Phoenix funding identities');
+  assert.equal(createHash('sha256').update(ids.filter(id=>!expansion.includes(id)).sort().join('\n')).digest('hex'),
    '9a208c5afdc5ba78850e8ac438360afc437eff559d34dc91b1399f4600a2f5bd','approved expanded Phoenix Funding inventory including exactly nine reviewed findings');
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');

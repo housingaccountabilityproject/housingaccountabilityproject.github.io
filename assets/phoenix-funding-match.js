@@ -69,6 +69,9 @@
     }
     return terms.every(term => {
       // A cited identifier in secondary text must never create a funding match.
+      if (/^\$[\d,]+(?:\.\d{1,2})?$/.test(term) || /^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(term)) {
+        return row.amount != null && Number(row.amount) === Number(term.replace(/[$,]/g,''));
+      }
       if (recordsById.has(term)) return recordsById.get(term).has(row.id);
       if (/^(?:phx-fund|phx-src|src)-\d+$/.test(term)) return false;
       if (/^year:(?:unknown|(?:19|20)\d\d)$/.test(term))

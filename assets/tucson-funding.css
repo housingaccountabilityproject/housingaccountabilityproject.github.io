@@ -61,6 +61,8 @@
 }
 @media print {
   #tf-back, .tf-open, #tf-program, #funding-sources button {display:none}
+  /* Context records print as sections. Keep the record ID with its heading. */
+  #search-print-output > section[data-print-record-id] > p:first-child {break-after:avoid; page-break-after:avoid}
 }
 #tucson-funding-history, #tucson-funding-gaps {margin:2.5rem 0; overflow-wrap:anywhere}
 #tucson-funding-history details {background:#fff; border-top:1px solid #c8dcd6; padding:.9rem}

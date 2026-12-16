@@ -74,6 +74,13 @@ const caperPeriods={
 };
 function match(x,tokens,raw,approx=false){
  if(!tokens.length) return {x,score:0,why:[]};
+ // A dollar query must match a currency amount, including cents. A vote or grant ID cannot supply $0.
+ if(/^\$\s*(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw)){
+  const wanted=Number(raw.replace(/[$,\s]/g,''));
+  const values=[x.lead,x.desc,x.limit,x.title,x.stage,x.period,x.place,x.locator,x.terms,x.published,...(x.evidenceNotes||[]),...(x.citations||[]).map(c=>c.label)].join(' ');
+  const equal=[...values.matchAll(/\$\s*(\d[\d,]*(?:\.\d+)?)/g)].some(m=>Number(m[1].replace(/,/g,''))===wanted);
+  return equal?{x,score:1,why:['exact amount']}:null;
+ }
  if(x.id && exactId(x.id)===exactId(raw)) return {x,score:10000,why:['exact ID']};
  const hits=tokens.map(t=>x.match.filter(([_, words])=>words.some(w=>w===t||(/^[a-z]{4,}$/.test(t)&&w.startsWith(t)))).map(([label])=>label));
  const misses=hits.map((h,i)=>h.length?null:tokens[i]).filter(Boolean);
@@ -184,7 +191,7 @@ function render(){
  const fundingBrowse=norm(raw)==='funding';
  const range=/\b(20\d{2})\s*(?:[-–—/]|to)\s*(20\d{2}|\d{2})\b/i.exec(raw);
  const caperRange=range&&voc(raw).includes('caper')?range[1]+'/'+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2]):'';
- const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>(r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw)), sourceId=/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
+ const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>(r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw)), sourceId=(/^[a-z]+-[a-z0-9-]+$/i.test(raw)&&rows.some(r=>r.type==='Sources'&&r.id&&r.id.toLowerCase()===raw.toLowerCase()))||/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
  const activeType=type.value;
  const searchRows=sets.filter(r=>(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
  const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)?{x:r,score:10000,why:['exact ID']}:null):sourceId?(exactId(r.id)===exactId(raw)||r.sourceAliases?.includes(raw.toUpperCase())||(r.related||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:exactId(r.id)===exactId(raw)?10000:100,why:['source ID']}:null):match(r,tokens,raw,approx)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));

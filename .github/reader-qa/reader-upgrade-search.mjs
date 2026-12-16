@@ -58,10 +58,25 @@ const cleanupPhoenixIds = [
   'PHX-WEB-047','PHX-WEB-048','PHX-WEB-050','PHX-WEB-051',
 ];
 
+// Verify every placement from the funding expansion before applying the
+// unchanged preservation checks to the earlier index.
+const reviewedFundingKeys = new Set();
+for(const scope of ['tucson','phoenix']){
+  const register=JSON.parse(readFileSync(new URL('../../_data/'+scope+'_funding.json',import.meta.url)));
+  const entries=(register.records||register.rows).filter(row=>row.reviewBatch==='funding-20261215');
+  assert.equal(entries.length,scope==='tucson'?64:116);
+  for(const row of entries) {
+    const key=scope==='tucson'?'tucson:tucson:funding-explorer.html#'+row.id.toLowerCase():'phoenix:'+row.id;
+    reviewedFundingKeys.add(key);
+    reviewedFundingKeys.add(scope+':'+(row.source||row.citations[0].source));
+  }
+}
+assert.equal(reviewedFundingKeys.size,259,'180 funding rows and 79 regional source placements');
+
 // Ranked ID lists from the approved 749ab1e index. Do not call the matcher
 // under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:412, dated:335,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:513, dated:399,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110','SRC-115',
     'county-price-funding-2026','Q-012','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
@@ -72,7 +87,7 @@ const regions = [
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1464, dated:1281,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1622, dated:1397,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
@@ -287,19 +302,23 @@ try {
       assert.deepEqual(regional.map(row=>row.live).sort(),targets.map(([path])=>site+'/'+path).sort(),'every regional passage exactly once');
       assert.equal(await count(page),total+regional.length);
       await page.locator('#region').selectOption('');
-      const combined=1876+publicRows.length;
+      const combined=2135+publicRows.length;
       assert.equal(await page.locator('#count').innerText(),combined+' of '+combined+' indexed records · All regions');
       assert(await page.getByText(/PDF text is not indexed/).isVisible());
       const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
-      assert.equal(all.length,1876,'core index includes the nine reviewed Phoenix findings');
+      assert.equal(all.length,2135,'core index includes the nine reviewed Phoenix findings');
       assert.equal(new Set([...all.map(([key])=>key),...publicRows.map(r=>r.key)]).size,combined,'distinct core and passage keys');
-      assert.equal(new Set(all.map(([key])=>key)).size,1876,'unique placement keys');
+      assert.equal(new Set(all.map(([key])=>key)).size,2135,'unique placement keys');
       const additions=all.filter(([,id,scope])=>scope==='phoenix'&&cleanupPhoenixIds.includes(id));
       assert.deepEqual(additions.map(([,id])=>id).sort(),[...cleanupPhoenixIds].sort(),'exact nine reviewed Phoenix additions, each indexed once');
-      const baseline=all.filter(([,id,scope])=>scope!=='phoenix'||!cleanupPhoenixIds.includes(id));
+      const expansion=all.filter(([key])=>reviewedFundingKeys.has(key));
+      assert.equal(expansion.length,259);
+      assert.equal(createHash('sha256').update(JSON.stringify(expansion)).digest('hex'),
+        '0876ee2ab4c32e523593fc83b3bc0af189accce7dea74e580c77ec7cd64c5a51','exact added IDs, types, destinations, primary sources and years');
+      const baseline=all.filter(([key])=>!reviewedFundingKeys.has(key)).filter(([,id,scope])=>scope!=='phoenix'||!cleanupPhoenixIds.includes(id));
       assert.equal(baseline.length,1867,'749ab1e baseline records remain present');
       // Only double-prefixed keys carry a separate original namespace.
-      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1873,'three shared regional records');
+      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,2132,'three shared regional records');
       assert.equal(new Set(baseline.map(([key])=>key)).size,1867,'no duplicate baseline keys');
       assert.equal(new Set(baseline.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared baseline regional records');
       const digest=createHash('sha256').update(originalSourceFields(baseline).map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
@@ -320,14 +339,14 @@ try {
       // Read the original inventory as a QA fixture, never as a second reader index.
       const raw=readFileSync(join(built,'assets/search-index.js'),'utf8');
       const legacy=JSON.parse(raw.split('window.HAP_SEARCH_INDEX=')[1].trim().replace(/;$/,''));
-      assert.equal(legacy.records.length,571);
+      assert.equal(legacy.records.length,635);
       assert.equal(new Set(legacy.coverage.map(row=>row.page)).size,14);
       assert.equal(legacy.coverage.length,14);
       for(const {page:path,records} of legacy.coverage)
         assert.equal(legacy.records.filter(r=>r.url.split('#')[0]===path).length,records,path);
       assert.equal(legacy.records.filter(r=>r.historical).length,16,'historical passages retained');
       const original=new Set(legacy.records.map(r=>new URL(r.url,site).href));
-      assert.equal(original.size,565);
+      assert.equal(original.size,629);
       assert((await page.goto(origin+'/search.html')).ok());
       const {core,sections}=await page.evaluate(()=>{
         const {cards,extensions}=window.HAP_PUBLIC_PASSAGES;
@@ -337,7 +356,7 @@ try {
             .flatMap(r=>(r.sections||[]).map(s=>s.url))],
         };
       });
-      assert.equal(core.length,1876);
+      assert.equal(core.length,2135);
       assert.equal(sections.length,225);
       assert.deepEqual(sections.sort(),[...original].filter(url=>!core.includes(url)).sort(),
         'all additional published destinations, including historical context');

@@ -27,7 +27,8 @@ def citation_link(citation):
 def period(row):
     return {'years': [row['year']], 'label': row['period'], 'kind': row['basis'],
             'status': 'verified', 'hasUnknownComponent': False,
-            'explanation': f"{row['measure']} · {row['basis']}. {row['limit']}",
+            'explanation': (f"Year filter uses the {row['basis'].lower()} shown on the record."
+                            if row.get('reviewBatch') else f"{row['measure']} · {row['basis']}. {row['limit']}"),
             'evidence': [{'locator': c['locator'], 'url': c['url']} for c in row['citations']]}
 
 
@@ -53,7 +54,8 @@ def add_search_records(data):
             'sourceType': 'Funding records', 'topics': [row['program']], 'place': row['area'],
             'programs': [row['program']], 'years': [row['year']], 'yearBasis': row['basis'],
             'yearNote': row['period'], 'programPeriod': period(row),
-            'summary': [f"{row['amount']} · {row['measure']} · {row['area']}"],
+            'summary': [row['amount'] if row.get('reviewBatch') else
+                        f"{row['amount']} · {row['measure']} · {row['area']}"],
             'caveats': [row['limit']], 'notes': [], 'metadata': [], 'label': row['measure'],
             'url': url, 'contextUrl': url, 'links': [], 'aliases': row['aliases'],
             'originals': [original(c) for c in row['citations']],
@@ -124,6 +126,7 @@ def record_link(key, label, prefix='history'):
 def history_groups():
     groups = {
         'tf-historical': ['Earlier federal formula allocations · 1993–2007', 'HUD’s reported zeros apply to the grantee row. They say nothing about the number of people served.', []],
+        'tf-formula-2008-19': ['Federal formula allocations · 2008–2019', 'Selected years only. The grantee line does not establish the amount spent in each community.', []],
         'tf-capital': ['Public Housing Capital Fund · Tucson AZ004', 'Original awards, net obligations and City audited expenditures use different measures.', []],
         'tf-operating': ['Public Housing Operating Fund · Tucson AZ004', 'Eligibility and prorated eligibility are separate. The 2026 amounts are interim.', []],
         'tucson-voucher-fy2025': ['Housing Choice Vouchers · Tucson AZ004 and Pima AZ033', 'Expenditures cover regular vouchers under 14.871. Compare the FY2026 payment figures separately.', []],
@@ -137,6 +140,8 @@ def history_groups():
             if int(r['year']) >= 2020:
                 continue
             group = 'tf-historical'
+        elif r['program'] in PROGRAMS and 2008 <= int(r['year']) <= 2019 and 'allocation' in r['measure']:
+            group = 'tf-formula-2008-19'
         else:
             group = lookup.get(r['program'], 'tf-other')
         groups[group][2].append(r)
@@ -167,17 +172,27 @@ def highlights():
 def update_periods():
     path = ROOT / 'data/funding-browser-periods.json'
     annotations = json.loads(path.read_text())
-    batch = DATA['periodReview']
-    rows = [r for r in annotations['records'] if r['review'].get('batch_id') != batch['id']]
-    batches = [b for b in annotations['accepted_batches'] if b['id'] != batch['id']]
+    reviews = {None: DATA['periodReview'], **DATA.get('additionalPeriodReviews', {})}
+    ids = {b['id'] for b in reviews.values()}
+    rows = [r for r in annotations['records'] if r['review'].get('batch_id') not in ids]
+    batches = [b for b in annotations['accepted_batches'] if b['id'] not in ids]
     for r in ROWS:
+        batch = reviews[r.get('reviewBatch')]
         rows.append({'scope': 'tucson', 'id': r['id'], 'key': 'tucson:' + r['id'],
                      'programPeriod': period(r), 'knownDates': [], 'periodLeads': [],
                      'review': {'status': 'accepted_handoff', 'batch_id': batch['id'],
                                 'checked_on': batch['checked_on'],
                                 'source_basis': 'Program, recipient, period, measure and citation matched to source-linked funding records.'}})
-    digest = sha256((ROOT / '_data/tucson_funding.json').read_bytes()).hexdigest()
-    batches.append({**batch, 'records': len(ROWS), 'handoff_sha256': digest, 'scope': 'tucson'})
+    for key, batch in reviews.items():
+        members = [r for r in ROWS if r.get('reviewBatch') == key]
+        previous = next((b for b in annotations['accepted_batches'] if b['id'] == batch['id']), None)
+        if key is None and previous:
+            assert previous['records'] == len(members)
+            batches.append(previous)
+        else:
+            reviewed = json.dumps(members, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+            batches.append({**batch, 'records': len(members), 'handoff_sha256': sha256(reviewed).hexdigest(),
+                            'scope': 'tucson', 'digest_basis': 'Canonical JSON of reviewed records in register order'})
     annotations.update(records=rows, accepted_batches=batches)
     path.write_text(json.dumps(annotations, ensure_ascii=False, indent=2) + '\n')
 

@@ -106,9 +106,13 @@
           (s.area && item.area !== s.area)) return false;
       if (!item.periods.some(([basis,year]) => (!s.basis || s.basis === basis) && (!s.fundingYear || s.fundingYear === year))) return false;
       return terms.every(term => {
-        if (/^fund-pub-\d+$/.test(term)) return term === id;
+        if (/^fund-pub-\d+$/.test(term) || (records.has(term) && /^(?:ffy|cfp-az)/.test(term))) return term === id;
         if (/^src-\d+$/.test(term)) return item.sources.includes(term.toUpperCase());
         if (/^[fq]-\d+$/.test(term)) return item.aliases.includes(term.toUpperCase());
+        if (/^\$[\d,]+(?:\.\d{1,2})?$/.test(term) || /^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(term)) {
+          const value = Number(term.replace(/[$,]/g, ''));
+          return [...text.matchAll(/\$([\d,]+(?:\.\d{1,2})?)/g)].some(m => Number(m[1].replace(/,/g, '')) === value);
+        }
         if (/^\$?[\d,]+(\.\d+)?$/.test(term)) return numbers.includes(term.replace(/[$,]/g, ''));
         return text.includes(term);
       });
