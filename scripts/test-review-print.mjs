@@ -137,7 +137,13 @@ try{
    texts:[...sheet.querySelectorAll('.print-record')].flatMap(n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode()){const t=w.currentNode.textContent.trim();if(t)a.push(t);}return a;}),
    links:[...sheet.querySelectorAll('.print-record a[href]')].map(a=>a.href)
   }));
-  assert(expected.ids.length>6,'All matches extend beyond the screen page');if(region==='tucson')assert.deepEqual(expected.ids,['SRC-060','SRC-QC31-06','SRC-036','SRC-027','SRC-105','SRC-026','SRC-075']);
+  assert(expected.ids.length>6,'All matches extend beyond the screen page');if(region==='tucson')assert.deepEqual(expected.ids,[
+   'SRC-060','SRC-QC31-06',
+   'IDIS-CDBG-PIMA2010','IDIS-CDBG-PIMA2011','IDIS-CDBG-PIMA2012','IDIS-CDBG-PIMA2013','IDIS-CDBG-PIMA2014','IDIS-CDBG-PIMA2015','IDIS-CDBG-PIMA2017','IDIS-CDBG-PIMA2018','IDIS-CDBG-PIMA2019',
+   'IDIS-CDBG-TUCS2014','IDIS-CDBG-TUCS2015','IDIS-CDBG-TUCS2018','IDIS-CDBG-TUCS2019',
+   'CPD-AAP-1610','CPD-AAP-7516','CPD-AAP-8195','CPD-AAP-10676','CPD-AAP-1611','CPD-AAP-8196','CPD-AAP-7090',
+   'SRC-036','SRC-027','SRC-105','SRC-026','SRC-075'
+  ]);
   else assert.equal(expected.ids.length,23);
   const name=region+'-category-all-'+detail,pdf=join(privateDir,name+'.pdf');
   await page.pdf({path:pdf,format:'Letter',tagged:true,displayHeaderFooter:false});
