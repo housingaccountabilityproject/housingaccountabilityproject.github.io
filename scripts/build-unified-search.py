@@ -436,6 +436,16 @@ def public_sections(core):
     return {'cards':list(cards.values()),'extensions':extensions}
 
 passages=public_sections(rows)
+# Keep these published background references accessible from the Research Library,
+# but do not return them as standalone Unified Search cards.
+library_reference_only={
+    ('phoenix','PHX-WEB-026'),
+    ('phoenix','PHX-CITY-007'),
+}
+retired=[r for r in rows if (r['scope'],r['id']) in library_reference_only]
+assert len(retired)==len(library_reference_only)
+assert not any(r['key'] in passages['extensions'] for r in retired)
+rows=[r for r in rows if (r['scope'],r['id']) not in library_reference_only]
 print('Public passages:',len(passages['cards']),'Extended records:',len(passages['extensions']))
 
 
