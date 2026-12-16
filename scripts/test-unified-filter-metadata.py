@@ -78,8 +78,9 @@ for sid in ('PHX-R4-001','PHX-R4-002'):
 # The seven Tucson records gained citations, and the two Bell corrections
 # also update the shared coverage note and its activity-query description.
 # Pin every non-filter field, including the reviewed changes, without omissions.
-assert len(original)==1867
-assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='99664aed904ac59363d5dcf47afd7c171f64a1eaa96d95f8a6183230050b27f6'
+# The two Phoenix Census background cards now live in the Research Library links.
+assert len(original)==1865
+assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='55f647b3dbb8b7064ae920e129263ba0449724eb3736ce7d1cd53888b18b1239'
 funding=[r for r in rows if r['type']=='Funding']
 # Independently verify each source-type/program pairing on the funding card.
 plans='Plans & performance reports'
@@ -124,7 +125,7 @@ for row in rows:
      assert any(a.get('href')=='https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx' for a in card[0].xpath('.//a[@href]'))
     if item['program']==program and matches and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
   assert from_funding or from_registry or from_tucson,(row['id'],program)
-print('PASS 1,867 records match the reviewed field checksum and all source-program links are supported')
+print('PASS 1,865 records match the reviewed field checksum and all source-program links are supported')
 assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==['CDBG','ESG','HOME','HOPWA']
 assert next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-CITY-027')['filterPrograms']==['Public Housing Capital Fund']
 assert len(reviewed)==18

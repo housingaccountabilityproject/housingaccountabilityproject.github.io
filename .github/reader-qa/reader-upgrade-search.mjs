@@ -87,7 +87,7 @@ const regions = [
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1622, dated:1397,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1620, dated:1395,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114','PHX-ON-US-001',
@@ -302,13 +302,15 @@ try {
       assert.deepEqual(regional.map(row=>row.live).sort(),targets.map(([path])=>site+'/'+path).sort(),'every regional passage exactly once');
       assert.equal(await count(page),total+regional.length);
       await page.locator('#region').selectOption('');
-      const combined=2135+publicRows.length;
+      const combined=2133+publicRows.length;
       assert.equal(await page.locator('#count').innerText(),combined+' of '+combined+' indexed records · All regions');
       assert(await page.getByText(/PDF text is not indexed/).isVisible());
       const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
-      assert.equal(all.length,2135,'core index includes the nine reviewed Phoenix findings');
+      assert.equal(all.length,2133,'core index includes the nine reviewed Phoenix findings');
+      assert(!all.some(([,id,scope])=>scope==='phoenix'&&['PHX-WEB-026','PHX-CITY-007'].includes(id)),
+        'exact two Census references are Library-only');
       assert.equal(new Set([...all.map(([key])=>key),...publicRows.map(r=>r.key)]).size,combined,'distinct core and passage keys');
-      assert.equal(new Set(all.map(([key])=>key)).size,2135,'unique placement keys');
+      assert.equal(new Set(all.map(([key])=>key)).size,2133,'unique placement keys');
       const additions=all.filter(([,id,scope])=>scope==='phoenix'&&cleanupPhoenixIds.includes(id));
       assert.deepEqual(additions.map(([,id])=>id).sort(),[...cleanupPhoenixIds].sort(),'exact nine reviewed Phoenix additions, each indexed once');
       const expansion=all.filter(([key])=>reviewedFundingKeys.has(key));
@@ -316,14 +318,14 @@ try {
       assert.equal(createHash('sha256').update(JSON.stringify(expansion)).digest('hex'),
         '0876ee2ab4c32e523593fc83b3bc0af189accce7dea74e580c77ec7cd64c5a51','exact added IDs, types, destinations, primary sources and years');
       const baseline=all.filter(([key])=>!reviewedFundingKeys.has(key)).filter(([,id,scope])=>scope!=='phoenix'||!cleanupPhoenixIds.includes(id));
-      assert.equal(baseline.length,1867,'749ab1e baseline records remain present');
+      assert.equal(baseline.length,1865,'749ab1e baseline remains, except for the two reviewed Census references');
       // Only double-prefixed keys carry a separate original namespace.
-      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,2132,'three shared regional records');
-      assert.equal(new Set(baseline.map(([key])=>key)).size,1867,'no duplicate baseline keys');
-      assert.equal(new Set(baseline.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1864,'three shared baseline regional records');
+      assert.equal(new Set(all.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,2130,'three shared regional records');
+      assert.equal(new Set(baseline.map(([key])=>key)).size,1865,'no duplicate baseline keys');
+      assert.equal(new Set(baseline.map(([key])=>key.replace(/^(tucson|phoenix):(?=(tucson|phoenix):)/,''))).size,1862,'three shared baseline regional records');
       const digest=createHash('sha256').update(originalSourceFields(baseline).map(fields=>fields.join('\t')).sort().join('\n')).digest('hex');
-      assert.equal(digest,'532be137fd6264c655f2fba74c351e7e23340de5e33c50e28bea364624dc07a0',
-        '749ab1e IDs, regional keys, types, destinations, original sources and indexed years');
+      assert.equal(digest,'a3e59b7c470b47333e238409bf333ee038d72463041a978523e389832ed4b242',
+        'Exact retained 749ab1e IDs, regional keys, types, destinations, original sources and indexed years');
     },390);
     await run(scope+'-broader-index',entry,async page=>{
       const link=page.locator('#full-search');
@@ -356,7 +358,7 @@ try {
             .flatMap(r=>(r.sections||[]).map(s=>s.url))],
         };
       });
-      assert.equal(core.length,2135);
+      assert.equal(core.length,2133);
       assert.equal(sections.length,225);
       assert.deepEqual(sections.sort(),[...original].filter(url=>!core.includes(url)).sort(),
         'all additional published destinations, including historical context');

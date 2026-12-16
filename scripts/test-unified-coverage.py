@@ -9,20 +9,35 @@ source=(ROOT/'assets/unified-search-data.js').read_text()
 r=json.loads(source.split('=',1)[1].split(';\n',1)[0]); keys={(x['scope'],x['id']) for x in r}
 passages=json.loads(source.split('window.HAP_PUBLIC_PASSAGES=',1)[1].split(';\n',1)[0])
 assert passages['cards'] and passages['extensions']
+# These two source records are publicly linked from the Library, not standalone Search results.
+library_reference_only={('phoenix','PHX-WEB-026'),('phoenix','PHX-CITY-007')}
+assert not keys & library_reference_only
+assert not any(card['id'] in {i for _,i in library_reference_only} for card in passages['cards'])
+covered_source_keys=keys | library_reference_only
 held=data('scripts/fixtures/unified-previously-held.json')
 assert len(held)==52 and all((x['scope'],x['id']) in keys for x in held)
 base=data('data/category-search.json')['records']
 for item in base:
  if item['category'] in {'funding','sources','questions','updates'}:
-  for scope in item.get('regionalScopes',[item['scope']]): assert (scope,item['id']) in keys,(scope,item['id'])
+  for scope in item.get('regionalScopes',[item['scope']]): assert (scope,item['id']) in covered_source_keys,(scope,item['id'])
 from lxml import html
+library=html.parse(str(ROOT/'library.html'))
+reference=library.xpath('//*[@id="rent-affordability-data"]')
+assert len(reference)==1
+expected={'phoenix/records.html#PHX-WEB-026','phoenix/records.html#source-PHX-CITY-007'}
+assert set(reference[0].xpath('.//a/@href'))==expected
+regional=html.parse(str(ROOT/'phoenix/records.html'))
+for link in expected:
+    assert len(regional.xpath('//*[@id=$anchor]',anchor=link.split('#')[1]))==1,link
+assert any(x['live'].endswith('glossary.html#shared-term-acs-moe') for x in passages['cards'])
+
 for scope,path in [('tucson','housing-projects.html'),('phoenix','phoenix/projects.html')]:
  for item in html.parse(str(ROOT/path)).xpath('//article[@id]'): assert (scope,item.get('id')) in keys
 phoenix=data('_data/phoenix_funding.json');tucson=data('_data/tucson_funding.json')
 assert all(('phoenix',x['id']) in keys for x in phoenix['rows'])
 assert all(('tucson',x['id']) in keys for x in tucson['records'])
 assert all(('tucson',x['public_id']) in keys for x in data('data/source-register.json')['sources'])
-assert all(('phoenix',x['id']) in keys for x in data('data/phoenix-records.json')['sources'])
+assert all(('phoenix',x['id']) in covered_source_keys for x in data('data/phoenix-records.json')['sources'])
 assert all(('tucson',x) in keys for x in tucson['sources'])
 assert all(('phoenix',x) in keys for x in phoenix['documents'])
 searchable=json.dumps([r,passages],ensure_ascii=False).lower()
