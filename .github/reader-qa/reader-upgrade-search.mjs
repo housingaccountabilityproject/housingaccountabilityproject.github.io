@@ -23,7 +23,7 @@ const expectedManorMatches = [
 const pool = '2021 HOME funds and a forward allocation of 2022 HOME funds';
 const agenda = 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2022/4-20-22%20formal%20agenda-final.pdf';
 const audit = 'https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf';
-const falcon = 'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=RnIuIUxWu3gC+y24QC33xU9p554LwwlZ1up4UmUqqsg%3D';
+const falcon = 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/6-14-23%20formal%20minutes.pdf#page=82';
 const reviewed = [
   {id:'PHX-WEB-039', sources:[agenda,audit], facts:[
     'authorizing up to $1 million in federal HOME loan funds for Garfield Veterans Housing II',

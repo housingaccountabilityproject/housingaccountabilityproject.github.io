@@ -763,6 +763,12 @@ for route in baseline['routes']:
             assert provenance[0] not in doc.xpath('//a/@href'), ('Obsolete URL is still actionable', path)
             expected_citations -= obsolete
         if path == 'updates/2026-11-14-arizona-housing-research.html':
+            old_marcos = 'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=pxSNQY4yCkHvqMME51RAcXse72ojIrrrhcRojVBu1mY%3D#page=36'
+            new_marcos = 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/3-26-25%20Formal%20Minutes%20Final.pdf#page=36'
+            assert old_marcos in expected_citations, 'Missing earlier Marcos citation'
+            expected_citations.remove(old_marcos)
+            expected_citations.add(new_marcos)
+            assert old_marcos not in doc.xpath('//a/@href'), 'Replaced Marcos citation is still actionable'
             draft = 'https://www.maricopa.gov/DocumentCenter/View/124812/DRAFT-Public-Comment-Period---Maricopa-County-2025-2029-Consolidated-Plan-Substantial-Amendment-Member-changes-from-PY27-29_ESG-Goal-'
             old_locator = draft + '#page=186'
             assert old_locator in expected_citations, 'Missing earlier draft citation'
