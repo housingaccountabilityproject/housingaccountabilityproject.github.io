@@ -40,6 +40,8 @@ try {
     ['Read the reports','Tucson Housing Funding and Outcomes','/reports/tucson-housing-funding-outcomes-2026.html'],
     ['Read the reports','Phoenix Housing Funding and Outcomes','/phoenix/inaugural-report.html'],
     ['Understand the research','Research methods','/research.html#standards'],
+    ['Understand the research','Phoenix median gross rent estimate','/phoenix/records.html#PHX-WEB-026'],
+    ['Understand the research','Census ACS table B25064 and source notes','/phoenix/records.html#source-PHX-CITY-007'],
     ['Understand the research','Corrections & History','/research.html#corrections-history'],
     ['Understand the research','Tucson glossary','/glossary.html'],
     ['Understand the research','Phoenix glossary','/phoenix/glossary.html'],
@@ -70,7 +72,10 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a').count(),21);
+        assert.equal(await page.locator('main a').count(),23);
+        const rent = page.locator('#rent-affordability-data');
+        assert.deepEqual(await rent.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
+          ['phoenix/records.html#PHX-WEB-026','phoenix/records.html#source-PHX-CITY-007']);
         assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
           ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
