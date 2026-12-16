@@ -334,13 +334,15 @@ def library():
 @media(max-width:760px){.library-regions{grid-template-columns:1fr}}
 @media(max-width:480px){.library-shared-grid{grid-template-columns:1fr}}
 </style>'''
-    def shared_section(section_id, heading, cards):
+    def shared_section(section_id, heading, cards, *, after_first=""):
         html = f'<section class="library-shared" aria-labelledby="{section_id}"><h2 id="{section_id}">{heading}</h2>'
         html += '<div class="library-shared-grid">'
-        for region, label, url, description in cards:
+        for position, (region, label, url, description) in enumerate(cards):
             region_label = f'<p class="edition">{escape(region)}</p>' if region else ''
             html += ('<article>' + region_label + '<h3>' + link(url, label) + '</h3><p>'
                      + escape(description) + '</p></article>')
+            if position == 0:
+                html += after_first
         return html + '</div></section>'
 
     reports = shared_section('library-reports', 'Read the reports', (
@@ -349,12 +351,21 @@ def library():
         ('Phoenix & Maricopa County', 'Phoenix Housing Funding and Outcomes',
          'phoenix/inaugural-report.html', 'The first Phoenix & Maricopa County report, with its dated findings and source references.'),
     ))
+    rent_affordability = (
+        '<article id="rent-affordability-data" aria-labelledby="rent-affordability-title">'
+        '<h3 id="rent-affordability-title">Rent &amp; Affordability Data</h3>'
+        '<p>Phoenix city rent estimate and its Census source. This is a survey estimate, '
+        'not current asking rent, apartment availability, or program spending.</p><p>'
+        '<a href="phoenix/records.html#PHX-WEB-026">Phoenix median gross rent estimate</a> · '
+        '<a href="phoenix/records.html#source-PHX-CITY-007">Census ACS table B25064 and source notes</a>'
+        '</p></article>'
+    )
     reference = shared_section('library-reference', 'Understand the research', (
         ('', 'Research methods', 'research.html#standards', 'How HAP classifies evidence, compares financial records and handles corrections.'),
         ('', 'Corrections & History', 'research.html#corrections-history', 'What changed in published findings, why, and which sources support it.'),
         ('', 'Tucson glossary', 'glossary.html', 'Terms and identifiers used in Tucson & Pima County records.'),
         ('', 'Phoenix glossary', 'phoenix/glossary.html', 'Terms and identifiers used in Phoenix & Maricopa County records.'),
-    ))
+    ), after_first=rent_affordability)
     content = ('<p class="edition">Arizona / Research Library</p><h1>Research Library</h1>'
                '<p class="deck">Find public records in one place or browse the published reporting by region.</p>'
                '<a href="/search.html" class="landing-search">Search records</a>'
