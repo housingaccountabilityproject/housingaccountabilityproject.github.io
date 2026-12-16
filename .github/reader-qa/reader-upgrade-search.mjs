@@ -142,6 +142,10 @@ function originalSourceFields(baseline) {
     [explorer+'federal-allocations-2026',['https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx']],
     [explorer+'county-funding-fy27-q1',[site+'/docs/reports/one-pima-fy2027-q1-original.pdf#page=2',
       'https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2']],
+    ['phoenix:phoenix:PHX-WEB-009',['https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/2-15-23%20formal%20agenda%20-%20final.pdf#page=96',
+      'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=D9DmSSc9bkRii2t2WOGpDc4Mfz5Jjxg4UVMOogEiC9Y%3D#page=1']],
+    ['phoenix:PHX-EXT-PROJECT-005',['https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/2-15-23%20formal%20agenda%20-%20final.pdf#page=96',
+      'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=D9DmSSc9bkRii2t2WOGpDc4Mfz5Jjxg4UVMOogEiC9Y%3D#page=1']],
     ['phoenix:phoenix:BELL-06',['https://publicrecordssearch.phoenix.gov/#ccaOrdinances',
       'https://webapi.legistar.com/v1/phoenix/matters/15733']],
   ]);
@@ -153,7 +157,7 @@ function originalSourceFields(baseline) {
     sources.delete(key);
     return fields.with(5,prior);
   });
-  assert.equal(sources.size,0,'all eight reviewed primary sources present');
+  assert.equal(sources.size,0,'all ten reviewed primary sources present');
   return original;
 }
 
