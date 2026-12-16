@@ -26,7 +26,19 @@ nine_ids={r['id'] for r in nine}
 assert len(nine_ids)==9
 for finding in nine:
  assert [r for r in rows if r['scope']=='phoenix' and r['id']==finding['id']]==[finding]
-original=[{k:v for k,v in row.items() if k not in {'filterPairs','filterSourceTypes','filterPrograms'}} for row in rows if not (row['scope']=='phoenix' and row['id'] in nine_ids)]
+# Verify the new rows and linked source placements independently of previous snapshots.
+expansion=set()
+for scope in ('tucson','phoenix'):
+ register=json.loads((root/'_data'/(scope+'_funding.json')).read_text())
+ for entry in (register.get('records') or register['rows']):
+  if entry.get('reviewBatch')!='funding-20261215': continue
+  expansion.add((scope,entry['id']))
+  expansion.add((scope,entry.get('source') or entry['citations'][0]['source']))
+added_rows=[r for r in rows if (r['scope'],r['id']) in expansion]
+assert len(expansion)==len(added_rows)==259
+assert sum(r['type']=='Funding' for r in added_rows)==180
+assert hashlib.sha256(json.dumps(added_rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='62888c2b2f42d9d1a3284464caa82c76cba5d85a354bf0e673bb80a58a447e7a'
+original=[{k:v for k,v in row.items() if k not in {'filterPairs','filterSourceTypes','filterPrograms'}} for row in rows if (row['scope'],row['id']) not in expansion and not (row['scope']=='phoenix' and row['id'] in nine_ids)]
 gir=next(r for r in original if r['scope']=='phoenix' and r['id']=='PHX-WEB-020')
 board='https://phoenixida.com/wp-content/uploads/2026/10/10152026-Board-of-Directors-Meeting-Results_POSTED.pdf#page=2'
 assert gir['citations'][-1]=={'url':board,'label':'Phoenix IDA · October 15, 2026 Board results · PDF p. 2, item 6'}

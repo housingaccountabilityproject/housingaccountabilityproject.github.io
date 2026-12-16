@@ -78,7 +78,11 @@ const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
 const casitas = data.filter(row => row.url === "housing-help.html#casitas-on-park-homeownership");
 assert.equal(casitas.length, 1);
 assert.match(casitas[0].text, /first 10 homes/);
-assert.equal(data.length - ruralUpdates.length - casitas.length, 569);
+const fundingAdditions=data.filter(r=>/^funding-explorer\.html#(?:ffy\d{4}-|cfp-az)/.test(r.url));
+assert.equal(fundingAdditions.length,64);
+assert.equal(require('node:crypto').createHash('sha256').update(fundingAdditions.map(r=>r.url.split('#')[1]).sort().join('\n')).digest('hex'),
+  'd84c80e87501f31c9109d16b9eba76c21eb23b882f70320f1e1b25b7ec4c01b7');
+assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length, 569);
 assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');

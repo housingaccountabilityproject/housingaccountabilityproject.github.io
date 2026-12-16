@@ -57,6 +57,12 @@ for row in funding['rows']:
     href=doc['url']
     if row.get('fragment'): href += row['fragment'] if row['fragment'].startswith('#') else '#'+row['fragment']
     record=mk('phoenix',row['id'],'Funding',row['program']+' · '+row['period'],row['area'],row['period']+' · '+row.get('basis','')+((' · Grant FY'+str(row['grantYear'])) if row.get('grantYear') else ''),[int(row['year'])] if str(row.get('year','')).isdigit() else [],row['stage'],display,row.get('detail',''),row.get('note',''),href,row.get('locator',''),SITE+'phoenix/records.html#'+row['id'],[row['source']]+[c['source'] for c in row.get('also',[])],clean([row.get('agency',''),row.get('evidence',''),doc.get('aliases','')]),row['program'])
+    if row.get('reviewBatch'):
+        record['period']=row['period']
+        record['related']=list(dict.fromkeys(record['related']))
+        record['locator']=row['source']+' · '+doc['title']+' · '+row['locator']
+        if row.get('agency'):
+            record['place']+=' · '+row['agency']
     record['extraSources']=[{'url':c['url'],'locator':c['locator'],'id':c['source']} for c in row.get('also',[])]
     rows.append(record)
 for sid,doc in funding['documents'].items():
