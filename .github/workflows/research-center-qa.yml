@@ -9,6 +9,7 @@ on:
       - 'assets/unified-search-data.js'
       - 'assets/unified-search.css'
       - 'assets/unified-search.js'
+      - 'assets/phoenix-funding*.js'
       - '**.html'
       - 'assets/research-center*'
       - 'scripts/site-smoke-test.mjs'

@@ -224,8 +224,24 @@
       results();
     }
   }
-  for(const [title,limit] of data.gaps) {
-    const d=node('details'); d.append(node('summary',title),node('p',limit));one('gaps').append(d);
+  function appendGap(parent, [title, note, citations = []], heading) {
+    parent.append(node(heading, title), node('p', note));
+    if (citations.length) {
+      const list = node('ul');
+      for (const [label, url, detail] of citations) {
+        const item = node('li');
+        const link = node('a', label);
+        link.href = url;
+        item.append(detail + ' ', link);
+        list.append(item);
+      }
+      parent.append(list);
+    }
+  }
+  for (const gap of data.gaps) {
+    const details = node('details');
+    appendGap(details, gap, 'summary');
+    one('gaps').append(details);
   }
   one('recipient').onchange=one('era').onchange=matrix;
   one('query').oninput=()=>{page=1;results();};
@@ -238,7 +254,7 @@
     if (!current && tab==='awards' && !['query','year','area','stage','program'].some(k=>one(k).value)) {
       out.append(node('p','AZ-502 regional FY2025 · '+amount(data.regional)+' across 26 renewals and one planning grant. This includes all three rounds.'),citation(data.regional));
     }
-    if (!current && tab==='gaps') for(const [label,note] of data.gaps) out.append(node('h4',label),node('p',note));
+    if (!current && tab==='gaps') for (const gap of data.gaps) appendGap(out, gap, 'h4');
     else {
       if (!current) out.append(node('p',tab==='annual'?one('caption').textContent+' · '+one('era').selectedOptions[0].textContent:one('count').textContent));
       for(const r of current?[current]:visible) out.append(detailContent(r));
