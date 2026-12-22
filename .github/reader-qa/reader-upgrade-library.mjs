@@ -50,6 +50,10 @@ try {
     tucson: ['Research Updates','Findings','Earlier Regional Overview'],
     phoenix: ['Capital Fund Guide','Comparisons','Earlier Regional Overview'],
   };
+  const decemberReports = [
+    ['Point-in-Time homelessness counts — historical charts and original reports','point-in-time.html'],
+    ['Funding decisions, service reports and policy records','december-evidence.html'],
+  ];
   for (const [region, edition, first, browse, funding] of [
     ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','Browse Tucson & Pima County','/funding-explorer.html'],
     ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','Browse Phoenix & Maricopa County','/phoenix/records.html#view-funding'],
@@ -72,14 +76,28 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a').count(),23);
+        assert.equal(await page.locator('main a').count(),25);
         const rent = page.locator('#rent-affordability-data');
         assert.deepEqual(await rent.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
           ['phoenix/records.html#PHX-WEB-026','phoenix/records.html#source-PHX-CITY-007']);
         assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
           ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
-          ['library-by-region','library-reports','library-reference']);
+          ['library-by-region','library-reports','library-reference','']);
+        const recent=page.getByRole('region',{name:'Historical counts and recent evidence',exact:true});
+        assert.equal(await recent.getByRole('heading',{level:2}).innerText(),'Historical counts and recent evidence');
+        assert.deepEqual(await recent.locator('a').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('href')])),
+          decemberReports,'exactly the two approved December report destinations');
+        for(const [name,target]of decemberReports){
+          const link=recent.getByRole('link',{name,exact:true});
+          assert(await link.isVisible());
+          await link.focus();
+          assert(await link.evaluate(a=>a.matches(':focus-visible')),'New report link has visible keyboard focus');
+          await link.press('Enter');
+          await page.waitForURL(origin+'/'+target);
+          await fits();
+          await open('/library.html#'+region);
+        }
         const extras=card.getByText(`More ${region === 'tucson' ? 'Tucson' : 'Phoenix'} research`,{exact:true});
         await extras.focus();
         await extras.press('Enter');
