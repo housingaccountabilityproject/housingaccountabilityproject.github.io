@@ -314,8 +314,17 @@ async function indexCoverage(scope){
   assert.equal(expansion.length,116);
   assert.equal(createHash('sha256').update(expansion.sort().join('\n')).digest('hex'),
    'a8af78f9a5a0598a7987bc8f67b51909f637780275b02642c1957f5a40d9fd3d','exact additional Phoenix funding identities');
-  assert.equal(createHash('sha256').update(ids.filter(id=>!expansion.includes(id)).sort().join('\n')).digest('hex'),
+  const december16 = JSON.parse(readFileSync(new URL('./fixtures/dec16-verified-saves.json', import.meta.url)));
+  const decemberIds = december16.records.filter(record => record.scope === 'phoenix').map(record => record.id);
+  assert.equal(decemberIds.length, 24, 'Reviewed December 16 canonical Phoenix funding records');
+  decemberIds.push('PHX-FM17-HSC-CEILING');
+  const additions = new Set(decemberIds);
+  assert.deepEqual(ids.filter(id => additions.has(id)), decemberIds, 'Exactly the reviewed December funding additions, in order');
+  const priorIds = ids.filter(id => !additions.has(id) && !expansion.includes(id));
+  assert.equal(createHash('sha256').update([...priorIds].sort().join('\n')).digest('hex'),
    '9a208c5afdc5ba78850e8ac438360afc437eff559d34dc91b1399f4600a2f5bd','approved expanded Phoenix Funding inventory including exactly nine reviewed findings');
+  assert.equal(createHash('sha256').update(priorIds.join('\n')).digest('hex'),
+   '9588950ecac35f3955da8bed69dc93c32dc5bb88f94cc166e157bfe8755193ed','original non-expansion Phoenix Funding IDs retain their independent order');
   const notices=rows.filter(row=>row.id==='phoenix-home-rental-cfi-fy27-086-09');
   assert.equal(notices.length,1,'One Phoenix HOME financing notice in Funding');
   assert.equal(notices[0].live,'https://housingaccountabilityproject.org/phoenix/index.html#phoenix-home-rental-cfi-fy27-086-09');

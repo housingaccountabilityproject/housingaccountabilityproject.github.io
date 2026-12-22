@@ -1,5 +1,6 @@
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
+import {decemberIndexIds} from './fixtures/_phoenix-december-index.mjs';
 import {selectSearchRegion} from './browser-navigation.mjs';
 import {spawn,execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -34,7 +35,7 @@ assert.deepEqual(batchAPhoenixRecordIds,batchA.phoenixRecordFingerprints[0].map(
 const masterLeaseInsertion=batchAPhoenixRecordIds.indexOf('source-PHX-N19-07-01');
 assert(masterLeaseInsertion>=0,'October Master Lease source remains an independent anchor');
 const reconciliationInsertion=batchA.addedRecordIds.length;
-const expectedPhoenixRecordIds=[
+let expectedPhoenixRecordIds=[
  ...batchAPhoenixRecordIds.slice(0,reconciliationInsertion),
  ...Array.from({length:13},(_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`),
  ...batchAPhoenixRecordIds.slice(reconciliationInsertion,masterLeaseInsertion),
@@ -53,6 +54,7 @@ expectedPhoenixRecordIds.splice(morelandSourceInsertion, 0, 'source-PHX-EXT-PROJ
 const hamcScheduleInsertion = expectedPhoenixRecordIds.indexOf('source-PHX-HAMC-002');
 assert(hamcScheduleInsertion >= 0, 'Earlier HAMC schedule remains an independent anchor');
 expectedPhoenixRecordIds.splice(hamcScheduleInsertion + 1, 0, 'source-PHX-HAMC-003');
+expectedPhoenixRecordIds = decemberIndexIds(expectedPhoenixRecordIds, 'all');
 assert.equal(new Set(expectedPhoenixRecordIds).size,expectedPhoenixRecordIds.length,'Independent approved Phoenix record IDs are unique');
 const funding=JSON.parse(readFileSync(new URL('../_data/tucson_funding.json',import.meta.url)));
 const legacyFunding=fixture.registers['funding-explorer.html'][0].map(row=>row.id);

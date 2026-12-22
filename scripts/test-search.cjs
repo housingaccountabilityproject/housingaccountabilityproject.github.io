@@ -82,7 +82,19 @@ const fundingAdditions=data.filter(r=>/^funding-explorer\.html#(?:ffy\d{4}-|cfp-
 assert.equal(fundingAdditions.length,64);
 assert.equal(require('node:crypto').createHash('sha256').update(fundingAdditions.map(r=>r.url.split('#')[1]).sort().join('\n')).digest('hex'),
   'd84c80e87501f31c9109d16b9eba76c21eb23b882f70320f1e1b25b7ec4c01b7');
-assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length, 569);
+// Seven Dec. 16 funding destinations and one Dec. 17 question supplement the prior inventory.
+const decemberURLs=[
+  "funding-explorer.html#tuc-d16-shtf-26-prim",
+  "funding-explorer.html#tuc-d16-shtf-26-sister",
+  "funding-explorer.html#tuc-d16-shtf-27-tucson",
+  "funding-explorer.html#tuc-d16-shtf-27-magnotto",
+  "funding-explorer.html#tuc-d16-htf-568-24",
+  "funding-explorer.html#tuc-d16-htf-503-26",
+  "funding-explorer.html#tuc-d16-cdbg19-city",
+  "questions-records.html#FQ-035"
+];
+assert.deepEqual(Array.from(data.filter(row=>decemberURLs.includes(row.url)),row=>row.url),decemberURLs);
+assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length - decemberURLs.length, 569);
 assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');

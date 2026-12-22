@@ -111,7 +111,9 @@
     box.append(node('p',r.id+' · '+r.period,'pf-tag'),node('h3',[r.program,r.detail].filter(Boolean).join(' · ')));
     box.append(node('p',[r.area,window.phxFundingAgencyLabel(r)].filter(Boolean).join(' · ')));
     if (r.amount!=null) box.append(node('strong',amount(r),'pf-total'));
-    box.append(node('p',r.stage,'pf-stage'),node('p','Period basis — '+r.basis),node('p',r.note,'pf-limit'));
+    box.append(node('p',r.stage,'pf-stage'),node('p','Period basis — '+r.basis));
+    if(r.summary)box.append(node('p',r.summary,'pf-summary'));
+    box.append(node('p',r.note,'pf-limit'));
     if (r.evidence) box.append(node('p','Related evidence · '+r.evidence));
     box.append(node('h4','Official sources'),citation(r));
     for (const c of r.also || []) box.append(citation(c));

@@ -1,0 +1,298 @@
+{
+  "records": {
+    "TUC-D16-SHTF-26-PRIM": {
+      "scope": "tucson",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-SHTF-26-PRIM"
+      ]
+    },
+    "TUC-D16-SHTF-26-SISTER": {
+      "scope": "tucson",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-SHTF-26-SISTER"
+      ]
+    },
+    "TUC-D16-SHTF-27-TUCSON": {
+      "scope": "tucson",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-SHTF-27-TUCSON"
+      ]
+    },
+    "TUC-D16-SHTF-27-MAGNOTTO": {
+      "scope": "tucson",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-SHTF-27-MAGNOTTO"
+      ]
+    },
+    "TUC-D16-HTF-568-24": {
+      "scope": "tucson",
+      "sourceType": "Plans & performance reports",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-HTF-568-24"
+      ]
+    },
+    "TUC-D16-HTF-503-26": {
+      "scope": "tucson",
+      "sourceType": "Plans & performance reports",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "TUC-D16-HTF-503-26"
+      ]
+    },
+    "TUC-D16-CDBG19-CITY": {
+      "scope": "tucson",
+      "sourceType": "Plans & performance reports",
+      "program": "CDBG",
+      "aliases": [
+        "TUC-D16-CDBG19-CITY",
+        "TUC-D16-CDBG19-CR15-TABLE",
+        "TUC-D16-CDBG19-CR15-NARRATIVE",
+        "TUC-D16-CDBG19-PR26"
+      ]
+    },
+    "PHX-D16-SHTF-26-ANEW": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-ANEW"
+      ]
+    },
+    "PHX-D16-SHTF-26-ARM": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-ARM"
+      ]
+    },
+    "PHX-D16-SHTF-26-SOS": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-SOS"
+      ]
+    },
+    "PHX-D16-SHTF-26-COPA": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-COPA"
+      ]
+    },
+    "PHX-D16-SHTF-26-JUSTA": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-JUSTA"
+      ]
+    },
+    "PHX-D16-SHTF-26-UMOM": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-26-UMOM"
+      ]
+    },
+    "PHX-D16-SHTF-27-CASS": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-27-CASS"
+      ]
+    },
+    "PHX-D16-SHTF-27-PNC": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-27-PNC"
+      ]
+    },
+    "PHX-D16-SHTF-27-RESPIRO": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-27-RESPIRO"
+      ]
+    },
+    "PHX-D16-SHTF-27-DREAM": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-27-DREAM"
+      ]
+    },
+    "PHX-D16-SHTF-27-HALLE": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-SHTF-27-HALLE"
+      ]
+    },
+    "PHX-D16-LIHTC-HELIX": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-HELIX"
+      ]
+    },
+    "PHX-D16-LIHTC-ARHS": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-ARHS"
+      ]
+    },
+    "PHX-D16-LIHTC-WILDROSE": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-WILDROSE"
+      ]
+    },
+    "PHX-D16-LIHTC-MORELAND": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-MORELAND"
+      ]
+    },
+    "PHX-D16-LIHTC-SALTRIVER2": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-SALTRIVER2"
+      ]
+    },
+    "PHX-D16-LIHTC-ESTRELLA": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-ESTRELLA"
+      ]
+    },
+    "PHX-D16-LIHTC-FELIX": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-FELIX"
+      ]
+    },
+    "PHX-D16-LIHTC-BROADWAY2": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-BROADWAY2"
+      ]
+    },
+    "PHX-D16-LIHTC-CHOLLA": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-CHOLLA"
+      ]
+    },
+    "PHX-D16-LIHTC-MARBELLA": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-MARBELLA"
+      ]
+    },
+    "PHX-D16-LIHTC-RECKER": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-RECKER"
+      ]
+    },
+    "PHX-D16-LIHTC-DORSEY": {
+      "scope": "phoenix",
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC",
+      "aliases": [
+        "PHX-D16-LIHTC-DORSEY"
+      ]
+    },
+    "PHX-D16-HTF-538-25": {
+      "scope": "phoenix",
+      "sourceType": "Plans & performance reports",
+      "program": "State Housing Trust Fund",
+      "aliases": [
+        "PHX-D16-HTF-538-25"
+      ]
+    }
+  },
+  "sharedSources": {
+    "SRC-D16-SHTF2627": "SRC-D16-SHTF2627",
+    "SRC-D16-LIHTC2026": "SRC-D16-LIHTC2026",
+    "SRC-D16-HTFQ3": "SRC-D16-HTFQ3",
+    "PHX-SRC-D16-SHTF2627": "SRC-D16-SHTF2627",
+    "PHX-SRC-D16-LIHTC2026": "SRC-D16-LIHTC2026",
+    "PHX-SRC-D16-HTFQ3": "SRC-D16-HTFQ3"
+  },
+  "aliases": {
+    "PHX-WEB-007": {
+      "ids": [
+        "PHX-D16-LIHTC-MORELAND2",
+        "PHX-SRC-D16-LIHTC2026"
+      ],
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC"
+    },
+    "pima-state-reservations-2026-11-19": {
+      "ids": [
+        "TUC-D16-LIHTC-MOUNTAIN",
+        "TUC-D16-LIHTC-DREXEL",
+        "FUND-023",
+        "FUND-024",
+        "SRC-D16-LIHTC2026"
+      ],
+      "sourceType": "Award tables & datasets",
+      "program": "LIHTC"
+    }
+  },
+  "fundingSourceStages": {
+    "PHX-ON-PROJECT-067": {
+      "sourceType": "Board & council records",
+      "program": "HOME",
+      "limit": "Identity / nominee amendment only; not a second award or evidence of the annual LIHTC reservation."
+    }
+  },
+  "privateHolds": [
+    "PHX-Q-CFP-01",
+    "PHX-Q-CFP-02",
+    "PHX-Q-CFP-03",
+    "AH30100042",
+    "separate HUD renewal note"
+  ]
+}

@@ -34,9 +34,13 @@ for (const [scope,category,query,id,page] of newEntries) {
 const awards=records.filter(r=>r.tucsonFunding&&/^(?:FFY\d{4}-|CFP-AZ)/.test(r.id));
 check(awards.length===64,'64 dated Tucson funding additions');
 check(require('node:crypto').createHash('sha256').update(awards.map(r=>r.id.toLowerCase()).sort().join('\n')).digest('hex')==='d84c80e87501f31c9109d16b9eba76c21eb23b882f70320f1e1b25b7ec4c01b7','Exact reviewed Tucson funding IDs');
-check(records.length-ruralUpdateRows.length-vouchers.length-newEntries.length-awards.length===432,'Existing records plus the shared Arizona update');
+const dec16Ids=new Set(["TUC-D16-SHTF-26-PRIM", "TUC-D16-SHTF-26-SISTER", "TUC-D16-SHTF-27-TUCSON", "TUC-D16-SHTF-27-MAGNOTTO", "TUC-D16-HTF-568-24", "TUC-D16-HTF-503-26", "TUC-D16-CDBG19-CITY"]);
+const dec16Rows=records.filter(r=>dec16Ids.has(r.id));
+check(dec16Rows.length===7,'Seven reviewed Dec16 canonical Tucson funding additions');
+check(records.length-ruralUpdateRows.length-vouchers.length-newEntries.length-awards.length-dec16Rows.length===432,'Existing records plus the shared Arizona update');
 check(ruralUpdateRows.length===1,'One reviewed rural grant addition');
-check(new Set(records.map(r=>r.key)).size===501,'Unique stable keys');
+check(new Set(records.filter(r=>!dec16Ids.has(r.id)).map(r=>r.key)).size===501,'All prior stable keys retained');
+check(new Set(records.map(r=>r.key)).size===508,'Unique stable keys including seven reviewed Dec16 additions');
 check(!records.some(r=>r.id==='source-excerpts'),'The Tucson evidence guide is outside the record count');
 for(let n=39;n<=51;n++){const id='PHX-WEB-'+String(n).padStart(3,'0');check(records.some(r=>r.scope==='phoenix'&&r.id===id&&r.originals?.length&&r.caveats?.length),'Sourced, qualified Phoenix row '+id)}
 for (const scope of ['tucson','phoenix']) {
@@ -45,9 +49,9 @@ for (const scope of ['tucson','phoenix']) {
 }
 for(const [scope,expected] of [['tucson',[ruralUpdateKey]],['phoenix',[]]]) check(JSON.stringify(core.search(records,{...base,scope,category:'updates',query:'"Rural grant FAQ for organizations"'}).map(r=>r.key))===JSON.stringify(expected),'Rural grant Updates scope: '+scope);
 check(JSON.stringify(core.search(records,{...base,category:'updates',query:'"Desert Cove"'}).map(r=>r.key))===JSON.stringify(['tucson:desert-cove-approvals-2026-11-19']),'One canonical Desert Cove story');
-check(core.search(records,{...base,category:'funding',query:'"Desert Cove"'}).length===0,'No new Desert Cove funding entry where the baseline has none');
+const desertFunding=core.search(records,{...base,category:'funding',query:'"Desert Cove"'});check(desertFunding.length===1&&desertFunding[0].id==='TUC-D16-SHTF-27-TUCSON','Desert Cove resolves only to the one combined Tucson six-site reservation, not a separate award');
 check(core.search(records,{...base,category:'funding',query:'"September 2026"'}).some(r=>r.id==='county-price-funding-2026'),'September cutoff searchable on the existing PRICE funding entry');
-const funding=records.filter(r=>r.category==='funding');check(funding.length===280,'280 Funding entries');check(funding.filter(r=>r.programPeriod.years.length).length===266,'266 supported period references');check(funding.filter(r=>!r.programPeriod.years.length&&r.programPeriod.status!=='not_applicable').length===13,'13 unknown periods');
+const funding=records.filter(r=>r.category==='funding');check(funding.length-dec16Rows.length===280,'280 prior Funding entries plus seven reviewed additions');check(funding.filter(r=>r.programPeriod.years.length).length-dec16Rows.length===266,'266 prior supported periods plus seven reviewed additions');check(funding.filter(r=>!r.programPeriod.years.length&&r.programPeriod.status!=='not_applicable').length===13,'13 unknown periods');
 for(const r of records){check(!!r.yearBasis&&!!r.yearNote,'Date basis retained');check(r.years.every(y=>/^(?:19|20)\d{2}$/.test(y)),'Date year format');}
 for(const id of ['BELL-03','BELL-04','PHX-CFP-WEB-006','craycroft-financing-2026','PHX-CFP-WEB-003'])check(!core.searchYears(records.find(r=>r.id===id)).length,'No event/guidance year substitution '+id);
 check(JSON.stringify(core.search(records,{...base,scope:'phoenix',category:'funding',query:'year:2023'}).map(r=>r.id))===JSON.stringify(['PHX-WEB-040']),'FY2023 pool label only matches Falcon; no inferred program periods');
@@ -55,7 +59,7 @@ check(['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'].every(id=>core.search(records,
 const source=records.find(r=>r.id==='SRC-100');check(source.correctedSourceUrl.includes('/erlink?f=ERR_900000010528814_'),'Correct SRC-100');check(source.linkWarnings.some(w=>w.url.includes('/8818?')&&w.text.includes('Renton')),'Old mismatch retained visibly');
 const context={window:{}};vm.runInNewContext(fs.readFileSync('assets/category-search-data.js','utf8'),context);check(JSON.stringify(context.window.HAP_CATEGORY_SEARCH_DATA)===JSON.stringify(dataset),'Committed browser bundle matches public snapshot');
 check(!JSON.stringify(dataset).includes('/workspace/'),'No local paths');
-console.log(`PASS: ${assertions} category-search assertions; 501 records, 280 funding entries, 266 supported period references, 13 unknown periods and one not-applicable guidance record.`);
+console.log(`PASS: ${assertions} category-search assertions; 508 records, 287 funding entries, 273 supported period references, 13 unknown periods and one not-applicable guidance record.`);
 
 vm.runInNewContext(fs.readFileSync('assets/category-search-coverage.js','utf8'),context);
 const periods=require('../data/funding-periods.json');check(periods.records.length===34,'34 sanitized public period records');check(!('evidenceReports' in periods)&&!('preparedFor' in periods),'No internal report wrapper');check(context.window.HAP_FULL_SEARCH_COVERAGE.records===require('../data/search-coverage.json').reduce((n,p)=>n+p.records,0),'Current generated full-page count');

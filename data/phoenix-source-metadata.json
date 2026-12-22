@@ -19,7 +19,8 @@
     "city-goodyear": "City of Goodyear",
     "us-treasury": "U.S. Department of the Treasury",
     "arizona-ida": "Arizona Industrial Development Authority",
-    "arizona-auditor": "Arizona Auditor General"
+    "arizona-auditor": "Arizona Auditor General",
+    "arizona-finance-authority": "Arizona Finance Authority"
   },
   "programs": {
     "home": "HOME",
@@ -39,7 +40,9 @@
     "cdbg": "CDBG",
     "waitlists": "Property waitlists",
     "home-arp": "HOME American Rescue Plan (HOME-ARP)",
-    "esg": "Emergency Solutions Grants (ESG)"
+    "esg": "Emergency Solutions Grants (ESG)",
+    "heat-relief": "Heat relief",
+    "key-campus": "Key Campus operations"
   },
   "document_types": {
     "performance-report": "Performance report",
@@ -68,7 +71,8 @@
     "council-agenda": "Council agenda",
     "award-notice": "Award notice",
     "recipient-report": "Recipient-reported quarterly data",
-    "board-minutes": "Executed public board minutes"
+    "board-minutes": "Executed public board minutes",
+    "council-record": "Council action record"
   },
   "sources": {
     "PHX-CITY-002": {
@@ -1219,6 +1223,77 @@
       "date_basis": "Appendix Tables 5 and 6 identify 2023 as the tax-credit award year; it does not establish equity, cash received, or spending.",
       "date_basis_url": "index.html#PHX-WEB-029",
       "retrieved_on": "2026-12-05"
+    },
+    "PHX-SRC-D16-LIHTC2026": {
+      "agency": "arizona-housing",
+      "programs": [
+        "lihtc"
+      ],
+      "document_type": "award-schedule",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "FY2026 annual federal tax-credit reservation; not payment or delivery. Source check December 16, 2026.",
+      "date_basis_url": "index.html#PHX-WEB-007",
+      "retrieved_on": "2026-12-16"
+    },
+    "PHX-SRC-FM17-HSC": {
+      "agency": "city-phoenix",
+      "programs": [
+        "key-campus"
+      ],
+      "document_type": "council-record",
+      "reporting_years": [
+        "2026",
+        "2027"
+      ],
+      "year_status": "stated",
+      "date_basis": "Contract life through June 30, 2027; ceiling adopted December 16, 2026",
+      "date_basis_url": "https://phoenix.legistar.com/LegislationDetail.aspx?ID=8347947&GUID=9AA27E7D-411E-4A65-8C10-F7092436A88F",
+      "retrieved_on": "2026-12-17"
+    },
+    "PHX-SRC-FM17-HEAT-FINAL": {
+      "agency": "city-phoenix",
+      "programs": [
+        "heat-relief"
+      ],
+      "document_type": "performance-report",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "May 1–September 30, 2026; explanatory staff report December 15,2026",
+      "date_basis_url": "records.html#PHX-FM17-002",
+      "retrieved_on": "2026-12-17"
+    },
+    "PHX-SRC-FM17-HEAT-DEC15": {
+      "agency": "city-phoenix",
+      "programs": [
+        "heat-relief"
+      ],
+      "document_type": "performance-report",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "May 1–September 30, 2026; explanatory staff report December 15,2026",
+      "date_basis_url": "records.html#PHX-FM17-002",
+      "retrieved_on": "2026-12-17"
+    },
+    "PHX-SRC-FM17-AFA1215": {
+      "agency": "arizona-finance-authority",
+      "programs": [
+        "conduit-financing"
+      ],
+      "document_type": "award-schedule",
+      "reporting_years": [
+        "2026"
+      ],
+      "year_status": "stated",
+      "date_basis": "AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized",
+      "date_basis_url": "records.html#PHX-WEB-020",
+      "retrieved_on": "2026-12-17"
     }
   },
   "research_snapshot": "2026-11-10",
@@ -1228,6 +1303,9 @@
     ],
     "PHX-SHELTER-001": [
       "PHX-WEB-030"
+    ],
+    "PHX-SRC-D16-LIHTC2026": [
+      "PHX-WEB-007"
     ]
   }
 }

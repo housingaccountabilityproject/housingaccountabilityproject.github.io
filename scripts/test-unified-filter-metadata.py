@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from unified_filter_metadata import apply
+from unified_filter_review import ALIAS, pinned_index, verify_projection
 
 def source(id,url,extra=None):
  return {'scope':'tucson','id':id,'title':'City single audit','type':'Sources','url':url,'citations':[{'url':url,'label':'Single audit'}]+(extra or []),'related':[],'program':''}
@@ -15,17 +16,32 @@ apply([s,f,wrong],{('tucson','SRC-1')});assert 'Program B' in s['filterPrograms'
 same_name=source('SRC-2','https://one.example.gov/path/shared.pdf');other=fund('FUND-3','SRC-2','https://two.example.gov/path/shared.pdf','Wrong program')
 apply([same_name,other],{('tucson','SRC-2')});assert not same_name['filterPrograms']
 g=source('PHX-WEB-020',a);g['scope']='phoenix';g['title']='Girasol redevelopment';apply([g]);assert not g['filterSourceTypes'] and not g['filterPrograms'] and not g['filterPairs']
-print('PASS document-specific program links, URL collision guard and Girasol hold')
+# Neither SEFA alone nor a matching filename at another host is identity.
+for link,expected in [
+ ('https://www.azauditor.gov/sites/default/files/2026-03/MaricopaCountyJune30_2025SingleAudit.pdf',['Audits']),
+ ('https://example.gov/sites/default/files/2026-03/MaricopaCountyJune30_2025SingleAudit.pdf',[]),
+ ('https://www.azauditor.gov/sites/default/files/2026-03/Other.pdf',[])]:
+ doc=source('PHX-SRC-034',link)
+ doc.update(scope='phoenix',title='Funding source PHX-SRC-034',citations=[{'url':link,'label':'SEFA'}])
+ related=fund('FUND-1','PHX-SRC-034',link+'#page=20','Program A')
+ related['scope']='phoenix'
+ apply([doc,related],{('phoenix','PHX-SRC-034')})
+ assert doc['filterSourceTypes']==related['filterSourceTypes']==expected
+print('PASS document-specific program links, URL collision guard, SEFA negative controls and Girasol hold')
 # Every added program association must have an explicit funding/source ID and
 # matching official URL in the same region. No original record field may change.
 import hashlib,json
 root=Path(__file__).resolve().parents[1]
-rows=json.loads((root/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0])
+candidate=json.loads((root/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0])
+# Run the immutable historical checks on the pinned projection only after
+# proving each candidate row equal to it plus the exact reviewed changes.
+rows=pinned_index(root)
+verify_projection(rows,candidate)
 nine=json.loads((root/'data/unified-nine-findings-review.json').read_text())
 nine_ids={r['id'] for r in nine}
 assert len(nine_ids)==9
 for finding in nine:
- assert [r for r in rows if r['scope']=='phoenix' and r['id']==finding['id']]==[finding]
+ assert [r for r in candidate if r['scope']=='phoenix' and r['id']==finding['id']]==[finding]
 # Verify the new rows and linked source placements independently of previous snapshots.
 expansion=set()
 for scope in ('tucson','phoenix'):
@@ -34,7 +50,7 @@ for scope in ('tucson','phoenix'):
   if entry.get('reviewBatch')!='funding-20261215': continue
   expansion.add((scope,entry['id']))
   expansion.add((scope,entry.get('source') or entry['citations'][0]['source']))
-added_rows=[r for r in rows if (r['scope'],r['id']) in expansion]
+added_rows=[r for r in candidate if (r['scope'],r['id']) in expansion]
 assert len(expansion)==len(added_rows)==259
 assert sum(r['type']=='Funding' for r in added_rows)==180
 assert hashlib.sha256(json.dumps(added_rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='62888c2b2f42d9d1a3284464caa82c76cba5d85a354bf0e673bb80a58a447e7a'
@@ -81,6 +97,7 @@ for sid in ('PHX-R4-001','PHX-R4-002'):
 # The two Phoenix Census background cards now live in the Research Library links.
 assert len(original)==1865
 assert hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='55f647b3dbb8b7064ae920e129263ba0449724eb3736ce7d1cd53888b18b1239'
+rows=candidate
 funding=[r for r in rows if r['type']=='Funding']
 # Independently verify each source-type/program pairing on the funding card.
 plans='Plans & performance reports'
@@ -108,11 +125,33 @@ tucson_review=json.loads((root/'data/unified-tucson-source-program-review.json')
 assert tucson_review['SRC-074']==[{'record':'FUND-PUB-034','program':'CDBG'},{'record':'FUND-PUB-103','program':'HOME'},{'record':'FUND-PUB-076','program':'ESG'},{'record':'FUND-PUB-131','program':'HOPWA'}]
 from lxml import html
 funding_doc=html.parse(str(root/'funding-explorer.html'))
+links=json.loads((root/'_data/dec16_record_links.json').read_text())
+by_id={(x['scope'],x['id']):x for x in rows}
+def reviewed_link(row, program, urls):
+ # The five new source cards name their corresponding action or finding.
+ sid=row['id']
+ if sid in {'PHX-SRC-FM17-HEAT-FINAL','PHX-SRC-FM17-HEAT-DEC15','PHX-SRC-FM17-AFA1215','SRC-FM17-PHA59','PHX-SRC-FM17-HSC'}:
+  return any(sid in peer['related'] and program in peer['filterPrograms']
+             and any(doc_url(c['url']) in urls for c in peer['citations'])
+             for peer in rows if peer['scope']==row['scope'] and peer['id'] in row['related'])
+ if sid in {'PHX-WEB-007','PHX-WEB-020'}:
+  ref='PHX-SRC-D16-LIHTC2026' if sid=='PHX-WEB-007' else 'PHX-SRC-FM17-AFA1215'
+  key=('shared',links['sharedSources'][ref]) if sid=='PHX-WEB-007' else ('phoenix',ref)
+  return ref in row['related'] and program in by_id[key]['filterPrograms'] and doc_url(by_id[key]['url']) in urls
+ if row['scope']=='shared':
+  return any(any(links['sharedSources'].get(x)==sid for x in f['related']) and program in f['filterPrograms']
+             and any(doc_url(c['url']) in urls for c in f['citations']) for f in funding)
+ if sid=='PHX-ON-PROJECT-067':
+  wild=by_id['phoenix','PHX-D16-LIHTC-WILDROSE']
+  return program=='HOME' and links['fundingSourceStages'][sid]['program']==program and any(
+   c['id']==sid and doc_url(c['url']) in urls and 'S-52104' in c['locator'] for c in wild['extraSources'])
+ return False
+
 for row in rows:
  if row['type']!='Sources': continue
  urls={doc_url(c.get('url')) for c in row.get('citations',[])}-{''}
  for program in row['filterPrograms']:
-  from_funding=any(f['scope']==row['scope'] and row['id'] in f['related'] and program in f['program'].split(' · ') and urls & ({doc_url(c.get('url')) for c in f.get('citations',[])+f.get('extraSources',[])}-{''}) for f in funding)
+  from_funding=any(f['scope']==row['scope'] and row['id'] in f['related'] and program in [ALIAS.get(p,p) for p in f['program'].split(' · ')] and urls & ({doc_url(c.get('url')) for c in f.get('citations',[])+f.get('extraSources',[])}-{''}) for f in funding)
   entry=reviewed.get(row['id']) if row['scope']=='phoenix' else None
   from_registry=bool(entry and entry['program']==program and entry['url']==registry[row['id']]['url'] and entry['record']==registry[row['id']]['metadata']['date_basis_url'] and row['id'] in public_records[entry['linked_record_id']]['source_ids'] and doc_url(entry['url']) in urls)
   from_tucson=False
@@ -124,7 +163,7 @@ for row in rows:
      matches=' '.join(card[0].xpath('.//h3')[0].itertext()).strip()==program+' · HUD formula allocation'
      assert any(a.get('href')=='https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx' for a in card[0].xpath('.//a[@href]'))
     if item['program']==program and matches and row['id'] in ' '.join(card[0].itertext()): from_tucson=True
-  assert from_funding or from_registry or from_tucson,(row['id'],program)
+  assert from_funding or from_registry or from_tucson or reviewed_link(row,program,urls),(row['id'],program)
 print('PASS 1,865 records match the reviewed field checksum and all source-program links are supported')
 assert next(r for r in rows if r['scope']=='tucson' and r['id']=='SRC-074')['filterPrograms']==['CDBG','ESG','HOME','HOPWA']
 assert next(r for r in rows if r['scope']=='phoenix' and r['id']=='PHX-CITY-027')['filterPrograms']==['Public Housing Capital Fund']

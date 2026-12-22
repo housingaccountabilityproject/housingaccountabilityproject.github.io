@@ -17,7 +17,7 @@ const rows=core.concat(passages?.cards||[]).map(r=>{
  const published=[extra.notice,r.passage?null:extra.terms,...sections.flatMap(s=>[s.label,s.terms])].filter(Boolean).join(' ');
  return {...r,published,sections,sourceAliases:extra.sourceAliases,notice:extra.notice};
 });
-const types=[...type.options].map(o=>o.value).filter(Boolean), byKey=new Map(rows.map(r=>[r.key,r]));
+const types=[...type.options].map(o=>o.value).filter(Boolean), byKey=new Map(rows.flatMap(r=>[r.key,...(r.aliasKeys||[])].map(key=>[key,r])));
 const inSelectedRegion=r=>!region.value||r.scope==='shared'||r.region===region.value;
 const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/fy\s*(\d{4})/g,'$1').replace(/py\s*(\d{4})/g,'$1')
@@ -98,10 +98,15 @@ function historyFilters(){return {...filterSnapshot(),notice:$('filter-notice').
 function hash(){const p=new URLSearchParams(location.hash.slice(1));return p}
 function link(key){const p=new URLSearchParams();if(key)p.set('record',key);return '#'+p.toString()}
 const options=window.HAPSearchOptions?.register({surface:'unified-search',mount:document.querySelector('.panel'),state:filterSnapshot,restore:shared=>{applyFilters(history.state?.hapFilters||shared);render()}});
+// Restore both previous menu values from shared links and history.
+const programAliases=new Map([
+ ['Lead hazard reduction','Lead Hazard Reduction'],
+ ['LIHTC','Low-Income Housing Tax Credit (LIHTC)']
+]);
 function applyFilters(f){
  if(!f)return;
  pageSize.value=[6,12,25,50].includes(f.size)?String(f.size):'6';
- for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
+ for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:programAliases.get(f.program)||f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
 function reset(){for(const el of [q,type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='';options?.reset()}
 // Use the verified card address in print and link names. Keep the original place otherwise.
 function referencePlace(r){
@@ -191,10 +196,20 @@ function render(){
  const fundingBrowse=norm(raw)==='funding';
  const range=/\b(20\d{2})\s*(?:[-–—/]|to)\s*(20\d{2}|\d{2})\b/i.exec(raw);
  const caperRange=range&&voc(raw).includes('caper')?range[1]+'/'+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2]):'';
- const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>(r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw)), sourceId=(/^[a-z]+-[a-z0-9-]+$/i.test(raw)&&rows.some(r=>r.type==='Sources'&&r.id&&r.id.toLowerCase()===raw.toLowerCase()))||/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
+ const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>((r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw))||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))), sourceId=(/^[a-z]+-[a-z0-9-]+$/i.test(raw)&&rows.some(r=>r.type==='Sources'&&r.id&&r.id.toLowerCase()===raw.toLowerCase()))||/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
+ const queryId=exactId(raw);
+ const canonicalSource=sourceId && rows.find(r=>r.type==='Sources' && r.recordAliases?.length && exactId(r.id)===queryId);
+ function sourceIdMatch(r){
+  if(exactId(r.id)===queryId)return {x:r,score:10000,why:['source ID']};
+  // A cited source links back to its canonical record for navigation. Its
+  // backlink alone should not make it another result for that record's ID.
+  const citedSource=canonicalSource && canonicalSource.scope===r.scope && r.type==='Sources' && canonicalSource.related.includes(r.id);
+  const byReference=!citedSource && r.related.some(id=>exactId(id)===queryId);
+  return r.sourceAliases?.includes(raw.toUpperCase()) || byReference ? {x:r,score:100,why:['source ID']} : null;
+ }
  const activeType=type.value;
  const searchRows=sets.filter(r=>(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
- const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)?{x:r,score:10000,why:['exact ID']}:null):sourceId?(exactId(r.id)===exactId(raw)||r.sourceAliases?.includes(raw.toUpperCase())||(r.related||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:exactId(r.id)===exactId(raw)?10000:100,why:['source ID']}:null):match(r,tokens,raw,approx)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
+ const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:10000,why:['exact ID']}:null):sourceId?sourceIdMatch(r):match(r,tokens,raw,approx)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
  let found=collect(), close=false;
  if(!found.length&&!isId&&!sourceId&&!caperRange&&!fundingBrowse){found=collect(true);close=found.length>0}
  foundMatches=found;

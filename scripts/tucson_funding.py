@@ -69,11 +69,12 @@ def article(row):
     citations = '\n'.join(citation_link(c) for c in row['citations'])
     aliases = ''.join(f'<a href="data/arizona-cdbg-formula-allocation-source-rows.csv">Arizona evidence row {alias} (CSV)</a>'
                       for alias in row['aliases'] if alias.startswith('AZ-H'))
+    measures = ('<table><caption>Separately reported spending measures — discrepancy remains open</caption><thead><tr><th>Measure</th><th>Amount</th><th>Funding ID</th></tr></thead><tbody>' + ''.join('<tr><td>'+escape(m['label'])+'</td><td>'+escape(m['amount'])+'</td><td>'+escape(m['fundingId'])+'</td></tr>' for m in row.get('measures', [])) + '</tbody></table>') if row.get('measures') else ''
     return f'''<article class="card tf-record" id="{rid.lower()}" data-catalog-entry>
 <p class="meta">{rid} · {escape(row['period'])}</p>
 <h3>{escape(row['program'])} · {escape(row['measure'])}</h3>
 <p class="measure">{row['amount']}</p>
-<p class="tf-area">{escape(row['area'])}</p>
+<p class="tf-area">{escape(row['area'])}</p>{measures}
 <div class="fact">{citations}{aliases}</div>
 <p class="limit">{escape(row['limit'])}</p>
 </article>'''
@@ -212,7 +213,7 @@ def build():
     replace('history', history_groups())
     replace('highlights', highlights())
     replace('records', '\n'.join(article(row) for row in ROWS))
-    links = [f'<li><button type="button" data-query="{key}">{key}</button> '
+    links = [f'<li' + (f' id="{doc["anchor"]}"' if doc.get('anchor') else '') + f'><button type="button" data-query="{key}">{key}</button> '
              f'<a href="{escape(doc["url"])}">{escape(doc["title"])}</a></li>'
              for key, doc in sorted(SOURCES.items())]
     replace('sources', '<ul>\n' + '\n'.join(links) + '\n</ul>')

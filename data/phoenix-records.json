@@ -17,7 +17,8 @@
       "city-goodyear": "City of Goodyear",
       "us-treasury": "U.S. Department of the Treasury",
       "arizona-ida": "Arizona Industrial Development Authority",
-      "arizona-auditor": "Arizona Auditor General"
+      "arizona-auditor": "Arizona Auditor General",
+      "arizona-finance-authority": "Arizona Finance Authority"
     },
     "programs": {
       "home": "HOME",
@@ -37,7 +38,9 @@
       "cdbg": "CDBG",
       "waitlists": "Property waitlists",
       "home-arp": "HOME American Rescue Plan (HOME-ARP)",
-      "esg": "Emergency Solutions Grants (ESG)"
+      "esg": "Emergency Solutions Grants (ESG)",
+      "heat-relief": "Heat relief",
+      "key-campus": "Key Campus operations"
     },
     "document_types": {
       "performance-report": "Performance report",
@@ -66,7 +69,8 @@
       "council-agenda": "Council agenda",
       "award-notice": "Award notice",
       "recipient-report": "Recipient-reported quarterly data",
-      "board-minutes": "Executed public board minutes"
+      "board-minutes": "Executed public board minutes",
+      "council-record": "Council action record"
     },
     "year_policy": "Reporting/coverage, plan, grant and explicitly cited event years only. Publication, training, file-update and retrieval dates are described separately; unresolved and unestablished years remain separate filter choices.",
     "program_policy": "Tags identify the program or subject used in this Phoenix research, not every program covered by a document."
@@ -908,6 +912,27 @@
       }
     },
     {
+      "id": "PHX-SRC-D16-LIHTC2026",
+      "title": "FY2026 LIHTC annual reservation report",
+      "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf",
+      "note": "PDF p. 3, Moreland II row, annual federal credit; 9% distinct from Moreland 4% on p. 4.",
+      "page_url": "index.html#source-PHX-SRC-D16-LIHTC2026",
+      "metadata": {
+        "agency": "arizona-housing",
+        "programs": [
+          "lihtc"
+        ],
+        "document_type": "award-schedule",
+        "reporting_years": [
+          "2026"
+        ],
+        "year_status": "stated",
+        "date_basis": "FY2026 annual federal tax-credit reservation; not payment or delivery. Source check December 16, 2026.",
+        "date_basis_url": "index.html#PHX-WEB-007",
+        "retrieved_on": "2026-12-16"
+      }
+    },
+    {
       "id": "PHX-N19-03-02",
       "title": "National Housing Trust Fund list",
       "url": "https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1",
@@ -1340,6 +1365,91 @@
             "url": "https://www.maricopa.gov/DocumentCenter/View/124812/Public-Comment-Period---DRAFT-Maricopa-County-2025-2029-Consolidated-Plan-Substantial-Amendment-Member-changes-from-PY27-29_ESG-Goal-?bidId="
           }
         ]
+      }
+    },
+    {
+      "id": "PHX-SRC-FM17-HSC",
+      "title": "Phoenix Council File 26-2622 / Ordinance S-53363, Contract 160325",
+      "url": "https://phoenix.legistar.com/LegislationDetail.aspx?ID=8347947&GUID=9AA27E7D-411E-4A65-8C10-F7092436A88F",
+      "note": "PHX-SRC-FM17-HSC · HTML File Details status/final action; Description, Contract Term and Financial Impact. Authority only; no executed amendment or payment.",
+      "page_url": "index.html#source-PHX-SRC-FM17-HSC",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "key-campus"
+        ],
+        "document_type": "council-record",
+        "reporting_years": [
+          "2026",
+          "2027"
+        ],
+        "year_status": "stated",
+        "date_basis": "Contract life through June 30, 2027; ceiling adopted December 16, 2026",
+        "date_basis_url": "https://phoenix.legistar.com/LegislationDetail.aspx?ID=8347947&GUID=9AA27E7D-411E-4A65-8C10-F7092436A88F",
+        "retrieved_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "PHX-SRC-FM17-HEAT-FINAL",
+      "title": "Phoenix OHS Extended Hour Heat Relief Summer 2026 season totals",
+      "url": "https://www.phoenix.gov/content/dam/phoenix/heatsite/documents/heat-response-weekly-reports/2026/Heat%20Relief%20Sites%202026%20Season%20Totals.pdf",
+      "note": "PHX-SRC-FM17-HEAT-FINAL · PDF p. 1. Visits, unduplicated people and broadly labeled placements are different measures. Not permanent move-ins.",
+      "page_url": "index.html#source-PHX-SRC-FM17-HEAT-FINAL",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "heat-relief"
+        ],
+        "document_type": "performance-report",
+        "reporting_years": [
+          "2026"
+        ],
+        "year_status": "stated",
+        "date_basis": "May 1–September 30, 2026; explanatory staff report December 15,2026",
+        "date_basis_url": "records.html#PHX-FM17-002",
+        "retrieved_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "PHX-SRC-FM17-HEAT-DEC15",
+      "title": "Phoenix Community Services and Education Subcommittee, December 15, 2026 item 6",
+      "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/261215003.pdf",
+      "note": "PHX-SRC-FM17-HEAT-DEC15 · PDF pp. 30–31, item 6; p. 30 explains that 2,064 are connections to shelter, housing, treatment or other supportive services. Selected pages OCR and images checked.",
+      "page_url": "index.html#source-PHX-SRC-FM17-HEAT-DEC15",
+      "metadata": {
+        "agency": "city-phoenix",
+        "programs": [
+          "heat-relief"
+        ],
+        "document_type": "performance-report",
+        "reporting_years": [
+          "2026"
+        ],
+        "year_status": "stated",
+        "date_basis": "May 1–September 30, 2026; explanatory staff report December 15,2026",
+        "date_basis_url": "records.html#PHX-FM17-002",
+        "retrieved_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "PHX-SRC-FM17-AFA1215",
+      "title": "Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot",
+      "url": "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf",
+      "note": "PHX-SRC-FM17-AFA1215 · PDF p. 1, BX260202024, Phoenix IDA / Girasol 3. $7M confirmed allocation; $7M issue price; closing field printed 12/112026. Certificate and full project closing not inspected.",
+      "page_url": "index.html#source-PHX-SRC-FM17-AFA1215",
+      "metadata": {
+        "agency": "arizona-finance-authority",
+        "programs": [
+          "conduit-financing"
+        ],
+        "document_type": "award-schedule",
+        "reporting_years": [
+          "2026"
+        ],
+        "year_status": "stated",
+        "date_basis": "AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized",
+        "date_basis_url": "records.html#PHX-WEB-020",
+        "retrieved_on": "2026-12-17"
       }
     },
     {
@@ -2737,7 +2847,8 @@
         "Planned development scope, not completed units"
       ],
       "summary": [
-        "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers."
+        "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers.",
+        "Dated follow-up, December 16, 2026: Moreland II; 475 E Moreland Street, Phoenix, Maricopa; 9% reservation; 105 total units / 78 LIHTC units; $2,500,000 annual federal credit; reported project cost $45,858,000. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. Reuses confirmed 2026 reservation PHX-LIHTC-P018 / PHX-LIHTC-007; same award, not a second reservation. PHX-D16-LIHTC-MORELAND2; PHX-SRC-D16-LIHTC2026."
       ],
       "context": [
         "The Moreland is planned as two phases totaling 237 apartments: 132 in Phase I and 105 in Phase II.",
@@ -2755,6 +2866,7 @@
         "PHX-EXT-PROJECT-001",
         "PHX-CITY-010",
         "PHX-N19-03-01",
+        "PHX-SRC-D16-LIHTC2026",
         "PHX-N19-03-02"
       ],
       "citations": [
@@ -2805,6 +2917,14 @@
           "title": "Council adoption and action dates",
           "url": "https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc",
           "locator": ""
+        },
+        {
+          "source_ids": [
+            "PHX-SRC-D16-LIHTC2026"
+          ],
+          "title": "PHX-SRC-D16-LIHTC2026 — FY2026 report PDF p. 3, Moreland II row and annual-credit footnote",
+          "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3",
+          "locator": ""
         }
       ],
       "page_url": "index.html#PHX-WEB-007"
@@ -2823,20 +2943,24 @@
       ],
       "summary": [
         "Girasol, the final Edison-Eastlake phase on the former 145-unit Sidney P. Osborn site, is planned for 364 apartments: 289 affordable and 75 market-rate.",
-        "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028."
+        "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028.",
+        "AFA’s December 15,2026 register, PDF page1, lists Phoenix IDA / Girasol3, allocation BX260202024, with $7,000,000 issue price and a closing-date field printed exactly “12/112026”. This is a register observation. The filed closing certificate, valid date and borrower/project-phase crosswalk remain unverified. It does not establish a payment, expenditure, completed project or occupied unit. No new financial row is created."
       ],
       "context": [
         "Scope Three Girasol subphases on the former Sidney P. Osborn site Time period Project card revised October 26, 2026",
         "PHX-WEB-020 · Official GO Bond project scope",
-        "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26"
+        "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26",
+        "AFA register row: Phoenix IDA, issuer; borrower/phase crosswalk unverified · AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized"
       ],
       "limitations": [
         "Keep in mind. 364 counts all planned newly constructed apartments, including redevelopment of existing housing capacity. It is not 364 net additions or 364 new affordable units. Exact legal replacement obligations are a separate measure.",
-        "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed."
+        "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed.",
+        "Open — register reports issue price and a closing field; certificate and complete identity/financing bridge unverified."
       ],
       "source_ids": [
         "PHX-BOND-001",
-        "PHX-CITY-010"
+        "PHX-CITY-010",
+        "PHX-SRC-FM17-AFA1215"
       ],
       "citations": [
         {
@@ -2854,6 +2978,14 @@
           "title": "FY2026–27 Annual Agency Plan",
           "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31",
           "locator": ""
+        },
+        {
+          "source_ids": [
+            "PHX-SRC-FM17-AFA1215"
+          ],
+          "title": "PHX-SRC-FM17-AFA1215 — Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot",
+          "url": "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf",
+          "locator": "PDF p. 1, BX260202024, Phoenix IDA / Girasol 3. $7M confirmed allocation; $7M issue price; closing field printed 12/112026. Certificate and full project closing not inspected."
         }
       ],
       "page_url": "index.html#PHX-WEB-020"
@@ -3354,6 +3486,50 @@
         }
       ],
       "page_url": "index.html#PHX-WEB-036"
+    },
+    {
+      "id": "PHX-FM17-002",
+      "aliases": [],
+      "topic": "delivery",
+      "kind": "reported",
+      "title": "2026 heat relief: visits, people and service connections",
+      "labels": [
+        "Reported aggregate service outputs · December17,2026"
+      ],
+      "summary": [
+        "The final 2026 extended-hour heat report records 66,922 visits and 7,064 unduplicated people at four sites for May 1–September 30, 2026. The 2,064 are service connections to shelter, housing, treatment or other supportive services, as explained in the December 15 staff report. The final totals sheet labels them people placed; this does not verify housing move-ins.",
+        "Open question: How do 2026 heat-relief referrals, confirmed arrivals and permanent housing move-ins reconcile to the reported 2,064 service connections?"
+      ],
+      "context": [
+        "City of Phoenix OHS extended-hour heat-relief program, four sites · May 1–September 30, 2026; explanatory staff report December 15,2026",
+        "PHX-FM17-002 · PHX-FM17-Q-HEAT"
+      ],
+      "limitations": [
+        "Provider-level referrals, confirmed arrivals and permanent move-ins by common cohort and destination definitions, with duplicates and incomplete referrals accounted for. Partly answered — aggregate outputs and broad connection definition verified; referral-to-arrival-to-housing bridge open."
+      ],
+      "source_ids": [
+        "PHX-SRC-FM17-HEAT-FINAL",
+        "PHX-SRC-FM17-HEAT-DEC15"
+      ],
+      "citations": [
+        {
+          "source_ids": [
+            "PHX-SRC-FM17-HEAT-FINAL"
+          ],
+          "title": "PHX-SRC-FM17-HEAT-FINAL — Phoenix OHS Extended Hour Heat Relief Summer 2026 season totals",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/heatsite/documents/heat-response-weekly-reports/2026/Heat%20Relief%20Sites%202026%20Season%20Totals.pdf",
+          "locator": "PDF p. 1. Visits, unduplicated people and broadly labeled placements are different measures. Not permanent move-ins."
+        },
+        {
+          "source_ids": [
+            "PHX-SRC-FM17-HEAT-DEC15"
+          ],
+          "title": "PHX-SRC-FM17-HEAT-DEC15 — Phoenix Community Services and Education Subcommittee, December 15, 2026 item 6",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/261215003.pdf",
+          "locator": "PDF pp. 30–31, item 6; p. 30 explains that 2,064 are connections to shelter, housing, treatment or other supportive services. Selected pages OCR and images checked."
+        }
+      ],
+      "page_url": "index.html#PHX-FM17-002"
     },
     {
       "id": "question-overview-01",

@@ -117,6 +117,20 @@ def verify_inventory(root=ROOT):
     approved_insert = '<p data-feed-exclude="true">Past scheduled session. Tucson Housing and Community Development scheduled a listening session on a potential Community Preference Policy for December 2, 2026, from 5:30 to 7:30 p.m. MST at Quincie Douglas Recreation Center, 1575 E. 36th St.</p><p data-feed-exclude="true"><a href="https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/CITY-TO-HOLD-PUBLIC-FORUMS-ON-HOUSING-PREFERENCE-POLICY">City listening-session notice</a></p>'
     assert current.count(approved_insert) == 1, 'Expected exactly one approved listening-session insertion'
     historical = current.replace(approved_insert, '', 1)
+    # Verify the approved dated addition before checking the original article
+    # bytes, destinations, source links and publication history below.
+    followup_id = 'pima-state-reservations-2026-11-19'
+    original_article = next(entry['exact_html'] for entry in inventory['entries']
+                            if entry['id'] == followup_id)
+    pattern = r'<article id="' + re.escape(followup_id) + r'">.*?</article>'
+    updated_article, = re.findall(pattern, historical, re.S)
+    original_prefix = original_article.removesuffix('</article>')
+    assert updated_article.startswith(original_prefix), 'Changed original Pima reservations article'
+    followup = updated_article[len(original_prefix):-len('</article>')]
+    assert hashlib.sha256(followup.encode()).hexdigest() == (
+        '1cb559342c3b9da1361f4f9d2eed1e1155c90a2b93de64de66156f2e6b27dcee'
+    ), 'Changed December 16 Pima reservations follow-up'
+    historical = historical.replace(updated_article, original_article, 1)
     # Match the exact current notices before applying historical checks.
     # The original deadline addendum and all inventory assertions still
     # run below against the pinned pre-correction articles in release #166.
