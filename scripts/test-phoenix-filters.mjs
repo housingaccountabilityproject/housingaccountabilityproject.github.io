@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {existsSync, mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {decemberIndexIds} from './fixtures/_phoenix-december-index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = process.env.PHOENIX_FILTER_TEST_BASE_URL || 'http://127.0.0.1:8769';
@@ -38,11 +39,16 @@ const insertReviewedSources=(ids)=>{
 const batchAAll=[...batchA.addedRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)];
 assert.deepEqual(batchAAll,batchA.phoenixRecordFingerprints[0].map(r=>r.id),'Batch A fingerprints preserve the independently composed Phoenix record order');
 const reconciliationRecordIds=Array.from({length:13}, (_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
-const approvedIds={
+const priorIds={
   all:insertReviewedSources(insertAfter(insertAfter([...batchA.addedRecordIds,...reconciliationRecordIds,...insertBatchASources(approvedLists.phoenixAll.expectedIds)], 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   funding:[...reconciliationRecordIds,...approvedLists.phoenixFunding.expectedIds],
   source:insertReviewedSources(insertAfter(insertAfter(insertBatchASources(approvedLists.phoenixSources.expectedIds), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'])),
   question:approvedLists.phoenixQuestions.expectedIds,
+};
+const approvedIds = {
+  ...priorIds,
+  all: decemberIndexIds(priorIds.all, 'all'),
+  source: decemberIndexIds(priorIds.source, 'source'),
 };
 const views = [['all','All entries'], ['funding','Funding'], ['source','Sources'], ['question','Questions']].map(([view,name])=>[view,name,approvedIds[view].length]);
 for(const [view,ids] of Object.entries(approvedIds))assert.equal(new Set(ids).size,ids.length,view+' independent IDs are unique');

@@ -56,7 +56,7 @@ for row in funding['rows']:
     except Exception: display=''
     href=doc['url']
     if row.get('fragment'): href += row['fragment'] if row['fragment'].startswith('#') else '#'+row['fragment']
-    record=mk('phoenix',row['id'],'Funding',row['program']+' · '+row['period'],row['area'],row['period']+' · '+row.get('basis','')+((' · Grant FY'+str(row['grantYear'])) if row.get('grantYear') else ''),[int(row['year'])] if str(row.get('year','')).isdigit() else [],row['stage'],display,row.get('detail',''),row.get('note',''),href,row.get('locator',''),SITE+'phoenix/records.html#'+row['id'],[row['source']]+[c['source'] for c in row.get('also',[])],clean([row.get('agency',''),row.get('evidence',''),doc.get('aliases','')]),row['program'])
+    record=mk('phoenix',row['id'],'Funding',row['program']+' · '+row['period'],row['area'],row['period']+' · '+row.get('basis','')+((' · Grant FY'+str(row['grantYear'])) if row.get('grantYear') else ''),[int(row['year'])] if str(row.get('year','')).isdigit() else [],row['stage'],display,row.get('summary') or row.get('detail',''),row.get('note',''),href,row.get('locator',''),SITE+'phoenix/records.html#'+row['id'],[row['source']]+[c['source'] for c in row.get('also',[])],clean([row.get('agency',''),row.get('evidence',''),doc.get('aliases','')]),row['program'])
     if row.get('reviewBatch'):
         record['period']=row['period']
         record['related']=list(dict.fromkeys(record['related']))
@@ -435,6 +435,14 @@ def public_sections(core):
         extensions.setdefault(key,{})['sourceAliases']=aliases
     return {'cards':list(cards.values()),'extensions':extensions}
 
+from verified_record_links import apply as apply_verified_record_links
+rows=apply_verified_record_links(rows,load('_data/dec16_record_links.json'),load('_data/tucson_funding.json')['sources'])
+from dec17_records import apply as apply_dec17
+rows=apply_dec17(rows,load('_data/dec17_public_records.json'),mk)
+# Include the final reviewed memberships without changing source titles,
+# free-text queries or the original program and citation fields.
+from unified_filter_metadata import normalize_program_filters
+normalize_program_filters(rows)
 passages=public_sections(rows)
 # Keep these published background references accessible from the Research Library,
 # but do not return them as standalone Unified Search cards.

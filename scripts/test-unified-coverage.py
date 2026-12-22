@@ -14,6 +14,24 @@ library_reference_only={('phoenix','PHX-WEB-026'),('phoenix','PHX-CITY-007')}
 assert not keys & library_reference_only
 assert not any(card['id'] in {i for _,i in library_reference_only} for card in passages['cards'])
 covered_source_keys=keys | library_reference_only
+# One shared statewide update and three shared documents retain exact
+# aliases in both regions. No other missing regional key is accepted.
+statewide='arizona-shelter-reservations-2026-11-19'
+shared=data('_data/dec16_record_links.json')['sharedSources']
+assert {x['id'] for x in r if x['scope']=='shared'}=={statewide,'SRC-D16-LIHTC2026','SRC-D16-HTFQ3','SRC-D16-SHTF2627'}
+shelter,=[x for x in r if x['id']==statewide]
+assert shelter['key']=='tucson:tucson:'+statewide and shelter['aliasKeys']==['phoenix:tucson:'+statewide]
+shared_source_keys=set()
+for scope in ('phoenix','tucson'):
+ covered_source_keys.add((scope,statewide))
+ for sid in ['SRC-D16-LIHTC2026','SRC-D16-HTFQ3','SRC-D16-SHTF2627']:
+  alias=('PHX-' if scope=='phoenix' else '')+sid
+  source,=[x for x in r if x['id']==sid]
+  assert shared[alias]==sid and alias in source['related'] and alias in source['terms']
+  assert source['key']=='shared:'+sid and source['type']=='Sources'
+  assert not any(x['id']==alias and x['scope']!='shared' for x in r)
+  shared_source_keys.add((scope,alias))
+covered_source_keys.update(shared_source_keys)
 held=data('scripts/fixtures/unified-previously-held.json')
 assert len(held)==52 and all((x['scope'],x['id']) in keys for x in held)
 base=data('data/category-search.json')['records']
@@ -38,8 +56,8 @@ assert all(('phoenix',x['id']) in keys for x in phoenix['rows'])
 assert all(('tucson',x['id']) in keys for x in tucson['records'])
 assert all(('tucson',x['public_id']) in keys for x in data('data/source-register.json')['sources'])
 assert all(('phoenix',x['id']) in covered_source_keys for x in data('data/phoenix-records.json')['sources'])
-assert all(('tucson',x) in keys for x in tucson['sources'])
-assert all(('phoenix',x) in keys for x in phoenix['documents'])
+assert all(('tucson',x) in (keys | shared_source_keys) for x in tucson['sources'])
+assert all(('phoenix',x) in (keys | shared_source_keys) for x in phoenix['documents'])
 searchable=json.dumps([r,passages],ensure_ascii=False).lower()
 for q in ['2,713,865','556 apartments','53 apartments','Thirty-three (37']:
  assert q.lower() not in searchable,q
@@ -49,7 +67,7 @@ index={(x['scope'],x['id']):x for x in r}
 assert index['phoenix','project-bell']['url']==index['phoenix','BELL-01']['url']
 assert index['phoenix','project-girasol']['related']==[]
 assert 'phoenixida.com' in index['phoenix','project-girasol']['url']
-print('PASS: 52 previously held IDs, 1,278 Phoenix funding rows,',len(tucson['records']),'Tucson funding rows, selected draft exclusions and verified figures.')
+print('PASS: 52 previously held IDs,',len(phoenix['rows']),'Phoenix funding rows,',len(tucson['records']),'Tucson funding rows, selected draft exclusions and verified figures.')
 print(dict(Counter((x['scope'],x['type']) for x in r)))
 
 # Reconcile destinations, not passage counts. Four sections retain a separate

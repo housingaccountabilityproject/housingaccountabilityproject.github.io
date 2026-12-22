@@ -17,6 +17,7 @@ CANONICAL_ORIGIN = json.loads((ROOT / '_data/canonical_origin.json').read_text()
 PAGES = ['phoenix/index.html', 'phoenix/capital-fund.html', 'phoenix/projects/25th-at-bell.html']
 # Explicit editorial classification. New source articles require a reviewed entry.
 META = {
+ 'PHX-FM17-002': ('delivery', 'reported', '2026 heat relief: visits, people and service connections'),
  'PHX-WEB-031': ('funding', 'reported', 'Phoenix Master Lease'),
  'PHX-WEB-032': ('funding', 'reported', 'Memorial Towers'),
  'PHX-WEB-033': ('funding', 'reported', 'Phoenix expands utility-aid authorization'),

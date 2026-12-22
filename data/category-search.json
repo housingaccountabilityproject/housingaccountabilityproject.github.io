@@ -740,7 +740,8 @@
       ],
       "label": "Planned development scope, not completed units",
       "summary": [
-        "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers."
+        "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers.",
+        "Dated follow-up, December 16, 2026: Moreland II; 475 E Moreland Street, Phoenix, Maricopa; 9% reservation; 105 total units / 78 LIHTC units; $2,500,000 annual federal credit; reported project cost $45,858,000. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. Reuses confirmed 2026 reservation PHX-LIHTC-P018 / PHX-LIHTC-007; same award, not a second reservation. PHX-D16-LIHTC-MORELAND2; PHX-SRC-D16-LIHTC2026."
       ],
       "caveats": [
         "The records reviewed do not establish disbursement, voucher activation, or apartment availability.",
@@ -779,6 +780,10 @@
         {
           "title": "Council adoption and action dates",
           "url": "https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc"
+        },
+        {
+          "title": "PHX-SRC-D16-LIHTC2026 — FY2026 report PDF p. 3, Moreland II row and annual-credit footnote",
+          "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3"
         }
       ],
       "links": [
@@ -817,6 +822,7 @@
         "PHX-EXT-PROJECT-001",
         "PHX-CITY-010",
         "PHX-N19-03-01",
+        "PHX-SRC-D16-LIHTC2026",
         "PHX-N19-03-02"
       ],
       "aliases": [],
@@ -830,7 +836,8 @@
           "Planned development scope, not completed units"
         ],
         "summary": [
-          "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers."
+          "Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers.",
+          "Dated follow-up, December 16, 2026: Moreland II; 475 E Moreland Street, Phoenix, Maricopa; 9% reservation; 105 total units / 78 LIHTC units; $2,500,000 annual federal credit; reported project cost $45,858,000. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. Reuses confirmed 2026 reservation PHX-LIHTC-P018 / PHX-LIHTC-007; same award, not a second reservation. PHX-D16-LIHTC-MORELAND2; PHX-SRC-D16-LIHTC2026."
         ],
         "context": [
           "The Moreland is planned as two phases totaling 237 apartments: 132 in Phase I and 105 in Phase II.",
@@ -848,6 +855,7 @@
           "PHX-EXT-PROJECT-001",
           "PHX-CITY-010",
           "PHX-N19-03-01",
+          "PHX-SRC-D16-LIHTC2026",
           "PHX-N19-03-02"
         ],
         "citations": [
@@ -898,11 +906,19 @@
             "title": "Council adoption and action dates",
             "url": "https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc",
             "locator": ""
+          },
+          {
+            "source_ids": [
+              "PHX-SRC-D16-LIHTC2026"
+            ],
+            "title": "PHX-SRC-D16-LIHTC2026 — FY2026 report PDF p. 3, Moreland II row and annual-credit footnote",
+            "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3",
+            "locator": ""
           }
         ],
         "page_url": "index.html#PHX-WEB-007"
       },
-      "searchText": "phoenix:PHX-WEB-007 PHX-WEB-007 PHX-WEB-007 phoenix sources Moreland Phase II Plans & forecasts Projects & plans Not separately tagged 2026 Planned development scope, not completed units Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers. The records reviewed do not establish disbursement, voucher activation, or apartment availability. Keep in mind. An older accomplishments summary labels Phase I with 237; do not use 237 as completed Phase I units. The February 2028 forecast reflects the June 2026 report. Current construction status and actual completion remain unverified. The Moreland is planned as two phases totaling 237 apartments: 132 in Phase I and 105 in Phase II. At the June 17, 2026 Council action, the staff report described Phase I as under construction and forecast completion in February 2028. Scope The Moreland I and II, replacing the former Deck Park Vista development Time period June 17, 2026 Council report PHX-WEB-007 · Approved financing action describing development scope https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-007 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-007 State credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 National Housing Trust Fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1 City Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf June 17, 2026 Moreland II Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 June 18, 2025 Moreland Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5 Council adoption and action dates https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc PHX-WEB-007 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-007 June 17, 2026 Moreland II Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 June 18, 2025 Moreland Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5 Council adoption and action dates https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc The Moreland https://housingaccountabilityproject.github.io/phoenix/projects.html#project-moreland Read the Moreland project file https://housingaccountabilityproject.github.io/phoenix/projects/moreland.html Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-007 PHX-EXT-PROJECT-002 PHX-EXT-PROJECT-004 PHX-EXT-PROJECT-001 PHX-CITY-010 PHX-N19-03-01 PHX-N19-03-02 Council action date The primary dated finding is the June 17, 2026 adopted Moreland II authorization. Related June 18, 2025 context and forecast 2028 completion are not additional dates of this selected action. The dated authorization does not establish expenditure, execution, or future completion. Evidence summaries Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. The primary dated finding is the June 17, 2026 adopted Moreland II authorization. Related June 18, 2025 context and forecast 2028 completion are not additional dates of this selected action. The dated authorization does not establish expenditure, execution, or future completion. This is not a full audit of the financial or housing claims. https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 JSON MatterTextPlain title Funding for The Moreland Phase II Affordable Housing Development (Ordinance S-53026) - District 8 https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc JSON record MatterId 35197 / file 26-1162 / Ordinance S-53026, MatterPassedDate; status Adopted 2026-06-17T00:00:00 The public original was retrieved and its cited date evidence checked.",
+      "searchText": "phoenix:PHX-WEB-007 PHX-WEB-007 PHX-WEB-007 phoenix sources Moreland Phase II Plans & forecasts Projects & plans Not separately tagged 2026 Planned development scope, not completed units Arizona’s reservation lists show $2.5 million in annual low-income housing tax credits and a separate $3 million National Housing Trust Fund reservation for Moreland Phase II. The state lists 105 proposed apartments: 78 tax-credit units and 27 market-rate units. These reservations are separate from Phoenix’s authorization of up to $10 million and the proposal for 54 project-based vouchers. Dated follow-up, December 16, 2026: Moreland II; 475 E Moreland Street, Phoenix, Maricopa; 9% reservation; 105 total units / 78 LIHTC units; $2,500,000 annual federal credit; reported project cost $45,858,000. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. Reuses confirmed 2026 reservation PHX-LIHTC-P018 / PHX-LIHTC-007; same award, not a second reservation. PHX-D16-LIHTC-MORELAND2; PHX-SRC-D16-LIHTC2026. The records reviewed do not establish disbursement, voucher activation, or apartment availability. Keep in mind. An older accomplishments summary labels Phase I with 237; do not use 237 as completed Phase I units. The February 2028 forecast reflects the June 2026 report. Current construction status and actual completion remain unverified. The Moreland is planned as two phases totaling 237 apartments: 132 in Phase I and 105 in Phase II. At the June 17, 2026 Council action, the staff report described Phase I as under construction and forecast completion in February 2028. Scope The Moreland I and II, replacing the former Deck Park Vista development Time period June 17, 2026 Council report PHX-WEB-007 · Approved financing action describing development scope https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-007 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-007 State credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 National Housing Trust Fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1 City Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf June 17, 2026 Moreland II Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 June 18, 2025 Moreland Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5 Council adoption and action dates https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc PHX-SRC-D16-LIHTC2026 — FY2026 report PDF p. 3, Moreland II row and annual-credit footnote https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3 PHX-WEB-007 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-007 June 17, 2026 Moreland II Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 June 18, 2025 Moreland Council report https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=32479&M=R&N=TextL5 Council adoption and action dates https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc The Moreland https://housingaccountabilityproject.github.io/phoenix/projects.html#project-moreland Read the Moreland project file https://housingaccountabilityproject.github.io/phoenix/projects/moreland.html Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-007 PHX-EXT-PROJECT-002 PHX-EXT-PROJECT-004 PHX-EXT-PROJECT-001 PHX-CITY-010 PHX-N19-03-01 PHX-SRC-D16-LIHTC2026 PHX-N19-03-02 Council action date The primary dated finding is the June 17, 2026 adopted Moreland II authorization. Related June 18, 2025 context and forecast 2028 completion are not additional dates of this selected action. The dated authorization does not establish expenditure, execution, or future completion. Evidence summaries Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. The primary dated finding is the June 17, 2026 adopted Moreland II authorization. Related June 18, 2025 context and forecast 2028 completion are not additional dates of this selected action. The dated authorization does not establish expenditure, execution, or future completion. This is not a full audit of the financial or housing claims. https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=35197&M=R&N=TextL5 JSON MatterTextPlain title Funding for The Moreland Phase II Affordable Housing Development (Ordinance S-53026) - District 8 https://webapi.legistar.com/v1/phoenix/matters?%24filter=substringof%28%27Moreland%27%2CMatterTitle%29+or+substringof%28%27Deck+Park%27%2CMatterTitle%29+or+substringof%28%27Marcos%27%2CMatterTitle%29+or+substringof%28%27Harmony+at+the+Park%27%2CMatterTitle%29&%24top=1000&%24orderby=MatterAgendaDate+desc JSON record MatterId 35197 / file 26-1162 / Ordinance S-53026, MatterPassedDate; status Adopted 2026-06-17T00:00:00 The public original was retrieved and its cited date evidence checked.",
       "yearBasis": "Council action date",
       "yearNote": "The primary dated finding is the June 17, 2026 adopted Moreland II authorization. Related June 18, 2025 context and forecast 2028 completion are not additional dates of this selected action. The dated authorization does not establish expenditure, execution, or future completion.",
       "sourceType": "Evidence summaries",
@@ -940,16 +956,19 @@
       "label": "Planned gross redevelopment units; not completed production · Construction progress and forecasts as of October 26, 2026",
       "summary": [
         "Girasol, the final Edison-Eastlake phase on the former 145-unit Sidney P. Osborn site, is planned for 364 apartments: 289 affordable and 75 market-rate.",
-        "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028."
+        "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028.",
+        "AFA’s December 15,2026 register, PDF page1, lists Phoenix IDA / Girasol3, allocation BX260202024, with $7,000,000 issue price and a closing-date field printed exactly “12/112026”. This is a register observation. The filed closing certificate, valid date and borrower/project-phase crosswalk remain unverified. It does not establish a payment, expenditure, completed project or occupied unit. No new financial row is created."
       ],
       "caveats": [
         "Keep in mind. 364 counts all planned newly constructed apartments, including redevelopment of existing housing capacity. It is not 364 net additions or 364 new affordable units. Exact legal replacement obligations are a separate measure.",
-        "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed."
+        "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed.",
+        "Open — register reports issue price and a closing field; certificate and complete identity/financing bridge unverified."
       ],
       "notes": [
         "Scope Three Girasol subphases on the former Sidney P. Osborn site Time period Project card revised October 26, 2026",
         "PHX-WEB-020 · Official GO Bond project scope",
-        "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26"
+        "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26",
+        "AFA register row: Phoenix IDA, issuer; borrower/phase crosswalk unverified · AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized"
       ],
       "metadata": [],
       "url": "https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-020",
@@ -962,6 +981,10 @@
         {
           "title": "FY2026–27 Annual Agency Plan",
           "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31"
+        },
+        {
+          "title": "PHX-SRC-FM17-AFA1215 — Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot",
+          "url": "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf"
         }
       ],
       "links": [
@@ -988,7 +1011,8 @@
       ],
       "sourceIds": [
         "PHX-BOND-001",
-        "PHX-CITY-010"
+        "PHX-CITY-010",
+        "PHX-SRC-FM17-AFA1215"
       ],
       "aliases": [
         "PHX-WEB-022"
@@ -1007,20 +1031,24 @@
         ],
         "summary": [
           "Girasol, the final Edison-Eastlake phase on the former 145-unit Sidney P. Osborn site, is planned for 364 apartments: 289 affordable and 75 market-rate.",
-          "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028."
+          "The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028.",
+          "AFA’s December 15,2026 register, PDF page1, lists Phoenix IDA / Girasol3, allocation BX260202024, with $7,000,000 issue price and a closing-date field printed exactly “12/112026”. This is a register observation. The filed closing certificate, valid date and borrower/project-phase crosswalk remain unverified. It does not establish a payment, expenditure, completed project or occupied unit. No new financial row is created."
         ],
         "context": [
           "Scope Three Girasol subphases on the former Sidney P. Osborn site Time period Project card revised October 26, 2026",
           "PHX-WEB-020 · Official GO Bond project scope",
-          "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26"
+          "PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26",
+          "AFA register row: Phoenix IDA, issuer; borrower/phase crosswalk unverified · AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized"
         ],
         "limitations": [
           "Keep in mind. 364 counts all planned newly constructed apartments, including redevelopment of existing housing capacity. It is not 364 net additions or 364 new affordable units. Exact legal replacement obligations are a separate measure.",
-          "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed."
+          "Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed.",
+          "Open — register reports issue price and a closing field; certificate and complete identity/financing bridge unverified."
         ],
         "source_ids": [
           "PHX-BOND-001",
-          "PHX-CITY-010"
+          "PHX-CITY-010",
+          "PHX-SRC-FM17-AFA1215"
         ],
         "citations": [
           {
@@ -1038,11 +1066,19 @@
             "title": "FY2026–27 Annual Agency Plan",
             "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31",
             "locator": ""
+          },
+          {
+            "source_ids": [
+              "PHX-SRC-FM17-AFA1215"
+            ],
+            "title": "PHX-SRC-FM17-AFA1215 — Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot",
+            "url": "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf",
+            "locator": "PDF p. 1, BX260202024, Phoenix IDA / Girasol 3. $7M confirmed allocation; $7M issue price; closing field printed 12/112026. Certificate and full project closing not inspected."
           }
         ],
         "page_url": "index.html#PHX-WEB-020"
       },
-      "searchText": "phoenix:PHX-WEB-020 PHX-WEB-020 PHX-WEB-020 phoenix sources Girasol: redevelopment and dated progress Plans & forecasts Projects & plans Not separately tagged 2026 Planned gross redevelopment units; not completed production · Construction progress and forecasts as of October 26, 2026 Girasol, the final Edison-Eastlake phase on the former 145-unit Sidney P. Osborn site, is planned for 364 apartments: 289 affordable and 75 market-rate. The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028. Keep in mind. 364 counts all planned newly constructed apartments, including redevelopment of existing housing capacity. It is not 364 net additions or 364 new affordable units. Exact legal replacement obligations are a separate measure. Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed. Scope Three Girasol subphases on the former Sidney P. Osborn site Time period Project card revised October 26, 2026 PHX-WEB-020 · Official GO Bond project scope PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-020 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-020 October 2026 GO Bond status report https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf#page=48 FY2026–27 Annual Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31 PHX-WEB-020 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-020 October 2026 GO Bond status report https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf#page=48 FY2026–27 Annual Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31 Girasol https://housingaccountabilityproject.github.io/phoenix/projects.html#project-girasol Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-020 PHX-BOND-001 PHX-CITY-010 PHX-WEB-022 Dated project-status snapshot The Girasol project card is revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status years or completed outcomes. The accompanying FY2026-27 agency plan is separately dated as a plan. The plan and October status card contain different Phase III start forecasts; this date audit does not reconcile them or establish completion. Evidence summaries Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. The Girasol project card is revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status years or completed outcomes. The accompanying FY2026-27 agency plan is separately dated as a plan. The plan and October status card contain different Phase III start forecasts; this date audit does not reconcile them or establish completion. This is not a full audit of the financial or housing claims. https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf PDF page 48, bottom-right Rev. date; visually checked 10/26/26 https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf PDF page 48, Phase Three update Construction start date is anticipated in Q1 2027. https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf PDF page 31, Girasol paragraph Phase III scheduled to start construction in calendar year 2026. The public original was retrieved and its cited date evidence checked.",
+      "searchText": "phoenix:PHX-WEB-020 PHX-WEB-020 PHX-WEB-020 phoenix sources Girasol: redevelopment and dated progress Plans & forecasts Projects & plans Not separately tagged 2026 Planned gross redevelopment units; not completed production · Construction progress and forecasts as of October 26, 2026 Girasol, the final Edison-Eastlake phase on the former 145-unit Sidney P. Osborn site, is planned for 364 apartments: 289 affordable and 75 market-rate. The October 26, 2026 update reported Girasol Phase I construction 82% complete and Phase II 79% complete. It forecast their move-ins in early 2027, Phase III construction in Q1 2027 and Phase III move-ins in 2028. AFA’s December 15,2026 register, PDF page1, lists Phoenix IDA / Girasol3, allocation BX260202024, with $7,000,000 issue price and a closing-date field printed exactly “12/112026”. This is a register observation. The filed closing certificate, valid date and borrower/project-phase crosswalk remain unverified. It does not establish a payment, expenditure, completed project or occupied unit. No new financial row is created. Keep in mind. 364 counts all planned newly constructed apartments, including redevelopment of existing housing capacity. It is not 364 net additions or 364 new affordable units. Exact legal replacement obligations are a separate measure. Construction percentages are not occupied-unit counts. Planned future starts and move-ins must not be marked completed. Open — register reports issue price and a closing field; certificate and complete identity/financing bridge unverified. Scope Three Girasol subphases on the former Sidney P. Osborn site Time period Project card revised October 26, 2026 PHX-WEB-020 · Official GO Bond project scope PHX-WEB-022 · Three Girasol subphases, not Harmony phases · 2026-10-26 AFA register row: Phoenix IDA, issuer; borrower/phase crosswalk unverified · AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-020 https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-020 October 2026 GO Bond status report https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf#page=48 FY2026–27 Annual Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31 PHX-SRC-FM17-AFA1215 — Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf PHX-WEB-020 https://housingaccountabilityproject.github.io/phoenix/records.html#PHX-WEB-020 October 2026 GO Bond status report https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf#page=48 FY2026–27 Annual Agency Plan https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf#page=31 Girasol https://housingaccountabilityproject.github.io/phoenix/projects.html#project-girasol Read in context → https://housingaccountabilityproject.github.io/phoenix/index.html#PHX-WEB-020 PHX-BOND-001 PHX-CITY-010 PHX-SRC-FM17-AFA1215 PHX-WEB-022 Dated project-status snapshot The Girasol project card is revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status years or completed outcomes. The accompanying FY2026-27 agency plan is separately dated as a plan. The plan and October status card contain different Phase III start forecasts; this date audit does not reconcile them or establish completion. Evidence summaries Date-basis review, November 10, 2026 (recorded date; exact check instant was not retained). The public original was retrieved and its cited date evidence checked. The Girasol project card is revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status years or completed outcomes. The accompanying FY2026-27 agency plan is separately dated as a plan. The plan and October status card contain different Phase III start forecasts; this date audit does not reconcile them or establish completion. This is not a full audit of the financial or housing claims. https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf PDF page 48, bottom-right Rev. date; visually checked 10/26/26 https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf PDF page 48, Phase Three update Construction start date is anticipated in Q1 2027. https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf PDF page 31, Girasol paragraph Phase III scheduled to start construction in calendar year 2026. The public original was retrieved and its cited date evidence checked.",
       "yearBasis": "Dated project-status snapshot",
       "yearNote": "The Girasol project card is revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status years or completed outcomes. The accompanying FY2026-27 agency plan is separately dated as a plan. The plan and October status card contain different Phase III start forecasts; this date audit does not reconcile them or establish completion.",
       "sourceType": "Evidence summaries",
@@ -25677,7 +25713,7 @@
       "programs": [],
       "years": [],
       "yearBasis": "No explicit entry publication or update date",
-      "yearNote": "HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately.",
+      "yearNote": "Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date.",
       "label": "Historical update · later corrections retained",
       "summary": [
         "The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures, not unrestricted funds currently available for new assistance."
@@ -25767,8 +25803,8 @@
         ],
         "year_note": "Years come from explicitly labeled publication/review timestamps or written fiscal/program-year labels. They are not all publication years. No year is inferred from anchors/headings. Short two-digit range endpoints are not expanded."
       },
-      "searchText": "tucson:research-updates.html#pub-001 pub-001 pub-001 tucson updates 1. PY2024 Federal Program Financial Reporting Research update Not separately tagged No explicit entry publication or update date HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. Historical update · later corrections retained The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures, not unrestricted funds currently available for new assistance. Historical entry. Later corrections and qualifications remain attached below. Do not use earlier wording as the current research conclusion. The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures, not unrestricted funds currently available for new assistance. 1. PY2024 Federal Program Financial Reporting The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures , not unrestricted funds currently available for new assistance. PY2024 CAPER CR-15 Historical Resources and Expenditures Program Resources Available Expended CDBG $5,418,132 $4,717,936 HOME $3,148,083 $479,243 HOPWA $1,054,399 $858,254 ESG $463,021 $343,938 Source: City of Tucson, PY2024 Consolidated Annual Performance and Evaluation Report (CAPER), CR-15, PDF page 13. City HCD reports directory . Last reviewed November 2, 2026. Review / update date context Source: City of Tucson, PY2024 Consolidated Annual Performance and Evaluation Report (CAPER), CR-15, PDF page 13. City HCD reports directory. Last reviewed November 2, 2026. https://housingaccountabilityproject.github.io/research-updates.html#pub-001 https://housingaccountabilityproject.github.io/research-updates.html#pub-001 City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports Date-focused check on November 10, 2026. HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. This does not verify every underlying financial or housing claim. https://housingaccountabilityproject.github.io/research-updates.html#pub-001 article#pub-001 > p.meta, source citation after City HCD reports directory link Last reviewed November 2, 2026. https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf CAPER PDF page 1; relevant content at CR-15, PDF page 13 Program Year: 2024 For the period of July 1, 2024-June 30, 2025",
-      "yearSourceCheck": "Date-focused check on November 10, 2026. HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. This does not verify every underlying financial or housing claim.",
+      "searchText": "tucson:research-updates.html#pub-001 pub-001 pub-001 tucson updates 1. PY2024 Federal Program Financial Reporting Research update Not separately tagged No explicit entry publication or update date Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. Historical update · later corrections retained The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures, not unrestricted funds currently available for new assistance. Historical entry. Later corrections and qualifications remain attached below. Do not use earlier wording as the current research conclusion. The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures, not unrestricted funds currently available for new assistance. 1. PY2024 Federal Program Financial Reporting The City of Tucson's PY2024 CAPER CR-15 table reports the following program resources available and expenditures. These are historical reporting figures , not unrestricted funds currently available for new assistance. PY2024 CAPER CR-15 Historical Resources and Expenditures Program Resources Available Expended CDBG $5,418,132 $4,717,936 HOME $3,148,083 $479,243 HOPWA $1,054,399 $858,254 ESG $463,021 $343,938 Source: City of Tucson, PY2024 Consolidated Annual Performance and Evaluation Report (CAPER), CR-15, PDF page 13. City HCD reports directory . Last reviewed November 2, 2026. Review / update date context Source: City of Tucson, PY2024 Consolidated Annual Performance and Evaluation Report (CAPER), CR-15, PDF page 13. City HCD reports directory. Last reviewed November 2, 2026. https://housingaccountabilityproject.github.io/research-updates.html#pub-001 https://housingaccountabilityproject.github.io/research-updates.html#pub-001 City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports Date review on November 10, 2026. Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. This date check does not establish the underlying financial or housing results. https://housingaccountabilityproject.github.io/research-updates.html#pub-001 article#pub-001 > p.meta, source citation after City HCD reports directory link Last reviewed November 2, 2026. https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf CAPER PDF page 1; relevant content at CR-15, PDF page 13 Program Year: 2024 For the period of July 1, 2024-June 30, 2025",
+      "yearSourceCheck": "Date review on November 10, 2026. Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. This date check does not establish the underlying financial or housing results.",
       "yearEvidence": [
         {
           "url": "https://housingaccountabilityproject.github.io/research-updates.html#pub-001",
@@ -25795,7 +25831,7 @@
       "programs": [],
       "years": [],
       "yearBasis": "No explicit entry publication or update date",
-      "yearNote": "HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately.",
+      "yearNote": "Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date.",
       "label": "Historical update · later corrections retained",
       "summary": [
         "The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units."
@@ -25883,8 +25919,8 @@
         ],
         "year_note": "Years come from explicitly labeled publication/review timestamps or written fiscal/program-year labels. They are not all publication years. No year is inferred from anchors/headings. Short two-digit range endpoints are not expanded."
       },
-      "searchText": "tucson:research-updates.html#pub-003 pub-003 pub-003 tucson updates 2. HOME-Assisted Housing Activity Classifications Research update Not separately tagged No explicit entry publication or update date HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. Historical update · later corrections retained The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Historical entry. Later corrections and qualifications remain attached below. Do not use earlier wording as the current research conclusion. The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Availability limitation: These records do not establish that any of the units are currently vacant, completed, accepting applications, or available through project-based vouchers. 2. HOME-Assisted Housing Activity Classifications The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Availability limitation: These records do not establish that any of the units are currently vacant, completed, accepting applications, or available through project-based vouchers. Source: City of Tucson, PY2024 CAPER, printed page 37 (PDF page 40), HOME activities. City HCD reports directory . Last reviewed November 2, 2026. Review / update date context Source: City of Tucson, PY2024 CAPER, printed page 37 (PDF page 40), HOME activities. City HCD reports directory. Last reviewed November 2, 2026. https://housingaccountabilityproject.github.io/research-updates.html#pub-003 https://housingaccountabilityproject.github.io/research-updates.html#pub-003 City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports Date-focused check on November 10, 2026. HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. This does not verify every underlying financial or housing claim. https://housingaccountabilityproject.github.io/research-updates.html#pub-003 article#pub-003 > p.meta, source citation after City HCD reports directory link Last reviewed November 2, 2026. https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf CAPER PDF page 1; relevant content at HOME activities, printed page 37 / PDF page 40 Program Year: 2024 For the period of July 1, 2024-June 30, 2025",
-      "yearSourceCheck": "Date-focused check on November 10, 2026. HAP says Last reviewed November 2, 2026 within the source citation. It does not explicitly label the entry publication or update. The CAPER is explicitly Program Year 2024. The original CAPER copy already present locally gives July 1, 2024–June 30, 2025. This PDF was not downloaded again in this audit. Keep primary indexed years empty under the Updates publication/entry-update policy. Preserve the known source-review and reporting-period dates separately. This does not verify every underlying financial or housing claim.",
+      "searchText": "tucson:research-updates.html#pub-003 pub-003 pub-003 tucson updates 2. HOME-Assisted Housing Activity Classifications Research update Not separately tagged No explicit entry publication or update date Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. Historical update · later corrections retained The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Historical entry. Later corrections and qualifications remain attached below. Do not use earlier wording as the current research conclusion. The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Availability limitation: These records do not establish that any of the units are currently vacant, completed, accepting applications, or available through project-based vouchers. 2. HOME-Assisted Housing Activity Classifications The PY2024 CAPER's list of four open HOME activities identifies 7 HOME-assisted rental units (2 at Rincon Manor and 5 at Sleepy Hollow Estates) and 18 HOME-assisted homeownership units (7 at Corazon del Pueblo and 11 at Rodeo Addition). These are HOME-assisted unit counts, not total project units. Availability limitation: These records do not establish that any of the units are currently vacant, completed, accepting applications, or available through project-based vouchers. Source: City of Tucson, PY2024 CAPER, printed page 37 (PDF page 40), HOME activities. City HCD reports directory . Last reviewed November 2, 2026. Review / update date context Source: City of Tucson, PY2024 CAPER, printed page 37 (PDF page 40), HOME activities. City HCD reports directory. Last reviewed November 2, 2026. https://housingaccountabilityproject.github.io/research-updates.html#pub-003 https://housingaccountabilityproject.github.io/research-updates.html#pub-003 City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports City HCD reports directory https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports Date review on November 10, 2026. Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. This date check does not establish the underlying financial or housing results. https://housingaccountabilityproject.github.io/research-updates.html#pub-003 article#pub-003 > p.meta, source citation after City HCD reports directory link Last reviewed November 2, 2026. https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf CAPER PDF page 1; relevant content at HOME activities, printed page 37 / PDF page 40 Program Year: 2024 For the period of July 1, 2024-June 30, 2025",
+      "yearSourceCheck": "Date review on November 10, 2026. Tucson PY2024 CAPER covers July 1, 2024–June 30, 2025. The source was reviewed November 2, 2026. The entry has no stated publication or update date. This date check does not establish the underlying financial or housing results.",
       "yearEvidence": [
         {
           "url": "https://housingaccountabilityproject.github.io/research-updates.html#pub-003",
@@ -29569,7 +29605,8 @@
       "yearNote": "November 19, 2026 is the source-check date. The dated periods and events in the text retain their separate meanings; this is not a uniform funding year or a publication timestamp.",
       "label": "Source check · November 19, 2026",
       "summary": [
-        "Arizona’s tax-credit list identifies 67 proposed tax-credit apartments at El Rincon, 44 at Stone & Speedway Phase I, 80 at Drexel Commons and 63 at Mountain Trace Terrace. The state separately lists National Housing Trust Fund reservations of $1,918,471 for Drexel Commons and $1.3 million for Stone & Speedway."
+        "Arizona’s tax-credit list identifies 67 proposed tax-credit apartments at El Rincon, 44 at Stone & Speedway Phase I, 80 at Drexel Commons and 63 at Mountain Trace Terrace. The state separately lists National Housing Trust Fund reservations of $1,918,471 for Drexel Commons and $1.3 million for Stone & Speedway.",
+        "Dated follow-up December 16, 2026. Mountain Trace Terrace $1,417,692 annual federal 9% credit; Published observation only; not additive to earlier announcements, requests or revisions. Mountain Trace Terrace; 4654 South 16th Ave, Tucson, Pima; 9% reservation; 64 total units / 63 LIHTC units; $1,417,692 annual federal credit; reported project cost $16,111,458. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. TUC-D16-LIHTC-MOUNTAIN Drexel Commons $2,500,000 annual federal 9% credit; Published observation only; not additive to earlier announcements, requests or revisions. Drexel Commons; SE E Drexel Rd / S Bonney Ave, unincorporated Pima County; 9% reservation; 80 total units / 80 LIHTC units; $2,500,000 annual federal credit; reported project cost $26,740,900. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. TUC-D16-LIHTC-DREXEL Stone and Speedway I $2,500,000 annual federal 9% credit; 44 affordable and 12 market-rate units. Reported credit amount; not cash grant or equity proceeds. Do not add 119 two-phase units. FY2026 ADOH report PDF p. 3 confirms $2,500,000 is annual federal 9% credit, claimed annually over ten years; 56 total / 44 LIHTC units. Execution, equity proceeds and occupancy remain unverified. FUND-023 El Rincon $2,500,000 annual federal 9% credit; 67 affordable units at Davis and Main sites. Amount stated in City title. Not cash grant or total project cost. FY2026 ADOH report PDF p. 3 confirms $2,500,000 is annual federal 9% credit, claimed annually over ten years; 67 total / 67 LIHTC units. Execution, equity proceeds and occupancy remain unverified. FUND-024"
       ],
       "caveats": [
         "These are proposals and reservations, not verified construction, payments or leasing."
@@ -29586,6 +29623,10 @@
         {
           "title": "Trust-fund list",
           "url": "https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1"
+        },
+        {
+          "title": "SRC-D16-LIHTC2026 — FY2026 LIHTC report, PDF p. 3, Pima rows and annual footnote",
+          "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3"
         }
       ],
       "links": [
@@ -29602,10 +29643,17 @@
           "url": "https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1"
         }
       ],
-      "sourceIds": [],
-      "aliases": [],
+      "sourceIds": [
+        "SRC-D16-LIHTC2026"
+      ],
+      "aliases": [
+        "TUC-D16-LIHTC-MOUNTAIN",
+        "TUC-D16-LIHTC-DREXEL",
+        "FUND-023",
+        "FUND-024"
+      ],
       "raw": {},
-      "searchText": "tucson:pima-state-reservations-2026-11-19 pima-state-reservations-2026-11-19 pima-state-reservations-2026-11-19 tucson updates Four Pima housing proposals appear on state reservation lists Funding / project research note Statewide / Arizona Department of Housing 2026 Source-check date November 19, 2026 is the source-check date. The dated periods and events in the text retain their separate meanings; this is not a uniform funding year or a publication timestamp. Source check · November 19, 2026 Arizona’s tax-credit list identifies 67 proposed tax-credit apartments at El Rincon, 44 at Stone & Speedway Phase I, 80 at Drexel Commons and 63 at Mountain Trace Terrace. The state separately lists National Housing Trust Fund reservations of $1,918,471 for Drexel Commons and $1.3 million for Stone & Speedway. These are proposals and reservations, not verified construction, payments or leasing. https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 Tax-credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 Trust-fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1 Canonical record https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 Tax-credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 Trust-fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1"
+      "searchText": "tucson:pima-state-reservations-2026-11-19 pima-state-reservations-2026-11-19 pima-state-reservations-2026-11-19 tucson updates Four Pima housing proposals appear on state reservation lists Funding / project research note Statewide / Arizona Department of Housing 2026 Source-check date November 19, 2026 is the source-check date. The dated periods and events in the text retain their separate meanings; this is not a uniform funding year or a publication timestamp. Source check · November 19, 2026 Arizona’s tax-credit list identifies 67 proposed tax-credit apartments at El Rincon, 44 at Stone & Speedway Phase I, 80 at Drexel Commons and 63 at Mountain Trace Terrace. The state separately lists National Housing Trust Fund reservations of $1,918,471 for Drexel Commons and $1.3 million for Stone & Speedway. Dated follow-up December 16, 2026. Mountain Trace Terrace $1,417,692 annual federal 9% credit; Published observation only; not additive to earlier announcements, requests or revisions. Mountain Trace Terrace; 4654 South 16th Ave, Tucson, Pima; 9% reservation; 64 total units / 63 LIHTC units; $1,417,692 annual federal credit; reported project cost $16,111,458. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. TUC-D16-LIHTC-MOUNTAIN Drexel Commons $2,500,000 annual federal 9% credit; Published observation only; not additive to earlier announcements, requests or revisions. Drexel Commons; SE E Drexel Rd / S Bonney Ave, unincorporated Pima County; 9% reservation; 80 total units / 80 LIHTC units; $2,500,000 annual federal credit; reported project cost $26,740,900. Credits are claimed annually over ten years; neither cash proceeds nor spending nor completed/occupied units. Developer/legal awardee and executed award ID are not supplied by this project table. TUC-D16-LIHTC-DREXEL Stone and Speedway I $2,500,000 annual federal 9% credit; 44 affordable and 12 market-rate units. Reported credit amount; not cash grant or equity proceeds. Do not add 119 two-phase units. FY2026 ADOH report PDF p. 3 confirms $2,500,000 is annual federal 9% credit, claimed annually over ten years; 56 total / 44 LIHTC units. Execution, equity proceeds and occupancy remain unverified. FUND-023 El Rincon $2,500,000 annual federal 9% credit; 67 affordable units at Davis and Main sites. Amount stated in City title. Not cash grant or total project cost. FY2026 ADOH report PDF p. 3 confirms $2,500,000 is annual federal 9% credit, claimed annually over ten years; 67 total / 67 LIHTC units. Execution, equity proceeds and occupancy remain unverified. FUND-024 These are proposals and reservations, not verified construction, payments or leasing. https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 Tax-credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 Trust-fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1 SRC-D16-LIHTC2026 — FY2026 LIHTC report, PDF p. 3, Pima rows and annual footnote https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3 Canonical record https://housingaccountabilityproject.github.io/research-updates.html#pima-state-reservations-2026-11-19 Tax-credit list https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1 Trust-fund list https://housing.az.gov/sites/default/files/2026-07/FY2026%20NHTF%20Reservation%20List.pdf#page=1 SRC-D16-LIHTC2026 TUC-D16-LIHTC-MOUNTAIN TUC-D16-LIHTC-DREXEL FUND-023 FUND-024"
     },
     {
       "key": "phoenix:resource-motel-eligibility",
@@ -47917,11 +47965,496 @@
       ],
       "raw": {},
       "searchText": "tucson:funding-explorer.html#cfp-az004-2023 CFP-AZ004-2023 cfp-az004-2023 tucson funding Public Housing Capital Fund · Federal FY2023 Original HUD Capital Fund award as announced Funding records Public Housing Capital Fund Housing and Community Development Tucson · AZ004 Public Housing Capital Fund 2023 Federal fiscal year Federal FY2023 2023 Federal FY2023 Federal fiscal year verified Year filter uses the federal fiscal year shown on the record. PDF p. 5, Arizona, Housing and Community Development Tucson, allocation · HUD 23-038 https://archives.hud.gov/news/2023/PA_Report_2023_02102023.pdf#page=5 $3,165,684 Tucson PHA AZ004 · public housing portfolio. Grant AZ20P00450123. This is the original announced award. Later obligations, payments and project spending are separate. Original HUD Capital Fund award as announced https://housingaccountabilityproject.org/funding-explorer.html#cfp-az004-2023 https://housingaccountabilityproject.org/funding-explorer.html#cfp-az004-2023 CFP-AZ004-2023 CFP AZ20P00450123 HUD-CFP-2023 · HUD Capital Fund award schedule · 2023 · 2023-02-17 · PDF p. 5, Arizona, Housing and Community Development Tucson, allocation · HUD 23-038 https://archives.hud.gov/news/2023/PA_Report_2023_02102023.pdf#page=5 HUD-CFP-2023"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-shtf-26-prim",
+      "id": "TUC-D16-SHTF-26-PRIM",
+      "anchor": "tuc-d16-shtf-26-prim",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · FY2026 round one",
+      "kind": "Reservation, not executed grant or payment",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "Primavera Foundation, Inc.",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "FY2026 round one",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "FY2026 round one",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2026 row Primavera Foundation, Inc.",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "summary": [
+        "$1,000,000"
+      ],
+      "caveats": [
+        "Published observation only; not additive to earlier announcements, requests or revisions. Men’s Shelter / Casa Paloma / Family Pathways / Star Village; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Reservation, not executed grant or payment",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-prim",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-prim",
+      "links": [],
+      "aliases": [
+        "TUC-D16-SHTF-26-PRIM"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2026 row Primavera Foundation, Inc.",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-SHTF2627"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-shtf-26-prim TUC-D16-SHTF-26-PRIM tuc-d16-shtf-26-prim tucson funding State Housing Trust Fund · FY2026 round one Reservation, not executed grant or payment Funding records State Housing Trust Fund Primavera Foundation, Inc. State Housing Trust Fund 2026 State fiscal year / quarter FY2026 round one 2026 FY2026 round one State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 1 FY2026 row Primavera Foundation, Inc. https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 $1,000,000 Published observation only; not additive to earlier announcements, requests or revisions. Men’s Shelter / Casa Paloma / Family Pathways / Star Village; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites. Reservation, not executed grant or payment https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-prim https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-prim TUC-D16-SHTF-26-PRIM SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2026 row Primavera Foundation, Inc. https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 SRC-D16-SHTF2627"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-shtf-26-sister",
+      "id": "TUC-D16-SHTF-26-SISTER",
+      "anchor": "tuc-d16-shtf-26-sister",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · FY2026 round one",
+      "kind": "Reservation, not executed grant or payment",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "Sister José Women’s Center",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "FY2026 round one",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "FY2026 round one",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2026 row Sister José Women’s Center",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "summary": [
+        "$700,000"
+      ],
+      "caveats": [
+        "Published observation only; not additive to earlier announcements, requests or revisions. Overnight Shelter Operations; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Reservation, not executed grant or payment",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-sister",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-sister",
+      "links": [],
+      "aliases": [
+        "TUC-D16-SHTF-26-SISTER"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2026 row Sister José Women’s Center",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-SHTF2627"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-shtf-26-sister TUC-D16-SHTF-26-SISTER tuc-d16-shtf-26-sister tucson funding State Housing Trust Fund · FY2026 round one Reservation, not executed grant or payment Funding records State Housing Trust Fund Sister José Women’s Center State Housing Trust Fund 2026 State fiscal year / quarter FY2026 round one 2026 FY2026 round one State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 1 FY2026 row Sister José Women’s Center https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 $700,000 Published observation only; not additive to earlier announcements, requests or revisions. Overnight Shelter Operations; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites. Reservation, not executed grant or payment https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-sister https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-26-sister TUC-D16-SHTF-26-SISTER SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2026 row Sister José Women’s Center https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 SRC-D16-SHTF2627"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-shtf-27-tucson",
+      "id": "TUC-D16-SHTF-27-TUCSON",
+      "anchor": "tuc-d16-shtf-27-tucson",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · FY2027 round two",
+      "kind": "Reservation, not executed grant or payment",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "City of Tucson Housing & Community Development Department",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2027"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "FY2027 round two",
+      "programPeriod": {
+        "years": [
+          "2027"
+        ],
+        "label": "FY2027 round two",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "summary": [
+        "$1,000,000"
+      ],
+      "caveats": [
+        "Published observation only; not additive to earlier announcements, requests or revisions. Wildcat Inn Shelter / Casa del Pueblo / Amphi Housing First Resource Center / Desert Cove Recovery and Re-Entry Center / Star Village Safe Outdoor Shelter / The Craycroft Shelter; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Reservation, not executed grant or payment",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-tucson",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-tucson",
+      "links": [],
+      "aliases": [
+        "TUC-D16-SHTF-27-TUCSON"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-SHTF2627"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-shtf-27-tucson TUC-D16-SHTF-27-TUCSON tuc-d16-shtf-27-tucson tucson funding State Housing Trust Fund · FY2027 round two Reservation, not executed grant or payment Funding records State Housing Trust Fund City of Tucson Housing & Community Development Department State Housing Trust Fund 2027 State fiscal year / quarter FY2027 round two 2027 FY2027 round two State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 $1,000,000 Published observation only; not additive to earlier announcements, requests or revisions. Wildcat Inn Shelter / Casa del Pueblo / Amphi Housing First Resource Center / Desert Cove Recovery and Re-Entry Center / Star Village Safe Outdoor Shelter / The Craycroft Shelter; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites. Reservation, not executed grant or payment https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-tucson https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-tucson TUC-D16-SHTF-27-TUCSON SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 SRC-D16-SHTF2627"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "anchor": "tuc-d16-shtf-27-magnotto",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · FY2027 round two",
+      "kind": "Reservation, not executed grant or payment",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "La Frontera Center, Inc.",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2027"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "FY2027 round two",
+      "programPeriod": {
+        "years": [
+          "2027"
+        ],
+        "label": "FY2027 round two",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2027 row La Frontera Center, Inc.",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "summary": [
+        "$140,000"
+      ],
+      "caveats": [
+        "Published observation only; not additive to earlier announcements, requests or revisions. Magnotto House; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Reservation, not executed grant or payment",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "links": [],
+      "aliases": [
+        "TUC-D16-SHTF-27-MAGNOTTO"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2027 row La Frontera Center, Inc.",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-SHTF2627"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto TUC-D16-SHTF-27-MAGNOTTO tuc-d16-shtf-27-magnotto tucson funding State Housing Trust Fund · FY2027 round two Reservation, not executed grant or payment Funding records State Housing Trust Fund La Frontera Center, Inc. State Housing Trust Fund 2027 State fiscal year / quarter FY2027 round two 2027 FY2027 round two State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 1 FY2027 row La Frontera Center, Inc. https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 $140,000 Published observation only; not additive to earlier announcements, requests or revisions. Magnotto House; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites. Reservation, not executed grant or payment https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-magnotto https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-shtf-27-magnotto TUC-D16-SHTF-27-MAGNOTTO SRC-D16-SHTF2627 · FY2026 & FY2027 Housing Solutions NOFA Reservation List · PDF p. 1 FY2027 row La Frontera Center, Inc. https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1 SRC-D16-SHTF2627"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-htf-568-24",
+      "id": "TUC-D16-HTF-568-24",
+      "anchor": "tuc-d16-htf-568-24",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "kind": "Quarterly reported HTF expenditure + grantee-reported output",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "Primavera Foundation",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 31 contract 568-24; p. 33 definitions",
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+          }
+        ]
+      },
+      "summary": [
+        "$86,766.97"
+      ],
+      "caveats": [
+        "HTF / Rapid Rehousing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 568-24: $86,766.97 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2024. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Quarterly reported HTF expenditure + grantee-reported output",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-568-24",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-568-24",
+      "links": [],
+      "aliases": [
+        "TUC-D16-HTF-568-24"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 568-24; p. 33 definitions",
+          "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-HTFQ3"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-htf-568-24 TUC-D16-HTF-568-24 tuc-d16-htf-568-24 tucson funding State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key) Quarterly reported HTF expenditure + grantee-reported output Funding records State Housing Trust Fund Primavera Foundation State Housing Trust Fund 2026 State fiscal year / quarter Q3 SFY2026: 2026-01-01–2026-03-31 (table key) 2026 Q3 SFY2026: 2026-01-01–2026-03-31 (table key) State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 31 contract 568-24; p. 33 definitions https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31 $86,766.97 HTF / Rapid Rehousing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 568-24: $86,766.97 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2024. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified. Quarterly reported HTF expenditure + grantee-reported output https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-568-24 https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-568-24 TUC-D16-HTF-568-24 SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 568-24; p. 33 definitions https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31 SRC-D16-HTFQ3"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-htf-503-26",
+      "id": "TUC-D16-HTF-503-26",
+      "anchor": "tuc-d16-htf-503-26",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "kind": "Quarterly reported HTF expenditure + grantee-reported output",
+      "sourceType": "Funding records",
+      "topics": [
+        "State Housing Trust Fund"
+      ],
+      "place": "Casa Primeras",
+      "programs": [
+        "State Housing Trust Fund"
+      ],
+      "years": [
+        "2026"
+      ],
+      "yearBasis": "State fiscal year / quarter",
+      "yearNote": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 31 contract 503-26; p. 33 definitions",
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+          }
+        ]
+      },
+      "summary": [
+        "$1,000.94"
+      ],
+      "caveats": [
+        "HTF / Permanent Supportive Housing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 503-26: $1,000.94 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2023. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "Quarterly reported HTF expenditure + grantee-reported output",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-503-26",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-503-26",
+      "links": [],
+      "aliases": [
+        "TUC-D16-HTF-503-26"
+      ],
+      "originals": [
+        {
+          "title": "SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 503-26; p. 33 definitions",
+          "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+        }
+      ],
+      "sourceIds": [
+        "SRC-D16-HTFQ3"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-htf-503-26 TUC-D16-HTF-503-26 tuc-d16-htf-503-26 tucson funding State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key) Quarterly reported HTF expenditure + grantee-reported output Funding records State Housing Trust Fund Casa Primeras State Housing Trust Fund 2026 State fiscal year / quarter Q3 SFY2026: 2026-01-01–2026-03-31 (table key) 2026 Q3 SFY2026: 2026-01-01–2026-03-31 (table key) State fiscal year / quarter verified Year filter uses the state fiscal year / quarter shown on the record. PDF p. 31 contract 503-26; p. 33 definitions https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31 $1,000.94 HTF / Permanent Supportive Housing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 503-26: $1,000.94 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2023. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified. Quarterly reported HTF expenditure + grantee-reported output https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-503-26 https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-htf-503-26 TUC-D16-HTF-503-26 SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 503-26; p. 33 definitions https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31 SRC-D16-HTFQ3"
+    },
+    {
+      "key": "tucson:funding-explorer.html#tuc-d16-cdbg19-city",
+      "id": "TUC-D16-CDBG19-CITY",
+      "anchor": "tuc-d16-cdbg19-city",
+      "scope": "tucson",
+      "category": "funding",
+      "tucsonFunding": true,
+      "title": "CDBG · City FY2020: 2019-07-01–2020-06-30",
+      "kind": "City-reported expenditures; not HUD PR-26 reconciliation",
+      "sourceType": "Funding records",
+      "topics": [
+        "CDBG"
+      ],
+      "place": "City of Tucson",
+      "programs": [
+        "CDBG"
+      ],
+      "years": [
+        "2020"
+      ],
+      "yearBasis": "City fiscal year",
+      "yearNote": "City FY2020: 2019-07-01–2020-06-30",
+      "programPeriod": {
+        "years": [
+          "2020"
+        ],
+        "label": "City FY2020: 2019-07-01–2020-06-30",
+        "kind": "City fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the city fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8"
+          },
+          {
+            "locator": "PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150"
+          },
+          {
+            "locator": "PDF p. 13 CR-15 table and narrative; not reconciled to HUD",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13"
+          },
+          {
+            "locator": "PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107"
+          }
+        ]
+      },
+      "summary": [
+        "$8,973,752"
+      ],
+      "caveats": [
+        "City-reported FY2020 CDBG expenditure total corroborated by two City reports; not reconciled to HUD. Audit CFDA 14.218 includes multiple award years and a separately listed COVID-19 CDBG line of $363,973; the total is not solely the 2019 entitlement grant. The financial report is CDBG fund accounting. No cash-available, grant balance or outcome inference.\nDo not add the two corroborating City reports or the alternative CAPER / HUD observations. City total corroborated; spending discrepancy remains open. Verified entitlement $5,504,357 remains separate and unchanged. PY2024 is separate. Separately reported figures: City FY2020 audit / financial report expenditure total $8,973,752; CAPER CR-15 CDBG expenditures, table value as published $8,973,753; CAPER CR-15 CDBG expenditures, narrative value as published $8,975,752.90; IDIS PR-26 total expenditures, line 15, report run 2020-12-24 $7,581,033.64."
+      ],
+      "notes": [],
+      "metadata": [],
+      "label": "City-reported expenditures; not HUD PR-26 reconciliation",
+      "url": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-cdbg19-city",
+      "contextUrl": "https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-cdbg19-city",
+      "links": [],
+      "aliases": [
+        "TUC-D16-CDBG19-CITY",
+        "TUC-D16-CDBG19-CR15-TABLE",
+        "TUC-D16-CDBG19-CR15-NARRATIVE",
+        "TUC-D16-CDBG19-PR26"
+      ],
+      "originals": [
+        {
+          "title": "SRC-328 · City of Tucson FY2020 Single Audit · PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8"
+        },
+        {
+          "title": "SRC-D16-AFR2020 · City of Tucson FY2020 annual financial report · PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150"
+        },
+        {
+          "title": "SRC-D16-CAPER2019 · City of Tucson PY2019 CAPER, 7/1/2019–6/30/2020; scanned IDIS appendix · PDF p. 13 CR-15 table and narrative; not reconciled to HUD",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13"
+        },
+        {
+          "title": "SRC-D16-CAPER2019 · City of Tucson PY2019 CAPER, 7/1/2019–6/30/2020; scanned IDIS appendix · PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107"
+        }
+      ],
+      "sourceIds": [
+        "SRC-328",
+        "SRC-D16-AFR2020",
+        "SRC-D16-CAPER2019",
+        "SRC-D16-CAPER2019"
+      ],
+      "raw": {},
+      "searchText": "tucson:funding-explorer.html#tuc-d16-cdbg19-city TUC-D16-CDBG19-CITY tuc-d16-cdbg19-city tucson funding CDBG · City FY2020: 2019-07-01–2020-06-30 City-reported expenditures; not HUD PR-26 reconciliation Funding records CDBG City of Tucson CDBG 2020 City fiscal year City FY2020: 2019-07-01–2020-06-30 2020 City FY2020: 2019-07-01–2020-06-30 City fiscal year verified Year filter uses the city fiscal year shown on the record. PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8 PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149 https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150 PDF p. 13 CR-15 table and narrative; not reconciled to HUD https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13 PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117 https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107 $8,973,752 City-reported FY2020 CDBG expenditure total corroborated by two City reports; not reconciled to HUD. Audit CFDA 14.218 includes multiple award years and a separately listed COVID-19 CDBG line of $363,973; the total is not solely the 2019 entitlement grant. The financial report is CDBG fund accounting. No cash-available, grant balance or outcome inference.\nDo not add the two corroborating City reports or the alternative CAPER / HUD observations. City total corroborated; spending discrepancy remains open. Verified entitlement $5,504,357 remains separate and unchanged. PY2024 is separate. Separately reported figures: City FY2020 audit / financial report expenditure total $8,973,752; CAPER CR-15 CDBG expenditures, table value as published $8,973,753; CAPER CR-15 CDBG expenditures, narrative value as published $8,975,752.90; IDIS PR-26 total expenditures, line 15, report run 2020-12-24 $7,581,033.64. City-reported expenditures; not HUD PR-26 reconciliation https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-cdbg19-city https://housingaccountabilityproject.org/funding-explorer.html#tuc-d16-cdbg19-city TUC-D16-CDBG19-CITY TUC-D16-CDBG19-CR15-TABLE TUC-D16-CDBG19-CR15-NARRATIVE TUC-D16-CDBG19-PR26 SRC-328 · City of Tucson FY2020 Single Audit · PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8 SRC-D16-AFR2020 · City of Tucson FY2020 annual financial report · PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149 https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150 SRC-D16-CAPER2019 · City of Tucson PY2019 CAPER, 7/1/2019–6/30/2020; scanned IDIS appendix · PDF p. 13 CR-15 table and narrative; not reconciled to HUD https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13 SRC-D16-CAPER2019 · City of Tucson PY2019 CAPER, 7/1/2019–6/30/2020; scanned IDIS appendix · PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117 https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107 SRC-328 SRC-D16-AFR2020 SRC-D16-CAPER2019 SRC-D16-CAPER2019"
     }
   ],
   "coverage": {
     "phoenix": "121 public entries. 23 funding entries, 61 source and evidence entries, 13 questions and 15 updates. Selected records are not complete program or year coverage.",
-    "tucson": "383 public entries. 257 funding entries, 69 source and evidence entries, 23 questions and 34 updates. Selected records are not complete program or year coverage."
+    "tucson": "390 public entries. 264 funding entries, 69 source and evidence entries, 23 questions and 34 updates. Selected records are not complete program or year coverage."
   },
   "coverageAudit": {
     "phoenix": [

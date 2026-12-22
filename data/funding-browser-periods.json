@@ -11115,6 +11115,221 @@
         "checked_on": "2026-12-15",
         "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
       }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-SHTF-26-PRIM",
+      "key": "tucson:TUC-D16-SHTF-26-PRIM",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "FY2026 round one",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2026 row Primavera Foundation, Inc.",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-SHTF-26-SISTER",
+      "key": "tucson:TUC-D16-SHTF-26-SISTER",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "FY2026 round one",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2026 row Sister José Women’s Center",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-SHTF-27-TUCSON",
+      "key": "tucson:TUC-D16-SHTF-27-TUCSON",
+      "programPeriod": {
+        "years": [
+          "2027"
+        ],
+        "label": "FY2027 round two",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "key": "tucson:TUC-D16-SHTF-27-MAGNOTTO",
+      "programPeriod": {
+        "years": [
+          "2027"
+        ],
+        "label": "FY2027 round two",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 1 FY2027 row La Frontera Center, Inc.",
+            "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-HTF-568-24",
+      "key": "tucson:TUC-D16-HTF-568-24",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 31 contract 568-24; p. 33 definitions",
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-HTF-503-26",
+      "key": "tucson:TUC-D16-HTF-503-26",
+      "programPeriod": {
+        "years": [
+          "2026"
+        ],
+        "label": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "kind": "State fiscal year / quarter",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the state fiscal year / quarter shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 31 contract 503-26; p. 33 definitions",
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D16-CDBG19-CITY",
+      "key": "tucson:TUC-D16-CDBG19-CITY",
+      "programPeriod": {
+        "years": [
+          "2020"
+        ],
+        "label": "City FY2020: 2019-07-01–2020-06-30",
+        "kind": "City fiscal year",
+        "status": "verified",
+        "hasUnknownComponent": false,
+        "explanation": "Year filter uses the city fiscal year shown on the record.",
+        "evidence": [
+          {
+            "locator": "PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8"
+          },
+          {
+            "locator": "PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150"
+          },
+          {
+            "locator": "PDF p. 13 CR-15 table and narrative; not reconciled to HUD",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13"
+          },
+          {
+            "locator": "PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117",
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107"
+          }
+        ]
+      },
+      "knownDates": [],
+      "periodLeads": [],
+      "review": {
+        "status": "accepted_handoff",
+        "batch_id": "HAP-D16-VERIFIED-SAVES",
+        "checked_on": "2026-12-16",
+        "source_basis": "Program, recipient, period, measure and citation matched to source-linked funding records."
+      }
     }
   ],
   "review_state": "Existing ID-reconciled handoff records and browser supplement retained, with four focused legacy Phoenix period annotations. Unknowns, source fiscal-year labels and explicit intervals remain distinct.",
@@ -11168,6 +11383,14 @@
       "checked_on": "2026-12-15",
       "records": 64,
       "handoff_sha256": "1f2324af74276e1d2c204d5e5c2e254eaf587389ab28f2966de88855eef7c13f",
+      "scope": "tucson",
+      "digest_basis": "Canonical JSON of reviewed records in register order"
+    },
+    {
+      "id": "HAP-D16-VERIFIED-SAVES",
+      "checked_on": "2026-12-16",
+      "records": 7,
+      "handoff_sha256": "546460044befe194ddfe6584c59306a9b26bb73723b13a4420e44c4383f5db9c",
       "scope": "tucson",
       "digest_basis": "Canonical JSON of reviewed records in register order"
     }

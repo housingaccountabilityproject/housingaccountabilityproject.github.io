@@ -565,6 +565,31 @@
     "HUD-CFP-2023": {
       "title": "HUD Capital Fund award schedule · 2023 · 2023-02-17",
       "url": "https://archives.hud.gov/news/2023/PA_Report_2023_02102023.pdf"
+    },
+    "SRC-D16-CAPER2019": {
+      "title": "City of Tucson PY2019 CAPER, 7/1/2019–6/30/2020; scanned IDIS appendix",
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf",
+      "anchor": "source-src-d16-caper2019"
+    },
+    "SRC-D16-SHTF2627": {
+      "title": "FY2026 & FY2027 Housing Solutions NOFA Reservation List",
+      "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf",
+      "anchor": "source-src-d16-shtf2627"
+    },
+    "SRC-D16-LIHTC2026": {
+      "title": "ADOH FY2026 LIHTC report; September 30, 2026",
+      "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf",
+      "anchor": "source-src-d16-lihtc2026"
+    },
+    "SRC-D16-HTFQ3": {
+      "title": "ADOH Q3 SFY2026 report; HTF table and key",
+      "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf",
+      "anchor": "source-src-d16-htfq3"
+    },
+    "SRC-D16-AFR2020": {
+      "title": "City of Tucson FY2020 annual financial report",
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf",
+      "anchor": "source-src-d16-afr2020"
     }
   },
   "register": {
@@ -6185,12 +6210,223 @@
         }
       ],
       "reviewBatch": "funding-20261215"
+    },
+    {
+      "id": "TUC-D16-SHTF-26-PRIM",
+      "program": "State Housing Trust Fund",
+      "area": "Primavera Foundation, Inc.",
+      "basis": "State fiscal year / quarter",
+      "year": "2026",
+      "period": "FY2026 round one",
+      "measure": "Reservation, not executed grant or payment",
+      "amount": "$1,000,000",
+      "limit": "Published observation only; not additive to earlier announcements, requests or revisions. Men’s Shelter / Casa Paloma / Family Pathways / Star Village; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites.",
+      "aliases": [
+        "TUC-D16-SHTF-26-PRIM"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-SHTF2627",
+          "locator": "PDF p. 1 FY2026 row Primavera Foundation, Inc.",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-SHTF-26-SISTER",
+      "program": "State Housing Trust Fund",
+      "area": "Sister José Women’s Center",
+      "basis": "State fiscal year / quarter",
+      "year": "2026",
+      "period": "FY2026 round one",
+      "measure": "Reservation, not executed grant or payment",
+      "amount": "$700,000",
+      "limit": "Published observation only; not additive to earlier announcements, requests or revisions. Overnight Shelter Operations; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites.",
+      "aliases": [
+        "TUC-D16-SHTF-26-SISTER"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-SHTF2627",
+          "locator": "PDF p. 1 FY2026 row Sister José Women’s Center",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-SHTF-27-TUCSON",
+      "program": "State Housing Trust Fund",
+      "area": "City of Tucson Housing & Community Development Department",
+      "basis": "State fiscal year / quarter",
+      "year": "2027",
+      "period": "FY2027 round two",
+      "measure": "Reservation, not executed grant or payment",
+      "amount": "$1,000,000",
+      "limit": "Published observation only; not additive to earlier announcements, requests or revisions. Wildcat Inn Shelter / Casa del Pueblo / Amphi Housing First Resource Center / Desert Cove Recovery and Re-Entry Center / Star Village Safe Outdoor Shelter / The Craycroft Shelter; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites.",
+      "aliases": [
+        "TUC-D16-SHTF-27-TUCSON"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-SHTF2627",
+          "locator": "PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "program": "State Housing Trust Fund",
+      "area": "La Frontera Center, Inc.",
+      "basis": "State fiscal year / quarter",
+      "year": "2027",
+      "period": "FY2027 round two",
+      "measure": "Reservation, not executed grant or payment",
+      "amount": "$140,000",
+      "limit": "Published observation only; not additive to earlier announcements, requests or revisions. Magnotto House; Tucson, Pima. One recipient/project reservation. No actual occupancy or delivered-outcome evidence; no allocation across constituent sites.",
+      "aliases": [
+        "TUC-D16-SHTF-27-MAGNOTTO"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-SHTF2627",
+          "locator": "PDF p. 1 FY2027 row La Frontera Center, Inc.",
+          "url": "https://housing.az.gov/sites/default/files/2026-10/2027%20SHTF%20Housing%20Solutions%20NOFA%20Award%20List.pdf#page=1"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-HTF-568-24",
+      "program": "State Housing Trust Fund",
+      "area": "Primavera Foundation",
+      "basis": "State fiscal year / quarter",
+      "year": "2026",
+      "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "measure": "Quarterly reported HTF expenditure + grantee-reported output",
+      "amount": "$86,766.97",
+      "limit": "HTF / Rapid Rehousing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 568-24: $86,766.97 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2024. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified.",
+      "aliases": [
+        "TUC-D16-HTF-568-24"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-HTFQ3",
+          "locator": "PDF p. 31 contract 568-24; p. 33 definitions",
+          "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-HTF-503-26",
+      "program": "State Housing Trust Fund",
+      "area": "Casa Primeras",
+      "basis": "State fiscal year / quarter",
+      "year": "2026",
+      "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "measure": "Quarterly reported HTF expenditure + grantee-reported output",
+      "amount": "$1,000.94",
+      "limit": "HTF / Permanent Supportive Housing. Published observation only; not additive to earlier announcements, requests or revisions. Contract 503-26: $1,000.94 HTF spending in the quarter and 19 households reported assisted, as reported by the grantee. Fiscal year obligated 2023. Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified.",
+      "aliases": [
+        "TUC-D16-HTF-503-26"
+      ],
+      "citations": [
+        {
+          "source": "SRC-D16-HTFQ3",
+          "locator": "PDF p. 31 contract 503-26; p. 33 definitions",
+          "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31"
+        }
+      ],
+      "reviewBatch": "dec16-verified"
+    },
+    {
+      "id": "TUC-D16-CDBG19-CITY",
+      "program": "CDBG",
+      "area": "City of Tucson",
+      "basis": "City fiscal year",
+      "year": "2020",
+      "period": "City FY2020: 2019-07-01–2020-06-30",
+      "measure": "City-reported expenditures; not HUD PR-26 reconciliation",
+      "amount": "$8,973,752",
+      "limit": "City-reported FY2020 CDBG expenditure total corroborated by two City reports; not reconciled to HUD. Audit CFDA 14.218 includes multiple award years and a separately listed COVID-19 CDBG line of $363,973; the total is not solely the 2019 entitlement grant. The financial report is CDBG fund accounting. No cash-available, grant balance or outcome inference.\nDo not add the two corroborating City reports or the alternative CAPER / HUD observations. City total corroborated; spending discrepancy remains open. Verified entitlement $5,504,357 remains separate and unchanged. PY2024 is separate. Separately reported figures: City FY2020 audit / financial report expenditure total $8,973,752; CAPER CR-15 CDBG expenditures, table value as published $8,973,753; CAPER CR-15 CDBG expenditures, narrative value as published $8,975,752.90; IDIS PR-26 total expenditures, line 15, report run 2020-12-24 $7,581,033.64.",
+      "aliases": [
+        "TUC-D16-CDBG19-CITY",
+        "TUC-D16-CDBG19-CR15-TABLE",
+        "TUC-D16-CDBG19-CR15-NARRATIVE",
+        "TUC-D16-CDBG19-PR26"
+      ],
+      "citations": [
+        {
+          "source": "SRC-328",
+          "locator": "PDF p. 8 (printed p. 6), CFDA 14.218 program / cluster total",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/single-audit-report-2020.pdf#page=8"
+        },
+        {
+          "source": "SRC-D16-AFR2020",
+          "locator": "PDF p. 150 CDBG column, Total expenditures; row labels on PDF p. 149",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/2020.pdf#page=150"
+        },
+        {
+          "source": "SRC-D16-CAPER2019",
+          "locator": "PDF p. 13 CR-15 table and narrative; not reconciled to HUD",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=13"
+        },
+        {
+          "source": "SRC-D16-CAPER2019",
+          "locator": "PDF p. 107 PR-26 line 15, dated December 24, 2020; appendix activity detail pp. 116–117",
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=107"
+        }
+      ],
+      "measures": [
+        {
+          "fundingId": "TUC-D16-CDBG19-CITY",
+          "label": "City FY2020 audit / financial report expenditure total",
+          "amount": "$8,973,752",
+          "sourceIds": [
+            "SRC-328",
+            "SRC-D16-AFR2020"
+          ]
+        },
+        {
+          "fundingId": "TUC-D16-CDBG19-CR15-TABLE",
+          "label": "CAPER CR-15 CDBG expenditures, table value as published",
+          "amount": "$8,973,753",
+          "sourceIds": [
+            "SRC-D16-CAPER2019"
+          ]
+        },
+        {
+          "fundingId": "TUC-D16-CDBG19-CR15-NARRATIVE",
+          "label": "CAPER CR-15 CDBG expenditures, narrative value as published",
+          "amount": "$8,975,752.90",
+          "sourceIds": [
+            "SRC-D16-CAPER2019"
+          ]
+        },
+        {
+          "fundingId": "TUC-D16-CDBG19-PR26",
+          "label": "IDIS PR-26 total expenditures, line 15, report run 2020-12-24",
+          "amount": "$7,581,033.64",
+          "sourceIds": [
+            "SRC-D16-CAPER2019"
+          ]
+        }
+      ],
+      "reviewBatch": "dec16-verified"
     }
   ],
   "additionalPeriodReviews": {
     "funding-20261215": {
       "id": "HAP-FUNDING-TUCSON-20261215",
       "checked_on": "2026-12-15"
+    },
+    "dec16-verified": {
+      "id": "HAP-D16-VERIFIED-SAVES",
+      "checked_on": "2026-12-16"
     }
   }
 }

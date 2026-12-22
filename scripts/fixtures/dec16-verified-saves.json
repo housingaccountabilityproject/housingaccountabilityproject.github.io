@@ -1,0 +1,296 @@
+{
+  "records": [
+    {
+      "id": "TUC-D16-SHTF-26-PRIM",
+      "scope": "tucson",
+      "recipient": "Primavera Foundation, Inc.",
+      "period": "FY2026 round one",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row Primavera Foundation, Inc."
+    },
+    {
+      "id": "TUC-D16-SHTF-26-SISTER",
+      "scope": "tucson",
+      "recipient": "Sister José Women’s Center",
+      "period": "FY2026 round one",
+      "amount": 700000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row Sister José Women’s Center"
+    },
+    {
+      "id": "TUC-D16-SHTF-27-TUCSON",
+      "scope": "tucson",
+      "recipient": "City of Tucson Housing & Community Development Department",
+      "period": "FY2027 round two",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row City of Tucson Housing & Community Development Department"
+    },
+    {
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "scope": "tucson",
+      "recipient": "La Frontera Center, Inc.",
+      "period": "FY2027 round two",
+      "amount": 140000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row La Frontera Center, Inc."
+    },
+    {
+      "id": "TUC-D16-HTF-568-24",
+      "scope": "tucson",
+      "recipient": "Primavera Foundation",
+      "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "amount": 86766.97,
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "locator": "PDF p. 31 contract 568-24; p. 33 definitions"
+    },
+    {
+      "id": "TUC-D16-HTF-503-26",
+      "scope": "tucson",
+      "recipient": "Casa Primeras",
+      "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "amount": 1000.94,
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "locator": "PDF p. 31 contract 503-26; p. 33 definitions"
+    },
+    {
+      "id": "TUC-D16-CDBG19-CITY",
+      "scope": "tucson",
+      "recipient": "City of Tucson",
+      "period": "City FY2020: 2019-07-01–2020-06-30",
+      "amount": 8973752,
+      "stage": "City-reported expenditures; not HUD PR-26 reconciliation",
+      "locator": "Single Audit PDF p. 8 (printed p. 6), CFDA 14.218 Federal Program / Cluster Total; financial report PDF p. 150 (printed p. 116), CDBG column, Total expenditures, with labels on PDF p. 149."
+    },
+    {
+      "id": "PHX-D16-SHTF-26-ANEW",
+      "scope": "phoenix",
+      "recipient": "A New Leaf",
+      "period": "FY2026 round one",
+      "amount": 500000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row A New Leaf"
+    },
+    {
+      "id": "PHX-D16-SHTF-26-ARM",
+      "scope": "phoenix",
+      "recipient": "ARM of Save the Family Foundation",
+      "period": "FY2026 round one",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row ARM of Save the Family Foundation"
+    },
+    {
+      "id": "PHX-D16-SHTF-26-SOS",
+      "scope": "phoenix",
+      "recipient": "City of Phoenix",
+      "period": "FY2026 round one",
+      "amount": 500000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row City of Phoenix"
+    },
+    {
+      "id": "PHX-D16-SHTF-26-COPA",
+      "scope": "phoenix",
+      "recipient": "COPA Health",
+      "period": "FY2026 round one",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row COPA Health"
+    },
+    {
+      "id": "PHX-D16-SHTF-26-JUSTA",
+      "scope": "phoenix",
+      "recipient": "Justa Center",
+      "period": "FY2026 round one",
+      "amount": 500000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row Justa Center"
+    },
+    {
+      "id": "PHX-D16-SHTF-26-UMOM",
+      "scope": "phoenix",
+      "recipient": "UMOM New Day Centers",
+      "period": "FY2026 round one",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2026 row UMOM New Day Centers"
+    },
+    {
+      "id": "PHX-D16-SHTF-27-CASS",
+      "scope": "phoenix",
+      "recipient": "Central Arizona Shelter Services (CASS)",
+      "period": "FY2027 round two",
+      "amount": 900500,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row Central Arizona Shelter Services (CASS)"
+    },
+    {
+      "id": "PHX-D16-SHTF-27-PNC",
+      "scope": "phoenix",
+      "recipient": "City of Phoenix",
+      "period": "FY2027 round two",
+      "amount": 500000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row City of Phoenix"
+    },
+    {
+      "id": "PHX-D16-SHTF-27-RESPIRO",
+      "scope": "phoenix",
+      "recipient": "Keys to Change",
+      "period": "FY2027 round two",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row Keys to Change"
+    },
+    {
+      "id": "PHX-D16-SHTF-27-DREAM",
+      "scope": "phoenix",
+      "recipient": "Phoenix Dream Center",
+      "period": "FY2027 round two",
+      "amount": 699600,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row Phoenix Dream Center"
+    },
+    {
+      "id": "PHX-D16-SHTF-27-HALLE",
+      "scope": "phoenix",
+      "recipient": "UMOM New Day Centers, Inc.",
+      "period": "FY2027 round two",
+      "amount": 1000000,
+      "stage": "Reservation, not executed grant or payment",
+      "locator": "PDF p. 1 FY2027 row UMOM New Day Centers, Inc."
+    },
+    {
+      "id": "PHX-D16-LIHTC-HELIX",
+      "scope": "phoenix",
+      "recipient": "Project: The Helix; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2500000,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 3 The Helix row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-ARHS",
+      "scope": "phoenix",
+      "recipient": "Project: Arizona Retirement Home of Scottsdale II (ARHS II); legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 326198,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Arizona Retirement Home of Scottsdale II (ARHS II) row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-WILDROSE",
+      "scope": "phoenix",
+      "recipient": "Project: Wild Rose Flats; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 1328508,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Wild Rose Flats row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-MORELAND",
+      "scope": "phoenix",
+      "recipient": "Project: Moreland; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 3358636,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Moreland row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-SALTRIVER2",
+      "scope": "phoenix",
+      "recipient": "Project: Salt River Flats 2; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2790844,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Salt River Flats 2 row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-ESTRELLA",
+      "scope": "phoenix",
+      "recipient": "Project: Estrella Villas; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 5642222,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Estrella Villas row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-FELIX",
+      "scope": "phoenix",
+      "recipient": "Project: The Felix; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2652993,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 The Felix row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-BROADWAY2",
+      "scope": "phoenix",
+      "recipient": "Project: Broadway Farms II; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2323351,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Broadway Farms II row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-CHOLLA",
+      "scope": "phoenix",
+      "recipient": "Project: Cholla Ranch; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2018740,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Cholla Ranch row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-MARBELLA",
+      "scope": "phoenix",
+      "recipient": "Project: Marbella Ranch; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 4450403,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Marbella Ranch row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-RECKER",
+      "scope": "phoenix",
+      "recipient": "Project: Recker Gardens; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2311974,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 4 Recker Gardens row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-LIHTC-DORSEY",
+      "scope": "phoenix",
+      "recipient": "Project: Residences at Dorsey Station; legal awardee not stated",
+      "period": "FY2026 reservation commitments; annual federal credit",
+      "amount": 2552811,
+      "stage": "Annual federal tax-credit reservation; not cash",
+      "locator": "PDF p. 5 Residences at Dorsey Station row; annual footnote on pp. 3 and 5"
+    },
+    {
+      "id": "PHX-D16-HTF-538-25",
+      "scope": "phoenix",
+      "recipient": "Maricopa County Human Services Department",
+      "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "amount": 55248.53,
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "locator": "PDF p. 31 contract 538-25; p. 33 definitions"
+    }
+  ],
+  "aliases": {
+    "TUC-D16-CDBG19-PR26": "TUC-D16-CDBG19-CITY",
+    "TUC-D16-CDBG19-CR15-TABLE": "TUC-D16-CDBG19-CITY",
+    "TUC-D16-CDBG19-CR15-NARRATIVE": "TUC-D16-CDBG19-CITY",
+    "PHX-D16-LIHTC-MORELAND2": "PHX-WEB-007",
+    "TUC-D16-LIHTC-MOUNTAIN": "pima-state-reservations-2026-11-19",
+    "TUC-D16-LIHTC-DREXEL": "pima-state-reservations-2026-11-19",
+    "FUND-023": "pima-state-reservations-2026-11-19",
+    "FUND-024": "pima-state-reservations-2026-11-19"
+  },
+  "newProjectCards": 0,
+  "heldIdentifier": "AH30100042",
+  "baseline": "3715e2b53a3bc86556edd8cea9936d2daa428cfa"
+}

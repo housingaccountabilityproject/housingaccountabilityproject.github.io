@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {creditSource, decemberSourceIds, decemberIndexIds} from './fixtures/_phoenix-december-index.mjs';
 import {openNavigation,followLibraryRoute} from './browser-navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -24,10 +25,12 @@ const withReviewedSources = ids => {
   return insertAfter(moreland, 'source-PHX-HAMC-002', [hamcScheduleSource]);
 };
 const reconciliationSourceIds = ['source-PHX-EXT-PROJECT-116','source-PHX-EXT-PROJECT-117','source-PHX-ON-PROJECT-102','source-PHX-ON-PROJECT-103','source-PHX-ON-US-001'];
-const expectedSourceIds = insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds);
+const priorSourceIds = insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixSources.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds);
 const reconciliationRecordIds = Array.from({length:13}, (_,i)=>`PHX-WEB-${String(39+i).padStart(3,'0')}`);
 const expectedFundingIds = [...reconciliationRecordIds, ...approvedLists.phoenixFunding.expectedIds];
-const expectedAllIds = [...batchA.addedRecordIds, ...reconciliationRecordIds, ...insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds)];
+const priorAllIds = [...batchA.addedRecordIds, ...reconciliationRecordIds, ...insertAfter(insertAfter(withReviewedSources(insertAfter(approvedLists.phoenixAll.expectedIds, batchA.sourceInsertionAfter, batchA.addedSourceIds)), 'source-PHX-TEMPE-004', ['source-PHX-AZ-003']), 'source-MC-PLAN-001', reconciliationSourceIds)];
+const expectedSourceIds = decemberIndexIds(priorSourceIds, 'source');
+const expectedAllIds = decemberIndexIds(priorAllIds, 'all');
 assert.equal(new Set(expectedSourceIds).size, expectedSourceIds.length, 'Independent approved source IDs are unique');
 assert.deepEqual(new Set(expectedSourceIds), new Set([
   ...approvedLists.phoenixSources.baselineIds,
@@ -38,6 +41,7 @@ assert.deepEqual(new Set(expectedSourceIds), new Set([
   hamcScheduleSource,
   'source-PHX-AZ-003',
   ...reconciliationSourceIds,
+  ...decemberSourceIds,
 ]), 'Expected sources contain exactly the protected-main references and approved additions');
 const base = process.env.PHOENIX_TEST_BASE_URL || 'http://127.0.0.1:8765';
 const server = process.env.PHOENIX_TEST_BASE_URL ? null : spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});
@@ -120,7 +124,8 @@ try {
     await page.getByRole('button', {name: 'Sources', exact:true}).click();
     await page.locator('#source-agency').selectOption('arizona-housing');
     await page.locator('#source-year').selectOption('2026');
-    assert.equal(await visible.count(), 0, 'File-modification year is not an award year');
+    assert.deepEqual(await visible.evaluateAll(nodes => nodes.map(n => n.id)), [creditSource],
+      'Only the FY2026 reservation report has this award year; file-modification dates do not qualify');
     await page.locator('#source-year').selectOption('2020');
     assert.equal(await visible.count(), 1);
     assert.equal(await visible.first().getAttribute('id'), 'source-PHX-LIHTC-001');

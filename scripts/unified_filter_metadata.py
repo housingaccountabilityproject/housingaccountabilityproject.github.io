@@ -16,6 +16,35 @@ def doc_url(url):
         return ''
     return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path,p.query,''))
 
+# The title in these five records is a source ID. SingleAudit in a
+# year-prefixed filename has no word boundary. Use the exact documents,
+# without extending the general classification rule to every mention of SEFA.
+COUNTY_AUDITS = {
+    f'https://www.azauditor.gov/sites/default/files/{folder}/MaricopaCountyJune30_{year}SingleAudit.pdf'
+    for year, folder in [(2021, '2023-11'), (2022, '2023-11'), (2023, '2024-03'),
+                         (2024, '2025-03'), (2025, '2026-03')]
+}
+
+PROGRAM_ALIASES = {
+    'Lead hazard reduction': 'Lead Hazard Reduction',
+    'LIHTC': 'Low-Income Housing Tax Credit (LIHTC)',
+}
+
+def normalize_program_filters(rows):
+    """Unify only menu labels and their existing source-specific pairs."""
+    for row in rows:
+        for field in ('filterPrograms', 'filterPairs'):
+            entries = row[field]
+            if field == 'filterPrograms':
+                normalized = [PROGRAM_ALIASES.get(p, p) for p in entries]
+            else:
+                normalized = [[kind, PROGRAM_ALIASES.get(p, p)] for kind, p in entries]
+            if normalized != entries:
+                row[field] = []
+                for item in normalized:
+                    if item not in row[field]:
+                        row[field].append(item)
+
 def classify(text):
     text=text.lower().replace('%20',' ').replace('_',' ').replace('-',' ')
     rules=[
@@ -42,7 +71,7 @@ def apply(rows, trusted_source_ids=None):
             # other citations require their own explicit labels.
             primary=doc_url(row['url'])==url
             title=row['title'] if primary and (row['scope'],row['id']) in trusted_source_ids else ''
-            category=classify(' '.join((title,label,url)))
+            category='Audits' if row['scope']=='phoenix' and url in COUNTY_AUDITS else classify(' '.join((title,label,url)))
             if category: docs[(row['scope'],url)].add(category)
     # An existing record's citation locator may itself name the document type
     # (for example, a HUD allocation table). It only classifies that exact URL.

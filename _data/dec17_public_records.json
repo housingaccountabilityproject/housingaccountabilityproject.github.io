@@ -1,0 +1,149 @@
+{
+  "records": [
+    {
+      "id": "FQ-035",
+      "region": "Tucson/Pima",
+      "recipient": "City of Tucson PHA",
+      "period": "Policy adopted December 1,2026; fiscal/rent-impact question remains open",
+      "funding_ids": [],
+      "source_ids": [
+        "SRC-063",
+        "SRC-FM17-PHA59"
+      ],
+      "after": {
+        "title": "Tucson adopted PHA2026-59; fiscal/rent analysis and comment disposition remain open",
+        "question": "For PHA2026-59, adopted December 1, 2026, provide the pre-adoption fiscal/rent impact analysis for RAD PBV exception rents up to 110% FMR and the disposition of public comments.",
+        "finding": "PHA2026-59 was adopted December 1, 2026, by 7–0. The adoption action does not establish the requested quantified pre-adoption fiscal/rent analysis or how comments were addressed.",
+        "status": "Open — impact/comments unverified",
+        "funding_stage": "Policy adoption; no additional funding or payment established",
+        "amount": null
+      },
+      "citations": [
+        {
+          "id": "SRC-063",
+          "title": "City HCV Administrative Plan proposed December 1 amendment notice",
+          "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/42ee617",
+          "locator": "HTML bulletin42ee617, RAD PBV rent-exception proposal paragraph; retained prior source, not a new adoption record"
+        },
+        {
+          "id": "SRC-FM17-PHA59",
+          "title": "Tucson PHA December 1, 2026 Legal Action Report, item 2",
+          "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1994&type=minutes&doctype=2",
+          "locator": "December 1, 2026 Legal Action Report, item 2, PHA2026-59, 7–0 adoption"
+        }
+      ],
+      "aliases": [],
+      "canonical": "questions-records.html#FQ-035"
+    },
+    {
+      "id": "PHX-FM17-HSC-CEILING",
+      "region": "Phoenix/Maricopa",
+      "recipient": "Human Services Campus, Inc. dba Keys to Change",
+      "period": "Contract life through June 30, 2027; ceiling adopted December 16, 2026",
+      "funding_ids": [
+        "PHX-FM17-HSC-CEILING"
+      ],
+      "source_ids": [
+        "PHX-SRC-FM17-HSC"
+      ],
+      "after": {
+        "title": "Contract 160325: cumulative authorized ceiling of $5,375,000",
+        "amount": 5375000,
+        "unit": "USD, cumulative authority ceiling",
+        "funding_stage": "Authorized cumulative ceiling; execution and payment unverified",
+        "finding": "Council File 26-2622 is marked Adopted, final action December 16, 2026. It authorizes an additional $250,000 of existing general funds for Human Services Campus, Inc. dba Keys to Change, Contract 160325, with a new cumulative ceiling of $5,375,000. Operations are January 1–June 30, 2027; the contract end remains June 30, 2027. Authority does not establish execution, cash paid or outcomes.",
+        "included_in_ceiling_note": "Cumulative authorized ceiling includes the $250,000 increase. The increase is retained here as a cited note, not a second numeric row.",
+        "qualification": "Authority only, not a payment or expenditure. Do not add to earlier ceilings or amendments. Actual payments, executed amendment and intervening authority history remain unverified.",
+        "open_question": "What executed terms, complete authority history, actual payments and aggregate service outcomes are documented for Contract 160325 after the December 16, 2026 amendment?",
+        "status": "Partly answered — adopted authority verified; execution, cumulative bridge, payment and outcomes remain open."
+      },
+      "citations": [
+        {
+          "id": "PHX-SRC-FM17-HSC",
+          "title": "Phoenix Council File 26-2622 / Ordinance S-53363, Contract 160325",
+          "url": "https://phoenix.legistar.com/LegislationDetail.aspx?ID=8347947&GUID=9AA27E7D-411E-4A65-8C10-F7092436A88F",
+          "locator": "HTML File Details status/final action; Description, Contract Term and Financial Impact. Authority only; no executed amendment or payment."
+        }
+      ],
+      "aliases": [
+        "PHX-FM17-001",
+        "PHX-FM17-Q-HSC",
+        "160325",
+        "S-53363",
+        "26-2622"
+      ],
+      "canonical": "phoenix/records.html#PHX-FM17-HSC-CEILING"
+    },
+    {
+      "id": "PHX-FM17-002",
+      "region": "Phoenix/Maricopa",
+      "recipient": "City of Phoenix OHS extended-hour heat-relief program, four sites",
+      "period": "May 1–September 30, 2026; explanatory staff report December 15,2026",
+      "funding_ids": [],
+      "source_ids": [
+        "PHX-SRC-FM17-HEAT-FINAL",
+        "PHX-SRC-FM17-HEAT-DEC15"
+      ],
+      "after": {
+        "title": "2026 heat relief: visits, people and service connections",
+        "visits": 66922,
+        "unduplicated_people": 7064,
+        "service_connections": 2064,
+        "finding": "The final 2026 extended-hour heat report records 66,922 visits and 7,064 unduplicated people at four sites for May 1–September 30, 2026. The 2,064 are service connections to shelter, housing, treatment or other supportive services, as explained in the December 15 staff report. The final totals sheet labels them people placed; this does not verify housing move-ins.",
+        "funding_stage": "Reported aggregate service outputs; not a funding amount",
+        "open_question": "How do 2026 heat-relief referrals, confirmed arrivals and permanent housing move-ins reconcile to the reported 2,064 service connections?",
+        "status": "Partly answered — aggregate outputs and broad connection definition verified; referral-to-arrival-to-housing bridge open.",
+        "qualification": "Provider-level referrals, confirmed arrivals and permanent move-ins by common cohort and destination definitions, with duplicates and incomplete referrals accounted for."
+      },
+      "citations": [
+        {
+          "id": "PHX-SRC-FM17-HEAT-FINAL",
+          "title": "Phoenix OHS Extended Hour Heat Relief Summer 2026 season totals",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/heatsite/documents/heat-response-weekly-reports/2026/Heat%20Relief%20Sites%202026%20Season%20Totals.pdf",
+          "locator": "PDF p. 1. Visits, unduplicated people and broadly labeled placements are different measures. Not permanent move-ins."
+        },
+        {
+          "id": "PHX-SRC-FM17-HEAT-DEC15",
+          "title": "Phoenix Community Services and Education Subcommittee, December 15, 2026 item 6",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/261215003.pdf",
+          "locator": "PDF pp. 30–31, item 6; p. 30 explains that 2,064 are connections to shelter, housing, treatment or other supportive services. Selected pages OCR and images checked."
+        }
+      ],
+      "aliases": [
+        "PHX-FM17-Q-HEAT"
+      ],
+      "canonical": "phoenix/records.html#PHX-FM17-002"
+    },
+    {
+      "id": "PHX-WEB-020",
+      "region": "Phoenix/Maricopa",
+      "recipient": "AFA register row: Phoenix IDA, issuer; borrower/phase crosswalk unverified",
+      "period": "AFA snapshot December 15,2026; printed closing-date field12/112026 is not normalized",
+      "funding_ids": [],
+      "source_ids": [
+        "PHX-SRC-FM17-AFA1215"
+      ],
+      "after": {
+        "existing_card": "Retain the entire existing PHX-WEB-020 scope, October26 construction percentages and forecasts, units, qualifications and original citations unchanged.",
+        "append_note": "AFA’s December 15,2026 register, PDF page1, lists Phoenix IDA / Girasol3, allocation BX260202024, with $7,000,000 issue price and a closing-date field printed exactly “12/112026”. This is a register observation. The filed closing certificate, valid date and borrower/project-phase crosswalk remain unverified. It does not establish a payment, expenditure, completed project or occupied unit. No new financial row is created.",
+        "funding_stage": "Register observation only; excluded from Funding totals",
+        "open_question": "Does the filed closing certificate substantiate the December 15 register row for BX260202024 and connect it to Girasol Three / Sidney P Osborn Three, LLC and its complete financing?",
+        "status": "Open — register reports issue price and a closing field; certificate and complete identity/financing bridge unverified."
+      },
+      "citations": [
+        {
+          "id": "PHX-SRC-FM17-AFA1215",
+          "title": "Arizona Finance Authority 2026 volume-cap tracking, December 15 snapshot",
+          "url": "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2012.15.2026.pdf",
+          "locator": "PDF p. 1, BX260202024, Phoenix IDA / Girasol 3. $7M confirmed allocation; $7M issue price; closing field printed 12/112026. Certificate and full project closing not inspected."
+        }
+      ],
+      "aliases": [
+        "PHX-FM17-003",
+        "PHX-FM17-Q-GIRASOL",
+        "BX260202024"
+      ],
+      "canonical": "phoenix/records.html#PHX-WEB-020"
+    }
+  ]
+}
