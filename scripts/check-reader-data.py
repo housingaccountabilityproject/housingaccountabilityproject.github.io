@@ -52,7 +52,7 @@ index=json.loads(idx)
 # duplicate research results. They still receive all landmark/link checks above.
 editorial={p for p,d in pages.items() if d.xpath('//body[@data-editorial-navigation="true"]')}
 update_archives={p for p in pages if re.fullmatch(r'research-updates-archive(?:-(?:[2-9]|[1-9][0-9]+))?\.html',p)}
-assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html'} | update_archives
+assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html','point-in-time.html','december-evidence.html'} | update_archives
 # The cross-regional court tracker has its own publication and is not a
 # Tucson-only search record. Its live links still receive the same checks.
 assert 'search-all.html' not in pages, 'Retired Classic Search route restored'

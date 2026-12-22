@@ -1,0 +1,18 @@
+"""Validate the exact additive Dec.22 projection before legacy preservation tests."""
+from pathlib import Path
+import hashlib,json,subprocess
+ROOT=Path(__file__).resolve().parents[1]
+BASE='e34c2bad8fa5f46cb46411e8900c5ff5b5762560'
+def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+def legacy_projection(rows):
+ expected=json.loads((ROOT/'data/december-evidence-records.json').read_text())['records']
+ pins=json.loads((ROOT/'data/december-review-pins.json').read_text())
+ assert digest(expected)==pins['additions_sha256'],'Unreviewed December data'
+ assert len(expected)==pins['additions_count']==80
+ baseline=json.loads(subprocess.check_output(['git','show',BASE+':assets/unified-search-data.js'],cwd=ROOT).decode().split('=',1)[1].split(';\n',1)[0])
+ assert len(baseline)==2177 and digest(baseline)==pins['baseline_sha256']
+ assert rows==baseline+expected,'Unexpected prior row, removal, order, addition or field mutation'
+ assert len({r['key'] for r in rows})==len(rows)
+ assert len({(r['scope'],r['id']) for r in rows})==len(rows)
+ assert len([r for r in rows if r.get('pitReport')])==2
+ return baseline

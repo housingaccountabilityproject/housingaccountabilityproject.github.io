@@ -1,0 +1,3652 @@
+{
+  "cutoffTucson": "2026-12-22T06:56:01-07:00",
+  "records": [
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-EFSP-41-0272-00",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "FEMA Emergency Food and Shelter Program — Pima County jurisdiction — FY2023 • Phase 41",
+      "place": "Pima County jurisdiction",
+      "period": "FY2023 • Phase 41",
+      "years": [
+        2023
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$406,537",
+      "desc": "Pima County, AZ • Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf#page=4",
+      "locator": "SRC-D21-EFSP41 • PDF p. 4, Arizona • 41-0272-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-EFSP-41-0272-00",
+      "related": [
+        "SRC-D21-EFSP41"
+      ],
+      "terms": "TUC-D21-EFSP-41-0272-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "tucson:dec22:TUC-D21-EFSP-41-0272-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf#page=4",
+          "label": "SRC-D21-EFSP41 • PDF p. 4, Arizona • 41-0272-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 406537,
+      "awardID": "41-0272-00"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-EFSP-41-0256-00",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "FEMA Emergency Food and Shelter Program — Maricopa County jurisdiction — FY2023 • Phase 41",
+      "place": "Maricopa County jurisdiction",
+      "period": "FY2023 • Phase 41",
+      "years": [
+        2023
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$1,776,818",
+      "desc": "Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf#page=4",
+      "locator": "PDF p. 4, Arizona • 41-0256-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-EFSP-41-0256-00",
+      "related": [
+        "SRC-D21-EFSP41"
+      ],
+      "terms": "PHX-D21-EFSP-41-0256-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "phoenix:dec22:PHX-D21-EFSP-41-0256-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf#page=4",
+          "label": "PDF p. 4, Arizona • 41-0256-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 1776818,
+      "awardID": "41-0256-00"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-EFSP-42-0272-00",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "FEMA Emergency Food and Shelter Program — Pima County jurisdiction — FY2024 • Phase 42",
+      "place": "Pima County jurisdiction",
+      "period": "FY2024 • Phase 42",
+      "years": [
+        2024
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$345,738",
+      "desc": "Pima County, AZ • Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf#page=4",
+      "locator": "SRC-D21-EFSP42 • PDF p. 4, Arizona • 42-0272-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-EFSP-42-0272-00",
+      "related": [
+        "SRC-D21-EFSP42"
+      ],
+      "terms": "TUC-D21-EFSP-42-0272-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "tucson:dec22:TUC-D21-EFSP-42-0272-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf#page=4",
+          "label": "SRC-D21-EFSP42 • PDF p. 4, Arizona • 42-0272-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 345738,
+      "awardID": "42-0272-00"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-EFSP-42-0256-00",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "FEMA Emergency Food and Shelter Program — Maricopa County jurisdiction — FY2024 • Phase 42",
+      "place": "Maricopa County jurisdiction",
+      "period": "FY2024 • Phase 42",
+      "years": [
+        2024
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$1,535,352",
+      "desc": "Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf#page=4",
+      "locator": "PDF p. 4, Arizona • 42-0256-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-EFSP-42-0256-00",
+      "related": [
+        "SRC-D21-EFSP42"
+      ],
+      "terms": "PHX-D21-EFSP-42-0256-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "phoenix:dec22:PHX-D21-EFSP-42-0256-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf#page=4",
+          "label": "PDF p. 4, Arizona • 42-0256-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 1535352,
+      "awardID": "42-0256-00"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-EFSP-43-0272-00",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "FEMA Emergency Food and Shelter Program — Pima County jurisdiction — FY2025 • Phase 43",
+      "place": "Pima County jurisdiction",
+      "period": "FY2025 • Phase 43",
+      "years": [
+        2025
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$335,704",
+      "desc": "Pima County, AZ • Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf#page=4",
+      "locator": "SRC-D21-EFSP43 • PDF p. 4, Arizona • 43-0272-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-EFSP-43-0272-00",
+      "related": [
+        "SRC-D21-EFSP43"
+      ],
+      "terms": "TUC-D21-EFSP-43-0272-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "tucson:dec22:TUC-D21-EFSP-43-0272-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf#page=4",
+          "label": "SRC-D21-EFSP43 • PDF p. 4, Arizona • 43-0272-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 335704,
+      "awardID": "43-0272-00"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-EFSP-43-0256-00",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "FEMA Emergency Food and Shelter Program — Maricopa County jurisdiction — FY2025 • Phase 43",
+      "place": "Maricopa County jurisdiction",
+      "period": "FY2025 • Phase 43",
+      "years": [
+        2025
+      ],
+      "stage": "Jurisdiction allocation",
+      "lead": "$1,453,645",
+      "desc": "Local-board allocation for emergency food and shelter.",
+      "limit": "Separate from HUD ESG. County government receipt, local provider awards, payments and outcomes unverified.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf#page=4",
+      "locator": "PDF p. 4, Arizona • 43-0256-00 • Award Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-EFSP-43-0256-00",
+      "related": [
+        "SRC-D21-EFSP43"
+      ],
+      "terms": "PHX-D21-EFSP-43-0256-00 FEMA Emergency Food and Shelter Program",
+      "program": "FEMA Emergency Food and Shelter Program",
+      "key": "phoenix:dec22:PHX-D21-EFSP-43-0256-00",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf#page=4",
+          "label": "PDF p. 4, Arizona • 43-0256-00 • Award Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "FEMA Emergency Food and Shelter Program"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "FEMA Emergency Food and Shelter Program"
+        ]
+      ],
+      "amountUSD": 1453645,
+      "awardID": "43-0256-00"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100000326D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$46,093",
+      "desc": "Prior cumulative $503,237 from SRC-308 p. 1. Current cumulative $549,330 includes this increment. Unchanged interim eligibility $633,210.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=1",
+      "locator": "Nov. 25 letter p. 1, AZ00100000326D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100000326D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100000326D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100000326D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=1",
+          "label": "Nov. 25 letter p. 1, AZ00100000326D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 46093,
+      "awardID": "AZ00100000326D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100000526D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$34,306",
+      "desc": "Prior cumulative $374,555 from SRC-308 p. 3. Current cumulative $408,861 includes this increment. Unchanged interim eligibility $471,292.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=3",
+      "locator": "Nov. 25 letter p. 3, AZ00100000526D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100000526D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100000526D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100000526D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=3",
+          "label": "Nov. 25 letter p. 3, AZ00100000526D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 34306,
+      "awardID": "AZ00100000526D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100001626D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$45,819",
+      "desc": "Prior cumulative $500,259 from SRC-308 p. 5. Current cumulative $546,078 includes this increment. Unchanged interim eligibility $629,462.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=5",
+      "locator": "Nov. 25 letter p. 5, AZ00100001626D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100001626D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100001626D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100001626D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=5",
+          "label": "Nov. 25 letter p. 5, AZ00100001626D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 45819,
+      "awardID": "AZ00100001626D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100001726D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$39,414",
+      "desc": "Prior cumulative $430,322 from SRC-308 p. 7. Current cumulative $469,736 includes this increment. Unchanged interim eligibility $541,462.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=7",
+      "locator": "Nov. 25 letter p. 7, AZ00100001726D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100001726D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100001726D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100001726D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=7",
+          "label": "Nov. 25 letter p. 7, AZ00100001726D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 39414,
+      "awardID": "AZ00100001726D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100001826D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$25,254",
+      "desc": "Prior cumulative $275,729 from SRC-308 p. 9. Current cumulative $300,983 includes this increment. Unchanged interim eligibility $346,942.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=9",
+      "locator": "Nov. 25 letter p. 9, AZ00100001826D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100001826D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100001826D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100001826D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=9",
+          "label": "Nov. 25 letter p. 9, AZ00100001826D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 25254,
+      "awardID": "AZ00100001826D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100001926D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$19,551",
+      "desc": "Prior cumulative $213,451 from SRC-308 p. 11. Current cumulative $233,002 includes this increment. Unchanged interim eligibility $268,580.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=11",
+      "locator": "Nov. 25 letter p. 11, AZ00100001926D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100001926D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100001926D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100001926D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=11",
+          "label": "Nov. 25 letter p. 11, AZ00100001926D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 19551,
+      "awardID": "AZ00100001926D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100002126D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$20,879",
+      "desc": "Prior cumulative $227,956 from SRC-308 p. 13. Current cumulative $248,835 includes this increment. Unchanged interim eligibility $286,831.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=13",
+      "locator": "Nov. 25 letter p. 13, AZ00100002126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100002126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100002126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100002126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=13",
+          "label": "Nov. 25 letter p. 13, AZ00100002126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 20879,
+      "awardID": "AZ00100002126D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100002226D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$125,240",
+      "desc": "Prior cumulative $1,367,369 from SRC-308 p. 15. Current cumulative $1,492,609 includes this increment. Unchanged interim eligibility $1,720,523.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=15",
+      "locator": "Nov. 25 letter p. 15, AZ00100002226D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100002226D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100002226D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100002226D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=15",
+          "label": "Nov. 25 letter p. 15, AZ00100002226D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 125240,
+      "awardID": "AZ00100002226D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100002426D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$12,336",
+      "desc": "Prior cumulative $134,681 from SRC-308 p. 17. Current cumulative $147,017 includes this increment. Unchanged interim eligibility $169,466.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=17",
+      "locator": "Nov. 25 letter p. 17, AZ00100002426D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100002426D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100002426D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100002426D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=17",
+          "label": "Nov. 25 letter p. 17, AZ00100002426D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 12336,
+      "awardID": "AZ00100002426D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100002526D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$9,581",
+      "desc": "Prior cumulative $104,612 from SRC-308 p. 19. Current cumulative $114,193 includes this increment. Unchanged interim eligibility $131,630.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=19",
+      "locator": "Nov. 25 letter p. 19, AZ00100002526D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100002526D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100002526D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100002526D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=19",
+          "label": "Nov. 25 letter p. 19, AZ00100002526D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 9581,
+      "awardID": "AZ00100002526D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00100002626D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Phoenix Housing Department — December CY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$5,475",
+      "desc": "Prior cumulative $59,782 from SRC-308 p. 21. Current cumulative $65,257 includes this increment. Unchanged interim eligibility $75,222.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=21",
+      "locator": "Nov. 25 letter p. 21, AZ00100002626D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00100002626D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00100002626D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00100002626D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=21",
+          "label": "Nov. 25 letter p. 21, AZ00100002626D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 5475,
+      "awardID": "AZ00100002626D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ00300000126D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — City of Glendale Housing Authority — December CY2026",
+      "place": "City of Glendale Housing Authority",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$42,950",
+      "desc": "Prior cumulative $468,916 from SRC-308 p. 23. Current cumulative $511,866 includes this increment. Unchanged interim eligibility $590,025.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=23",
+      "locator": "Nov. 25 letter p. 23, AZ00300000126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ00300000126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ00300000126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ00300000126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=23",
+          "label": "Nov. 25 letter p. 23, AZ00300000126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 42950,
+      "awardID": "AZ00300000126D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00400004826D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$88,276",
+      "desc": "Tucson, AZ • Prior cumulative $963,800 from SRC-308 p. 25. Current cumulative $1,052,076 includes this increment. Unchanged interim eligibility $1,212,723.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=25",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 25, AZ00400004826D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00400004826D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00400004826D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00400004826D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=25",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 25, AZ00400004826D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 88276,
+      "awardID": "AZ00400004826D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00400005126D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$59,256",
+      "desc": "Tucson, AZ • Prior cumulative $646,954 from SRC-308 p. 27. Current cumulative $706,210 includes this increment. Unchanged interim eligibility $814,045.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=27",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 27, AZ00400005126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00400005126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00400005126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00400005126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=27",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 27, AZ00400005126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 59256,
+      "awardID": "AZ00400005126D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00400006526D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$7,946",
+      "desc": "Tucson, AZ • Prior cumulative $86,757 from SRC-308 p. 29. Current cumulative $94,703 includes this increment. Unchanged interim eligibility $109,164.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=29",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 29, AZ00400006526D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00400006526D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00400006526D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00400006526D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=29",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 29, AZ00400006526D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 7946,
+      "awardID": "AZ00400006526D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00400604026D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$13,256",
+      "desc": "Tucson, AZ • Prior cumulative $144,725 from SRC-308 p. 31. Current cumulative $157,981 includes this increment. Unchanged interim eligibility $182,104.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=31",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 31, AZ00400604026D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00400604026D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00400604026D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00400604026D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=31",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 31, AZ00400604026D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 13256,
+      "awardID": "AZ00400604026D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00410011526D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$10,325",
+      "desc": "Tucson, AZ • Prior cumulative $112,733 from SRC-308 p. 33. Current cumulative $123,058 includes this increment. Unchanged interim eligibility $141,848.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=33",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 33, AZ00410011526D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00410011526D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00410011526D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00410011526D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=33",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 33, AZ00410011526D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 10325,
+      "awardID": "AZ00410011526D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00430011026D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$59,097",
+      "desc": "Tucson, AZ • Prior cumulative $645,215 from SRC-308 p. 35. Current cumulative $704,312 includes this increment. Unchanged interim eligibility $811,857.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=35",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 35, AZ00430011026D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00430011026D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00430011026D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00430011026D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=35",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 35, AZ00430011026D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 59097,
+      "awardID": "AZ00430011026D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00440011126D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$74,463",
+      "desc": "Tucson, AZ • Prior cumulative $812,992 from SRC-308 p. 37. Current cumulative $887,455 includes this increment. Unchanged interim eligibility $1,022,965.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=37",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 37, AZ00440011126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00440011126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00440011126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00440011126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=37",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 37, AZ00440011126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 74463,
+      "awardID": "AZ00440011126D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00450011226D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$81,606",
+      "desc": "Tucson, AZ • Prior cumulative $890,981 from SRC-308 p. 39. Current cumulative $972,587 includes this increment. Unchanged interim eligibility $1,121,097.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=39",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 39, AZ00450011226D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00450011226D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00450011226D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00450011226D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=39",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 39, AZ00450011226D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 81606,
+      "awardID": "AZ00450011226D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00460011326D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$77,732",
+      "desc": "Tucson, AZ • Prior cumulative $848,680 from SRC-308 p. 41. Current cumulative $926,412 includes this increment. Unchanged interim eligibility $1,067,871.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=41",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 41, AZ00460011326D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00460011326D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00460011326D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00460011326D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=41",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 41, AZ00460011326D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 77732,
+      "awardID": "AZ00460011326D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ00470012026D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Community Services Department of Tucson — December CY2026",
+      "place": "Community Services Department of Tucson",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$21,920",
+      "desc": "Tucson, AZ • Prior cumulative $239,329 from SRC-308 p. 43. Current cumulative $261,249 includes this increment. Unchanged interim eligibility $301,141.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=43",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 43, AZ00470012026D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ00470012026D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ00470012026D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ00470012026D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=43",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 43, AZ00470012026D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 21920,
+      "awardID": "AZ00470012026D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-OP-AZ02500000126D",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — South Tucson Housing Authority — December CY2026",
+      "place": "South Tucson Housing Authority",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$45,691",
+      "desc": "South Tucson, AZ • Prior cumulative $498,850 from SRC-308 p. 57. Current cumulative $544,541 includes this increment. Unchanged interim eligibility $627,690.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=57",
+      "locator": "SRC-D21-OPDEC • Nov. 25 letter p. 57, AZ02500000126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-OP-AZ02500000126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "TUC-D21-OP-AZ02500000126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "tucson:dec22:TUC-D21-OP-AZ02500000126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=57",
+          "label": "SRC-D21-OPDEC • Nov. 25 letter p. 57, AZ02500000126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 45691,
+      "awardID": "AZ02500000126D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ02800000126D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Chandler Housing & Redevelopment Division — December CY2026",
+      "place": "Chandler Housing & Redevelopment Division",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$47,979",
+      "desc": "Prior cumulative $523,834 from SRC-308 p. 59. Current cumulative $571,813 includes this increment. Unchanged interim eligibility $659,126.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=59",
+      "locator": "Nov. 25 letter p. 59, AZ02800000126D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ02800000126D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ02800000126D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ02800000126D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=59",
+          "label": "Nov. 25 letter p. 59, AZ02800000126D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 47979,
+      "awardID": "AZ02800000126D"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-OP-AZ02800000226D",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Public Housing Operating Fund • ALN 14.850 — Chandler Housing & Redevelopment Division — December CY2026",
+      "place": "Chandler Housing & Redevelopment Division",
+      "period": "December CY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Additional HUD obligation",
+      "lead": "$24,858",
+      "desc": "Prior cumulative $271,399 from SRC-308 p. 61. Current cumulative $296,257 includes this increment. Unchanged interim eligibility $341,494.",
+      "limit": "No receipt, draw, expenditure or outcome verified. Exclude cumulative and eligibility figures from increment totals.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=61",
+      "locator": "Nov. 25 letter p. 61, AZ02800000226D, first paragraph",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-OP-AZ02800000226D",
+      "related": [
+        "SRC-D21-OPDEC"
+      ],
+      "terms": "PHX-D21-OP-AZ02800000226D Public Housing Operating Fund • ALN 14.850",
+      "program": "Public Housing Operating Fund • ALN 14.850",
+      "key": "phoenix:dec22:PHX-D21-OP-AZ02800000226D",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF#page=61",
+          "label": "Nov. 25 letter p. 61, AZ02800000226D, first paragraph"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Public Housing Operating Fund • ALN 14.850"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Public Housing Operating Fund • ALN 14.850"
+        ]
+      ],
+      "amountUSD": 24858,
+      "awardID": "AZ02800000226D"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-VASH-24-AZ004",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "HUD-VASH — City of Tucson — FY2024",
+      "place": "City of Tucson",
+      "period": "FY2024",
+      "years": [
+        2024
+      ],
+      "stage": "Budget authority",
+      "lead": "$171,233",
+      "desc": "Tucson, AZ • 20 vouchers awarded.",
+      "limit": "Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+      "locator": "PHX-SRC-038 • PDF p. 1 • AZ004 • V22/Southern Arizona HCS",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-VASH-24-AZ004",
+      "related": [
+        "PHX-SRC-038"
+      ],
+      "terms": "TUC-D21-VASH-24-AZ004 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "tucson:dec22:TUC-D21-VASH-24-AZ004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+          "label": "PHX-SRC-038 • PDF p. 1 • AZ004 • V22/Southern Arizona HCS"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 171233,
+      "awardID": "AZ004"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-VASH-25-AZ004",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "HUD-VASH — City of Tucson Housing and Community Development — FY2025",
+      "place": "City of Tucson Housing and Community Development",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "HAP budget authority",
+      "lead": "$135,088",
+      "desc": "Tucson, AZ • 15 vouchers awarded. Corroborated by SRC-D21-VASH25-OCIR p. 1, HAP.",
+      "limit": "Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY25-HUD-VASH-Awards-List-by-PHA.pdf#page=1",
+      "locator": "PHX-SRC-040 • PDF p. 1 • AZ004 • V22/Southern Arizona HCS",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-VASH-25-AZ004",
+      "related": [
+        "PHX-SRC-040"
+      ],
+      "terms": "TUC-D21-VASH-25-AZ004 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "tucson:dec22:TUC-D21-VASH-25-AZ004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY25-HUD-VASH-Awards-List-by-PHA.pdf#page=1",
+          "label": "PHX-SRC-040 • PDF p. 1 • AZ004 • V22/Southern Arizona HCS"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 135088,
+      "awardID": "AZ004"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-VFEES-25-AZ001",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD-VASH — City of Phoenix Housing Department — FY2025",
+      "place": "City of Phoenix Housing Department",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$135,632",
+      "desc": "No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+      "locator": "PDF p. 11 • AZ001 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-VFEES-25-AZ001",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "PHX-D21-VFEES-25-AZ001 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "phoenix:dec22:PHX-D21-VFEES-25-AZ001",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+          "label": "PDF p. 11 • AZ001 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 135632,
+      "awardID": "AZ001"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-VFEES-25-AZ003",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD-VASH — City of Glendale Housing Authority — FY2025",
+      "place": "City of Glendale Housing Authority",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$4,733",
+      "desc": "No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+      "locator": "PDF p. 11 • AZ003 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-VFEES-25-AZ003",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "PHX-D21-VFEES-25-AZ003 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "phoenix:dec22:PHX-D21-VFEES-25-AZ003",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+          "label": "PDF p. 11 • AZ003 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 4733,
+      "awardID": "AZ003"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-VFEES-25-AZ004",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "HUD-VASH — City of Tucson Housing and Community Development — FY2025",
+      "place": "City of Tucson Housing and Community Development",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$98,851",
+      "desc": "Tucson, AZ • No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+      "locator": "SRC-D21-VASH25-OCIR • PDF p. 11 • AZ004 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-VFEES-25-AZ004",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "TUC-D21-VFEES-25-AZ004 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "tucson:dec22:TUC-D21-VFEES-25-AZ004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+          "label": "SRC-D21-VASH25-OCIR • PDF p. 11 • AZ004 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 98851,
+      "awardID": "AZ004"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-VFEES-25-AZ005",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD-VASH — City of Mesa Housing Authority — FY2025",
+      "place": "City of Mesa Housing Authority",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$27,857",
+      "desc": "No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+      "locator": "PDF p. 11 • AZ005 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-VFEES-25-AZ005",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "PHX-D21-VFEES-25-AZ005 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "phoenix:dec22:PHX-D21-VFEES-25-AZ005",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+          "label": "PDF p. 11 • AZ005 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 27857,
+      "awardID": "AZ005"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-VFEES-25-AZ031",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD-VASH — Tempe Housing Authority — FY2025",
+      "place": "Tempe Housing Authority",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$5,409",
+      "desc": "No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+      "locator": "PDF p. 12 • AZ031 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-VFEES-25-AZ031",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "PHX-D21-VFEES-25-AZ031 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "phoenix:dec22:PHX-D21-VFEES-25-AZ031",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+          "label": "PDF p. 12 • AZ031 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 5409,
+      "awardID": "AZ031"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-VFEES-25-AZ032",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD-VASH — Scottsdale Housing Agency — FY2025",
+      "place": "Scottsdale Housing Agency",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Administrative fee award",
+      "lead": "$3,381",
+      "desc": "No additional voucher count reported.",
+      "limit": "Separate fee award. Do not attribute it solely to new vouchers. Actual payment, leasing and utilization remain unverified.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+      "locator": "PDF p. 12 • AZ032 • FEES",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-VFEES-25-AZ032",
+      "related": [
+        "SRC-D21-VASH25-OCIR"
+      ],
+      "terms": "PHX-D21-VFEES-25-AZ032 HUD-VASH",
+      "program": "HUD-VASH",
+      "key": "phoenix:dec22:PHX-D21-VFEES-25-AZ032",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+          "label": "PDF p. 12 • AZ032 • FEES"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "HUD-VASH"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "HUD-VASH"
+        ]
+      ],
+      "amountUSD": 3381,
+      "awardID": "AZ032"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ001",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — City of Phoenix Housing Department — FY2026",
+      "place": "City of Phoenix Housing Department",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$517,792",
+      "desc": "Funded coordinator positions 4. Initial determination $517,792. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ001, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ001",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ001 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ001",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ001, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 517792,
+      "awardID": "AZ001"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ003",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — Glendale Housing Authority — FY2026",
+      "place": "Glendale Housing Authority",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$133,355",
+      "desc": "Funded coordinator positions 1. Initial determination $133,355. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ003, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ003",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ003 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ003",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ003, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 133355,
+      "awardID": "AZ003"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-FSS25-AZ004",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Family Self-Sufficiency — City of Tucson — FY2025",
+      "place": "City of Tucson",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "HUD renewal award",
+      "lead": "$206,392",
+      "desc": "Tucson, AZ • Two renewal positions and no expansion positions.",
+      "limit": "Staff funding. No proof of payments, hiring or participant outcomes.",
+      "url": "https://content.govdelivery.com/attachments/USHUDPIH/2026/06/24/file_attachments/3693376/FY25%20FSS%20Funding%20Announcement%202026.06.24.pdf#page=1",
+      "locator": "SRC-D21-FSS25FINAL • PDF p. 1, Arizona AZ004, Amount",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-FSS25-AZ004",
+      "related": [
+        "SRC-D21-FSS25FINAL"
+      ],
+      "terms": "TUC-D21-FSS25-AZ004 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "tucson:dec22:TUC-D21-FSS25-AZ004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://content.govdelivery.com/attachments/USHUDPIH/2026/06/24/file_attachments/3693376/FY25%20FSS%20Funding%20Announcement%202026.06.24.pdf#page=1",
+          "label": "SRC-D21-FSS25FINAL • PDF p. 1, Arizona AZ004, Amount"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 206392,
+      "awardID": "AZ004"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-FSS26-AZ004",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Family Self-Sufficiency — City of Tucson — FY2026",
+      "place": "City of Tucson",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$222,608",
+      "desc": "Tucson, AZ • Funded coordinator positions 2. Initial determination $222,608. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "SRC-D21-FSS26 • PDF p. 1, Arizona AZ004, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-FSS26-AZ004",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "TUC-D21-FSS26-AZ004 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "tucson:dec22:TUC-D21-FSS26-AZ004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "SRC-D21-FSS26 • PDF p. 1, Arizona AZ004, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 222608,
+      "awardID": "AZ004"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ005",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — City of Mesa — FY2026",
+      "place": "City of Mesa",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$61,920",
+      "desc": "Funded coordinator positions 1. Initial determination $86,000. Offset $24,080.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ005, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ005",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ005 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ005",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ005, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 61920,
+      "awardID": "AZ005"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ009",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — Housing Authority of Maricopa County — FY2026",
+      "place": "Housing Authority of Maricopa County",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$90,304",
+      "desc": "Funded coordinator positions 1. Initial determination $90,304. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ009, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ009",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ009 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ009",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ009, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 90304,
+      "awardID": "AZ009"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ028",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — City of Chandler — FY2026",
+      "place": "City of Chandler",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$360,000",
+      "desc": "Funded coordinator positions 3. Initial determination $360,000. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ028, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ028",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ028 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ028",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ028, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 360000,
+      "awardID": "AZ028"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ031",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — City of Tempe Housing Services — FY2026",
+      "place": "City of Tempe Housing Services",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$99,334",
+      "desc": "Funded coordinator positions 1. Initial determination $99,334. Offset $0.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ031, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ031",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ031 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ031",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ031, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 99334,
+      "awardID": "AZ031"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FSS26-AZ032",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Family Self-Sufficiency — City of Scottsdale Housing Agency — FY2026",
+      "place": "City of Scottsdale Housing Agency",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Net renewal award after offset",
+      "lead": "$17,241",
+      "desc": "Funded coordinator positions 1. Initial determination $113,778. Offset $96,537.",
+      "limit": "Only the net award is counted. No staff cuts, hiring, payments or client outcomes inferred.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+      "locator": "PDF p. 1, Arizona AZ032, award after offset",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FSS26-AZ032",
+      "related": [
+        "SRC-D21-FSS26"
+      ],
+      "terms": "PHX-D21-FSS26-AZ032 Family Self-Sufficiency",
+      "program": "Family Self-Sufficiency",
+      "key": "phoenix:dec22:PHX-D21-FSS26-AZ032",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+          "label": "PDF p. 1, Arizona AZ032, award after offset"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "Family Self-Sufficiency"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "Family Self-Sufficiency"
+        ]
+      ],
+      "amountUSD": 17241,
+      "awardID": "AZ032"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-ROSS13-TUCSON",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "ROSS service coordinators — City of Tucson — Announced Sept. 27, 2013",
+      "place": "City of Tucson",
+      "period": "Announced Sept. 27, 2013",
+      "years": [
+        2013
+      ],
+      "stage": "Historical HUD award • recipient total",
+      "lead": "$240,000",
+      "desc": "Tucson, AZ • One grant.",
+      "limit": "Do not combine with audit spending or later awards. Grant IDs, disbursements and outcomes remain unverified.",
+      "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+      "locator": "SRC-D21-ROSS13 • Arizona table • City of Tucson",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-ROSS13-TUCSON",
+      "related": [
+        "SRC-D21-ROSS13"
+      ],
+      "terms": "TUC-D21-ROSS13-TUCSON ROSS service coordinators",
+      "program": "ROSS service coordinators",
+      "key": "tucson:dec22:TUC-D21-ROSS13-TUCSON",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+          "label": "SRC-D21-ROSS13 • Arizona table • City of Tucson"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "ROSS service coordinators"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "ROSS service coordinators"
+        ]
+      ],
+      "amountUSD": 240000,
+      "awardID": "City of Tucson • Announced Sept. 27, 2013"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-ROSS13-PHOENIX",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "ROSS service coordinators — City of Phoenix Housing Department — Announced Sept. 27, 2013",
+      "place": "City of Phoenix Housing Department",
+      "period": "Announced Sept. 27, 2013",
+      "years": [
+        2013
+      ],
+      "stage": "Historical HUD award • recipient total",
+      "lead": "$492,000",
+      "desc": "Two grants reported together. No split inferred.",
+      "limit": "Do not combine with audit spending or later awards. Grant IDs, disbursements and outcomes remain unverified.",
+      "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+      "locator": "Arizona table • City of Phoenix Housing Department",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-ROSS13-PHOENIX",
+      "related": [
+        "SRC-D21-ROSS13"
+      ],
+      "terms": "PHX-D21-ROSS13-PHOENIX ROSS service coordinators",
+      "program": "ROSS service coordinators",
+      "key": "phoenix:dec22:PHX-D21-ROSS13-PHOENIX",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+          "label": "Arizona table • City of Phoenix Housing Department"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "ROSS service coordinators"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "ROSS service coordinators"
+        ]
+      ],
+      "amountUSD": 492000,
+      "awardID": "City of Phoenix Housing Department • Announced Sept. 27, 2013"
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D21-ROSS20-TUCSON",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "ROSS service coordinators — City of Tucson — Announced Feb. 27, 2020",
+      "place": "City of Tucson",
+      "period": "Announced Feb. 27, 2020",
+      "years": [
+        2020
+      ],
+      "stage": "Historical HUD award • recipient total",
+      "lead": "$239,250",
+      "desc": "Tucson, AZ • Recipient award.",
+      "limit": "Do not combine with audit spending or later awards. Grant IDs, disbursements and outcomes remain unverified.",
+      "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+      "locator": "SRC-D21-ROSS20 • Arizona table • City of Tucson",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#TUC-D21-ROSS20-TUCSON",
+      "related": [
+        "SRC-D21-ROSS20"
+      ],
+      "terms": "TUC-D21-ROSS20-TUCSON ROSS service coordinators",
+      "program": "ROSS service coordinators",
+      "key": "tucson:dec22:TUC-D21-ROSS20-TUCSON",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+          "label": "SRC-D21-ROSS20 • Arizona table • City of Tucson"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "ROSS service coordinators"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "ROSS service coordinators"
+        ]
+      ],
+      "amountUSD": 239250,
+      "awardID": "City of Tucson • Announced Feb. 27, 2020"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-ROSS20-GLENDALE",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "ROSS service coordinators — City of Glendale Housing Authority — Announced Feb. 27, 2020",
+      "place": "City of Glendale Housing Authority",
+      "period": "Announced Feb. 27, 2020",
+      "years": [
+        2020
+      ],
+      "stage": "Historical HUD award • recipient total",
+      "lead": "$239,250",
+      "desc": "Recipient award.",
+      "limit": "Do not combine with audit spending or later awards. Grant IDs, disbursements and outcomes remain unverified.",
+      "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+      "locator": "Arizona table • City of Glendale Housing Authority",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-ROSS20-GLENDALE",
+      "related": [
+        "SRC-D21-ROSS20"
+      ],
+      "terms": "PHX-D21-ROSS20-GLENDALE ROSS service coordinators",
+      "program": "ROSS service coordinators",
+      "key": "phoenix:dec22:PHX-D21-ROSS20-GLENDALE",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+          "label": "Arizona table • City of Glendale Housing Authority"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "ROSS service coordinators"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "ROSS service coordinators"
+        ]
+      ],
+      "amountUSD": 239250,
+      "awardID": "City of Glendale Housing Authority • Announced Feb. 27, 2020"
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-SOAR-PHOENIX",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "ROSS for Education • Project SOAR — City of Phoenix Housing Department — FY2016",
+      "place": "City of Phoenix Housing Department",
+      "period": "FY2016",
+      "years": [
+        2016
+      ],
+      "stage": "Historical HUD award • recipient total",
+      "lead": "$452,000",
+      "desc": "Three navigators planned for 250–298 youth. Service delivery unverified.",
+      "limit": "Do not combine with audit spending or later awards. Grant IDs, disbursements and outcomes remain unverified.",
+      "url": "https://archives.hud.gov/news/2016/pr16-187-ROSSEducProjSumm.pdf#page=7",
+      "locator": "PDF p. 7, Phoenix project summary",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-SOAR-PHOENIX",
+      "related": [
+        "PHX-SRC-D21-SOAR"
+      ],
+      "terms": "PHX-D21-SOAR-PHOENIX ROSS for Education • Project SOAR",
+      "program": "ROSS for Education • Project SOAR",
+      "key": "phoenix:dec22:PHX-D21-SOAR-PHOENIX",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/news/2016/pr16-187-ROSSEducProjSumm.pdf#page=7",
+          "label": "PDF p. 7, Phoenix project summary"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [
+        "ROSS for Education • Project SOAR"
+      ],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [
+        [
+          "Award tables & datasets",
+          "ROSS for Education • Project SOAR"
+        ]
+      ],
+      "amountUSD": 452000,
+      "awardID": "City of Phoenix Housing Department • FY2016"
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-EFSP41",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "EFSP National Board • Phase 41 allocations",
+      "place": "",
+      "period": "FY2023",
+      "years": [
+        2023
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 4, Arizona, jurisdiction IDs 41-0272-00 and 41-0256-00. FEMA jurisdiction allocations only.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf",
+      "locator": "PDF p. 4, Arizona, jurisdiction IDs 41-0272-00 and 41-0256-00. FEMA jurisdiction allocations only.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-EFSP41",
+      "related": [
+        "TUC-D21-EFSP-41-0272-00",
+        "PHX-D21-EFSP-41-0256-00"
+      ],
+      "terms": "SRC-D21-EFSP41 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-EFSP41",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2041%20%28FY2023%29%20Allocations.pdf",
+          "label": "PDF p. 4, Arizona, jurisdiction IDs 41-0272-00 and 41-0256-00. FEMA jurisdiction allocations only."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-EFSP42",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "EFSP National Board • Phase 42 allocations",
+      "place": "",
+      "period": "FY2024",
+      "years": [
+        2024
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 4, Arizona, jurisdiction IDs 42-0272-00 and 42-0256-00. FEMA jurisdiction allocations only.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf",
+      "locator": "PDF p. 4, Arizona, jurisdiction IDs 42-0272-00 and 42-0256-00. FEMA jurisdiction allocations only.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-EFSP42",
+      "related": [
+        "TUC-D21-EFSP-42-0272-00",
+        "PHX-D21-EFSP-42-0256-00"
+      ],
+      "terms": "SRC-D21-EFSP42 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-EFSP42",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2042%20%28FY2024%29%20Allocations.pdf",
+          "label": "PDF p. 4, Arizona, jurisdiction IDs 42-0272-00 and 42-0256-00. FEMA jurisdiction allocations only."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-EFSP43",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "EFSP National Board • Phase 43 allocations",
+      "place": "",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 4, Arizona, jurisdiction IDs 43-0272-00 and 43-0256-00. FEMA jurisdiction allocations only.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf",
+      "locator": "PDF p. 4, Arizona, jurisdiction IDs 43-0272-00 and 43-0256-00. FEMA jurisdiction allocations only.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-EFSP43",
+      "related": [
+        "TUC-D21-EFSP-43-0272-00",
+        "PHX-D21-EFSP-43-0256-00"
+      ],
+      "terms": "SRC-D21-EFSP43 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-EFSP43",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/Phase%2043%20%28FY2025%29%20Allocations.pdf",
+          "label": "PDF p. 4, Arizona, jurisdiction IDs 43-0272-00 and 43-0256-00. FEMA jurisdiction allocations only."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21-EFSP43-PIMA",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Pima County EFSP Phase 43 solicitation",
+      "place": "",
+      "period": "Dec. 18, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF pp. 1–2, Jan. 19, 2027 at 4 p.m. Tucson deadline. Older DUNS wording on p. 1 conflicts with p. 12 item 13 and the National Board UEI requirement. No provider award inferred.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://content.civicplus.com/api/assets/az-pimacounty/0391514c-b643-4e72-8e5b-06e9deb33d6d",
+      "locator": "PDF pp. 1–2, Jan. 19, 2027 at 4 p.m. Tucson deadline. Older DUNS wording on p. 1 conflicts with p. 12 item 13 and the National Board UEI requirement. No provider award inferred.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-EFSP43-PIMA",
+      "related": [],
+      "terms": "SRC-D21-EFSP43-PIMA ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21-EFSP43-PIMA",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/0391514c-b643-4e72-8e5b-06e9deb33d6d",
+          "label": "PDF pp. 1–2, Jan. 19, 2027 at 4 p.m. Tucson deadline. Older DUNS wording on p. 1 conflicts with p. 12 item 13 and the National Board UEI requirement. No provider award inferred."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Notices"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21-EFSP-UEI",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "EFSP National Board • Unique Entity Identifier requirement",
+      "place": "",
+      "period": "Nov. 17, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1. Use the current UEI requirement when reading legacy form labels. No eligibility decision.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/2026Nov17_EFSP%20_UEI_Requirement.pdf",
+      "locator": "PDF p. 1. Use the current UEI requirement when reading legacy form labels. No eligibility decision.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-EFSP-UEI",
+      "related": [],
+      "terms": "SRC-D21-EFSP-UEI ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21-EFSP-UEI",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.efsp.unitedway.org/efsp/website/websiteContents/pdfs/2026Nov17_EFSP%20_UEI_Requirement.pdf",
+          "label": "PDF p. 1. Use the current UEI requirement when reading legacy form labels. No eligibility decision."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Guidance"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-SRC-D21-EFSP43-WHEAT",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "WHEAT • Maricopa EFSP Phase 43 provider notice",
+      "place": "",
+      "period": "July 20, 2026 solicitation",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "Funding notice, deadline Aug. 28 at noon. This is a past application window. No provider award or payment inferred.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://hungerhurts.org/efsp-phase-43-funding/",
+      "locator": "Funding notice, deadline Aug. 28 at noon. This is a past application window. No provider award or payment inferred.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-SRC-D21-EFSP43-WHEAT",
+      "related": [],
+      "terms": "PHX-SRC-D21-EFSP43-WHEAT ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-SRC-D21-EFSP43-WHEAT",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://hungerhurts.org/efsp-phase-43-funding/",
+          "label": "Funding notice, deadline Aug. 28 at noon. This is a past application window. No provider award or payment inferred."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Notices"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-OPDEC",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD Arizona Public Housing Operating Fund • December",
+      "place": "",
+      "period": "CY2026 • Nov. 25 letters",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "ALN 14.850, project letters, odd pages 1–43 and 57–61. Only each additional obligation belongs in the amount column. Prior amounts, current cumulative and interim eligibility are context. Draws unverified.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF",
+      "locator": "ALN 14.850, project letters, odd pages 1–43 and 57–61. Only each additional obligation belongs in the amount column. Prior amounts, current cumulative and interim eligibility are context. Draws unverified.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-OPDEC",
+      "related": [
+        "PHX-D21-OP-AZ00100000326D",
+        "PHX-D21-OP-AZ00100000526D",
+        "PHX-D21-OP-AZ00100001626D",
+        "PHX-D21-OP-AZ00100001726D",
+        "PHX-D21-OP-AZ00100001826D",
+        "PHX-D21-OP-AZ00100001926D",
+        "PHX-D21-OP-AZ00100002126D",
+        "PHX-D21-OP-AZ00100002226D",
+        "PHX-D21-OP-AZ00100002426D",
+        "PHX-D21-OP-AZ00100002526D",
+        "PHX-D21-OP-AZ00100002626D",
+        "PHX-D21-OP-AZ00300000126D",
+        "TUC-D21-OP-AZ00400004826D",
+        "TUC-D21-OP-AZ00400005126D",
+        "TUC-D21-OP-AZ00400006526D",
+        "TUC-D21-OP-AZ00400604026D",
+        "TUC-D21-OP-AZ00410011526D",
+        "TUC-D21-OP-AZ00430011026D",
+        "TUC-D21-OP-AZ00440011126D",
+        "TUC-D21-OP-AZ00450011226D",
+        "TUC-D21-OP-AZ00460011326D",
+        "TUC-D21-OP-AZ00470012026D",
+        "TUC-D21-OP-AZ02500000126D",
+        "PHX-D21-OP-AZ02800000126D",
+        "PHX-D21-OP-AZ02800000226D"
+      ],
+      "terms": "SRC-D21-OPDEC ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-OPDEC",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/AZ_DecOblig2026.PDF",
+          "label": "ALN 14.850, project letters, odd pages 1–43 and 57–61. Only each additional obligation belongs in the amount column. Prior amounts, current cumulative and interim eligibility are context. Draws unverified."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21-VASHHIST",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "HUD-VASH award history by PHA",
+      "place": "",
+      "period": "FY2008–24",
+      "years": [
+        2008
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1, AZ004. The FY2008–23 columns total 711. The FY2008–24 total of 731 includes 20 FY2024 awards. These counts do not establish leasing. FQ-045 remains open.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/HUD-VASH-Awards.pdf",
+      "locator": "PDF p. 1, AZ004. The FY2008–23 columns total 711. The FY2008–24 total of 731 includes 20 FY2024 awards. These counts do not establish leasing. FQ-045 remains open.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-VASHHIST",
+      "related": [],
+      "terms": "SRC-D21-VASHHIST ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21-VASHHIST",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/HUD-VASH-Awards.pdf",
+          "label": "PDF p. 1, AZ004. The FY2008–23 columns total 711. The FY2008–24 total of 731 includes 20 FY2024 awards. These counts do not establish leasing. FQ-045 remains open."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-VASH25-OCIR",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD-VASH congressional notification",
+      "place": "",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1 HAP column and pp. 11–12 FEES rows. Fee rows have no associated voucher count. Do not infer payments or utilization.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf",
+      "locator": "PDF p. 1 HAP column and pp. 11–12 FEES rows. Fee rows have no associated voucher count. Do not infer payments or utilization.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-VASH25-OCIR",
+      "related": [
+        "PHX-D21-VFEES-25-AZ001",
+        "PHX-D21-VFEES-25-AZ003",
+        "TUC-D21-VFEES-25-AZ004",
+        "PHX-D21-VFEES-25-AZ005",
+        "PHX-D21-VFEES-25-AZ031",
+        "PHX-D21-VFEES-25-AZ032"
+      ],
+      "terms": "SRC-D21-VASH25-OCIR ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-VASH25-OCIR",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf",
+          "label": "PDF p. 1 HAP column and pp. 11–12 FEES rows. Fee rows have no associated voucher count. Do not infer payments or utilization."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21-FSS25FINAL",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "HUD • FY25 Family Self-Sufficiency final renewal announcement",
+      "place": "",
+      "period": "FY2025",
+      "years": [
+        2025
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1, Arizona, AZ004. Tucson has two funded renewal positions. Alternate HUD distribution. PHX-SRC-039 covers prior Phoenix-area entries that remain unchanged.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://content.govdelivery.com/attachments/USHUDPIH/2026/06/24/file_attachments/3693376/FY25%20FSS%20Funding%20Announcement%202026.06.24.pdf",
+      "locator": "PDF p. 1, Arizona, AZ004. Tucson has two funded renewal positions. Alternate HUD distribution. PHX-SRC-039 covers prior Phoenix-area entries that remain unchanged.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-FSS25FINAL",
+      "related": [
+        "TUC-D21-FSS25-AZ004"
+      ],
+      "terms": "SRC-D21-FSS25FINAL ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21-FSS25FINAL",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://content.govdelivery.com/attachments/USHUDPIH/2026/06/24/file_attachments/3693376/FY25%20FSS%20Funding%20Announcement%202026.06.24.pdf",
+          "label": "PDF p. 1, Arizona, AZ004. Tucson has two funded renewal positions. Alternate HUD distribution. PHX-SRC-039 covers prior Phoenix-area entries that remain unchanged."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-FSS26",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD • FY2026 Family Self-Sufficiency first renewal round",
+      "place": "",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1, Arizona PHA rows, award after offset. Initial determinations and net awards describe one decision. Funded positions do not establish hiring or participant outcomes.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf",
+      "locator": "PDF p. 1, Arizona PHA rows, award after offset. Initial determinations and net awards describe one decision. Funded positions do not establish hiring or participant outcomes.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-FSS26",
+      "related": [
+        "PHX-D21-FSS26-AZ001",
+        "PHX-D21-FSS26-AZ003",
+        "TUC-D21-FSS26-AZ004",
+        "PHX-D21-FSS26-AZ005",
+        "PHX-D21-FSS26-AZ009",
+        "PHX-D21-FSS26-AZ028",
+        "PHX-D21-FSS26-AZ031",
+        "PHX-D21-FSS26-AZ032"
+      ],
+      "terms": "SRC-D21-FSS26 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-FSS26",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf",
+          "label": "PDF p. 1, Arizona PHA rows, award after offset. Initial determinations and net awards describe one decision. Funded positions do not establish hiring or participant outcomes."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-ROSS13",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD Arizona ROSS service coordinator awards",
+      "place": "",
+      "period": "Announced Sept. 27, 2013",
+      "years": [
+        2013
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "Arizona ROSS-SC award table by recipient and number of grants. Announcement date only.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+      "locator": "Arizona ROSS-SC award table by recipient and number of grants. Announcement date only.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-ROSS13",
+      "related": [
+        "TUC-D21-ROSS13-TUCSON",
+        "PHX-D21-ROSS13-PHOENIX"
+      ],
+      "terms": "SRC-D21-ROSS13 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-ROSS13",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/local/az/news/pr2013-09-27.cfm",
+          "label": "Arizona ROSS-SC award table by recipient and number of grants. Announcement date only."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-ROSS20",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD ROSS service coordinator awards",
+      "place": "",
+      "period": "Announced Feb. 27, 2020",
+      "years": [
+        2020
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "Arizona recipient award rows. Announcement date only.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+      "locator": "Arizona recipient award rows. Announcement date only.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-ROSS20",
+      "related": [
+        "TUC-D21-ROSS20-TUCSON",
+        "PHX-D21-ROSS20-GLENDALE"
+      ],
+      "terms": "SRC-D21-ROSS20 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-ROSS20",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/news/2020/pr20-035.cfm",
+          "label": "Arizona recipient award rows. Announcement date only."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-SRC-D21-SOAR",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "HUD ROSS for Education • Project SOAR",
+      "place": "",
+      "period": "FY2016",
+      "years": [
+        2016
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 7, City of Phoenix Housing Department project summary. Youth count is planned.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://archives.hud.gov/news/2016/pr16-187-ROSSEducProjSumm.pdf",
+      "locator": "PDF p. 7, City of Phoenix Housing Department project summary. Youth count is planned.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-SRC-D21-SOAR",
+      "related": [
+        "PHX-D21-SOAR-PHOENIX"
+      ],
+      "terms": "PHX-SRC-D21-SOAR ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-SRC-D21-SOAR",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://archives.hud.gov/news/2016/pr16-187-ROSSEducProjSumm.pdf",
+          "label": "PDF p. 7, City of Phoenix Housing Department project summary. Youth count is planned."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21-TUC1215",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Tucson regular meeting • Legal Action Report",
+      "place": "",
+      "period": "Dec. 15, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "7–0 adoptions. Consent 7f, DEC15-26-361, 12285 removes the ADU ordinance sunset. Item 8, DEC15-26-357, 12283 Pantano / E. Voyager rezoning. Item 9, DEC15-26-359, 12284 micro-cabin codes. Item 11, DEC15-26-360, 12287 Casita Village at La Mariposa rezoning. No permit, award or occupancy inference.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1966&type=minutes&doctype=2",
+      "locator": "7–0 adoptions. Consent 7f, DEC15-26-361, 12285 removes the ADU ordinance sunset. Item 8, DEC15-26-357, 12283 Pantano / E. Voyager rezoning. Item 9, DEC15-26-359, 12284 micro-cabin codes. Item 11, DEC15-26-360, 12287 Casita Village at La Mariposa rezoning. No permit, award or occupancy inference.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-TUC1215",
+      "related": [],
+      "terms": "SRC-D21-TUC1215 ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21-TUC1215",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1966&type=minutes&doctype=2",
+          "label": "7–0 adoptions. Consent 7f, DEC15-26-361, 12285 removes the ADU ordinance sunset. Item 8, DEC15-26-357, 12283 Pantano / E. Voyager rezoning. Item 9, DEC15-26-359, 12284 micro-cabin codes. Item 11, DEC15-26-360, 12287 Casita Village at La Mariposa rezoning. No permit, award or occupancy inference."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Board & council records"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21-FR6057",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "HUD FR-6057-N-08 • income and asset compliance",
+      "place": "",
+      "period": "Dec. 15, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "91 FR 82678–79, §§ II–III. HOPWA, ESG and CoC compliance moves to Jan. 1, 2028. Early implementation remains possible. No extension for HCV, HOME or CDBG here.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25479.htm",
+      "locator": "91 FR 82678–79, §§ II–III. HOPWA, ESG and CoC compliance moves to Jan. 1, 2028. Early implementation remains possible. No extension for HCV, HOME or CDBG here.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21-FR6057",
+      "related": [],
+      "terms": "SRC-D21-FR6057 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21-FR6057",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25479.htm",
+          "label": "91 FR 82678–79, §§ II–III. HOPWA, ESG and CoC compliance moves to Jan. 1, 2028. Early implementation remains possible. No extension for HCV, HOME or CDBG here."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Notices"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-SRC-D21-D8",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "Phoenix District 8 • St. Vincent de Paul emergency assistance",
+      "place": "",
+      "period": "Dec. 14, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "City newsroom, paragraphs 1–3. Reported support and household outcomes, no payment ledger.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://www.phoenix.gov/newsroom/district-8-news/vice-mayor-kesha-hodge-washington--st--vincent-de-paul-celebrate.html",
+      "locator": "City newsroom, paragraphs 1–3. Reported support and household outcomes, no payment ledger.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-SRC-D21-D8",
+      "related": [],
+      "terms": "PHX-SRC-D21-D8 ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-SRC-D21-D8",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.phoenix.gov/newsroom/district-8-news/vice-mayor-kesha-hodge-washington--st--vincent-de-paul-celebrate.html",
+          "label": "City newsroom, paragraphs 1–3. Reported support and household outcomes, no payment ledger."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-COC-004",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "Maricopa CoC • Homelessness Data Report",
+      "place": "",
+      "period": "August 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Published original source",
+      "lead": "",
+      "desc": "PDF p. 1, active households, entries and exits. The month in the summary and stated direction of subsidized exits conflict with the rows. Use the printed counts.",
+      "limit": "Document evidence only. Follow each linked funding record for its recipient, period, unit and funding stage.",
+      "url": "https://maricopacoc.org/wp-content/uploads/2026/10/3A.-MHDR-2026-08-August.pdf",
+      "locator": "PDF p. 1, active households, entries and exits. The month in the summary and stated direction of subsidized exits conflict with the rows. Use the printed counts.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-COC-004",
+      "related": [],
+      "terms": "PHX-COC-004 ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-COC-004",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://maricopacoc.org/wp-content/uploads/2026/10/3A.-MHDR-2026-08-August.pdf",
+          "label": "PDF p. 1, active households, entries and exits. The month in the summary and stated direction of subsidized exits conflict with the rows. Use the printed counts."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-D8",
+      "type": "Findings",
+      "region": "Phoenix & Maricopa County",
+      "title": "District 8 • St. Vincent de Paul",
+      "place": "Phoenix / Maricopa County",
+      "period": "December 14, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Reported aggregate finding",
+      "lead": "",
+      "desc": "On Dec. 14 Phoenix reported $10,000 in support, nine people in three households assisted and one family moving to permanent housing within 30 days.",
+      "limit": "Obtain the payment ledger and aggregate placement and retention report. No overall rate or cost per placement inferred.",
+      "url": "https://www.phoenix.gov/newsroom/district-8-news/vice-mayor-kesha-hodge-washington--st--vincent-de-paul-celebrate.html",
+      "locator": "Newsroom • paragraphs 1–3",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-D8",
+      "related": [
+        "PHX-SRC-D21-D8"
+      ],
+      "terms": "PHX-D21-D8 ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-D21-D8",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.phoenix.gov/newsroom/district-8-news/vice-mayor-kesha-hodge-washington--st--vincent-de-paul-celebrate.html",
+          "label": "Newsroom • paragraphs 1–3"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-FLEX",
+      "type": "Findings",
+      "region": "Phoenix & Maricopa County",
+      "title": "Phoenix • flexible assistance",
+      "place": "Phoenix / Maricopa County",
+      "period": "FY2026–27 · November 24, 2026 status",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Reported aggregate finding",
+      "lead": "",
+      "desc": "Nov. 24 status since July launch. The $3.15M budget is separate from nearly 2,300 applications and 1,057 approvals totaling over $713,000. Stability assistance had 21 households enrolled, 24 pending appointments and 360 households projected to be served.",
+      "limit": "Payment and move-in records remain unverified. Exclude the separate master-lease line from this comparison.",
+      "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/11-24-26_General_Information_Packet.pdf",
+      "locator": "PDF p. 5 • item 1 attachment A, Human Services row 1",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-FLEX",
+      "related": [
+        "PHX-N24-LEASE"
+      ],
+      "terms": "PHX-D21-FLEX ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-D21-FLEX",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/11-24-26_General_Information_Packet.pdf",
+          "label": "PDF p. 5 • item 1 attachment A, Human Services row 1"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [],
+      "filterPairs": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D21-MHDR",
+      "type": "Findings",
+      "region": "Phoenix & Maricopa County",
+      "title": "Maricopa CoC • July, August and September 2026",
+      "place": "Phoenix / Maricopa County",
+      "period": "July–September 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Reported aggregate finding",
+      "lead": "",
+      "desc": "In month order, active households were 9,534 / 9,481 / 9,175. Rental exits were 418 / 524 / 373, combining subsidized and unsubsidized exits. Unknown or negative exits were 1,387 / 1,455 / 1,774. September was 283 above September 2025 in active households.",
+      "limit": "Resolve the August summary errors. Active households may repeat. These are neither quarterly unique people nor a PIT count. No verified retention inferred.",
+      "url": "https://maricopacoc.org/wp-content/uploads/2026/08/3D.-MHDR-2026-06-July.pdf",
+      "locator": "Each PDF p. 1 • Active, Entering and Leaving rows",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#PHX-D21-MHDR",
+      "related": [
+        "PHX-COC-002",
+        "PHX-COC-004",
+        "PHX-COC-003"
+      ],
+      "terms": "PHX-D21-MHDR ",
+      "program": "",
+      "key": "phoenix:dec22:PHX-D21-MHDR",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://maricopacoc.org/wp-content/uploads/2026/08/3D.-MHDR-2026-06-July.pdf",
+          "label": "PHX-COC-002 · PDF p. 1, active households and leaving rows"
+        },
+        {
+          "url": "https://maricopacoc.org/wp-content/uploads/2026/10/3A.-MHDR-2026-08-August.pdf",
+          "label": "PHX-COC-004 · PDF p. 1, active households and leaving rows"
+        },
+        {
+          "url": "https://maricopacoc.org/wp-content/uploads/2026/10/MHDR-2026-09-September.pdf",
+          "label": "PHX-COC-003 · PDF p. 1, active households and leaving rows"
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D21D-PRIM-PAV",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Primavera — Project Action for Veterans, Pima",
+      "place": "Pima County",
+      "period": "FY2025–26",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Provider-reported outcomes",
+      "lead": "",
+      "desc": "Pima rapid rehousing served 309 people and 241 households. The provider reports 87% positive exits and defines positive exits as permanent housing. Pima prevention separately served 135 people and 76 households.",
+      "limit": "The exit numerator and denominator are unstated. Households served are not the exit denominator. No HUD-VASH leasing, payment or retention inference. Rural and broader service cohorts remain separate.",
+      "url": "https://primavera.org/wp-content/uploads/2026/11/Final-PF-Impact-Report-FY25-26.pdf#page=15",
+      "locator": "PDF p. 15, Pima RRH / positive exits / Pima HP panels and footnote.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21D-PRIM-PAV",
+      "related": [],
+      "terms": "SRC-D21D-PRIM-PAV ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D21D-PRIM-PAV",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://primavera.org/wp-content/uploads/2026/11/Final-PF-Impact-Report-FY25-26.pdf#page=15",
+          "label": "PDF p. 15, Pima RRH / positive exits / Pima HP panels and footnote."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "shared",
+      "id": "SRC-D21D-ADOH-IB5726",
+      "type": "Sources",
+      "region": "Both regions",
+      "title": "ADOH — Information Bulletin 57-26",
+      "place": "Arizona",
+      "period": "December 18, 2026 · 2027 advance notice",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Advance notice",
+      "lead": "",
+      "desc": "ADOH announced a 2027 private-activity bond cap revision based on the greater of 40% of aggregate basis or the amount required to support maximum permanent debt, with the specified recycled-bond exemption.",
+      "limit": "The final revised QAP and project-level application remain unverified. This is not an award, bond closing, payment or housing result.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/IB-57-26%2040%25%20Theshhold.pdf#page=1",
+      "locator": "PDF p. 1, announced §V.A.2 revision.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D21D-ADOH-IB5726",
+      "related": [],
+      "terms": "SRC-D21D-ADOH-IB5726 ",
+      "program": "",
+      "key": "shared:dec22:SRC-D21D-ADOH-IB5726",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/IB-57-26%2040%25%20Theshhold.pdf#page=1",
+          "label": "PDF p. 1, announced §V.A.2 revision."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Notices"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D22-TUC-300-STRATEGY",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Tucson — direction to prepare a 300-in-300-days strategy",
+      "place": "Pima County",
+      "period": "December 15, 2026 · return January 26, 2027",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Council direction",
+      "lead": "",
+      "desc": "The City Clerk records a 7–0 voice vote directing staff to convene partners and return January 26 with a strategy to house 300 people in 300 days using Housing Central Command as a framework.",
+      "limit": "This is direction to prepare a strategy. Strategy adoption, funding, placements, counting rules and retention are unverified.",
+      "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1955&type=minutes&doctype=2",
+      "locator": "Legal action report, item 4, SS/DEC15-26-273, motion and vote.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D22-TUC-300-STRATEGY",
+      "related": [],
+      "terms": "SRC-D22-TUC-300-STRATEGY ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D22-TUC-300-STRATEGY",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1955&type=minutes&doctype=2",
+          "label": "Legal action report, item 4, SS/DEC15-26-273, motion and vote."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Board & council records"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "SRC-D22-PIMA-GAP5-DRAFT",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Pima — Gap Funding 5.0 commission recommendation",
+      "place": "Pima County",
+      "period": "December 18, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Draft commission minutes",
+      "lead": "",
+      "desc": "County-posted draft minutes record a 10–0 recommendation, with three abstentions, for $5 million covering 384 proposed units.",
+      "limit": "Draft minutes and a recommendation do not establish a final Board award, executed agreement, payment or homes delivered. The two dashboards remain separate and their public launches are unverified.",
+      "url": "https://content.civicplus.com/api/assets/az-pimacounty/00876677-71c7-47ed-8fbc-11e9118582d0#page=2",
+      "locator": "Draft minutes item 6, PDF pp. 1–2; separate dashboards items 8–9 p. 3.",
+      "live": "https://housingaccountabilityproject.org/december-evidence.html#SRC-D22-PIMA-GAP5-DRAFT",
+      "related": [],
+      "terms": "SRC-D22-PIMA-GAP5-DRAFT ",
+      "program": "",
+      "key": "tucson:dec22:SRC-D22-PIMA-GAP5-DRAFT",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/00876677-71c7-47ed-8fbc-11e9118582d0#page=2",
+          "label": "Draft minutes item 6, PDF pp. 1–2; separate dashboards items 8–9 p. 3."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Board & council records"
+      ],
+      "filterPairs": []
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-PIT-REPORT",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "Point-in-Time homelessness counts — Tucson & Pima County",
+      "place": "Tucson Pima Collaboration to End Homelessness (AZ-501)",
+      "period": "2018–2026 · 2027 pending",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ],
+      "stage": "2026 preliminary · 2027 pending",
+      "lead": "",
+      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology.",
+      "limit": "Persons on a single night. Missing years are not zero. Countywide counts are separate from city-only figures, monthly HMIS households, HIC beds, funding and housing outcomes.",
+      "url": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
+      "locator": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier.",
+      "live": "https://housingaccountabilityproject.org/point-in-time.html#tucson-pima",
+      "related": [
+        "SRC-141",
+        "SRC-D21-PIT27"
+      ],
+      "terms": "PIT point-in-time point in time homeless count homelessness sheltered unsheltered Tucson Pima Collaboration to End Homelessness (AZ-501) 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027",
+      "program": "",
+      "key": "tucson:dec22:TUC-PIT-REPORT",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
+          "label": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [],
+      "pitReport": true,
+      "recordAliases": [
+        "SRC-141",
+        "SRC-D21-PIT27"
+      ]
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-PIT-REPORT",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "Point-in-Time homelessness counts — Phoenix & Maricopa County",
+      "place": "Maricopa Regional Continuum of Care (AZ-502)",
+      "period": "2020–2026 · 2027 pending",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ],
+      "stage": "2026 report · 2027 pending",
+      "lead": "",
+      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology.",
+      "limit": "Persons on a single night. Missing years are not zero. Countywide counts are separate from city-only figures, monthly HMIS households, HIC beds, funding and housing outcomes.",
+      "url": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
+      "locator": "2026 accessible report, historical Trends table, municipality table and Methodology; matching PDF pp. 3–5.",
+      "live": "https://housingaccountabilityproject.org/point-in-time.html#phoenix-maricopa",
+      "related": [
+        "PHX-COC-001"
+      ],
+      "terms": "PIT point-in-time point in time homeless count homelessness sheltered unsheltered Maricopa Regional Continuum of Care (AZ-502) 2020 2021 2022 2023 2024 2025 2026 2027",
+      "program": "",
+      "key": "phoenix:dec22:PHX-PIT-REPORT",
+      "facetValues": [],
+      "citations": [
+        {
+          "url": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
+          "label": "2026 accessible report, historical Trends table, municipality table and Methodology; matching PDF pp. 3–5."
+        }
+      ],
+      "historicalLinks": [],
+      "evidenceNotes": [],
+      "filterPrograms": [],
+      "filterSourceTypes": [
+        "Award tables & datasets"
+      ],
+      "filterPairs": [],
+      "pitReport": true,
+      "recordAliases": [
+        "PHX-COC-001"
+      ]
+    }
+  ],
+  "sourceAliases": {}
+}

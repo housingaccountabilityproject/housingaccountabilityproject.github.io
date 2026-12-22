@@ -429,6 +429,9 @@ def build(stories):
         (ROOT / (region + '.html')).write_text(front(stories, region))
         (ROOT / ('archive-' + region + '.html')).write_text(archive(stories, region))
     (ROOT / 'library.html').write_text(library())
+    # New report placements are generated from the same canonical evidence.
+    import runpy
+    runpy.run_path(str(ROOT / 'scripts/build-december-review.py'), run_name='__main__')
     homepage()
 
 
