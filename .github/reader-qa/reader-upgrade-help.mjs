@@ -65,6 +65,33 @@ try {
       }
     });
   }
+  await run('dated-reader-help', async () => {
+    for (const [path, cards] of [['/housing-help.html',10],['/phoenix/housing-help.html',13]]) {
+      await open(path);
+      assert.equal(await page.locator('main article').count(),cards,'No additional resource cards');
+      const claim=page.locator('#realpage-claim-notice');
+      assert.equal(await claim.count(),1);
+      assert.match(await claim.innerText(),/January 29, 2027, at 9:59 p\.m\. Arizona time/);
+      assert.match(await claim.innerText(),/postmark is insufficient/);
+      assert.equal(await claim.getByRole('link',{name:'claim instructions',exact:true}).getAttribute('href'),
+        'https://www.realpagerentalsettlement.com/submit-claim');
+      const continuity=page.locator('[id="211-service-update"]');
+      assert.equal(await continuity.count(),1);
+      assert.match(await continuity.innerText(),/9 a\.m\. to 7 p\.m\. daily/);
+      assert.match(await continuity.innerText(),/replacement operator has not been verified/);
+      assert.equal(await continuity.locator('[lang="es"]').count(),1);
+      assert.match(await continuity.innerText(),/February 1, 2027/);
+      if (path.startsWith('/phoenix/')) {
+        const weidner=page.locator('#weidner-assistance');
+        assert.equal(await weidner.getByRole('link',{name:'City Weidner application',exact:true}).getAttribute('href'),
+          'https://survey.alchemer.com/s3/8974345/Weidner');
+        assert.match(await weidner.innerText(),/Remaining funds and processing time are unverified/);
+        for (const id of ['phoenix-city-service-hub','project-assist','phoenix-weatherization','phoenix-fair-housing','phoenix-senior-housing']) {
+          assert.equal(await page.locator('#'+id).count(),1,id);
+        }
+      }
+    }
+  });
   await run('tucson-housing-help-search', async () => {
     await open('/search.html');
     const query = page.locator('#q');

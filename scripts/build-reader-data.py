@@ -35,6 +35,11 @@ for rel in TUCSON_PAGES:
  p=ROOT/('tucson/index.html' if rel=='index.html' else rel)
  if p.name.startswith('google') or p.name=='search.html':continue
  doc=html.parse(str(p)); main=doc.xpath('//main')[0]; title=clean(' '.join(doc.xpath('//h1//text()')))
+ # Dated referral guidance is maintained inline, without creating duplicate
+ # search cards or changing the existing Housing Help passage inventory.
+ if rel == 'housing-help.html':
+  for node in main.xpath('.//*[@id="dated-help-updates"]'):
+   node.drop_tree()
  # The guest opinion is a related link, not a new research/search record.
  if rel == 'research-updates.html':
   article=main.xpath('//*[@id="desert-cove-approvals-2026-11-19"]')[0]
