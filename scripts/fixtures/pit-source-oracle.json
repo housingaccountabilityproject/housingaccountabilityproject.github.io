@@ -2,8 +2,140 @@
   "source_verification": "Values transcribed independently from the unchanged official source tables and visually checked before the 2026-12-22 Tucson cutoff. This fixture is a test oracle; charts and tables both render only from data/point-in-time-counts.json.",
   "tucson_source_sha256": "966c4961cb005a935c6ea9465d31d2a0f443869c9a7c8b5d683d4d3d0ad47fcc",
   "tucson_locator": "2026 TPCH preliminary summary PDF p.2 historical chart; p.1 preliminary qualifier",
-  "tucson": [[2018,1017,363,1380],[2019,1011,361,1372],[2020,745,579,1324],[2021,null,null,null],[2022,578,1649,2227],[2023,708,1501,2209],[2024,821,1281,2102],[2025,942,1276,2218],[2026,861,1269,2130],[2027,null,null,null]],
+  "tucson": [
+    [
+      2018,
+      1017,
+      363,
+      1380
+    ],
+    [
+      2019,
+      1011,
+      361,
+      1372
+    ],
+    [
+      2020,
+      745,
+      579,
+      1324
+    ],
+    [
+      2021,
+      821,
+      null,
+      null
+    ],
+    [
+      2022,
+      578,
+      1649,
+      2227
+    ],
+    [
+      2023,
+      708,
+      1501,
+      2209
+    ],
+    [
+      2024,
+      821,
+      1281,
+      2102
+    ],
+    [
+      2025,
+      942,
+      1276,
+      2218
+    ],
+    [
+      2026,
+      861,
+      1269,
+      2130
+    ],
+    [
+      2027,
+      null,
+      null,
+      null
+    ]
+  ],
   "phoenix_source_sha256": "5f187bcfd1a8ae7fb8017b6f40e2187cd561d811222c8d9308c75dc39b311a4a",
   "phoenix_locator": "2026 Maricopa CoC PDF pp.3-5; matching accessible historical table and methodology. SOS kept separate where reported.",
-  "phoenix": [[2020,3652,3767,null,7419],[2021,null,null,null,null],[2022,3997,5029,null,9026],[2023,4734,4908,null,9642],[2024,5359,4076,null,9435],[2025,4527,4987,220,9734],[2026,5159,4366,201,9726],[2027,null,null,null,null]]
+  "phoenix": [
+    [
+      2020,
+      3652,
+      3767,
+      null,
+      7419
+    ],
+    [
+      2021,
+      3650,
+      null,
+      null,
+      null
+    ],
+    [
+      2022,
+      3997,
+      5029,
+      null,
+      9026
+    ],
+    [
+      2023,
+      4734,
+      4908,
+      null,
+      9642
+    ],
+    [
+      2024,
+      5359,
+      4076,
+      null,
+      9435
+    ],
+    [
+      2025,
+      4527,
+      4987,
+      220,
+      9734
+    ],
+    [
+      2026,
+      5159,
+      4366,
+      201,
+      9726
+    ],
+    [
+      2027,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "2021_supplement": {
+    "SRC-NEXT-HUD501-2024": {
+      "sha256": "c89d78db02be78da103c61e30d2cae34ea9dd80a7332767a6c487c417e2d328f",
+      "locator": "PDF p.3, 2021 column: 267 sheltered persons in families + 554 sheltered individuals =821. Unsheltered data excluded by HUD COVID-era note. Comparable total unavailable. Do not substitute profile 2024 values for the separate2026 historical-series source."
+    },
+    "PHX-SRC-HUD502-2024": {
+      "sha256": "425ce77a7eef773b1c4d125350fe1b518c58dc21bb498603be8878ebc60d1330",
+      "locator": "PDF p.3,2021 column:1,596 sheltered persons in families +2,054 sheltered individuals =3,650. HUD excludes unsheltered2021 data. SOS and comparable total unavailable, not zero. Preserve2026 series and2027 caveats."
+    },
+    "SRC-NEXT-SIROW21": {
+      "sha256": "6d716b312876ffcbca0b3ba81bc91592c43c7f519ef1fce9f050fd10e4bf0cd6",
+      "locator": "PDF pp.5,13: preferred modeled unsheltered estimate854, not a street count. 821 observed sheltered +854 modeled =1,675 mixed observed/modeled, not a comparable official total. No trend percentage from this mixed value."
+    }
+  }
 }

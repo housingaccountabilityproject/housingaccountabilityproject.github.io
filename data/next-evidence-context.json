@@ -1,0 +1,55 @@
+{
+  "cutoffTucson": "2026-12-22T22:17:20-07:00",
+  "caper": {
+    "submission": "Maricopa County supplied its final PY2025 CAPER (July 1, 2025–June 30, 2026) and a submission-status record showing Submitted for Review on September 25, 2026. The supplied final PDF matches the public report. HUD acceptance and the byte-identical PDF transmitted in September remain unverified.",
+    "hours": "Final Section 3 Table 18 reports CDBG: 4 activities, 8,631 total labor hours, zero Section 3 and targeted hours; HOME: 6 activities, 848 total hours, 594 Section 3 and 170 targeted; ESG: zero. Hours are not jobs or provider payments.",
+    "draws": "PR-26 line 27 identifies $220,568 drawn for A New Leaf (activity 3763) and $220,568 for UMOM (3764), under CDBG grant B25UC040501. The combined $441,136 is already included in the $2,101,125.13 County CDBG expenditure total. The same four vouchers occur under both activities; deduplicate by activity and voucher. Draws and matching amendment amounts do not establish provider payments or payment dates. ESG awards remain separate.",
+    "citations": [
+      {
+        "url": "https://www.maricopa.gov/AgendaCenter/ViewFile/ArchivedAgenda/_11052025-3257?packet=true#page=49",
+        "label": "Nov.5,2025 Board agenda items75–76, PDF pp.49–50: UMOM C-22-25-011-X-03; A New Leaf C-22-25-005-X-02"
+      },
+      {
+        "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=37",
+        "label": "Final CAPER Section3 Table18, PDF p.37"
+      },
+      {
+        "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=86",
+        "label": "PR-26 line27, PDF p.86: activities3763/3764; vouchers7124617,7139694,7146298,7168828"
+      }
+    ]
+  },
+  "pima": {
+    "sourceID": "SRC-NEXT-PIMA-ACFR26",
+    "url": "https://www.azauditor.gov/sites/default/files/2026-12/PimaCountyJune30_2026FinancialReport.pdf",
+    "title": "Pima FY2026 departmental budget and actual expenditures",
+    "intro": "Pima County’s FY2026 annual financial report compares the Community and Workforce Development department’s original and final budgets with actual expenditures. These cover the whole department on the budgetary basis, not housing-only spending, available funds or provider cash payments. The source reports thousands of dollars; this table converts to USD.",
+    "rows": [
+      {
+        "fund": "General Fund",
+        "original": 15570000,
+        "final": 17559000,
+        "actual": 17359000,
+        "page": 117,
+        "printed": 96
+      },
+      {
+        "fund": "Grants Fund",
+        "original": 26436000,
+        "final": 38571000,
+        "actual": 14886000,
+        "page": 118,
+        "printed": 97
+      },
+      {
+        "fund": "Other Special Revenue Fund",
+        "original": 26732000,
+        "final": 26976000,
+        "actual": 19278000,
+        "page": 119,
+        "printed": 98
+      }
+    ],
+    "limits": "Exhibit B-1, PDF pp.117–119 (printed96–98). Note2 p.120 explains the budgetary basis and lease/subscription exceptions; Note4 p.121 attributes major Grants Fund variances to reduced federal revenue and anticipated grant expenditures not incurred. Program-level payments, housing outcomes and FY2026 Single Audit/SEFA remain unverified. No additive housing-spending total is presented."
+  }
+}
