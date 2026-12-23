@@ -16,7 +16,7 @@ for record in data['records']:
         cache[path]=html.parse(str(ROOT/path))
         if path == 'housing-help.html':
             # Inline referral updates are separate from existing search citations.
-            for node in cache[path].xpath('//*[@id="dated-help-updates"]'):
+            for node in cache[path].xpath('//*[@id="dated-help-updates" or @id="identity-help-tucson"]'):
                 node.drop_tree()
     doc=cache[path]
     found=doc.xpath('//*[@id=$id]',id=url.fragment) if url.fragment else []

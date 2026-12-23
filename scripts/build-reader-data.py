@@ -38,7 +38,7 @@ for rel in TUCSON_PAGES:
  # Dated referral guidance is maintained inline, without creating duplicate
  # search cards or changing the existing Housing Help passage inventory.
  if rel == 'housing-help.html':
-  for node in main.xpath('.//*[@id="dated-help-updates"]'):
+  for node in main.xpath('.//*[@id="dated-help-updates" or @id="identity-help-tucson"]'):
    node.drop_tree()
  # The guest opinion is a related link, not a new research/search record.
  if rel == 'research-updates.html':

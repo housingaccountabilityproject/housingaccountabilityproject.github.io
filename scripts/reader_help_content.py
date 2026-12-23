@@ -75,7 +75,8 @@ def render_help(text, scope, content):
     end = text.index('</nav>', start) + len('</nav>')
     notice = ('<section class="reference-notice ' + ('wrap' if scope == 'phoenix' else 'city-wrap')
               + '" id="dated-help-updates"><h2>Dated help updates</h2>'
-              + fragments['realpage'] + (fragments['211-tucson'] if scope == 'tucson' else '')
+              + fragments['realpage'] + (fragments['211-tucson'] + fragments.get('january-id-event', '')
+                                        if scope == 'tucson' else '')
               + content['shared_caveat'] + '</section>')
     text = text[:end] + (fragments['hub'] if scope == 'phoenix' else '') + notice + text[end:]
     if scope == 'phoenix':
@@ -84,6 +85,12 @@ def render_help(text, scope, content):
         _, end = span(text, 'id', 'resource-wvhac')
         closing = text.rfind('</article>', 0, end)
         text = text[:closing] + fragments['surprise-crossref'] + text[closing:]
+    else:
+        marker = '>City of Tucson Community Resources</a></h3>'
+        if text.count(marker) != 1:
+            raise ValueError('Ambiguous Tucson community resource article')
+        end = text.index('</article>', text.index(marker))
+        text = text[:end] + fragments.get('identity-tucson', '') + text[end:]
     return text
 
 
