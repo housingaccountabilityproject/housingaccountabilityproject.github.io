@@ -12,7 +12,12 @@ cache={}; links={}
 for record in data['records']:
     url=urlsplit(record['url'])
     path='tucson/index.html' if url.path=='index.html' else url.path
-    if path not in cache:cache[path]=html.parse(str(ROOT/path))
+    if path not in cache:
+        cache[path]=html.parse(str(ROOT/path))
+        if path == 'housing-help.html':
+            # Inline referral updates are separate from existing search citations.
+            for node in cache[path].xpath('//*[@id="dated-help-updates"]'):
+                node.drop_tree()
     doc=cache[path]
     found=doc.xpath('//*[@id=$id]',id=url.fragment) if url.fragment else []
     if found:

@@ -54,6 +54,17 @@ try {
     ['Point-in-Time homelessness counts — historical charts and original reports','point-in-time.html'],
     ['Funding decisions, service reports and policy records','december-evidence.html'],
   ];
+  const officialRecords = [
+    ['City Clerk Public Records Search','https://publicrecordssearch.phoenix.gov/'],
+    ['department records directory','https://www.phoenix.gov/administration/departments/communications/programs/public-records.html'],
+    ['City Clerk search tips','https://www.phoenix.gov/administration/departments/cityclerk/programs-services/search-public-records/tips.html'],
+    ['City financial reports','https://www.phoenix.gov/administration/departments/finance/financial-reporting.html'],
+    ['Phoenix Online Checkbook','https://phoenixaz.opengov.com/transparency'],
+    ['Permits, inspections and occupancy records','https://www.phoenix.gov/administration/departments/pdd/tools-resources.html'],
+    ['Maricopa County Assessor','https://mcassessor.maricopa.gov/'],
+    ['Maricopa County Recorder','https://recorder.maricopa.gov/recorder/'],
+    ['602-262-6811','tel:+16022626811'],
+  ];
   for (const [region, edition, first, browse, funding] of [
     ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','Browse Tucson & Pima County','/funding-explorer.html'],
     ['phoenix','/phoenix.html','/phoenix/inaugural-report.html','Browse Phoenix & Maricopa County','/phoenix/records.html#view-funding'],
@@ -76,14 +87,20 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a').count(),25);
+        assert.equal(await page.locator('main a:not(#official-phoenix-records a)').count(),25,
+          'Preserve all original Library destinations');
+        const guide=page.locator('#official-phoenix-records');
+        assert.deepEqual(await guide.locator('a').evaluateAll(nodes=>nodes.map(a=>[a.textContent,a.getAttribute('href')])),officialRecords);
+        assert.equal(await guide.locator('iframe').count(),0,'External database stays outside HAP');
+        assert.match(await guide.innerText(),/RES22411 becomes 22411/);
+        assert.match(await guide.innerText(),/does not establish a closing or payment/);
         const rent = page.locator('#rent-affordability-data');
         assert.deepEqual(await rent.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
           ['phoenix/records.html#PHX-WEB-026','phoenix/records.html#source-PHX-CITY-007']);
         assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
           ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
-          ['library-by-region','library-reports','library-reference','']);
+          ['library-by-region','official-phoenix-records-title','library-reports','library-reference','']);
         const recent=page.getByRole('region',{name:'Historical counts and recent evidence',exact:true});
         assert.equal(await recent.getByRole('heading',{level:2}).innerText(),'Historical counts and recent evidence');
         assert.deepEqual(await recent.locator('a').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('href')])),
@@ -102,7 +119,7 @@ try {
         await extras.focus();
         await extras.press('Enter');
         assert.deepEqual(await card.locator('details[open] a').allTextContents(),extraLabels[region]);
-        assert.equal(await page.locator('.library-shared a:visible').count(),sharedLinks.length);
+        assert.equal(await page.locator('.library-shared:not(#official-phoenix-records) a:visible').count(),sharedLinks.length);
         for (const [section,name,target] of sharedLinks) {
           const link=page.getByRole('region',{name:section,exact:true}).getByRole('link',{name,exact:true});
           assert(await link.isVisible());

@@ -4,9 +4,11 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from reader_help_content import load, render_help
 
 ROOT = Path(__file__).resolve().parents[1]
 resources = json.loads((ROOT / 'data/housing-help-resources.json').read_text())
+inline_content = load(ROOT)
 for scope, filename in [('tucson', 'housing-help.html'), ('phoenix', 'phoenix/housing-help.html')]:
     cards = []
     for resource in resources:
@@ -25,5 +27,5 @@ for scope, filename in [('tucson', 'housing-help.html'), ('phoenix', 'phoenix/ho
         text = re.sub(pattern, lambda match: section, text, flags=re.S)
     else:
         text = text.replace('</main>', section + '</main>')
-    path.write_text(text)
+    path.write_text(render_help(text, scope, inline_content))
 print('Rendered individually qualified housing-help resource additions for both regions.')

@@ -2,6 +2,7 @@
 """Place existing published reporting in regional editions; never ingest drafts."""
 from pathlib import Path
 import site_menu
+from reader_help_content import load as load_reader_help, render_phoenix_link, render_records_guide
 import runpy
 from html import escape
 from urllib.parse import urlsplit, unquote, urljoin
@@ -331,6 +332,10 @@ def library():
 .library-extra summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:700}
 .library-region-card a:focus-visible,.library-extra summary:focus-visible,.library-research-center a:focus-visible{outline:3px solid #8b550f;outline-offset:2px}
 .library-research-center{margin:.25rem 0;font-weight:700}
+#official-phoenix-records table{width:100%;table-layout:fixed;border-collapse:collapse}
+#official-phoenix-records th:first-child{width:40%}
+#official-phoenix-records th,#official-phoenix-records td{padding:.35rem .4rem;text-align:left;vertical-align:top}
+@media print{#official-phoenix-records h2,#official-phoenix-records h3,#official-phoenix-records~.library-shared h2{break-after:avoid-page}#official-phoenix-records tr{break-inside:avoid-page}}
 @media(max-width:760px){.library-regions{grid-template-columns:1fr}}
 @media(max-width:480px){.library-shared-grid{grid-template-columns:1fr}}
 </style>'''
@@ -426,9 +431,12 @@ def homepage():
 
 def build(stories):
     for region in REGIONS:
-        (ROOT / (region + '.html')).write_text(front(stories, region))
+        page = front(stories, region)
+        if region == 'phoenix':
+            page = render_phoenix_link(page, load_reader_help(ROOT))
+        (ROOT / (region + '.html')).write_text(page)
         (ROOT / ('archive-' + region + '.html')).write_text(archive(stories, region))
-    (ROOT / 'library.html').write_text(library())
+    (ROOT / 'library.html').write_text(render_records_guide(library(), load_reader_help(ROOT)))
     # New report placements are generated from the same canonical evidence.
     import runpy
     runpy.run_path(str(ROOT / 'scripts/build-december-review.py'), run_name='__main__')
