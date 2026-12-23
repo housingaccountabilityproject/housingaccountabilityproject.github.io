@@ -457,6 +457,15 @@ rows=[r for r in rows if (r['scope'],r['id']) not in library_reference_only]
 print('Public passages:',len(passages['cards']),'Extended records:',len(passages['extensions']))
 
 
+# Dec. 22 reviewed additions are a separate, additive public projection.
+# Existing rows and passage inventory retain their original field values.
+december=load('data/december-evidence-records.json')
+assert not ({r['key'] for r in rows} & {r['key'] for r in december['records']})
+rows.extend(december['records'])
+for key,aliases in december['sourceAliases'].items():
+    extension=passages['extensions'].setdefault(key,{})
+    extension['sourceAliases']=list(dict.fromkeys(extension.get('sourceAliases',[])+aliases))
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')

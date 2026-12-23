@@ -14,11 +14,14 @@ library_reference_only={('phoenix','PHX-WEB-026'),('phoenix','PHX-CITY-007')}
 assert not keys & library_reference_only
 assert not any(card['id'] in {i for _,i in library_reference_only} for card in passages['cards'])
 covered_source_keys=keys | library_reference_only
+from december_review_projection import legacy_projection
+# Validate every old/new field before applying the immutable legacy coverage oracle.
+legacy=legacy_projection(r)
 # One shared statewide update and three shared documents retain exact
 # aliases in both regions. No other missing regional key is accepted.
 statewide='arizona-shelter-reservations-2026-11-19'
 shared=data('_data/dec16_record_links.json')['sharedSources']
-assert {x['id'] for x in r if x['scope']=='shared'}=={statewide,'SRC-D16-LIHTC2026','SRC-D16-HTFQ3','SRC-D16-SHTF2627'}
+assert {x['id'] for x in legacy if x['scope']=='shared'}=={statewide,'SRC-D16-LIHTC2026','SRC-D16-HTFQ3','SRC-D16-SHTF2627'}
 shelter,=[x for x in r if x['id']==statewide]
 assert shelter['key']=='tucson:tucson:'+statewide and shelter['aliasKeys']==['phoenix:tucson:'+statewide]
 shared_source_keys=set()

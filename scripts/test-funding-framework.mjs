@@ -7,6 +7,7 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
+import {decemberAdditions, verifyDecemberInventory} from '../.github/reader-qa/dec22-approved-inventory.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const base=process.env.FUNDING_TEST_BASE_URL||'http://127.0.0.1:8773';
@@ -79,6 +80,13 @@ const approvedSearchIds={
  tucson:[...legacy.map(normalize),...contextual,...additional.map(normalize)],
  phoenix:[...phoenixNarratives,...phoenixRegister.map(row=>row.id),...reviewedCleanupIds]
 };
+const priorSearchIds=structuredClone(approvedSearchIds);
+for(const row of decemberAdditions.filter(row=>row.type==='Funding')){
+ assert(!yearsById[row.id],'December Funding IDs are new');
+ yearsById[row.id]=row.years.map(String);
+ approvedSearchIds[row.scope].push(row.id);
+}
+const searchKey=id=>decemberAdditions.find(row=>row.id===id)?.key||'tucson:tucson:funding-explorer.html#'+id.toLowerCase();
 const reviewDate='Funding-period evidence checked: 2026-11-13.';
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
@@ -300,10 +308,11 @@ async function clearFunding(page){
 }
 async function indexCoverage(scope){
  const page=await openSearch(1280,scope);
- const rows=await page.evaluate(scope=>window.HAP_UNIFIED_RECORDS
-  .filter(r=>r.scope===scope&&r.type==='Funding')
-  .map(({id,key,live,years,unknownPeriod,notApplicable})=>({id,key,live,years,unknownPeriod,notApplicable})),scope);
- const ids=rows.map(r=>r.id),expected=approvedSearchIds[scope];
+ const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS);
+ // Validate every old/new field before applying the unchanged historical
+ // inventory, order and year checks to the original 2177-record projection.
+ const rows=verifyDecemberInventory(all).filter(r=>r.scope===scope&&r.type==='Funding');
+ const ids=rows.map(r=>r.id),expected=priorSearchIds[scope];
  assert.equal(new Set(ids).size,ids.length,scope+' unique Funding IDs in Unified Search');
  assert.equal(new Set(rows.map(r=>r.key)).size,ids.length,scope+' unique Funding keys');
  if(scope==='phoenix'){
@@ -334,6 +343,13 @@ async function indexCoverage(scope){
   assert.deepEqual(row.years.map(String),yearsById[row.id]||[],row.id+' reviewed funding years');
   assert.equal(row.unknownPeriod,match(row.id,'__unindexed'),row.id+' unknown-period classification');
   assert.equal(Boolean(row.notApplicable),match(row.id,'__not_applicable'),row.id+' not-applicable classification');
+ }
+ const current=all.filter(r=>r.scope===scope&&r.type==='Funding');
+ assert.deepEqual(current.map(row=>row.id),approvedSearchIds[scope],scope+' old and exactly approved December Funding IDs in order');
+ for(const row of current.filter(row=>!expected.includes(row.id))){
+  assert.deepEqual(row.years.map(String),yearsById[row.id],row.id+' approved December funding years');
+  assert.equal(Boolean(row.unknownPeriod),match(row.id,'__unindexed'),row.id+' December unknown-period classification');
+  assert.equal(Boolean(row.notApplicable),match(row.id,'__not_applicable'),row.id+' December not-applicable classification');
  }
  note(1280,scope+'-funding-search','approved index IDs, order, unique keys and year basis',ids.length);
  await page.close();
@@ -495,14 +511,17 @@ async function pricePrint(mode){
  assert.equal(secondPage.length,6);
  assert(!secondPage.includes(priceId));
  await button.press('Enter');
- assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),secondPage.map(id=>'tucson:tucson:funding-explorer.html#'+id.toLowerCase()),mode+' prints only the current second page');
+ assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),secondPage.map(searchKey),mode+' prints only the current second page');
+ assert(secondPage.includes('FUND-PUB-004'),'HOME carryforward moved to the second page');
+ const carryforwardQualification='Current commitments, draw dates, restrictions and usable balances have not been independently established.';
+ assert((await report.innerText()).includes(carryforwardQualification),mode+' retains HOME carryforward qualification on its current page');
  await page.locator('#close-print').press('Enter');
  assert.equal(await page.locator('#page-count').innerText(),'Page 2 of '+pages);
  await page.locator('#previous').press('Enter');
  const current=await cardIds(page);
- assert.deepEqual(current,['FUND-PUB-001','FUND-PUB-033',priceId,'FUND-PUB-006','FUND-PUB-075','FUND-PUB-004'],'title-ordered 2025 page containing PRICE');
+ assert.deepEqual(current,['FUND-PUB-001','FUND-PUB-033',priceId,'FUND-PUB-006','FUND-PUB-075','TUC-D21-FSS25-AZ004'],'title-ordered 2025 page containing PRICE');
  await button.press('Enter');
- assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),current.map(id=>'tucson:tucson:funding-explorer.html#'+id.toLowerCase()),mode+' prints only the current PRICE page');
+ assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),current.map(searchKey),mode+' prints only the current PRICE page');
  checkPrice(await report.innerText(),mode+' preview');
  const name='tucson-2025-price-'+mode;
  // Match the saved Chromebook sample's A4 paper; other existing PDF cases retain Letter.

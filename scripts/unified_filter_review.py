@@ -32,6 +32,9 @@ def pinned_index(root):
 
 
 def verify_projection(before, after):
+    if len(after)!=2177:
+        from december_review_projection import legacy_projection
+        after=legacy_projection(after)
     assert len(before) == 2133 and len(after) == 2177
     old = {row['key']: row for row in before}
     new = {row['key']: row for row in after}

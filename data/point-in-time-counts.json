@@ -1,0 +1,187 @@
+{
+  "observedAtTucson": "2026-12-22T06:56:01-07:00",
+  "units": "persons on one night; countywide",
+  "regions": [
+    {
+      "scope": "tucson",
+      "id": "TUC-PIT-REPORT",
+      "anchor": "tucson-pima",
+      "title": "Point-in-Time homelessness counts — Tucson & Pima County",
+      "region": "Tucson & Pima County",
+      "coc": "Tucson Pima Collaboration to End Homelessness (AZ-501)",
+      "countNight": "January 27, 2026",
+      "scale": 2500,
+      "period": "2018–2026 · 2027 pending",
+      "sourceIDs": [
+        "SRC-141",
+        "SRC-D21-PIT27"
+      ],
+      "source": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
+      "locator": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier.",
+      "methodURL": "https://tpch.net/point-in-time-count/",
+      "archiveURL": "https://tpch.net/tpch-2023-pit-report/",
+      "archiveLabel": "2023 historical report and correction notice",
+      "method": "2027 method break: TPCH describes selected hotspot survey sites, with the University of Arizona combining survey and HMIS data to estimate the population. A higher reported count may reflect improved measurement, not necessarily increased homelessness. The detailed statistical specification and 2027 count are pending.",
+      "qualification": "2026 is preliminary. 2021 is not displayed in the cited TPCH historical chart. The former historical archive URL currently returns 404; the linked 2023 notice preserves the historical report and correction.",
+      "rows": [
+        {
+          "year": 2018,
+          "sheltered": 1017,
+          "unsheltered": 363,
+          "total": 1380,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2019,
+          "sheltered": 1011,
+          "unsheltered": 361,
+          "total": 1372,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2020,
+          "sheltered": 745,
+          "unsheltered": 579,
+          "total": 1324,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2021,
+          "sheltered": null,
+          "unsheltered": null,
+          "total": null,
+          "status": "Not reported in this source"
+        },
+        {
+          "year": 2022,
+          "sheltered": 578,
+          "unsheltered": 1649,
+          "total": 2227,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2023,
+          "sheltered": 708,
+          "unsheltered": 1501,
+          "total": 2209,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2024,
+          "sheltered": 821,
+          "unsheltered": 1281,
+          "total": 2102,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2025,
+          "sheltered": 942,
+          "unsheltered": 1276,
+          "total": 2218,
+          "status": "Published historical value"
+        },
+        {
+          "year": 2026,
+          "sheltered": 861,
+          "unsheltered": 1269,
+          "total": 2130,
+          "status": "Preliminary"
+        },
+        {
+          "year": 2027,
+          "sheltered": null,
+          "unsheltered": null,
+          "total": null,
+          "status": "Pending — new method"
+        }
+      ]
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-PIT-REPORT",
+      "anchor": "phoenix-maricopa",
+      "title": "Point-in-Time homelessness counts — Phoenix & Maricopa County",
+      "region": "Phoenix & Maricopa County",
+      "coc": "Maricopa Regional Continuum of Care (AZ-502)",
+      "countNight": "January 26, 2026",
+      "scale": 10000,
+      "period": "2020–2026 · 2027 pending",
+      "sourceIDs": [
+        "PHX-COC-001"
+      ],
+      "source": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
+      "locator": "2026 accessible report, historical Trends table, municipality table and Methodology; matching PDF pp. 3–5.",
+      "methodURL": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/#methodology",
+      "archiveURL": "https://maricopacoc.org/point-in-time-count/",
+      "archiveLabel": "Maricopa CoC PIT reports",
+      "method": "Published 2026 method: Phoenix samples low-density grids and extrapolates, with direct counting in high-density grids. Other jurisdictions conduct a direct count. Sheltered counts use HMIS and provider surveys. No new 2027 method or result is established here.",
+      "qualification": "The 2021 count was not conducted. In 2025–26 the unsheltered column excludes the separately reported SOS category. Earlier SOS values are not separately reported; do not infer zero or an unchanged category definition. Municipality totals include SOS: 4,908 in 2023 and 4,567 in 2026 imply a 6.95% decline, rather than the narrative’s unexplained 20%. The 2025–26 decrease from 5,207 to 4,567 is 12.29%. Preserve the report’s statement as an unresolved discrepancy; do not mix definitions.",
+      "rows": [
+        {
+          "year": 2020,
+          "sheltered": 3652,
+          "unsheltered": 3767,
+          "sos": null,
+          "total": 7419,
+          "status": "SOS not separately reported"
+        },
+        {
+          "year": 2021,
+          "sheltered": null,
+          "unsheltered": null,
+          "sos": null,
+          "total": null,
+          "status": "Not conducted"
+        },
+        {
+          "year": 2022,
+          "sheltered": 3997,
+          "unsheltered": 5029,
+          "sos": null,
+          "total": 9026,
+          "status": "SOS not separately reported"
+        },
+        {
+          "year": 2023,
+          "sheltered": 4734,
+          "unsheltered": 4908,
+          "sos": null,
+          "total": 9642,
+          "status": "SOS not separately reported"
+        },
+        {
+          "year": 2024,
+          "sheltered": 5359,
+          "unsheltered": 4076,
+          "sos": null,
+          "total": 9435,
+          "status": "SOS not separately reported"
+        },
+        {
+          "year": 2025,
+          "sheltered": 4527,
+          "unsheltered": 4987,
+          "sos": 220,
+          "total": 9734,
+          "status": "Published value; SOS separate"
+        },
+        {
+          "year": 2026,
+          "sheltered": 5159,
+          "unsheltered": 4366,
+          "sos": 201,
+          "total": 9726,
+          "status": "Published value; SOS separate"
+        },
+        {
+          "year": 2027,
+          "sheltered": null,
+          "unsheltered": null,
+          "sos": null,
+          "total": null,
+          "status": "Pending"
+        }
+      ]
+    }
+  ]
+}
