@@ -24981,7 +24981,7 @@
     ],
     [
       "Annual performance reports",
-      "Maricopa County posted its PY2025 CAPER for July 1, 2025 through June 30, 2026. The exact version submitted to HUD and the submission receipt remain unverified. Final City of Phoenix reports still need verification for 2021–22, 2023–24, 2024–25 and 2025–26. Missing figures do not mean zero spending.",
+      "Maricopa County supplied its final PY2025 CAPER (July 1, 2025–June 30, 2026) and a submission-status record showing Submitted for Review on September 25, 2026. The supplied final PDF matches the public report. HUD acceptance and the byte-identical PDF transmitted in September remain unverified. Final City of Phoenix reports still need verification for 2021–22, 2023–24, 2024–25 and 2025–26. Missing figures do not mean zero spending.",
       [
         [
           "CR-15, Table 3, p. 13",
@@ -25002,6 +25002,21 @@
           "CR-60, p. 40",
           "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=40",
           "The County lists an ESG award of $47,788 to UMOM New Day Center. Payment records are still needed to establish amounts paid to either provider."
+        ],
+        [
+          "Nov.5,2025 Board agenda items75–76, PDF pp.49–50: UMOM C-22-25-011-X-03; A New Leaf C-22-25-005-X-02",
+          "https://www.maricopa.gov/AgendaCenter/ViewFile/ArchivedAgenda/_11052025-3257?packet=true#page=49",
+          "Agenda amounts corroborate the CAPER draw totals; provider receipts and executed payment records remain unverified."
+        ],
+        [
+          "Final CAPER Section3 Table18, PDF p.37",
+          "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=37",
+          "Final Section 3 Table 18 reports CDBG: 4 activities, 8,631 total labor hours, zero Section 3 and targeted hours; HOME: 6 activities, 848 total hours, 594 Section 3 and 170 targeted; ESG: zero. Hours are not jobs or provider payments."
+        ],
+        [
+          "PR-26 line27, PDF p.86: activities3763/3764; vouchers7124617,7139694,7146298,7168828",
+          "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=86",
+          "PR-26 line 27 identifies $220,568 drawn for A New Leaf (activity 3763) and $220,568 for UMOM (3764), under CDBG grant B25UC040501. The combined $441,136 is already included in the $2,101,125.13 County CDBG expenditure total. The same four vouchers occur under both activities; deduplicate by activity and voucher. Draws and matching amendment amounts do not establish provider payments or payment dates. ESG awards remain separate."
         ]
       ]
     ],

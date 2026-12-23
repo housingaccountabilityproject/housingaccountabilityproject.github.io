@@ -35,6 +35,7 @@ const entries = [
   ['dec7-first-circuit-order','December 7, 2026 | First Circuit temporarily paused the Tier 1 award deadline.',[recap(67)+'#page=2']],
   ['dec8-hud-compliance-report','December 8, 2026 | HUD reports steps to review previously rejected applications',[dec8Source]],
 ];
+entries.push(['dec21-first-circuit-order','December 21, 2026 | First Circuit denied a stay and vacated its administrative pause.',['https://democracyforward.org/wp-content/uploads/2026/12/NAEH-v-HUD-2026.12.21-Order-denying-stay.pdf#page=2']]);
 const oldAnchors = ['main','what-happened','sources','latest-record-check','latest-record-check-heading','timeline','nov23-orders','nov25-stay-request','funding-process','funding-set-aside','arguments','arizona','next','tucson-pima','phoenix-maricopa','dec7-first-circuit-order','dec8-hud-compliance-report'];
 const path = '/hud-coc-funding-court-tracker.html';
 const server = spawn('python3', ['-u','-m','http.server','0','--bind','127.0.0.1','--directory',built], {stdio:['ignore','pipe','inherit']});
@@ -75,7 +76,7 @@ try {
       assert.equal(await page.locator('#nov30-washington-appeal > p').first().innerText(),notice);
       assert.equal(await page.locator('#nov30-text-order > p').first().innerText(),order);
       assert.equal(await page.locator('#nov30-text-order a').innerText(),'Find the docket entry in PACER');
-      assert.equal(await page.locator('#latest-record-check-heading').innerText(),'Latest record check · December 9, 2026');
+      assert.equal(await page.locator('#latest-record-check-heading').innerText(),'Latest record check · December 22, 2026');
       assert.match(await page.locator('#latest-record-check').innerText(),/December 4 schedule/);
       assert.equal(await page.locator('#dec4-order > p').first().innerText(),dec4);
       assert.equal(await page.locator('#dec4-order a').getAttribute('href'),entries.find(([id])=>id==='dec4-order')[2][0]);

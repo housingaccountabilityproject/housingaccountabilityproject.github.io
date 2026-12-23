@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
 import { decemberAdditions, decemberCoreCount, verifyDecemberInventory } from './dec22-approved-inventory.mjs';
+import { verifyPITPrintGraphics } from './pit-print-graphics.mjs';
 
 const site = 'https://housingaccountabilityproject.org';
 const manorDestination = site+'/phoenix/records.html#PHX-WEB-028';
@@ -706,6 +707,7 @@ try {
       for(const locator of [163,176,180]) assert(html.includes('#page='+locator+'"'));
     },390);
   }
+  await verifyPITPrintGraphics(built,join(output,'pit-print-graphics'));
   if(Object.keys(failures).length) process.exitCode=1;
   console.log(Object.values(cases).filter(x=>x==='PASS').length+' / '+Object.keys(cases).length+' groups passed');
 } finally {

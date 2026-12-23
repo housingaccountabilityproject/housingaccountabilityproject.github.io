@@ -3565,14 +3565,16 @@
       ],
       "stage": "2026 preliminary · 2027 pending",
       "lead": "",
-      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology.",
+      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology. 2021 includes a sheltered-only count: 821; unsheltered and comparable total unavailable.",
       "limit": "Persons on a single night. Missing years are not zero. Countywide counts are separate from city-only figures, monthly HMIS households, HIC beds, funding and housing outcomes.",
       "url": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
       "locator": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier.",
       "live": "https://housingaccountabilityproject.org/point-in-time.html#tucson-pima",
       "related": [
         "SRC-141",
-        "SRC-D21-PIT27"
+        "SRC-D21-PIT27",
+        "SRC-NEXT-HUD501-2024",
+        "SRC-NEXT-SIROW21"
       ],
       "terms": "PIT point-in-time point in time homeless count homelessness sheltered unsheltered Tucson Pima Collaboration to End Homelessness (AZ-501) 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027",
       "program": "",
@@ -3582,6 +3584,14 @@
         {
           "url": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
           "label": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier."
+        },
+        {
+          "url": "https://files.hudexchange.info/reports/published/CoC_Perf_CoC_AZ-501-2024_AZ_2024.pdf#page=3",
+          "label": "HUD 2024 CoC performance profile, PDF p.3: 2021 sheltered count and COVID-era exclusion note"
+        },
+        {
+          "url": "https://tpch.net/wp-content/uploads/People-Experiencing-Homelessness-in-Tucson-Pima-County-Report-SIROW_FINAL-2021.pdf#page=13",
+          "label": "University of Arizona SIROW, PDF pp.5,13: modeled 2021 unsheltered estimate"
         }
       ],
       "historicalLinks": [],
@@ -3594,7 +3604,9 @@
       "pitReport": true,
       "recordAliases": [
         "SRC-141",
-        "SRC-D21-PIT27"
+        "SRC-D21-PIT27",
+        "SRC-NEXT-HUD501-2024",
+        "SRC-NEXT-SIROW21"
       ]
     },
     {
@@ -3617,13 +3629,14 @@
       ],
       "stage": "2026 report · 2027 pending",
       "lead": "",
-      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology.",
+      "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology. 2021 includes a sheltered-only count: 3,650; unsheltered and comparable total unavailable.",
       "limit": "Persons on a single night. Missing years are not zero. Countywide counts are separate from city-only figures, monthly HMIS households, HIC beds, funding and housing outcomes.",
       "url": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
       "locator": "2026 accessible report, historical Trends table, municipality table and Methodology; matching PDF pp. 3–5.",
       "live": "https://housingaccountabilityproject.org/point-in-time.html#phoenix-maricopa",
       "related": [
-        "PHX-COC-001"
+        "PHX-COC-001",
+        "PHX-SRC-HUD502-2024"
       ],
       "terms": "PIT point-in-time point in time homeless count homelessness sheltered unsheltered Maricopa Regional Continuum of Care (AZ-502) 2020 2021 2022 2023 2024 2025 2026 2027",
       "program": "",
@@ -3633,6 +3646,10 @@
         {
           "url": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
           "label": "2026 accessible report, historical Trends table, municipality table and Methodology; matching PDF pp. 3–5."
+        },
+        {
+          "url": "https://files.hudexchange.info/reports/published/CoC_Perf_CoC_AZ-502-2024_AZ_2024.pdf#page=3",
+          "label": "HUD 2024 CoC performance profile, PDF p.3: 2021 sheltered count and COVID-era exclusion note"
         }
       ],
       "historicalLinks": [],
@@ -3644,7 +3661,8 @@
       "filterPairs": [],
       "pitReport": true,
       "recordAliases": [
-        "PHX-COC-001"
+        "PHX-COC-001",
+        "PHX-SRC-HUD502-2024"
       ]
     }
   ],

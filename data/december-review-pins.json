@@ -2,5 +2,7 @@
   "base": "e34c2bad8fa5f46cb46411e8900c5ff5b5762560",
   "baseline_sha256": "249caa3ef72876287aba2e4ff0711d0666fe1ac3dda0fa619f1e00f041926331",
   "additions_count": 80,
-  "additions_sha256": "a36f6548816826101ec2bdb11b41b8874caf46a6a1db8b2f8bf10517c55073d5"
+  "additions_sha256": "86a8b7a25cc9885bc652a7f49f8f2e3f3c2b0e050c67398be40e4ac801382180",
+  "previous_additions_sha256": "a36f6548816826101ec2bdb11b41b8874caf46a6a1db8b2f8bf10517c55073d5",
+  "next_evidence_base": "19c105b6b4957eb87d925c9a5f75ce1988858893"
 }

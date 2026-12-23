@@ -14,7 +14,7 @@ export const decemberBaseline=parseIndex(readFileSync(new URL('../../assets/unif
 assert.equal(decemberBaseline.length,2177,'reviewed #175 core inventory');
 assert.equal(digest(decemberBaseline),'249caa3ef72876287aba2e4ff0711d0666fe1ac3dda0fa619f1e00f041926331','every original field remains pinned');
 assert.equal(decemberAdditions.length,80,'exact approved additions');
-assert.equal(digest(decemberAdditions),'a36f6548816826101ec2bdb11b41b8874caf46a6a1db8b2f8bf10517c55073d5','every approved new field remains pinned');
+assert.equal(digest(decemberAdditions),'86a8b7a25cc9885bc652a7f49f8f2e3f3c2b0e050c67398be40e4ac801382180','every approved new field remains pinned');
 assert.deepEqual(['Funding','Sources','Findings'].map(type=>decemberAdditions.filter(row=>row.type===type).length),[53,24,3]);
 assert.deepEqual(['tucson','phoenix','shared'].map(scope=>decemberAdditions.filter(row=>row.scope===scope).length),[30,40,10]);
 export const decemberCoreCount=2257;
