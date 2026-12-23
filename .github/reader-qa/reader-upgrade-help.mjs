@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -90,6 +90,29 @@ try {
           assert.equal(await page.locator('#'+id).count(),1,id);
         }
       }
+    }
+  });
+  await run('january-identification-help', async () => {
+    const content=JSON.parse(readFileSync(new URL('../../data/housing-help-inline.json',import.meta.url)));
+    const directory='https://www.homelessidproject.org/id-service-locations/';
+    for (const [path,id] of [['/housing-help.html','identity-help-tucson'],['/phoenix/housing-help.html','identity-help-phoenix']]) {
+      await open(path);
+      assert.equal(await page.locator('main a[href="'+directory+'"]').count(),1,'One directory link per regional page');
+      const guidance=page.locator('#'+id);
+      assert.match(await guidance.innerText(),/does not issue IDs or control government processing times/);
+      assert.equal(await guidance.locator('a').getAttribute('href'),directory);
+    }
+    await open('/housing-help.html');
+    const event=page.locator('#woods-id-2027-01-08');
+    assert.equal(await event.count(),content.fragments['january-id-event']?1:0,'Dated event removable separately');
+    if (content.fragments['january-id-event']) {
+      assert.equal(await event.locator('strong').innerText(),'Intake closes at 1:30 p.m.; come early.');
+      assert.match(await event.innerText(),/January 8, 2027/);
+      assert.match(await event.innerText(),/10 a.m.–2 p.m. Tucson time/);
+      assert.match(await event.innerText(),/Registration required/);
+      assert.equal(await event.locator('[lang="es"]').count(),1);
+      assert.equal(await event.getByRole('link',{name:'January 8 ID-assistance event details',exact:true}).getAttribute('href'),
+        'https://pima.bibliocommons.com/v2/events/6b1c8598a2cc91003a55e493');
     }
   });
   await run('tucson-housing-help-search', async () => {
