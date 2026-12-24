@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {decemberAdditions, verifyDecemberInventory} from '../.github/reader-qa/dec22-approved-inventory.mjs';
+import {adohAdditions} from '../.github/reader-qa/adoh-q1-transition.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const base=process.env.FUNDING_TEST_BASE_URL||'http://127.0.0.1:8773';
@@ -86,7 +87,18 @@ for(const row of decemberAdditions.filter(row=>row.type==='Funding')){
  yearsById[row.id]=row.years.map(String);
  approvedSearchIds[row.scope].push(row.id);
 }
-const searchKey=id=>decemberAdditions.find(row=>row.id===id)?.key||'tucson:tucson:funding-explorer.html#'+id.toLowerCase();
+const priorSearchYearsById=structuredClone(yearsById);
+const adohFunding=adohAdditions.filter(row=>row.type==='Funding');
+assert.deepEqual(adohFunding.map(row=>row.id),['PHX-D23-HTFQ1-412-24','PHX-D23-HTFQ1-912-26','TUC-D23-HTFQ1-917-26','TUC-D23-HTFQ1-920-24','TUC-D23-HTFQ1-925-24'],'exact five reviewed Q1 funding additions');
+for(const row of adohFunding){
+ assert(!yearsById[row.id],'ADOH Funding IDs are new');
+ yearsById[row.id]=row.years.map(String);
+ approvedSearchIds[row.scope].push(row.id);
+}
+// The original Q3 row is preserved above; its separate reviewed Q1 note adds
+// calendar 2026 / SFY2027 search membership without replacing its primary period.
+yearsById['PHX-D16-HTF-538-25']=['2026','2027'];
+const searchKey=id=>[...decemberAdditions,...adohAdditions].find(row=>row.id===id)?.key||'tucson:tucson:funding-explorer.html#'+id.toLowerCase();
 const reviewDate='Funding-period evidence checked: 2026-11-13.';
 const priceExplanation='The two Pima County PRICE agreements cover July 1, 2026 through June 30, 2029. They are part of, not additional to, the City of Tucson’s broader federal PRICE award, which runs from January 15, 2025 through September 20, 2032.';
 function match(id,value){id=normalize(id);return !value||(value==='__not_applicable'?id==='PHX-CFP-WEB-006':value==='__unknown'||value==='__unindexed'?(!yearsById[id]||mixedYearIds.has(id))&&id!=='PHX-CFP-WEB-006':(yearsById[id]||[]).includes(value));}
@@ -340,12 +352,13 @@ async function indexCoverage(scope){
  }
  assert.deepEqual(ids,expected,scope+' original and annual records in approved index order');
  for(const row of rows){
-  assert.deepEqual(row.years.map(String),yearsById[row.id]||[],row.id+' reviewed funding years');
+  assert.deepEqual(row.years.map(String),priorSearchYearsById[row.id]||[],row.id+' reviewed predecessor funding years');
   assert.equal(row.unknownPeriod,match(row.id,'__unindexed'),row.id+' unknown-period classification');
   assert.equal(Boolean(row.notApplicable),match(row.id,'__not_applicable'),row.id+' not-applicable classification');
  }
  const current=all.filter(r=>r.scope===scope&&r.type==='Funding');
- assert.deepEqual(current.map(row=>row.id),approvedSearchIds[scope],scope+' old and exactly approved December Funding IDs in order');
+ assert.deepEqual(current.map(row=>row.id),approvedSearchIds[scope],scope+' predecessor plus exact December and ADOH Funding IDs in order');
+ for(const row of current)assert.deepEqual(row.years.map(String),yearsById[row.id]||[],row.id+' exact current reviewed funding years');
  for(const row of current.filter(row=>!expected.includes(row.id))){
   assert.deepEqual(row.years.map(String),yearsById[row.id],row.id+' approved December funding years');
   assert.equal(Boolean(row.unknownPeriod),match(row.id,'__unindexed'),row.id+' December unknown-period classification');

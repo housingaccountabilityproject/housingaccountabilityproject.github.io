@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {verifyDecemberInventory} from './dec22-approved-inventory.mjs';
+import {predecessorBeforeADOH} from './adoh-q1-transition.mjs';
+const parse=t=>JSON.parse(t.slice(t.indexOf('=')+1).split(';\n',1)[0]);
+const rows=parse(readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url),'utf8'));
+assert.equal(verifyDecemberInventory(rows).length,2177);
+const before=predecessorBeforeADOH(rows);
+assert.equal(before.length,2257);
+assert.equal(rows.length+128,2392);
+assert.deepEqual(rows.filter(r=>r.pitReport),before.filter(r=>r.pitReport),'PIT cards unchanged in full');
+assert.equal(rows.find(r=>r.id==='PHX-D16-HTF-538-25').lead,'$55,248.53');
+const mutations=[
+ ['unrelated pre-December record field',r=>{r[0].lead='$1';}],
+ ['unrelated December amount',r=>{r[2177].amountUSD+=1;}],
+ ['unrelated December citation',r=>{r[2177].citations[0].url='https://example.invalid/unreviewed';}],
+ ['original omitted',r=>{r.splice(0,1);}],
+ ['original duplicated in place',r=>{r[1]=structuredClone(r[0]);}],
+ ['original duplicated as extra',r=>{r.push(structuredClone(r[0]));}],
+ ['original order changed',r=>{[r[0],r[1]]=[r[1],r[0]];}],
+ ['reviewed addition omitted',r=>{r.pop();}],
+ ['reviewed addition duplicated',r=>{r[r.length-1]=structuredClone(r[r.length-2]);}],
+ ['addition amount changed',r=>{r.find(x=>x.id==='TUC-D23-HTFQ1-917-26').lead='$95,789.96';}],
+ ['addition citation changed',r=>{r.find(x=>x.id==='TUC-D23-HTFQ1-917-26').citations[0].url='https://example.invalid';}],
+ ['addition period changed',r=>{r.find(x=>x.id==='TUC-D23-HTFQ1-917-26').period='Q1 SFY2026';}],
+ ['award FY substituted as spending year',r=>{r.find(x=>x.id==='TUC-D23-HTFQ1-917-26').years=[2023];}],
+ ['held geography invented',r=>{r.find(x=>x.id==='TUC-D23-HTFQ1-917-26').place='MesaCAN local allocation';}],
+ ['canonical Q3 amount overwritten',r=>{r.find(x=>x.id==='PHX-D16-HTF-538-25').lead='$147,206.46';}],
+ ['canonical Q1 wording altered',r=>{r.find(x=>x.id==='project-pub-005').desc+=' Occupancy verified.';}],
+ ['canonical prior citation lost',r=>{r.find(x=>x.id==='PHX-D16-HTF-538-25').citations.shift();}],
+ ['canonical destination changed',r=>{r.find(x=>x.id==='project-pub-005').live+='-duplicate';}],
+ ['PIT card omitted in place',r=>{r[r.findIndex(x=>x.id==='PHX-PIT-REPORT')]=structuredClone(r[0]);}],
+ ['PIT alias changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').recordAliases.push('UNREVIEWED');}],
+ ['PIT year changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').years=[2027];}],
+];
+for(const [label,mutate] of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');}
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2392,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));

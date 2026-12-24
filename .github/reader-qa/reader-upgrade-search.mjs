@@ -10,6 +10,54 @@ import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
 import { decemberAdditions, decemberCoreCount, verifyDecemberInventory } from './dec22-approved-inventory.mjs';
 import { verifyPITPrintGraphics } from './pit-print-graphics.mjs';
 
+// Verify the reviewed Q1 legacy sections before projecting the unchanged historical
+// destination fixture. These are section URLs, not six new Unified Search identities.
+function verifyQ1LegacySections(current) {
+  const reviewed = new Map([
+  [
+    "funding-explorer.html#adoh-q1-title-tucson",
+    "763a0dadb92b02f630c260bdc67819c59283f29e2f5425a6931c225dd829a52e"
+  ],
+  [
+    "funding-explorer.html#adoh-q1-2027-tucson",
+    "87ad78c788c3cf46ecc0c2387ec3d1279a677df62b1e680b2eeb3863062513de"
+  ],
+  [
+    "funding-explorer.html#TUC-D23-HTFQ1-917-26",
+    "e0b11f6f6a23e3b96bb6e1cbf85b3e64920ae3544d56acc6c9171bed0acfa12a"
+  ],
+  [
+    "funding-explorer.html#TUC-D23-HTFQ1-920-24",
+    "cf9a5c92d910b4c3988d2e813c10e4e4e93788f70add78c55028d9194263c52a"
+  ],
+  [
+    "funding-explorer.html#TUC-D23-HTFQ1-925-24",
+    "fa82eda2167108b9e17c18591ff816ec26ed419c3dbed9a92959abd905f17606"
+  ],
+  [
+    "funding-explorer.html#SRC-D23-HTFQ1",
+    "6b58336ef9b6b2d896f216fa429ac2fc719440760233954d7aeec8692d8e79c4"
+  ]
+]);
+  assert.equal(current.records.length,649,'current legacy section count');
+  assert.equal(new Set(current.records.map(r=>r.url)).size,643,'current unique legacy destinations');
+  assert.equal(current.coverage.length,14);
+  assert.equal(new Set(current.coverage.map(r=>r.page)).size,14);
+  for(const {page,records} of current.coverage)
+    assert.equal(current.records.filter(r=>r.url.split('#')[0]===page).length,records,page);
+  for(const [url,digest] of reviewed) {
+    const matches=current.records.filter(r=>r.url===url);
+    assert.equal(matches.length,1,'one reviewed legacy section: '+url);
+    assert.equal(createHash('sha256').update(JSON.stringify(matches[0])).digest('hex'),digest,
+      'exact reviewed legacy section, facts and qualifications: '+url);
+  }
+  return {...current,
+    records:current.records.filter(r=>!reviewed.has(r.url)),
+    coverage:current.coverage.map(row=>({...row,records:row.records-
+      [...reviewed.keys()].filter(url=>url.split('#')[0]===row.page).length})),
+  };
+}
+
 const site = 'https://housingaccountabilityproject.org';
 const manorDestination = site+'/phoenix/records.html#PHX-WEB-028';
 const expectedManorMatches = [
@@ -117,20 +165,20 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the four December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:553, dated:440,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:557, dated:444,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110',
-    'TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','SRC-115',
+    'TUC-D23-HTFQ1-917-26','TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','SRC-115',
     'county-price-funding-2026','Q-012','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
     'FUND-PUB-006','FUND-PUB-005','federal-allocations-2026','lariat-village','limberlost-family-flats',
     'payments-projects-outcomes-2026-11-07','records-clarified-2026-11-07','verified-funding-2026-11-05',
     'SRC-106','County FY27 Q1 memo','SRC-126','SRC-127','SRC-121','SRC-120','county-housing-fy27-q1-2026-11-06',
     'pima-heat-relief-budget-2026-11-19','SRC-D21D-PRIM-PAV','privacy-correction-2026-11-06','rincon-manor-phase-i',
-    'TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
+    'TUC-D23-HTFQ1-920-24','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1690, dated:1464,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1693, dated:1467,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -399,7 +447,8 @@ try {
       assert(await page.locator('#search').isVisible());
       // Read the original inventory as a QA fixture, never as a second reader index.
       const raw=readFileSync(join(built,'assets/search-index.js'),'utf8');
-      const legacy=JSON.parse(raw.split('window.HAP_SEARCH_INDEX=')[1].trim().replace(/;$/,''));
+      const currentLegacy=JSON.parse(raw.split('window.HAP_SEARCH_INDEX=')[1].trim().replace(/;$/,''));
+      const legacy=verifyQ1LegacySections(currentLegacy);
       assert.equal(legacy.records.length,643);
       const extraUrls = new Set(['questions-records.html#FQ-035', ...dec16Funding
         .filter(id=>id.startsWith('TUC-')).map(id=>'funding-explorer.html#'+id.toLowerCase())]);

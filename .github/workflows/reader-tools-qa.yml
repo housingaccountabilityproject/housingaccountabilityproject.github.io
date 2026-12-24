@@ -39,6 +39,8 @@ jobs:
       - run: git diff --exit-code -- assets/category-search-data.js assets/category-search-coverage.js assets/funding-program-names.js
       - name: Ensure generated files are committed
         run: git diff --exit-code -- assets/search-index.js data/search-coverage.json feed.xml
+      - name: Verify exact reviewed ADOH inventory transition
+        run: node .github/reader-qa/adoh-q1-transition-test.mjs
       - name: Build production-equivalent Pages output without deployment
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
         with:
@@ -72,6 +74,8 @@ jobs:
           npx playwright install chromium
       - name: Verify reader upgrade / search on the audited build
         run: node .github/reader-qa/reader-upgrade-search.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-reader-upgrade-search" all
+      - name: Verify source-backed generated funding fragments on the audited build
+        run: node .github/reader-qa/generated-funding-fragments.mjs "$RUNNER_TEMP/hap-q016-pages-output" "$RUNNER_TEMP/hap-generated-funding-fragments"
       - uses: actions/upload-artifact@v4
         if: always() && steps.project_build.outcome == 'success' && steps.browser_setup.outcome == 'success'
         with:

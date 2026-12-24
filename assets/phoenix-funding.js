@@ -68,7 +68,7 @@
     const el = one(field), old = el.value;
     el.replaceChildren();
     if (label) el.add(new Option(label,''));
-    const values = [...new Set(rows.map(r=>r[key]).filter(Boolean))].sort();
+    const values = [...new Set(rows.flatMap(r=>key==='year'?(r.observationYears||[r.year]):[r[key]]).filter(Boolean))].sort();
     if (key === 'year') values.reverse();
     for (const value of values) el.add(new Option(value,value));
     if (values.includes(old)) el.value=old;
@@ -183,7 +183,7 @@
   }
   function results() {
     const matches=data.rows.filter(r=>(tab==='search'||r.section===tab) &&
-      ['program','area','year','stage'].every(k=>!one(k).value || one(k).value===r[k]) &&
+      ['program','area','year','stage'].every(k=>!one(k).value || (k==='year'?(r.observationYears||[r.year]).includes(one(k).value):one(k).value===r[k])) &&
       window.phxFundingMatch(r,one('query').value));
     const start=(page-1)*size;
     visible=matches.slice(start,start+size);

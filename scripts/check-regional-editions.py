@@ -12,6 +12,8 @@ import sys
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / '.github/reader-qa'))
+from generated_funding_fragments import resolves_generated_fragment
 from org_search_preservation import verify_transition
 org_search_preserved_bytes = verify_transition(ROOT, 'f2c023150b60875e1493c5f630cf9871de73bc5c08619d26a5f4f649e979eee3')
 
@@ -727,7 +729,8 @@ def destination(path, href):
         target += 'index.html'
     assert (ROOT / target).is_file(), ('Missing route', path, href)
     if url.fragment and target.endswith('.html'):
-        assert html.parse(str(ROOT / target)).xpath('//*[@id=$id]', id=unquote(url.fragment)), ('Missing deep link', path, href)
+        anchors = html.parse(str(ROOT / target)).xpath('//*[@id=$id]', id=unquote(url.fragment))
+        assert len(anchors) == 1 or (not anchors and resolves_generated_fragment(ROOT, ROOT / target, unquote(url.fragment))), ('Missing deep link', path, href)
     return target
 
 inventory = {'baseline': BASE, 'routes': [], 'records': [], 'preservedFiles': len(protected)}

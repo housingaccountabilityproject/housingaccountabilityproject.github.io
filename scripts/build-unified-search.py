@@ -466,6 +466,10 @@ for key,aliases in december['sourceAliases'].items():
     extension=passages['extensions'].setdefault(key,{})
     extension['sourceAliases']=list(dict.fromkeys(extension.get('sourceAliases',[])+aliases))
 
+from adoh_q1 import apply as apply_adoh_q1, render_pages as render_adoh_q1
+render_adoh_q1(ROOT)
+rows=apply_adoh_q1(rows,ROOT)
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')

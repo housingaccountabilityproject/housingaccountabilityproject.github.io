@@ -20,11 +20,13 @@ jobs:
           node-version: '20'
       - run: python -m pip install -r requirements-dev.txt
       - run: python scripts/check-phoenix-records.py
+      - run: python .github/reader-qa/test-generated-funding-fragments.py
       - name: Install browser test tools
         run: |
           npm install --no-save --package-lock=false playwright@1.65.0
           npx playwright install chromium
       - run: node scripts/test-phoenix-index.mjs
+      - run: node .github/reader-qa/generated-funding-fragments.mjs . /tmp/hap-generated-funding-fragments
       - run: node scripts/test-phoenix-filters.mjs
       - run: node scripts/test-funding-periods.cjs
       - run: node scripts/test-funding-framework.mjs

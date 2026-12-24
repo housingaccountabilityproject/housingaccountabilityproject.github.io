@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "reportingPeriod": "SFY2027 Q1: July 1–September 30, 2026",
+  "filterPolicy": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations.",
+  "sourceURL": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf",
+  "existingNotes": {
+    "project-pub-005": "ADOH’s Q1 SFY2027 report lists $8,100,000 spent from the State Housing Trust Fund for Tucson House contract 435-24 during July 1–September 30, 2026. The grantee-reported output column lists 0 under “Units Created,” against a contract goal of 358. This is quarterly state expenditure; it does not establish total project spending, City receipt, later move-ins or current vacancies.",
+    "PHX-D16-HTF-538-25": "Separately, ADOH’s Q1 SFY2027 report lists $147,206.46 in quarterly State Housing Trust Fund expenditure for contract 538-25 during July 1–September 30, 2026, and 80 grantee-reported individuals assisted against a contract goal of 401. The award-year column is 2024. Keep this observation separate from the earlier Q3 SFY2026 $55,248.53 and 52 individuals; neither observation establishes unique people across quarters, provider cash payments or sustained housing outcomes."
+  },
+  "contracts": [
+    {
+      "Contract number": "412-24",
+      "Project or grantee": "Dahlia Village New Construction",
+      "Source city": "Phoenix",
+      "Fiscal year obligated": "2023",
+      "Quarter HTF expenditure USD": "300000.00",
+      "Output type": "Units Created",
+      "Quarter reported output": "126",
+      "Total projected output": "126",
+      "PDF page": "32",
+      "Source": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "Preliminary geography disposition": "Phoenix named project",
+      "Source ID": "PHX-SRC-D23-HTFQ1",
+      "id": "PHX-D23-HTFQ1-412-24",
+      "scope": "phoenix"
+    },
+    {
+      "Contract number": "912-26",
+      "Project or grantee": "AllThrive365 Maricopa PowerAZ Weatherization",
+      "Source city": "Phoenix",
+      "Fiscal year obligated": "2023",
+      "Quarter HTF expenditure USD": "1168752.58",
+      "Output type": "Households Assisted",
+      "Quarter reported output": "106",
+      "Total projected output": "72",
+      "PDF page": "32",
+      "Source": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "Preliminary geography disposition": "Maricopa named program",
+      "Source ID": "PHX-SRC-D23-HTFQ1",
+      "id": "PHX-D23-HTFQ1-912-26",
+      "scope": "phoenix"
+    },
+    {
+      "Contract number": "917-26",
+      "Project or grantee": "AllThrive365 Tucson PowerAZ Weatherization",
+      "Source city": "Phoenix",
+      "Fiscal year obligated": "2023",
+      "Quarter HTF expenditure USD": "95789.95",
+      "Output type": "Households Assisted",
+      "Quarter reported output": "3",
+      "Total projected output": "23",
+      "PDF page": "32",
+      "Source": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "Preliminary geography disposition": "Tucson named program; grantee address Phoenix",
+      "Source ID": "SRC-D23-HTFQ1",
+      "id": "TUC-D23-HTFQ1-917-26",
+      "scope": "tucson"
+    },
+    {
+      "Contract number": "920-24",
+      "Project or grantee": "Rodeo Addition #4",
+      "Source city": "Tucson",
+      "Fiscal year obligated": "2024",
+      "Quarter HTF expenditure USD": "334488.93",
+      "Output type": "Households Assisted",
+      "Quarter reported output": "18",
+      "Total projected output": "18",
+      "PDF page": "33",
+      "Source": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+      "Preliminary geography disposition": "Tucson/Pima named project",
+      "Source ID": "SRC-D23-HTFQ1",
+      "id": "TUC-D23-HTFQ1-920-24",
+      "scope": "tucson"
+    },
+    {
+      "Contract number": "925-24",
+      "Project or grantee": "COPE Sequoia Transitional Program",
+      "Source city": "Tucson",
+      "Fiscal year obligated": "2024",
+      "Quarter HTF expenditure USD": "1179350.78",
+      "Output type": "Beds Funded",
+      "Quarter reported output": "0",
+      "Total projected output": "28",
+      "PDF page": "33",
+      "Source": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+      "Preliminary geography disposition": "Tucson/Pima named project",
+      "Source ID": "SRC-D23-HTFQ1",
+      "id": "TUC-D23-HTFQ1-925-24",
+      "scope": "tucson"
+    }
+  ]
+}

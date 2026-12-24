@@ -24948,7 +24948,18 @@
       "source": "PHX-SRC-D16-HTFQ3",
       "reviewBatch": "dec16-verified",
       "fragment": "#page=31",
-      "summary": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key). Contract 538-25: $55,248.53 HTF spending in the quarter and 52 individuals reported assisted, as reported by the grantee. Fiscal year obligated 2024."
+      "summary": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key). Contract 538-25: $55,248.53 HTF spending in the quarter and 52 individuals reported assisted, as reported by the grantee. Fiscal year obligated 2024. Separately, ADOH’s Q1 SFY2027 report lists $147,206.46 in quarterly State Housing Trust Fund expenditure for contract 538-25 during July 1–September 30, 2026, and 80 grantee-reported individuals assisted against a contract goal of 401. The award-year column is 2024. Keep this observation separate from the earlier Q3 SFY2026 $55,248.53 and 52 individuals; neither observation establishes unique people across quarters, provider cash payments or sustained housing outcomes.",
+      "observationYears": [
+        "2026",
+        "2027"
+      ],
+      "also": [
+        {
+          "source": "PHX-SRC-D23-HTFQ1",
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "locator": "Q1 SFY2027: July 1–September 30, 2026. PDF p.32 contract 538-25; p.34 key"
+        }
+      ]
     },
     {
       "id": "PHX-FM17-HSC-CEILING",

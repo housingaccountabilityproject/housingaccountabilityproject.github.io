@@ -87,8 +87,10 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a:not(#official-phoenix-records a)').count(),25,
+        assert.equal(await page.locator('main a:not(#official-phoenix-records a):not([href="https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf"]):not([href="funding-explorer.html#adoh-q1-2027-tucson"]):not([href="phoenix/records.html#adoh-q1-2027-phoenix"])').count(),25,
           'Preserve all original Library destinations');
+        assert.deepEqual(await page.locator('main a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).filter(href=>href==='https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf'||href==='funding-explorer.html#adoh-q1-2027-tucson'||href==='phoenix/records.html#adoh-q1-2027-phoenix')),
+          ['https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf','funding-explorer.html#adoh-q1-2027-tucson','phoenix/records.html#adoh-q1-2027-phoenix'], 'exact three reviewed ADOH Library destinations');
         const guide=page.locator('#official-phoenix-records');
         assert.deepEqual(await guide.locator('a').evaluateAll(nodes=>nodes.map(a=>[a.textContent,a.getAttribute('href')])),officialRecords);
         assert.equal(await guide.locator('iframe').count(),0,'External database stays outside HAP');

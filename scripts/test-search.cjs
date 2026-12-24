@@ -94,7 +94,16 @@ const decemberURLs=[
   "questions-records.html#FQ-035"
 ];
 assert.deepEqual(Array.from(data.filter(row=>decemberURLs.includes(row.url)),row=>row.url),decemberURLs);
-assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length - decemberURLs.length, 569);
+const adohURLs = [
+  'funding-explorer.html#adoh-q1-title-tucson',
+  'funding-explorer.html#adoh-q1-2027-tucson',
+  'funding-explorer.html#TUC-D23-HTFQ1-917-26',
+  'funding-explorer.html#TUC-D23-HTFQ1-920-24',
+  'funding-explorer.html#TUC-D23-HTFQ1-925-24',
+  'funding-explorer.html#SRC-D23-HTFQ1'
+];
+assert.deepEqual(Array.from(data.filter(row => adohURLs.includes(row.url)), row => row.url), adohURLs, 'exact six generated ADOH legacy sections');
+assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length - decemberURLs.length - adohURLs.length, 569);
 assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');

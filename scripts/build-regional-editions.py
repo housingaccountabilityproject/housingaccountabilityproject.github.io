@@ -441,8 +441,12 @@ def build(stories):
     import runpy
     runpy.run_path(str(ROOT / 'scripts/build-december-review.py'), run_name='__main__')
     homepage()
+    # Preserve the same reviewed ADOH placements for CLI and direct build() calls.
+    from adoh_q1 import render_pages as render_adoh_q1
+    render_adoh_q1(ROOT)
 
 
 if __name__ == '__main__':
     build(load_stories(Path(sys.argv[1]) if len(sys.argv) > 1 else CATALOG_PATH))
     print('Built five editorial views from canonical story references.')
+

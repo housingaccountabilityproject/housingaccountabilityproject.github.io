@@ -1,0 +1,535 @@
+{
+  "base": "667e2e95f5e100e9402eff40a8e3d55c1e4a53d0",
+  "reviewed_packet_sha256": "65b3e39731ea977f6393a74ae4d5bd3c3cc50a41435bc7574f846c779326ff9d",
+  "canonical_updates": [
+    {
+      "key": "phoenix:PHX-D16-HTF-538-25",
+      "before": {
+        "scope": "phoenix",
+        "id": "PHX-D16-HTF-538-25",
+        "type": "Funding",
+        "region": "Phoenix & Maricopa County",
+        "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "place": "Maricopa County Human Services Department",
+        "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "years": [
+          2026
+        ],
+        "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+        "lead": "$55,248.53",
+        "desc": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key). Contract 538-25: $55,248.53 HTF spending in the quarter and 52 individuals reported assisted, as reported by the grantee. Fiscal year obligated 2024.",
+        "limit": "Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified.",
+        "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31",
+        "locator": "PHX-SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 538-25; p. 33 definitions",
+        "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-D16-HTF-538-25",
+        "related": [
+          "PHX-SRC-D16-HTFQ3"
+        ],
+        "terms": "538-25 SRC-D16-HTFQ3 PHX-D16-HTF-538-25",
+        "program": "State Housing Trust Fund",
+        "key": "phoenix:PHX-D16-HTF-538-25",
+        "extraSources": [],
+        "unknownPeriod": false,
+        "facetValues": [],
+        "citations": [
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31",
+            "label": "PHX-SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 538-25; p. 33 definitions"
+          }
+        ],
+        "historicalLinks": [],
+        "evidenceNotes": [],
+        "filterPairs": [
+          [
+            "Plans & performance reports",
+            "State Housing Trust Fund"
+          ]
+        ],
+        "filterSourceTypes": [
+          "Plans & performance reports"
+        ],
+        "filterPrograms": [
+          "State Housing Trust Fund"
+        ],
+        "recordAliases": [
+          "PHX-D16-HTF-538-25"
+        ]
+      },
+      "after": {
+        "scope": "phoenix",
+        "id": "PHX-D16-HTF-538-25",
+        "type": "Funding",
+        "region": "Phoenix & Maricopa County",
+        "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "place": "Maricopa County Human Services Department",
+        "period": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+        "years": [
+          2026,
+          2027
+        ],
+        "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+        "lead": "$55,248.53",
+        "desc": "Q3 SFY2026: 2026-01-01–2026-03-31 (table key). Contract 538-25: $55,248.53 HTF spending in the quarter and 52 individuals reported assisted, as reported by the grantee. Fiscal year obligated 2024. Separately, ADOH’s Q1 SFY2027 report lists $147,206.46 in quarterly State Housing Trust Fund expenditure for contract 538-25 during July 1–September 30, 2026, and 80 grantee-reported individuals assisted against a contract goal of 401. The award-year column is 2024. Keep this observation separate from the earlier Q3 SFY2026 $55,248.53 and 52 individuals; neither observation establishes unique people across quarters, provider cash payments or sustained housing outcomes.",
+        "limit": "Not annual spending, not allocation, not independently verified housing retention or unduplicated persons. Address is project or grantee location; service boundary and unique-client linkage remain unverified.",
+        "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31",
+        "locator": "PHX-SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 538-25; p. 33 definitions",
+        "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-D16-HTF-538-25",
+        "related": [
+          "PHX-SRC-D16-HTFQ3",
+          "PHX-SRC-D23-HTFQ1"
+        ],
+        "terms": "538-25 SRC-D16-HTFQ3 PHX-D16-HTF-538-25 SFY2027 Q1 July September calendar 2026 PHX-SRC-D23-HTFQ1",
+        "program": "State Housing Trust Fund",
+        "key": "phoenix:PHX-D16-HTF-538-25",
+        "extraSources": [
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+            "locator": "Q1 SFY2027: July 1–September 30, 2026. PDF p.32 contract 538-25; p.34 key",
+            "id": "PHX-SRC-D23-HTFQ1"
+          }
+        ],
+        "unknownPeriod": false,
+        "facetValues": [],
+        "citations": [
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-05/Q3_ADOH_Quarterly_Reports.pdf#page=31",
+            "label": "PHX-SRC-D16-HTFQ3 · ADOH Q3 SFY2026 report; HTF table and key · PDF p. 31 contract 538-25; p. 33 definitions"
+          },
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+            "label": "PHX-SRC-D23-HTFQ1 · Q1 SFY2027, PDF p.32 contract 538-25; p.34 key"
+          }
+        ],
+        "historicalLinks": [],
+        "evidenceNotes": [],
+        "filterPairs": [
+          [
+            "Plans & performance reports",
+            "State Housing Trust Fund"
+          ]
+        ],
+        "filterSourceTypes": [
+          "Plans & performance reports"
+        ],
+        "filterPrograms": [
+          "State Housing Trust Fund"
+        ],
+        "recordAliases": [
+          "PHX-D16-HTF-538-25"
+        ],
+        "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations. Existing primary observation remains Q3 SFY2026: 2026-01-01–2026-03-31 (table key). Q1 is a separately labeled observation in the description."
+      }
+    },
+    {
+      "key": "tucson:project-pub-005",
+      "before": {
+        "scope": "tucson",
+        "id": "project-pub-005",
+        "type": "Projects",
+        "region": "Tucson & Pima County",
+        "title": "Tucson House Renovation",
+        "place": "Tucson · floor-specific renovation records",
+        "period": "See record for dated milestones",
+        "years": [
+          2026
+        ],
+        "stage": "Floor-14 temporary certificate listed · checked November 19, 2026",
+        "lead": "",
+        "desc": "HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced.",
+        "limit": "The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications.",
+        "url": "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+        "locator": "Property workbook · 800502341",
+        "live": "https://housingaccountabilityproject.org/housing-projects.html#project-pub-005",
+        "related": [
+          "SRC-106",
+          "SRC-109",
+          "SRC-110"
+        ],
+        "terms": "Direct link Tucson House Renovation Tucson · floor-specific renovation records What the record says Floor-14 temporary certificate listed · checked November 19, 2026 HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Read the record Project details Property workbook · 800502341  ·  Contract workbook · AZ20RD00005 Place Tucson · floor-specific renovation records Stage & date Floor-14 temporary certificate listed · checked November 19, 2026 Homes HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. Funding record A comparable project-spending total is not established in this summary. The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Reported milestone · October 16, 2026 24 renovated apartments on the 15th floor The City permit page shows an October 15, 2026 application for TC-CFO-1026-00207. The register listed the permit as Issued when reviewed November 7 for temporary occupancy associated with Tucson House’s 15th-floor Level 4 renovation. The issue date remains unverified. The register lists a November 15, 2026 expiration. The October 20 PHA report says the renovation was 30% complete, the 15th floor was finished and residents were moving back. Important limit:  The October 16 announcement’s 24 apartments and 25 households remain unreconciled. Neither the permit register nor the later narrative verifies a completed move count, new admissions or current vacancies. The original certificate and any conditions or renewal still need verification. Source:  F-012 · SRC-106 · SRC-109 · SRC-110 F-012 — Renovation Finding Permit evidence · SRC-109 Research Milestones",
+        "program": "",
+        "key": "tucson:project-pub-005",
+        "facetValues": [],
+        "citations": [
+          {
+            "url": "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+            "label": "Property workbook · 800502341"
+          }
+        ],
+        "historicalLinks": [],
+        "evidenceNotes": [],
+        "filterPairs": [],
+        "filterSourceTypes": [],
+        "filterPrograms": []
+      },
+      "after": {
+        "scope": "tucson",
+        "id": "project-pub-005",
+        "type": "Projects",
+        "region": "Tucson & Pima County",
+        "title": "Tucson House Renovation",
+        "place": "Tucson · floor-specific renovation records",
+        "period": "See record for dated milestones",
+        "years": [
+          2026,
+          2027
+        ],
+        "stage": "Floor-14 temporary certificate listed · checked November 19, 2026",
+        "lead": "",
+        "desc": "HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. ADOH’s Q1 SFY2027 report lists $8,100,000 spent from the State Housing Trust Fund for Tucson House contract 435-24 during July 1–September 30, 2026. The grantee-reported output column lists 0 under “Units Created,” against a contract goal of 358. This is quarterly state expenditure; it does not establish total project spending, City receipt, later move-ins or current vacancies.",
+        "limit": "The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications.",
+        "url": "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+        "locator": "Property workbook · 800502341",
+        "live": "https://housingaccountabilityproject.org/housing-projects.html#project-pub-005",
+        "related": [
+          "SRC-106",
+          "SRC-109",
+          "SRC-110",
+          "SRC-D23-HTFQ1"
+        ],
+        "terms": "Direct link Tucson House Renovation Tucson · floor-specific renovation records What the record says Floor-14 temporary certificate listed · checked November 19, 2026 HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Read the record Project details Property workbook · 800502341  ·  Contract workbook · AZ20RD00005 Place Tucson · floor-specific renovation records Stage & date Floor-14 temporary certificate listed · checked November 19, 2026 Homes HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. Funding record A comparable project-spending total is not established in this summary. ADOH’s Q1 SFY2027 report lists $8,100,000 spent from the State Housing Trust Fund for Tucson House contract 435-24 during July 1–September 30, 2026. The grantee-reported output column lists 0 under “Units Created,” against a contract goal of 358. This is quarterly state expenditure; it does not establish total project spending, City receipt, later move-ins or current vacancies. SRC-D23-HTFQ1: PDF p. 32 contract 435-24; p. 34 key The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Reported milestone · October 16, 2026 24 renovated apartments on the 15th floor The City permit page shows an October 15, 2026 application for TC-CFO-1026-00207. The register listed the permit as Issued when reviewed November 7 for temporary occupancy associated with Tucson House’s 15th-floor Level 4 renovation. The issue date remains unverified. The register lists a November 15, 2026 expiration. The October 20 PHA report says the renovation was 30% complete, the 15th floor was finished and residents were moving back. Important limit:  The October 16 announcement’s 24 apartments and 25 households remain unreconciled. Neither the permit register nor the later narrative verifies a completed move count, new admissions or current vacancies. The original certificate and any conditions or renewal still need verification. Source:  F-012 · SRC-106 · SRC-109 · SRC-110 F-012 — Renovation Finding Permit evidence · SRC-109 Research Milestones SFY2027 Q1 July September calendar 2026 SRC-D23-HTFQ1",
+        "program": "",
+        "key": "tucson:project-pub-005",
+        "facetValues": [],
+        "citations": [
+          {
+            "url": "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+            "label": "Property workbook · 800502341"
+          },
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+            "label": "SRC-D23-HTFQ1 · Q1 SFY2027, PDF p.32 contract 435-24; p.34 key"
+          }
+        ],
+        "historicalLinks": [],
+        "evidenceNotes": [],
+        "filterPairs": [],
+        "filterSourceTypes": [],
+        "filterPrograms": [],
+        "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations. Existing primary observation remains See record for dated milestones. Q1 is a separately labeled observation in the description."
+      }
+    }
+  ],
+  "additions": [
+    {
+      "scope": "tucson",
+      "id": "SRC-D23-HTFQ1",
+      "type": "Sources",
+      "region": "Tucson & Pima County",
+      "title": "ADOH SFY2027 Q1: HTF expenditure table and key",
+      "place": "Arizona Department of Housing",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Official quarterly report",
+      "lead": "",
+      "desc": "Regional source reference to the same original statewide PDF; IDs are not two distinct documents or additive funding.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "locator": "PDF pp.32–33 table; p.34 key",
+      "live": "https://housingaccountabilityproject.org/funding-explorer.html#SRC-D23-HTFQ1",
+      "related": [],
+      "terms": "SRC-D23-HTFQ1 HTF Housing Trust Fund Q1 SFY2027",
+      "program": "State Housing Trust Fund",
+      "key": "tucson:SRC-D23-HTFQ1",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "label": "ADOH report PDF pp.32–34"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-SRC-D23-HTFQ1",
+      "type": "Sources",
+      "region": "Phoenix & Maricopa County",
+      "title": "ADOH SFY2027 Q1: HTF expenditure table and key",
+      "place": "Arizona Department of Housing",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Official quarterly report",
+      "lead": "",
+      "desc": "Regional source reference to the same original statewide PDF; IDs are not two distinct documents or additive funding.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "locator": "PDF pp.32–33 table; p.34 key",
+      "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-SRC-D23-HTFQ1",
+      "related": [],
+      "terms": "PHX-SRC-D23-HTFQ1 HTF Housing Trust Fund Q1 SFY2027",
+      "program": "State Housing Trust Fund",
+      "key": "phoenix:PHX-SRC-D23-HTFQ1",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "label": "ADOH report PDF pp.32–34"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": []
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D23-HTFQ1-412-24",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "Dahlia Village New Construction — HTF Q1 SFY2027",
+      "place": "Phoenix named project",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "lead": "$300,000.00",
+      "desc": "Contract 412-24: $300,000.00 spent from the State Housing Trust Fund during July 1–September 30, 2026 (SFY2027 Q1). Award fiscal year 2023. Grantee-reported quarterly output: 126 units created, against a contract goal of 126. These are the report’s separate expenditure and output columns, not a cost per outcome or proof that this quarter’s expenditure produced this quarter’s output.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "locator": "PDF p.32 contract 412-24; p.34 key",
+      "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-D23-HTFQ1-412-24",
+      "related": [
+        "PHX-SRC-D23-HTFQ1"
+      ],
+      "terms": "PHX-D23-HTFQ1-412-24 412-24 SFY2027 Q1 calendar 2026",
+      "program": "State Housing Trust Fund",
+      "key": "phoenix:PHX-D23-HTFQ1-412-24",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "label": "PHX-SRC-D23-HTFQ1 PDF p.32; p.34 key"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": [],
+      "unknownPeriod": false,
+      "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations."
+    },
+    {
+      "scope": "phoenix",
+      "id": "PHX-D23-HTFQ1-912-26",
+      "type": "Funding",
+      "region": "Phoenix & Maricopa County",
+      "title": "AllThrive365 Maricopa PowerAZ Weatherization — HTF Q1 SFY2027",
+      "place": "Maricopa named program",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "lead": "$1,168,752.58",
+      "desc": "Contract 912-26: $1,168,752.58 spent from the State Housing Trust Fund during July 1–September 30, 2026 (SFY2027 Q1). Award fiscal year 2023. Grantee-reported quarterly output: 106 households assisted, against a contract goal of 72. These are the report’s separate expenditure and output columns, not a cost per outcome or proof that this quarter’s expenditure produced this quarter’s output.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "locator": "PDF p.32 contract 912-26; p.34 key",
+      "live": "https://housingaccountabilityproject.org/phoenix/records.html#PHX-D23-HTFQ1-912-26",
+      "related": [
+        "PHX-SRC-D23-HTFQ1"
+      ],
+      "terms": "PHX-D23-HTFQ1-912-26 912-26 SFY2027 Q1 calendar 2026",
+      "program": "State Housing Trust Fund",
+      "key": "phoenix:PHX-D23-HTFQ1-912-26",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "label": "PHX-SRC-D23-HTFQ1 PDF p.32; p.34 key"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": [],
+      "unknownPeriod": false,
+      "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations."
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D23-HTFQ1-917-26",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "AllThrive365 Tucson PowerAZ Weatherization — HTF Q1 SFY2027",
+      "place": "Tucson named program; grantee address Phoenix",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "lead": "$95,789.95",
+      "desc": "Contract 917-26: $95,789.95 spent from the State Housing Trust Fund during July 1–September 30, 2026 (SFY2027 Q1). Award fiscal year 2023. Grantee-reported quarterly output: 3 households assisted, against a contract goal of 23. These are the report’s separate expenditure and output columns, not a cost per outcome or proof that this quarter’s expenditure produced this quarter’s output.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+      "locator": "PDF p.32 contract 917-26; p.34 key",
+      "live": "https://housingaccountabilityproject.org/funding-explorer.html#TUC-D23-HTFQ1-917-26",
+      "related": [
+        "SRC-D23-HTFQ1"
+      ],
+      "terms": "TUC-D23-HTFQ1-917-26 917-26 SFY2027 Q1 calendar 2026",
+      "program": "State Housing Trust Fund",
+      "key": "tucson:TUC-D23-HTFQ1-917-26",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+          "label": "SRC-D23-HTFQ1 PDF p.32; p.34 key"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": [],
+      "unknownPeriod": false,
+      "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations."
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D23-HTFQ1-920-24",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "Rodeo Addition #4 — HTF Q1 SFY2027",
+      "place": "Tucson/Pima named project",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "lead": "$334,488.93",
+      "desc": "Contract 920-24: $334,488.93 spent from the State Housing Trust Fund during July 1–September 30, 2026 (SFY2027 Q1). Award fiscal year 2024. Grantee-reported quarterly output: 18 households assisted, against a contract goal of 18. These are the report’s separate expenditure and output columns, not a cost per outcome or proof that this quarter’s expenditure produced this quarter’s output.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+      "locator": "PDF p.33 contract 920-24; p.34 key",
+      "live": "https://housingaccountabilityproject.org/funding-explorer.html#TUC-D23-HTFQ1-920-24",
+      "related": [
+        "SRC-D23-HTFQ1"
+      ],
+      "terms": "TUC-D23-HTFQ1-920-24 920-24 SFY2027 Q1 calendar 2026",
+      "program": "State Housing Trust Fund",
+      "key": "tucson:TUC-D23-HTFQ1-920-24",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+          "label": "SRC-D23-HTFQ1 PDF p.33; p.34 key"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": [],
+      "unknownPeriod": false,
+      "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations."
+    },
+    {
+      "scope": "tucson",
+      "id": "TUC-D23-HTFQ1-925-24",
+      "type": "Funding",
+      "region": "Tucson & Pima County",
+      "title": "COPE Sequoia Transitional Program — HTF Q1 SFY2027",
+      "place": "Tucson/Pima named project",
+      "period": "SFY2027 Q1: July 1–September 30, 2026",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "Quarterly reported HTF expenditure + grantee-reported output",
+      "lead": "$1,179,350.78",
+      "desc": "Contract 925-24: $1,179,350.78 spent from the State Housing Trust Fund during July 1–September 30, 2026 (SFY2027 Q1). Award fiscal year 2024. Grantee-reported quarterly output: 0 beds funded, against a contract goal of 28. These are the report’s separate expenditure and output columns, not a cost per outcome or proof that this quarter’s expenditure produced this quarter’s output.",
+      "limit": "State expenditure and grantee-reported quarterly output. No recipient cash payment, unique people across quarters, occupancy, vacancies, placements or sustained retention established. Do not add unlike output categories or treat contract goals as delivered results.",
+      "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+      "locator": "PDF p.33 contract 925-24; p.34 key",
+      "live": "https://housingaccountabilityproject.org/funding-explorer.html#TUC-D23-HTFQ1-925-24",
+      "related": [
+        "SRC-D23-HTFQ1"
+      ],
+      "terms": "TUC-D23-HTFQ1-925-24 925-24 SFY2027 Q1 calendar 2026",
+      "program": "State Housing Trust Fund",
+      "key": "tucson:TUC-D23-HTFQ1-925-24",
+      "citations": [
+        {
+          "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+          "label": "SRC-D23-HTFQ1 PDF p.33; p.34 key"
+        }
+      ],
+      "filterPrograms": [
+        "State Housing Trust Fund"
+      ],
+      "filterSourceTypes": [
+        "Plans & performance reports"
+      ],
+      "filterPairs": [
+        [
+          "Plans & performance reports",
+          "State Housing Trust Fund"
+        ]
+      ],
+      "facetValues": [],
+      "unknownPeriod": false,
+      "periodExplanation": "2026 indexes calendar expenditure year; 2027 indexes explicitly labeled SFY2027. Award fiscal year is descriptive, not a spending-year facet. No quarter totals across observations."
+    }
+  ]
+}
