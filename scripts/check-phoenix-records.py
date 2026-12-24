@@ -11,6 +11,8 @@ from datetime import date
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / '.github/reader-qa'))
+from generated_funding_fragments import resolves_generated_fragment
 data = json.loads((ROOT / 'data/phoenix-records.json').read_text())
 page = html.parse(str(ROOT / 'phoenix/records.html'))
 records = data['records']
@@ -244,7 +246,8 @@ for doc_path in sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'phoenix'
             dest /= 'index.html'
         assert dest.exists(), (doc_path, href)
         if url.fragment:
-            assert html.parse(str(dest)).xpath('//*[@id=$id]', id=unquote(url.fragment)), (doc_path, href)
+            anchors = html.parse(str(dest)).xpath('//*[@id=$id]', id=unquote(url.fragment))
+            assert len(anchors) == 1 or (not anchors and resolves_generated_fragment(ROOT, dest, unquote(url.fragment))), (doc_path, href)
 outputs = [ROOT / 'data/phoenix-records.json', ROOT / 'phoenix/index.html', ROOT / 'phoenix/records.html', ROOT / 'phoenix/projects.html', ROOT / 'phoenix/questions.html', ROOT / 'phoenix/comparisons.html', ROOT / 'phoenix/projects/moreland.html', ROOT / 'phoenix/corrections.html']
 before = [hashlib.sha256(p.read_bytes()).digest() for p in outputs]
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-phoenix-records.py')], check=True)

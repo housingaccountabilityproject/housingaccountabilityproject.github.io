@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const bytes=readFileSync(new URL('./adoh-q1-transition.json',import.meta.url));
+assert.equal(createHash('sha256').update(bytes).digest('hex'),'5057ac9b3a3b9383cf865d058681e736f4960087fbdcf8657f12cc690b11efac','exact reviewed ADOH transition fixture');
+const transition=JSON.parse(bytes);
+export const adohAdditions=transition.additions;
+export const adohCoreCount=2257+adohAdditions.length;
+// Validate the entire current delta first. Only an exact reviewed transition
+// can be reversed for predecessor tests; no field, ID or record is ignored.
+export function predecessorBeforeADOH(rows){
+ assert.equal(rows.length,adohCoreCount,'exact current core count');
+ assert.equal(new Set(rows.map(r=>r.key)).size,adohCoreCount,'no duplicate keys');
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,adohCoreCount,'no duplicate regional IDs');
+ assert.deepEqual(rows.slice(2257),adohAdditions,'all seven additions, every field and order');
+ const prior=structuredClone(rows.slice(0,2257));
+ for(const update of transition.canonical_updates){
+  const index=prior.findIndex(r=>r.key===update.key);
+  assert(index>=0,'canonical predecessor is present');
+  assert.deepEqual(prior[index],update.after,'canonical update matches the reviewed full record');
+  prior[index]=structuredClone(update.before);
+ }
+ return prior;
+}

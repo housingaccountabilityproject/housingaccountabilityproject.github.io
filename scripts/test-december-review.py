@@ -34,7 +34,7 @@ for region in pit['regions']:
   for key in ['sheltered','unsheltered']+(['sos'] if region['scope']=='phoenix' else [])+['total']:
    cell=d.xpath('//table[@data-region=$scope]//tr[@data-year=$year]/td[@data-field=$field]',scope=region['scope'],year=str(row['year']),field=key)
    assert len(cell)==1 and cell[0].text_content()==('—' if row[key] is None else format(row[key],','))
-funding=[r for r in rows[2177:] if r['type']=='Funding'];assert len(funding)==53
+funding=[r for r in rows[2177:2257] if r['type']=='Funding'];assert len(funding)==53
 assert sum(r['amountUSD'] for r in funding if 'OP-' in r['id'])==1039303
 assert sum(r['amountUSD'] for r in funding if 'FSS26' in r['id'])==1502554
 assert sum(r['amountUSD'] for r in funding if 'EFSP-43' in r['id'])==1789349

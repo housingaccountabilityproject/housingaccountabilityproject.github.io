@@ -71,6 +71,7 @@ for(const width of [390,768,1280]) {
  await page.getByRole('button',{name:'Show all research',exact:true}).click();
  await page.locator('#latest-updates > ol > li').first().getByRole('link').click();
  assert(page.url().endsWith('#craycroft-council-vote-2026-11-09'));
+ await page.waitForLoadState('load');
  assert(await page.locator('#craycroft-council-vote-2026-11-09').isVisible());
  assert((await page.locator('#craycroft-council-vote-2026-11-09').textContent()).includes('6–0 vote adopting Resolution 24206'));
  assert((await page.locator('#craycroft-council-vote-2026-11-09').textContent()).includes('does not establish bond closing'));

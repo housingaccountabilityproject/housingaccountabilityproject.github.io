@@ -305,3 +305,7 @@ def render(data):
 
 if __name__ == '__main__':
  build()
+
+# Reapply the additive quarterly section after this browser is regenerated.
+from adoh_q1 import render_pages as render_adoh_q1
+render_adoh_q1(ROOT)

@@ -5,6 +5,8 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE='e34c2bad8fa5f46cb46411e8900c5ff5b5762560'
 def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def legacy_projection(rows):
+ from adoh_q1_review_projection import predecessor_before_adoh
+ rows=predecessor_before_adoh(rows)
  expected=json.loads((ROOT/'data/december-evidence-records.json').read_text())['records']
  pins=json.loads((ROOT/'data/december-review-pins.json').read_text())
  assert digest(expected)==pins['additions_sha256'],'Unreviewed December data'
