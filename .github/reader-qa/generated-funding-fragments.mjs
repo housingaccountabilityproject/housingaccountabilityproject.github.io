@@ -16,7 +16,12 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   for(const t of targets){
    const check=async()=>{
-    const anchor=page.locator('[id="'+t.id+'"]');assert.equal(await anchor.count(),1);assert(await anchor.isVisible());
+    const anchor=page.locator('[id="'+t.id+'"]');
+    // Hash activation renders the canonical record asynchronously. Wait for that
+    // semantic state, then retain the strict uniqueness and content assertions.
+    await page.waitForURL(origin+'/'+t.path+'#'+t.id);
+    await anchor.first().waitFor({state:'visible'});
+    assert.equal(await anchor.count(),1);assert(await anchor.isVisible());
     const text=await anchor.innerText();assert(text.includes(t.record.period));
     assert(text.includes(Number(t.record.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})));
     if(t.record.summary)assert(text.includes(t.record.summary));
