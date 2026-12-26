@@ -52,7 +52,7 @@ export async function followLibraryRoute(page, region, topic) {
   assert(routes[topic],'Known collection');
   if(topic==='Sources')await page.locator('.mocksources > details.mockgroup > summary').click();
   const group=topic==='Sources'?'.mocksources':'.mockhero nav';
-  const link=page.locator(group+' a[href="'+routes[topic]+'"]').and(page.getByRole('link',{name:topic==='Sources'?'Browse original source records':topic,exact:true}));
+  const link=page.locator(group+' a[href="'+routes[topic]+'"]').and(page.getByRole('link',{name:topic==='Sources'?'Browse Phoenix source records':topic,exact:true}));
   await link.waitFor();
   assert.equal(await link.count(),1,region+' '+topic+' has one overview destination');
   await link.click();

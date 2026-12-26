@@ -36,10 +36,16 @@ for r in source:
         rows.append(mk(scope,r['id'],typ,r['title'],r.get('place') or r.get('agency',''),period,[int(y) for y in (r.get('programPeriod',{}).get('years',[]) if r['category']=='funding' else r.get('years',[])) if str(y).isdigit()],r.get('label') or r.get('kind',''),lead,rawsummary,r.get('caveats',[]),original.get('url',''),original.get('title',''),r['url'],r.get('sourceIds',[]),' '.join(map(clean,[r.get('aliases',[]),r.get('notes',[]),r.get('metadata',[]),r.get('topics',[])])), ' · '.join(r.get('programs',[])),scope+':'+r['key']))
 # Source register includes official documents referenced by other Phoenix records.
 p=load('data/phoenix-records.json');existing={(r['scope'],r['id']) for r in rows}
+# The dated overview appendix remains available for historical bookmarks. Source
+# cards in the canonical Phoenix records browser carry the same notes and links.
+overview_source_ids={n.get('id').removeprefix('source-') for n in html.parse(str(ROOT/'phoenix/index.html')).xpath('//*[@id="sources"]//li[starts-with(@id,"source-")]')}
+canonical_source_ids={n.get('id').removeprefix('source-') for n in html.parse(str(ROOT/'phoenix/records.html')).xpath('//*[@id and starts-with(@id,"source-")]')}
+assert overview_source_ids <= canonical_source_ids
+
 for s in p['sources']:
     if ('phoenix',s['id']) in existing: continue
     meta=s.get('metadata',{}); years=[int(y) for y in meta.get('reporting_years',[]) if str(y).isdigit()]
-    rows.append(mk('phoenix',s['id'],'Sources',s['title'],meta.get('agency',''),meta.get('date_basis',''),years,'Official source','',s.get('note',''),'Source metadata and any limits remain attached to the linked HAP record.',s['url'],s.get('note',''),absolute(s.get('page_url',''),SITE+'phoenix/'),[],clean(meta),clean(meta.get('programs',[]))))
+    rows.append(mk('phoenix',s['id'],'Sources',s['title'],meta.get('agency',''),meta.get('date_basis',''),years,'Official source','',s.get('note',''),'Source metadata and any limits remain attached to the linked HAP record.',s['url'],s.get('note',''),absolute(('records.html#source-'+s['id']) if s['id'] in overview_source_ids else s.get('page_url',''),SITE+'phoenix/'),[],clean(meta),clean(meta.get('programs',[]))))
 # The funding register contains official source IDs that are not in the 69-row narrative crosswalk.
 for sid, item in load('_data/tucson_funding.json')['sources'].items():
     if ('tucson',sid) in existing: continue

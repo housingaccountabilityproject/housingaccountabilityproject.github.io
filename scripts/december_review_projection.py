@@ -13,6 +13,25 @@ def legacy_projection(rows):
  assert len(expected)==pins['additions_count']==80
  baseline=json.loads(subprocess.check_output(['git','show',BASE+':assets/unified-search-data.js'],cwd=ROOT).decode().split('=',1)[1].split(';\n',1)[0])
  assert len(baseline)==2177 and digest(baseline)==pins['baseline_sha256']
+ # Reconstruct the pinned historical snapshot on a copy. First require the
+ # exact full #182 and #183 records and each approved current source route.
+ current={r['key']:r for r in rows}
+ previous={r['key']:r for r in baseline}
+ corrections=('tucson:project-pub-002','phoenix:phoenix:resource-motel-eligibility')
+ assert digest([r for r in rows if r['key'] in corrections])=='12341d496c00008890e445fab7c63e14828e7b4f84213336eae6da66ef7a7f03'
+ for key in corrections:
+  for field in (('url','locator','citations') if key==corrections[0] else ('desc',)):
+   current[key][field]=previous[key][field]
+ for sid in (
+ 'PHX-HAMC-003', 'PHX-EXT-PROJECT-005', 'PHX-TEMPE-002',
+ 'PHX-TEMPE-003', 'PHX-TEMPE-004', 'PHX-AZ-003',
+ 'PHX-EXT-PROJECT-116', 'PHX-EXT-PROJECT-117', 'PHX-ON-PROJECT-102',
+ 'PHX-ON-PROJECT-103', 'PHX-ON-US-001'
+ ):
+  r=current['phoenix:'+sid]
+  root='https://housingaccountabilityproject.org/phoenix/'
+  assert (r['scope'],r['type'],r['id'],r['live'])==('phoenix','Sources',sid,root+'records.html#source-'+sid)
+  r['live']=root+'index.html#source-'+sid
  assert rows==baseline+expected,'Unexpected prior row, removal, order, addition or field mutation'
  assert len({r['key'] for r in rows})==len(rows)
  assert len({(r['scope'],r['id']) for r in rows})==len(rows)

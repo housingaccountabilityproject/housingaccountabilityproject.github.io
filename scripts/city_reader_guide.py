@@ -369,7 +369,7 @@ def phoenix_page_navigation(output):
         (r'<section class="wrap"><h2>Source-Checked Research Notes · November 19, 2026', '<section class="wrap" id="phoenix-research-notes-nov19"><h2>Source-Checked Research Notes · November 19, 2026'),
         (r'<section class="wrap"><h2>Source Notes · November 19, 2026', '<section class="wrap" id="phoenix-source-notes-nov19"><h2>Source Notes · November 19, 2026'),
         (r'(<section id="sources" class="section"><div class="wrap sources"><div><span class="eyebrow accent">06 / Sources &amp; method</span><h2>Sources and method</h2>)',
-         r'\g<1><div class="phoenix-source-choices"><a href="records.html#view-source">Browse original source records</a><a href="#phoenix-overview-method">Read the method on this page</a><a href="#phoenix-page-contents">Back to On this page</a></div>'),
+         r'\g<1><div class="phoenix-source-choices"><a href="../search.html">Search records across both regions</a><a href="records.html#view-source">Browse Phoenix source records</a><a href="../research.html#standards">How we evaluate evidence</a><a href="#phoenix-page-contents">Back to On this page</a></div>'),
         (r'<p>Each finding above links directly to its official source\.', '<p id="phoenix-overview-method">Each finding above links directly to its official source.'),
         (r'</head>', style + script + '</head>'),
         (r'</main>', '</div></div></div></main>'),

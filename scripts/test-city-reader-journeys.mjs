@@ -60,7 +60,7 @@ try {
       assert.equal(await footer.getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
       await openNavigation(page);
       assert.deepEqual(await page.locator('.hap-primary > *').evaluateAll(nodes=>nodes.map(n=>n.tagName==='DETAILS'?n.querySelector('summary').textContent:n.textContent)),['Regions','Research & Reports','Search Records','Housing Help']);
-      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Research Library','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','Point-in-Time homelessness reports','December funding and service reports','Federal homelessness funding court tracker']);
+      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Research Library','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','Point-in-Time homelessness reports','December funding and service reports','Federal homelessness funding court tracker','How we evaluate evidence']);
       assert.equal(await page.locator('.hap-primary > a').evaluate(a=>a.pathname),'/search.html');
       const reports=page.locator('.hap-primary > details').nth(1);
       await reports.locator(':scope > summary').click();
