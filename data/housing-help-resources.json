@@ -104,7 +104,7 @@
     "description": [
       "Federal homelessness definitions generally include a motel stay paid for by a charity or government program as emergency shelter. Maricopa County’s future provider solicitation also allows hotel or motel vouchers when congregate emergency shelter is unavailable."
     ],
-    "limitation": "These records do not establish how a specific local intake office assesses a household, whether vouchers are available now, or whether a household will be placed.",
+    "limitation": "These records do not establish how a specific local intake office assesses a household, whether vouchers are available now, or whether a household will be placed. County source access checked December 24, 2026: document 124877 returned HTTP 404. Its historical citation to PDF pages 5 and 20 is retained, but those pages could not be reopened. This link failure does not establish current intake status or household eligibility.",
     "links": [
       {
         "title": "Federal definition",

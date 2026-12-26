@@ -30,6 +30,14 @@ cray.url=historicalURL;
 cray.locator=historicalLabel;
 cray.citations[0].url=historicalURL;
 cray.citations[0].label=historicalLabel;
+// WEB-404-03 changes only this reviewed description. Preserve the historical
+// digest by reversing that exact transition in the historical clone only.
+const motel=historicalBaseline.filter(row=>row.key==='phoenix:phoenix:resource-motel-eligibility');
+assert.equal(motel.length,1,'exact existing motel reference');
+const historicalMotelDescription="Federal homelessness definitions generally include a motel stay paid for by a charity or government program as emergency shelter. Maricopa County’s future provider solicitation also allows hotel or motel vouchers when congregate emergency shelter is unavailable.";
+const motelAccessNote="County source access checked December 24, 2026: document 124877 returned HTTP 404. Its historical citation to PDF pages 5 and 20 is retained, but those pages could not be reopened. This link failure does not establish current intake status or household eligibility.";
+assert.equal(motel[0].desc,historicalMotelDescription+' '+motelAccessNote,'exact reviewed current motel description');
+motel[0].desc=historicalMotelDescription;
 assert.equal(digest(historicalBaseline),'249caa3ef72876287aba2e4ff0711d0666fe1ac3dda0fa619f1e00f041926331','every historical original field remains pinned after exact reviewed citation transition');
 assert.equal(decemberAdditions.length,80,'exact approved additions');
 assert.equal(digest(decemberAdditions),'86a8b7a25cc9885bc652a7f49f8f2e3f3c2b0e050c67398be40e4ac801382180','every approved new field remains pinned');
