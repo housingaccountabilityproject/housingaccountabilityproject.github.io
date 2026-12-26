@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render reviewed evidence and PIT charts/tables from their canonical JSON."""
 from pathlib import Path
-import json,html,re
+import json,html,re,hashlib
 from lxml import html as lh
 import site_menu
 R=Path(__file__).resolve().parents[1]
@@ -12,10 +12,12 @@ css='''*{box-sizing:border-box}body{font:17px/1.6 system-ui,sans-serif;color:#17
 def page(title,body):
  library=lh.parse(str(R/'library.html'))
  path='point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html'
+ menu_css_version=hashlib.sha256((R/'assets/site-menu.css').read_bytes()).hexdigest()[:12]
  header=site_menu.header(path)
  analytics=lh.tostring(library.xpath('//script[@data-goatcounter]')[0],encoding='unicode')
  utility=lh.tostring(library.xpath('//footer//div[@class="hap-utility"]')[0],encoding='unicode')
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Housing Accountability Project</title><link rel="canonical" href="https://housingaccountabilityproject.org/'+('point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html')+'"><link rel="alternate" type="application/atom+xml" href="feed.xml" title="HAP research updates"><link rel="stylesheet" href="assets/site-menu.css"><script src="assets/site-menu.js" defer></script><link rel="stylesheet" href="assets/december-reports.css"></head><body class="arizona" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main" tabindex="-1">'+body+'</main><footer><p>Housing Accountability Project · Public research with original sources and stated limits.</p><a href="library.html">Research Library</a>'+utility+'</footer>'+analytics+'</body></html>\n'
+ output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Housing Accountability Project</title><link rel="canonical" href="https://housingaccountabilityproject.org/'+('point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html')+'"><link rel="alternate" type="application/atom+xml" href="feed.xml" title="HAP research updates"><link rel="stylesheet" href="assets/site-menu.css"><script src="assets/site-menu.js" defer></script><link rel="stylesheet" href="assets/december-reports.css"></head><body class="arizona" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main" tabindex="-1">'+body+'</main><footer><p>Housing Accountability Project · Public research with original sources and stated limits.</p><a href="library.html">Research Library</a>'+utility+'</footer>'+analytics+'</body></html>\n'
+ return output.replace('href="assets/site-menu.css"', 'href="assets/site-menu.css?v='+menu_css_version+'"', 1)
 (R/'assets/december-reports.css').write_text(css+'\n')
 pit=load('data/point-in-time-counts.json');body='<div class="intro"><p class="meta">Research Library / Homelessness outcomes</p><h1>Point-in-Time homelessness counts</h1><p>Historical one-night counts, original source reports and documented counting methods for both regions.</p><nav class="jumps" aria-label="Report sections"><a href="#tucson-pima">Tucson &amp; Pima</a><a href="#phoenix-maricopa">Phoenix &amp; Maricopa</a><a href="#methods">Methods and limits</a></nav><p class="meta">Sources checked '+esc(pit['observedAtTucson'])+'.</p><button class="print-control" type="button" onclick="window.print()">Print / Save full report PDF</button></div>'
 for region in pit['regions']:
