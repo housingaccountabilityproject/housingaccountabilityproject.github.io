@@ -84,7 +84,18 @@ legacy=json.JSONDecoder().raw_decode((ROOT/'assets/search-index.js').read_text()
 original=Counter(route(row['url']) for row in legacy)
 covered={route(row['live']) for row in r if urlsplit(row['live']).netloc in ('','housingaccountabilityproject.org','housingaccountabilityproject.github.io')}
 review=data('_data/unified-public-passages.json')
-assert len(review)==225 and set(review)==set(original)-covered
+# Two ADOH headings are verified legacy context for four existing core rows.
+# Pin the exact content just as reader-upgrade-search does. No new cards.
+import hashlib
+headings={
+ 'funding-explorer.html#adoh-q1-title-tucson':'763a0dadb92b02f630c260bdc67819c59283f29e2f5425a6931c225dd829a52e',
+ 'funding-explorer.html#adoh-q1-2027-tucson':'87ad78c788c3cf46ecc0c2387ec3d1279a677df62b1e680b2eeb3863062513de'
+}
+for url,pin in headings.items():
+ entry,=[item for item in legacy if item['url']==url]
+ assert hashlib.sha256(json.dumps(entry,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==pin
+assert len(review)==225 and not set(review)&headings.keys()
+assert set(review)|headings.keys()==set(original)-covered
 assert {url for url,entry in review.items() if entry.get('history')}=={url for url in review if original[url]>1}
 cards=passages['cards']
 assert len({row['key'] for row in r+cards})==len(r)+len(cards)

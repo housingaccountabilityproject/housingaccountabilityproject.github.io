@@ -16,7 +16,27 @@ assert.equal(decemberBaseline.length,2177,'reviewed #175 core inventory');
 // WEB-CRAY-02: reverse only the exact reviewed citation correction for
 // the historical #175 digest; current inventory still requires the corrected
 // fields and every other field, order, record and citation remains pinned.
-const historicalBaseline=structuredClone(decemberBaseline);
+// Check the eleven reviewed destinations before projecting the older URLs
+// solely for historical hashes. Full current rows are still compared below.
+const routeIDs=[
+ 'PHX-HAMC-003', 'PHX-EXT-PROJECT-005', 'PHX-TEMPE-002',
+ 'PHX-TEMPE-003', 'PHX-TEMPE-004', 'PHX-AZ-003',
+ 'PHX-EXT-PROJECT-116', 'PHX-EXT-PROJECT-117', 'PHX-ON-PROJECT-102',
+ 'PHX-ON-PROJECT-103', 'PHX-ON-US-001'
+];
+function priorSourceRoutes(rows) {
+ const copy=structuredClone(rows);
+ for(const id of routeIDs) {
+  const hits=copy.filter(r=>r.key==='phoenix:'+id);
+  assert.equal(hits.length,1,id);
+  const row=hits[0], root='https://housingaccountabilityproject.org/phoenix/';
+  assert.deepEqual([row.scope,row.id,row.type,row.live],
+   ['phoenix',id,'Sources',root+'records.html#source-'+id],id+' canonical source');
+  row.live=root+'index.html#source-'+id;
+ }
+ return copy;
+}
+const historicalBaseline=priorSourceRoutes(decemberBaseline);
 const craycroft=historicalBaseline.filter(row=>row.key==='tucson:project-pub-002');
 assert.equal(craycroft.length,1,'exact existing Craycroft identity');
 const cray=craycroft[0];
@@ -53,13 +73,15 @@ export function verifyDecemberInventory(rows) {
  assert.equal(new Set(rows.map(row=>row.scope+':'+row.id)).size,2257,'unique predecessor regional IDs');
  assert.deepEqual(rows.filter(row=>row.pitReport).map(row=>[row.id,row.type]),
   [['TUC-PIT-REPORT','Sources'],['PHX-PIT-REPORT','Sources']],'exactly two consolidated PIT source cards');
- return rows.slice(0,2177);
+ return priorSourceRoutes(rows.slice(0,2177));
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)&&process.argv[2]==='--self-test') {
  const rows=parseIndex(readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url),'utf8'));
  assert.equal(verifyDecemberInventory(rows).length,2177);
  const mutations=[
+  ['old overview route',copy=>{copy.find(r=>r.id===routeIDs[0]).live='https://housingaccountabilityproject.org/phoenix/index.html#source-'+routeIDs[0];}],
+  ['unrelated source field',copy=>{copy.find(r=>r.id===routeIDs[1]).url='https://example.invalid/';}],
   ['old field',copy=>{copy[0].lead='$1';}],
   ['new amount',copy=>{copy[2177].amountUSD+=1;}],
   ['new citation',copy=>{copy[2177].citations[0].url='https://example.invalid/unreviewed';}],
@@ -75,5 +97,5 @@ if(process.argv[1]===fileURLToPath(import.meta.url)&&process.argv[2]==='--self-t
   ['Craycroft wrong first citation',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').citations[0].url=historicalURL;}],
  ];
  for(const [label,mutate]of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' rejected');}
- console.log('PASS exact predecessor pins plus two full-record ADOH updates and seven exact additions; all thirteen unapproved mutations rejected');
+ console.log('PASS exact predecessor pins plus two full-record ADOH updates and seven exact additions; all fifteen unapproved mutations rejected');
 }

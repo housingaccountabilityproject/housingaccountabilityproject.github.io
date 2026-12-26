@@ -326,7 +326,11 @@ try {
       assert.notEqual(await locator.getAttribute('open'), null, 'already-open source note stays open');
       const navigation = page.getByRole('navigation', {name: 'Main menu', exact:true});
       await openNavigation(page);
-      assert.equal(await navigation.locator('a').count(), 11);
+      assert.equal(await navigation.locator('a').count(), 12);
+      const research=navigation.locator('details').nth(1);
+      await research.locator('summary').press('Enter');
+      assert.equal(await research.getByRole('link',{name:'How we evaluate evidence',exact:true}).evaluate(a=>a.pathname+a.hash),'/research.html#standards');
+      await page.keyboard.press('Escape');
       await followLibraryRoute(page,'phoenix','Projects');
       assert(page.url().endsWith('/phoenix/projects.html'));
     }

@@ -36,6 +36,7 @@ def header(page):
         ('Point-in-Time homelessness reports', 'point-in-time.html'),
         ('December funding and service reports', 'december-evidence.html'),
         ('Federal homelessness funding court tracker', 'hud-coc-funding-court-tracker.html'),
+        ('How we evaluate evidence', 'research.html#standards'),
     ])
     return (f'<header class="hap-menu-head"><div class="hap-menu-shell"><a class="hap-brand brand-home" href="{relative(page, "index.html")}" '
             f'aria-label="Housing Accountability Project home"><img src="{relative(page, "assets/brand/logo-mark.svg")}" alt="" width="46" height="46">'
