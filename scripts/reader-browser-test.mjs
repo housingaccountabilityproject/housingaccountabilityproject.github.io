@@ -131,7 +131,7 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:1280,zoom:1},{width:1280,zo
  const more=page.locator('.hap-primary .hap-dropdown').first(),summary=more.locator('summary');
  await summary.focus();await page.keyboard.press('Enter');assert.notEqual(await more.getAttribute('open'),null);
  await page.keyboard.press('Enter');assert.equal(await more.getAttribute('open'),null);
- await summary.click();await more.getByRole('link',{name:'Tucson & Pima',exact:true}).click();
+ await summary.click();await more.getByRole('link',{name:'Tucson & Pima County',exact:true}).click();
  assert(page.url().endsWith('/tucson.html'));await page.goBack();assert(page.url().endsWith('/index.html'));
  console.log('Homepage heading and keyboard navigation',JSON.stringify({width,zoom,...metrics}));
  await page.close();

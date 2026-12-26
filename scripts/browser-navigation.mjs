@@ -5,6 +5,12 @@ export async function openNavigation(page) {
   const toggle=page.locator('.hap-menu-toggle');
   if(await toggle.isVisible()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
 }
+export async function openResearchMenu(page) {
+  await openNavigation(page);
+  const menu=page.locator('.hap-primary > details').filter({has:page.getByText('Research & Reports',{exact:true})});
+  assert.equal(await menu.count(),1);
+  if(await menu.getAttribute('open')===null) await menu.locator(':scope > summary').click();
+}
 export async function closeNavigation(page) {
   const toggle=page.locator('.hap-menu-toggle');
   if(await toggle.getAttribute('aria-expanded')==='true')await toggle.click();
@@ -23,11 +29,11 @@ export async function selectSearchRegion(page, scope) {
 
 // Readers can still reach each original collection through the regional overview.
 export async function followLibraryRoute(page, region, topic) {
-  await openNavigation(page);
+  await openResearchMenu(page);
   await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).click();
   await page.waitForURL(url=>url.pathname==='/library.html');
   if(topic==='Search'){
-    const search=page.getByRole('link',{name:'Search records',exact:true});
+    const search=page.locator('main').getByRole('link',{name:'Search records',exact:true});
     assert.equal(await search.count(),1);
     assert.equal(await search.getAttribute('href'),'/search.html');
     await search.click();
