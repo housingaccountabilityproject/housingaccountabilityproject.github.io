@@ -326,7 +326,7 @@ try {
       assert.notEqual(await locator.getAttribute('open'), null, 'already-open source note stays open');
       const navigation = page.getByRole('navigation', {name: 'Main menu', exact:true});
       await openNavigation(page);
-      assert.equal(await navigation.locator('a').count(), 5);
+      assert.equal(await navigation.locator('a').count(), 11);
       await followLibraryRoute(page,'phoenix','Projects');
       assert(page.url().endsWith('/phoenix/projects.html'));
     }
