@@ -145,7 +145,15 @@ function priorInventory(all,aliases) {
   assert.equal(placementHash(added),'56787aba3a6ecf6d528098a86507091b9b7ad7885d283d51c42a0a19a745cd1f',
     'exact December IDs, key, region, type, destination, primary source and year');
   assert.deepEqual(aliases, [['tucson:tucson:'+shelterId, ['phoenix:tucson:'+shelterId]]]);
+  const craycroft = all.filter(([key])=>key==='tucson:project-pub-002');
+  assert.equal(craycroft.length,1,'exact existing Craycroft placement');
+  assert.equal(craycroft[0][5],
+    'https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-',
+    'exact reviewed current Craycroft primary URL');
   const prior = all.filter(([,id])=>!decemberIds.has(id)).flatMap(fields=>{
+    // Restore only the reviewed URL in the historical placement projection.
+    if (fields[0]==='tucson:project-pub-002')
+      return [fields.with(5,'https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/')];
     if (fields[0]==='tucson:SRC-328') {
       assert.equal(fields[6],'2020','City FY2020 Single Audit');
       return [fields.with(6,'')];
