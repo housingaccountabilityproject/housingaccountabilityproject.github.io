@@ -13,7 +13,24 @@ export const decemberAdditions=JSON.parse(readFileSync(new URL('../../data/decem
 // uses a shallow checkout, so its historical commit object is not required.
 export const decemberBaseline=predecessorBeforeADOH(parseIndex(readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url),'utf8'))).slice(0,2177);
 assert.equal(decemberBaseline.length,2177,'reviewed #175 core inventory');
-assert.equal(digest(decemberBaseline),'249caa3ef72876287aba2e4ff0711d0666fe1ac3dda0fa619f1e00f041926331','every original field remains pinned');
+// WEB-CRAY-02: reverse only the exact reviewed citation correction for
+// the historical #175 digest; current inventory still requires the corrected
+// fields and every other field, order, record and citation remains pinned.
+const historicalBaseline=structuredClone(decemberBaseline);
+const craycroft=historicalBaseline.filter(row=>row.key==='tucson:project-pub-002');
+assert.equal(craycroft.length,1,'exact existing Craycroft identity');
+const cray=craycroft[0];
+const correctedURL='https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-';
+const correctedLabel='City of Tucson · Craycroft Towers and Lee Street Duplexes · August 2026 notice';
+assert.deepEqual([cray.url,cray.locator,cray.citations[0].url,cray.citations[0].label],
+ [correctedURL,correctedLabel,correctedURL,correctedLabel],'exact reviewed current Craycroft citation');
+const historicalURL='https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/';
+const historicalLabel='City construction permit TC-COM-0625-01140';
+cray.url=historicalURL;
+cray.locator=historicalLabel;
+cray.citations[0].url=historicalURL;
+cray.citations[0].label=historicalLabel;
+assert.equal(digest(historicalBaseline),'249caa3ef72876287aba2e4ff0711d0666fe1ac3dda0fa619f1e00f041926331','every historical original field remains pinned after exact reviewed citation transition');
 assert.equal(decemberAdditions.length,80,'exact approved additions');
 assert.equal(digest(decemberAdditions),'86a8b7a25cc9885bc652a7f49f8f2e3f3c2b0e050c67398be40e4ac801382180','every approved new field remains pinned');
 assert.deepEqual(['Funding','Sources','Findings'].map(type=>decemberAdditions.filter(row=>row.type===type).length),[53,24,3]);
@@ -43,7 +60,12 @@ if(process.argv[1]===fileURLToPath(import.meta.url)&&process.argv[2]==='--self-t
   ['extra record',copy=>{copy.push(structuredClone(copy.at(-1)));}],
   ['PIT alias',copy=>{copy.find(r=>r.id==='PHX-PIT-REPORT').recordAliases.push('UNREVIEWED');}],
   ['PIT year',copy=>{copy.find(r=>r.id==='PHX-PIT-REPORT').years=[2027];}],
+  ['Craycroft prior wrong URL',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').url=historicalURL;}],
+  ['Craycroft altered label',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').locator='Unreviewed label';}],
+  ['Craycroft unrelated second citation',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').citations[1].url='https://example.invalid';}],
+  ['Craycroft altered finding',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').desc+=' Unreviewed outcome.';}],
+  ['Craycroft wrong first citation',copy=>{copy.find(r=>r.key==='tucson:project-pub-002').citations[0].url=historicalURL;}],
  ];
  for(const [label,mutate]of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' rejected');}
- console.log('PASS exact predecessor pins plus two full-record ADOH updates and seven exact additions; all eight unapproved mutations rejected');
+ console.log('PASS exact predecessor pins plus two full-record ADOH updates and seven exact additions; all thirteen unapproved mutations rejected');
 }

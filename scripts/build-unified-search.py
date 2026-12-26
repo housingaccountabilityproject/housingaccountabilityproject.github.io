@@ -470,6 +470,16 @@ from adoh_q1 import apply as apply_adoh_q1, render_pages as render_adoh_q1
 render_adoh_q1(ROOT)
 rows=apply_adoh_q1(rows,ROOT)
 
+# Correct the primary citation for this project only. Shared Q-009 remains unchanged.
+cray=[r for r in rows if r['key']=='tucson:project-pub-002']
+assert len(cray)==1
+cray=cray[0]
+assert cray['url']=='https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/'
+assert cray['locator']==cray['citations'][0]['label']=='City construction permit TC-COM-0625-01140'
+assert cray['citations'][0]['url']==cray['url']
+cray['url']=cray['citations'][0]['url']='https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-'
+cray['locator']=cray['citations'][0]['label']='City of Tucson · Craycroft Towers and Lee Street Duplexes · August 2026 notice'
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
