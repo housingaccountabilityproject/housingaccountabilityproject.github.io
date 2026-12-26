@@ -59,8 +59,16 @@ try {
       assert.deepEqual(await footer.locator('.hap-utility a').allTextContents(),['About','Contact','Privacy','Updates feed']);
       assert.equal(await footer.getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
       await openNavigation(page);
-      assert.deepEqual(await page.locator('.hap-primary > details > summary').allTextContents(),['Regions','Housing Help']);
-      assert.deepEqual(await page.locator('.hap-primary > a').allTextContents(),['Research Library']);
+      assert.deepEqual(await page.locator('.hap-primary > *').evaluateAll(nodes=>nodes.map(n=>n.tagName==='DETAILS'?n.querySelector('summary').textContent:n.textContent)),['Regions','Research & Reports','Search Records','Housing Help']);
+      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Research Library','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','Point-in-Time homelessness reports','December funding and service reports','Federal homelessness funding court tracker']);
+      assert.equal(await page.locator('.hap-primary > a').evaluate(a=>a.pathname),'/search.html');
+      const reports=page.locator('.hap-primary > details').nth(1);
+      await reports.locator(':scope > summary').click();
+      const reportBox=await reports.locator('div').boundingBox();
+      assert(reportBox.x>=0 && reportBox.x+reportBox.width<=width+1,path+' Research & Reports menu fits');
+      await page.keyboard.press('Escape');
+      assert.equal(await reports.getAttribute('open'),null);
+      assert(await reports.locator('summary').evaluate(n=>n===document.activeElement));
       await closeNavigation(page);
       if(width===320)pageIds.set(path,new Set(await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id))));
       assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),`${path} overflow at ${width}`);
@@ -105,7 +113,7 @@ try {
     assert.deepEqual(appearance[0],appearance[1],'both cities share a theme');
     await openNavigation(page);
     await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
-    await page.locator('.hap-primary').getByRole('link',{name:'Tucson & Pima',exact:true}).click();
+    await page.locator('.hap-primary').getByRole('link',{name:'Tucson & Pima County',exact:true}).click();
     assert(page.url().endsWith('/tucson.html'));
     await followLibraryRoute(page,'tucson','Overview');
     assert(page.url().endsWith('/tucson/index.html'));
@@ -120,7 +128,7 @@ try {
     assert.equal(await page.locator('#q').inputValue(),'');
     await openNavigation(page);
     await page.locator('.hap-primary .hap-dropdown').first().locator('summary').click();
-    await page.locator('.hap-primary').getByRole('link',{name:'Phoenix & Maricopa',exact:true}).click();
+    await page.locator('.hap-primary').getByRole('link',{name:'Phoenix & Maricopa County',exact:true}).click();
     assert(page.url().endsWith('/phoenix.html'));
     await followLibraryRoute(page,'phoenix','Overview');
     assert(page.url().endsWith('/phoenix/index.html'));

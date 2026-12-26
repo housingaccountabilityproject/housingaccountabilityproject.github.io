@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {mkdirSync,existsSync} from 'node:fs';
 import {chromium} from 'playwright';
-import {openNavigation} from './browser-navigation.mjs';
+import {openNavigation,openResearchMenu} from './browser-navigation.mjs';
 import {assertReaderContrast} from './reader-contrast.mjs';
 
 const base='http://127.0.0.1:8790';
@@ -39,6 +39,8 @@ try{
     assert(await toggle.evaluate(node=>node===document.activeElement));
     await openNavigation(page);await page.setViewportSize({width:1280,height:900});
     await page.waitForFunction(()=>document.querySelector('.hap-menu-toggle').getAttribute('aria-expanded')==='false');
+    assert(await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Search Records',exact:true}).isVisible());
+    await openResearchMenu(page);
     assert(await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).isVisible());
     assert(!await page.locator('main').evaluate(node=>node.inert));await page.close();
   }

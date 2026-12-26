@@ -110,7 +110,7 @@ for(const {width,zoom} of [{width:320,zoom:1},{width:390,zoom:1},{width:1280,zoo
  await openNavigation(page);
  const help=page.locator('.hap-primary .hap-dropdown').filter({has:page.getByText('Housing Help',{exact:true})});
  await help.locator('summary').click();
- await help.getByRole('link',{name:'Tucson housing help',exact:true}).click();assert(page.url().endsWith('/housing-help.html'));
+ await help.getByRole('link',{name:'Tucson & Pima County housing help',exact:true}).click();assert(page.url().endsWith('/housing-help.html'));
  assert.deepEqual(errors,[]);await page.close();console.log('PASS organization browser',JSON.stringify({width,zoom,pages:pages.length}));
 }
 // Validate the deliverable itself, not just its source pages.

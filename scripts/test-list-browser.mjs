@@ -218,10 +218,10 @@ try{
   }
   await page.goto(base+'/phoenix/projects/moreland.html');
   assert.equal(await page.locator('nav[aria-label="Main menu"]').count(),1);
-  assert.equal(await page.getByRole('link',{name:'Phoenix & Maricopa',exact:true,includeHidden:true}).getAttribute('href'),'../../phoenix.html');
+  assert.equal(await page.locator('nav[aria-label="Main menu"]').getByRole('link',{name:'Phoenix & Maricopa County',exact:true,includeHidden:true}).getAttribute('href'),'../../phoenix.html');
   await page.goto(base+'/tucson/index.html');
   assert.equal(await page.locator('nav[aria-label="Main menu"]').count(),1);
-  assert.equal(await page.getByRole('link',{name:'Tucson & Pima',exact:true,includeHidden:true}).getAttribute('href'),'../tucson.html');
+  assert.equal(await page.locator('nav[aria-label="Main menu"]').getByRole('link',{name:'Tucson & Pima County',exact:true,includeHidden:true}).getAttribute('href'),'../tucson.html');
  }
  // Complete-index action is deliberately distinct from ordinary reports and clears filters.
  await page.goto(base+'/evidence.html');await page.locator('#search').fill('CDBG');
