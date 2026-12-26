@@ -193,6 +193,16 @@ def verify_inventory(root=ROOT):
         '55f0d3186bb9f5c0c7fc9c02d9887d12e9b6ed795ba7f7e65d1def10ec540cd0'
     ), 'Changed reviewed One Stop addendum'
     historical = historical.replace(payments, payments.replace(addendum, '', 1), 1)
+    # Verify the exact reviewed Craycroft inspection addendum.
+    craycroft_pattern = r'<section id="craycroft-towers-board-action-2026-11-18"[^>]*>.*?</section>'
+    craycroft, = re.findall(craycroft_pattern, historical, re.S)
+    marker = '<p>December 26, 2026 update • Tucson approved a development-plan revision'
+    assert craycroft.count(marker) == 1, 'Missing or duplicated reviewed Craycroft addendum'
+    addendum = re.search(re.escape(marker) + r'.*?</p>', craycroft, re.S).group()
+    assert hashlib.sha256(addendum.encode()).hexdigest() == (
+        '7b2c38b041c257d86c2a5f75b466c62709a6e10477b7d66a962a7fa0bd217948'
+    ), 'Changed reviewed Craycroft addendum'
+    historical = historical.replace(craycroft, craycroft.replace('\n' + addendum, '', 1), 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         if entry['id'] == OPINION_ID:
