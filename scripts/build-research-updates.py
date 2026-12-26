@@ -171,6 +171,18 @@ def verify_inventory(root=ROOT):
         old_shell, = re.findall(pattern, saved, re.S)
         current_shell, = re.findall(pattern, historical, re.S)
         historical = historical.replace(current_shell, old_shell, 1)
+    # Verify the exact reviewed FY2025 addendum before reconstructing the
+    # historical entry for the unchanged inventory checks below.
+    outcomes_pattern = r'<article id="housing-outcomes-2026-11-05-1500">.*?</article>'
+    outcomes, = re.findall(outcomes_pattern, historical, re.S)
+    marker = '\n<p>December 26, 2026 update • The HUD HDX reports'
+    assert outcomes.count(marker) == 1, 'Missing or duplicated reviewed outcomes addendum'
+    prefix, tail = outcomes.split(marker)
+    addendum = marker + tail.removesuffix('</article>')
+    assert hashlib.sha256(addendum[1:].encode()).hexdigest() == (
+        '11a34a87f30895c3995f33888c753a7fb72e485bdbb1ef1b49f3eb0190f378bf'
+    ), 'Changed reviewed outcomes addendum'
+    historical = historical.replace(outcomes, prefix + '</article>', 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         if entry['id'] == OPINION_ID:
