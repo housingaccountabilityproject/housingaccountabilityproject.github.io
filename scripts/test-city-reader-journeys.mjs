@@ -65,7 +65,7 @@ try {
       const reports=page.locator('.hap-primary > details').nth(1);
       await reports.locator(':scope > summary').click();
       const reportBox=await reports.locator('div').boundingBox();
-      assert(reportBox.x>=0 && reportBox.x+reportBox.width<=width+1,path+' Research & Reports menu fits');
+      assert(reportBox.x>=0 && reportBox.x+reportBox.width<=width+1,path+' Research & Reports menu fits at '+width+'px: '+JSON.stringify(reportBox));
       await page.keyboard.press('Escape');
       assert.equal(await reports.getAttribute('open'),null);
       assert(await reports.locator('summary').evaluate(n=>n===document.activeElement));
