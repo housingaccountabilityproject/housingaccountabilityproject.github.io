@@ -183,6 +183,16 @@ def verify_inventory(root=ROOT):
         '11a34a87f30895c3995f33888c753a7fb72e485bdbb1ef1b49f3eb0190f378bf'
     ), 'Changed reviewed outcomes addendum'
     historical = historical.replace(outcomes, prefix + '</article>', 1)
+    # Verify the exact reviewed One Stop grant-period addendum.
+    payments_pattern = r'<article id="payments-projects-outcomes-2026-11-07">.*?</article>'
+    payments, = re.findall(payments_pattern, historical, re.S)
+    marker = '<p data-feed-exclude="true">December 26, 2026 update • The O'
+    assert payments.count(marker) == 1, 'Missing or duplicated reviewed One Stop addendum'
+    addendum = re.search(re.escape(marker) + r'.*?</p>', payments, re.S).group()
+    assert hashlib.sha256(addendum.encode()).hexdigest() == (
+        '55f0d3186bb9f5c0c7fc9c02d9887d12e9b6ed795ba7f7e65d1def10ec540cd0'
+    ), 'Changed reviewed One Stop addendum'
+    historical = historical.replace(payments, payments.replace(addendum, '', 1), 1)
     doc = html.fromstring(historical)
     for entry in inventory['entries']:
         if entry['id'] == OPINION_ID:
