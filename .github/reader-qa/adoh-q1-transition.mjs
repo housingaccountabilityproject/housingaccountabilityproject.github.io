@@ -9,8 +9,13 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
- // Verify the exact county source suffix, then run the unchanged ADOH checks.
- assert.equal(rows.length,adohCoreCount+2);
+ // Verify the exact Gila River card and county source suffix before the unchanged ADOH checks.
+ assert.equal(rows.length,adohCoreCount+3);
+ const gila=rows.at(-1);
+ assert.equal(gila.key,'phoenix:GRIC-IHBG-2026-03','exact Gila River identity');
+ assert.equal(createHash('sha256').update(JSON.stringify(gila)).digest('hex'),
+  '905bfe7ba37ea7d25bebddc61bef3134b581ab54afb85b1e5f13d501ce742f96','all approved Gila River fields');
+ rows=rows.slice(0,-1);
  assert.equal(new Set(rows.map(r=>r.key)).size,adohCoreCount+2);
  assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,adohCoreCount+2);
  assert.equal(createHash('sha256').update(JSON.stringify(rows.slice(adohCoreCount))).digest('hex'),
