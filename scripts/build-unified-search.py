@@ -521,6 +521,15 @@ add_county_report(
     locator='CR-15 Table 3, p. 13. Section 3 Table 18, p. 37. PR-26 lines 15 and 27, pp. 85–86.',
     terms='Consolidated Annual Performance and Evaluation Report')
 
+# One approved tribal-reported source card; geography and limits stay with the figures.
+g = load('data/next-evidence-context.json')['gilaRiver']
+add_county_report(
+    'phoenix', g['id'], 'gila-river-ihbg-2026-03', g['source_url'],
+    title=g['title'], place=g['geography'], period='FY2026 · October 1, 2025–September 30, 2026',
+    years=[2026], stage='Tribal performance report', desc=g['wording'],
+    limit='The report does not establish a county split, new move-ins or housing retention.',
+    locator=g['locator'], terms=g['recipient']+' · '+g['grant']+' · project '+g['project']+' · IHBG')
+
 # Restore the archived One Pima edition only on the three reviewed Search records.
 # Keep the former County addresses as historical links and the revision distinct.
 for change in load('_data/one-pima-b1-citations.json'):

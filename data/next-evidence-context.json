@@ -62,5 +62,20 @@
       }
     ],
     "limits": "Exhibit B-1, PDF pp.117–119 (printed96–98). Note2 p.120 explains the budgetary basis and lease/subscription exceptions; Note4 p.121 attributes major Grants Fund variances to reduced federal revenue and anticipated grant expenditures not incurred. Program-level payments, housing outcomes and FY2026 Single Audit/SEFA remain unverified. No additive housing-spending total is presented."
+  },
+  "gilaRiver": {
+    "id": "GRIC-IHBG-2026-03",
+    "title": "Gila River FY2026 tenant-based rental assistance",
+    "record_type": "Source card",
+    "recipient": "Gila River Pima-Maricopa Indian Community",
+    "grant": "55IT0401760",
+    "project": "2026-03",
+    "period_start": "2025-10-01",
+    "period_end": "2026-09-30",
+    "geography": "Maricopa and Pinal counties combined",
+    "administrator": "Department of Community Housing",
+    "wording": "The Gila River Pima-Maricopa Indian Community’s FY2026 performance report lists $535,800 in Indian Housing Block Grant expenditure for tenant-based rental assistance, against $576,000 planned. It reports 80 households served and 80 planned across Maricopa and Pinal counties combined. These are tribal-reported figures for October 1, 2025–September 30, 2026. The report does not establish a county split, new move-ins or housing retention.",
+    "source_url": "https://www.mygilariver.com/view/download.php/department-of-community-housing-programs/user_file_68",
+    "locator": "PDF pp. 10, 19, project 2026-03, §1.9 and §5 columns O/Q"
   }
 }
