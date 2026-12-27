@@ -32,6 +32,11 @@ def period(row):
             'evidence': [{'locator': c['locator'], 'url': c['url']} for c in row['citations']]}
 
 
+def reader_limit(row):
+    # Keep dated link availability separate from fiscal-period evidence.
+    return ' '.join(filter(None, [row['limit'], row.get('accessNote')]))
+
+
 def add_search_records(data):
     # Replace the generated projection on rebuild. Keep the original narrative entries.
     records = [r for r in data['records'] if not r.get('tucsonFunding')]
@@ -56,7 +61,7 @@ def add_search_records(data):
             'yearNote': row['period'], 'programPeriod': period(row),
             'summary': [row['amount'] if row.get('reviewBatch') else
                         f"{row['amount']} · {row['measure']} · {row['area']}"],
-            'caveats': [row['limit']], 'notes': [], 'metadata': [], 'label': row['measure'],
+            'caveats': [reader_limit(row)], 'notes': [], 'metadata': [], 'label': row['measure'],
             'url': url, 'contextUrl': url, 'links': [], 'aliases': row['aliases'],
             'originals': [original(c) for c in row['citations']],
             'sourceIds': [c['source'] for c in row['citations']], 'raw': {},
@@ -76,7 +81,7 @@ def article(row):
 <p class="measure">{row['amount']}</p>
 <p class="tf-area">{escape(row['area'])}</p>{measures}
 <div class="fact">{citations}{aliases}</div>
-<p class="limit">{escape(row['limit'])}</p>
+<p class="limit">{escape(reader_limit(row))}</p>
 </article>'''
 
 

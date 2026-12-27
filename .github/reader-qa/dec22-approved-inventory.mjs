@@ -26,6 +26,16 @@ const routeIDs=[
 ];
 function priorSourceRoutes(rows) {
  const copy=structuredClone(rows);
+ // Pin the selected HUD notes by key and full wording before checking history.
+ const primary=' On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding.';
+ const supporting=primary.replace('primary source','supporting source');
+ const noted=copy.filter(r=>r.limit?.endsWith(primary)||r.limit?.endsWith(supporting));
+ assert.equal(noted.length,90);
+ assert.equal(digest(noted.map(r=>[r.key,r.limit])),'5edc1c0dc446721c463dce80d34bb7ff19f538b898990c625f48703938504a0f','exact HUD access decisions');
+ for(const r of noted) {
+  const tail=r.limit.endsWith(primary)?primary:supporting;
+  r.limit=r.limit.slice(0,-tail.length);
+ }
  for(const id of routeIDs) {
   const hits=copy.filter(r=>r.key==='phoenix:'+id);
   assert.equal(hits.length,1,id);

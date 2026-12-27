@@ -7,6 +7,14 @@ def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=Fal
 def legacy_projection(rows):
  from adoh_q1_review_projection import predecessor_before_adoh
  rows=predecessor_before_adoh(rows)
+ # Check every selected HUD key and complete limit before historical comparison.
+ primary=' On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding.'
+ supporting=primary.replace('primary source','supporting source')
+ noted=[r for r in rows if (r.get('limit') or '').endswith((primary,supporting))]
+ assert len(noted)==90 and digest([[r['key'],r['limit']] for r in noted])=='5edc1c0dc446721c463dce80d34bb7ff19f538b898990c625f48703938504a0f','Exact HUD access decisions'
+ for r in noted:
+  tail=primary if r['limit'].endswith(primary) else supporting
+  r['limit']=r['limit'][:-len(tail)]
  expected=json.loads((ROOT/'data/december-evidence-records.json').read_text())['records']
  pins=json.loads((ROOT/'data/december-review-pins.json').read_text())
  assert digest(expected)==pins['additions_sha256'],'Unreviewed December data'
