@@ -92,7 +92,7 @@
 .org-quick { display:flex; gap:5px; flex-wrap:wrap; margin:14px 0 8px }
 .org-quick button { flex:auto; min-height:44px; padding:6px 9px; border:1px solid #90afa6; background:#fffefa; border-radius:7px; color:#154c43; font-size:.895rem; font-weight:700 }
 .org-quick button:hover,.org-quick button:focus-visible { background:#dcece7 }
-.org-quick button:first-child { background:#18584f; border-color:#18584f; color:white }
+.org-quick button[aria-pressed="true"] { background:#18584f; border-color:#18584f; color:white }
 #providers .org-asof { font-size:.875rem; color:#405957 }
 .org-profile .org-funding,.org-profile .org-services { margin:20px 0 }
 #providers .org-profile h2 { font-size:1.5rem }
@@ -131,7 +131,7 @@
 @media (max-width:640px) {
  .org-quick { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
  .org-quick button { grid-column:span 2; padding-inline:4px }
- .org-quick button:nth-child(n+4) { grid-column:span 3 }
+ .org-quick button:nth-child(n+3) { grid-column:span 3 }
  .city-site.city-design:has(.org-profile) .city-page-banner { height:44px }
 }
 @media (min-width:641px) {
@@ -165,3 +165,16 @@
  #print-sheet .org-print h2 { font-size:14pt }
  #print-sheet .org-print h3 { font-size:11pt }
 }
+
+.org-quick button[aria-pressed="true"] { text-decoration:underline; text-underline-offset:4px }
+#providers :is(.org-inquiry,.org-empty,.org-context) { background:#ecf3ee; border-left:4px solid #18584f; padding:12px 14px; margin:12px 0; overflow-wrap:anywhere }
+#providers .org-context { background:#fff5de; border-color:#90611c }
+#providers :is(.org-inquiry,.org-empty) p { margin:6px 0 }
+#providers .org-inquiry h3 { font:700 1.25rem/1.2 Georgia,serif; margin:6px 0 }
+#providers #org-funding:focus { outline:2px solid #18584f; outline-offset:3px; scroll-margin-top:12px }
+#providers .org-quick button { line-height:1.25; padding:8px 6px }
+@media(max-width:700px){
+ #providers .org-quick button { grid-column:span 3; font-size:clamp(13px,4vw,15px); padding-inline:2px }
+ #providers .org-quick { display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) }
+}
+@media print { .org-inquiry { break-inside:avoid } }

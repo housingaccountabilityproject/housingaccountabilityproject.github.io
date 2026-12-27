@@ -29,6 +29,13 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const unique=xs=>[...new Set(xs)];
  const cutoff=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(data.reviewedThrough));
+ const {byRelationship,questionIndex}=data.accountability;
+ const categories={all:'All records',funding:'Funding',projects:'Projects',payments:'Payments',outcomes:'Outcomes',questions:'Open questions'};
+ const decisions=i=>i.relations.map(id=>byRelationship[id]);
+ const questionsFor=i=>unique(decisions(i).flatMap(a=>a.questions));
+ const questionKeys=items=>unique(items.flatMap(questionsFor));
+ const applies=(i,mode)=>mode==='all'||(mode==='questions'?questionsFor(i).length>0:
+   decisions(i).some(a=>mode==='payments'?a.spendingContext:a.categories.includes(mode)));
  const organizations=data.providers.map(p=>{
    const records=new Map();
    for(const rel of data.links.filter(x=>x.provider===p.id && x.status==='verified')){
@@ -63,18 +70,18 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      '<div class="org-action"><strong>'+count(p.items.length)+'</strong><a class="org-primary" href="'+href(p)+'">View funding &amp; outcomes <span aria-hidden="true">→</span></a></div></article>';
  }
  function backlinks(r){
-   const found=organizations.filter(p=>p.items.some(i=>i.r.key===r.key));
-   return found.length?'<p class="org-reciprocal">'+found.map(p=>'<a href="'+href(p)+'">Provider profile · '+esc(p.name)+'</a>').join(' · ')+'</p>':'';
+   const found=organizations.filter(p=>p.items.some(i=>i.r.key===r.key||questionsFor(i).includes(r.key)));
+   return found.length?'<p class="org-reciprocal">'+found.map(p=>'<a href="'+href(p)+(questionIndex[r.key]?'&amp;view=questions':'')+'">'+(questionIndex[r.key]?'Related project · ':'Provider profile · ')+esc(p.name)+'</a>').join(' · ')+'</p>':'';
  }
  function suggest(value,region,otherFilters){
    const matches=normalize(value).length>=3&&!otherFilters?organizations.filter(p=>label(p,value)&&(!region||p.regions.includes(region))):[];
    el('org-match').innerHTML=matches.length?'<p class="kicker">Organizations &amp; Providers</p>'+matches.map(compact).join(''):'';
  }
- let profile=null,visible=[],directoryState={q:'',region:''},profileState={},pages={};
+ let profile=null,visible=[],directoryState={q:'',region:''},profileState={},pages={},modes={},eligible=[];
  el('org-match').addEventListener('click',e=>{
    const a=e.target.closest('.org-primary');if(!a)return;
    const id=new URLSearchParams(a.hash.slice(1)).get('provider');
-   pages[id]=0;profileState[id]=[el('region').value,'',''];
+   modes[id]='all';pages[id]=0;profileState[id]=[el('region').value,'',''];
  });
  const regionOk=(p,region)=>!region||p.regions.includes(region);
  function bar(back,title){
@@ -96,7 +103,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      el('org-total').textContent=found.length+' organization'+(found.length===1?'':'s');
      el('org-results').innerHTML=found.length?found.map(compact).join(''):'<p>No matching organization. Try a different name or region.</p>';
    }
-   q.oninput=update;area.onchange=()=>{profileState={};pages={};update()};update();
+   q.oninput=update;area.onchange=()=>{profileState={};pages={};modes={};update()};update();
  }
  const term=i=>i.r.period===i.period||i.r.period.startsWith(i.period+' · ')?i.r.period:i.period;
  function evidence(item){
@@ -128,11 +135,31 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      '<p><a href="'+esc(r.live)+'">Published section · '+esc(r.id)+'</a></p>'+
      '<h4>Sources and locators</h4><ul>'+evidence(i)+'</ul></div></details></article>';
  }
- const gaps=[
-   ['Expenditures & payments','These records do not verify a provider payment, federal outlay or audited expenditure for the linked activity. An award or agreement cap is a different measure. Missing payment information does not mean zero.'],
-   ['Performance & outcomes','The linked records do not establish how many people received services, moved into housing or stayed housed. Capacity cannot show how many people were served.'],
-   ['Open questions & evidence','What did the provider receive and spend for each agreement or award? Which aggregate outcomes cover the same project and period? Check the evidence under each record for the issuing agency, original document and locator.']
- ];
+ const descriptions={
+   all:'Each record appears once here. Categories overlap. Do not add amounts across stages or periods.',
+   funding:'Check the stage on each record. A reservation, an award and an agreement cap mean different things. None proves payment.',
+   projects:'Named projects, programs and services. A program listing alone cannot establish facility-level results.',
+   payments:'Provider payments remain unverified. Look for a dated disbursement with a payee, or a separate audited expenditure or federal outlay for the same activity.',
+   outcomes:'No verified provider outcomes in this selection. Move-ins, exits and retention need a defined group, a denominator and a reporting period. Capacity and project labels cannot supply those results.',
+   questions:'Only published questions tied to the selected projects appear here. A project question makes no finding about its developer.'
+ };
+ function questionPanel(items,printing=false){
+   return questionKeys(items).map(key=>{
+     const q=byKey.get(key),ref=questionIndex[key];
+     const titles=items.filter(i=>questionsFor(i).includes(key)).map(project);
+     return '<article class="org-inquiry"><strong>'+esc(ref.id)+' · '+esc(ref.status)+'</strong>'+
+       '<h3>'+esc(q.title)+'</h3><p>'+esc(titles.join(' / '))+'</p><p>'+esc(q.stage)+'</p>'+
+       '<p>'+esc(ref.needed)+'</p><p><a href="'+esc(printing?q.live:link(key))+'">'+(printing?'Published question':'Open question record')+'</a> · '+
+       '<a href="'+esc(ref.tracker)+'">Question tracker</a></p></article>';
+   }).join('');
+ }
+ function contextNote(i){
+   const context=decisions(i).find(a=>a.spendingContext)?.spendingContext;
+   if(!context)return '';
+   const label=context==='county_draw'?'County draw · activity '+i.activity:
+     'Project expenditure reported by the recipient through March 31, 2026';
+   return '<p class="org-context">'+esc(label)+'. Provider receipt is unverified.</p>';
+ }
  function overview(p){
    const parts=[];
    if(p.roles.includes(roles.renewal_recipient))parts.push('HUD names this organization as a Continuum of Care renewal recipient. Each project counts once, even when both a round announcement and a project summary list it.');
@@ -150,10 +177,9 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const pageSize=5;
  function expanded(p){
    const select=(id,title,prop)=>'<label>'+title+'<select id="'+id+'">'+opts('All '+title.toLowerCase()+'s',unique(p.items.map(prop)).sort())+'</select></label>';
-   const mixed=p.items.some(i=>i.r.type!=='Funding'&&!i.roles.includes(roles.site_operator));
-   const shortcuts=[['funding',mixed?'Records':'Funding'],['services','Projects'],['payments','Payments'],['outcomes','Outcomes'],['questions','Open questions']];
-   const head=(id,title)=>'<h2 tabindex="-1" id="org-'+id+'">'+esc(title)+'</h2>';
-   const jump=([id,title])=>'<button type="button" data-jump="org-'+id+'" aria-controls="org-'+id+'">'+title+'</button>';
+   let mode=modes[p.id]||'all';
+   const buttons=Object.entries(categories).map(([id,title])=>
+     '<button type="button" aria-pressed="false" aria-controls="org-results-panel" data-category="'+id+'">'+title+'</button>').join('');
    root.innerHTML='<div class="shell org-inner org-profile">'+
      '<div class="org-top"><a href="#providers">← Providers</a><details id="org-print-options"><summary>Print options</summary>'+
      '<p id="org-print-note"></p><div class="org-tools"><button class="plain" id="org-short">Compact print</button><button class="plain" id="org-full">Full evidence print</button></div></details></div>'+
@@ -162,18 +188,16 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      '<div class="org-tags">'+regions(p)+'</div>'+
      '<div class="org-status"><div><strong>Payments</strong> Unverified</div><div><strong>Outcomes</strong> Unverified</div>'+
      '<p>Missing evidence does not mean zero.</p></div></section>'+
-     '<nav class="org-quick" aria-label="Jump to a profile section">'+shortcuts.map(jump).join('')+'</nav>'+
+     '<div class="org-quick" role="group" aria-label="Filter by evidence category">'+buttons+'</div>'+
      '<p class="org-asof">Coverage through '+esc(cutoff)+'</p>'+
-     '<section class="org-funding" aria-labelledby="org-funding">'+head('funding',mixed?'Funding & other records':'Funding & contracts')+
-     '<p class="org-caution">'+(mixed?'The role and stage apply only to the listed record. Awards and other amounts cannot be added together.':'Awards and caps cover different stages and periods. They cannot be added together.')+'</p>'+
+     '<section class="org-funding" id="org-results-panel" aria-labelledby="org-funding">'+
+     '<h2 tabindex="-1" id="org-funding"></h2><p class="org-caution" id="org-note"></p>'+
      '<details id="org-filter-panel"><summary>Filter records<span id="org-applied"></span></summary><div class="org-filters">'+
      select('org-region','Region',i=>i.r.region)+select('org-program','Program',i=>i.program)+select('org-period','Period',i=>i.period)+
      '<button class="plain" id="org-reset">Reset filters</button></div></details>'+
      '<p id="org-showing" role="status" tabindex="-1"></p><p class="org-psh" id="org-psh" hidden>'+pshNote+'</p>'+
      '<div id="org-items"></div><div id="org-pages" hidden><button class="plain" id="org-prev">Previous</button><span></span><button class="plain" id="org-next">Next</button></div></section>'+
-     '<section class="org-services" aria-labelledby="org-services">'+head('services','Projects & services')+
-     '<div id="org-projects"></div><details class="org-roles-note"><summary>How the roles were verified</summary><p>'+esc(overview(p))+'</p></details></section>'+
-     '<div class="org-gaps">'+gaps.map(([h,t],k)=>'<section>'+head(shortcuts[k+2][0],h)+'<p>'+esc(t)+'</p></section>').join('')+'</div>'+
+     '<details class="org-roles-note"><summary>How the roles were verified</summary><p>'+esc(overview(p))+'</p></details>'+
      '<div class="org-foot"><button class="plain" data-jump="org-title">Back to overview ↑</button><a href="#records">Search records</a>'+
      '<a href="'+href(p)+'">Permanent profile link</a></div></div>';
    const fields=['org-region','org-program','org-period'].map(el);
@@ -188,28 +212,59 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    function display(){
      pages[p.id]=offset;
      const items=visible.slice(offset,offset+pageSize),paged=visible.length>pageSize;
+     const n=questionKeys(visible).length;
      const info=paged?(offset+1)+'–'+(offset+items.length)+' of '+visible.length+' matches':visible.length+' of '+count(p.items.length);
-     el('org-showing').textContent='Showing '+info;
+     const cost=mode==='payments',asking=mode==='questions';
+     const heading={projects:'Projects & services',payments:'Payment evidence',outcomes:'Outcome evidence'}[mode]||categories[mode];
+     el('org-funding').textContent=heading;
+     el('org-note').textContent=descriptions[mode];
+     let message=visible.length?'Showing '+info:'No matching records in this selection.';
+     if(cost)message=visible.length?visible.length+' related spending record'+(visible.length===1?'':'s')+' · context only':'No payment record linked to this selection.';
+     if(asking)message=n?n+' shared project question'+(n===1?'':'s'):'No published question linked to this selection.';
+     if(mode==='outcomes')message='Outcome evidence still needed.';
+     el('org-showing').textContent=message;
      el('org-psh').hidden=!items.some(isPSH);
-     el('org-items').innerHTML=items.length?items.map(row).join(''):'<p>No linked records match these filters. <button class="plain" id="org-clear">Reset filters</button></p>';
-     if(!items.length)el('org-clear').onclick=()=>{el('org-filter-panel').open=true;el('org-reset').click()};
+     let content=asking?questionPanel(visible):'';
+     content+=items.map(i=>(cost?contextNote(i):'')+row(i)).join('');
+     if(!visible.length){
+       if(eligible.length){
+         content+='<aside class="org-empty"><strong>Check the underlying records</strong><p>'+
+         (mode==='outcomes'?'No verified outcome source is linked. ':mode==='questions'?'Other questions may remain unresolved. ':'')+
+         'Review the scope and limits of the original evidence.</p><a href="'+esc(link(eligible[0].r.key))+'">'+esc(project(eligible[0]))+'</a></aside>';
+       }
+       content+='<button class="plain" id="org-clear">'+(eligible.length?'Show selected records':'Clear filters')+'</button>';
+     }
+     el('org-items').innerHTML=content;
+     if(!visible.length)el('org-clear').onclick=()=>{
+       if(!eligible.length)fields.forEach(f=>f.value='');
+       choose('all');
+     };
      el('org-pages').hidden=!paged;
      el('org-pages').querySelector('span').textContent=(1+offset/pageSize)+' / '+Math.ceil(visible.length/pageSize);
      el('org-prev').disabled=!offset;el('org-next').disabled=offset+pageSize>=visible.length;
-     const programs=unique(items.map(i=>i.program));
-     el('org-projects').innerHTML=(paged?'<p>Projects on this page · '+info+'</p>':'')+(items.some(isPSH)?'<p>'+pshNote+'</p>':'')+(programs.map(pr=>{
-       const list=items.filter(i=>i.program===pr);
-       return '<p><strong>'+esc(pr==='ESG'?'Emergency Solutions Grants (ESG)':pr)+'</strong> '+list.map(i=>'<a href="'+esc(link(i.r.key))+'">'+esc(project(i))+'</a>').join(' · ')+'</p>';
-     }).join('')||'<p>No projects in this selection.</p>');
    }
+   function choose(id){
+     mode=id;update();focus('org-funding');
+   }
+   const controls=[...root.querySelectorAll('[data-category]')];
+   controls.forEach(b=>b.onclick=()=>choose(b.dataset.category));
    function update(restore=false){
      const [area,program,period]=profileState[p.id]=fields.map(f=>f.value);
      const selected=[area,program,period].filter(Boolean);
      el('org-applied').textContent=selected.length?' · '+selected.join(' · '):'';
-     visible=p.items.filter(i=>(!area||area===i.r.region)&&(!program||program===i.program)&&(!period||period===i.period));
+     eligible=p.items.filter(i=>(!area||area===i.r.region)&&(!program||program===i.program)&&(!period||period===i.period));
+     modes[p.id]=mode;
+     controls.forEach(b=>{
+       const m=b.dataset.category,list=eligible.filter(i=>applies(i,m));
+       const n=m==='questions'?questionKeys(list).length:list.length;
+       const detail=m==='payments'||m==='outcomes'?'':n?' · '+n:'';
+       b.textContent=categories[m]+detail.replaceAll(' ',' ');
+       b.setAttribute('aria-pressed',String(m===mode));
+     });
+     visible=eligible.filter(i=>applies(i,mode));
      offset=restore&&pages[p.id]<visible.length?pages[p.id]:0;display();
      el('org-short').disabled=el('org-full').disabled=!visible.length;
-     el('org-print-note').textContent=visible.length?'Print all '+visible.length+' matching record'+(visible.length===1?'':'s')+'.':'No matching records to print.';
+     el('org-print-note').textContent=visible.length&&mode==='questions'?'Print the question and related project records.':visible.length?'Print all '+visible.length+' matching record'+(visible.length===1?'':'s')+'.':'No matching records to print.';
    }
    fields.forEach((f,i)=>{f.value=saved[i];f.onchange=()=>update()});
    el('org-prev').onclick=()=>{offset-=pageSize;display();focus('org-showing')};
@@ -228,6 +283,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    if(!active&&!main.classList.contains('org-active'))return false;
    main.classList.toggle('org-active',active);root.hidden=!active;
    if(!active){document.title=searchTitle;root.replaceChildren();if(params.has('records')){el('q').focus();window.scrollTo(0,0)}return false}
+   if(profile&&params.get('view')==='questions'){modes[id]='questions';pages[id]=0;profileState[id]=['','','']}
    if(profile)expanded(profile);else if(id!==null)root.innerHTML='<div class="shell org-inner"><h1 id="org-title" tabindex="-1">Unknown organization</h1><a href="#providers">Browse organizations</a></div>';else directory();
    document.title=el('org-title').textContent+' | Housing Accountability Project';
    el('org-title').focus({preventScroll:true});window.scrollTo(0,0);return true;
@@ -251,18 +307,19 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  function print(full,printRecord){
    if(root.hidden)return '';
    if(!profile)return '<h2>Organizations &amp; Providers</h2>'+el('org-results').innerHTML;
-   const p=profile;
+   const p=profile,mode=modes[p.id]||'all';
    const selection=['org-region','org-program','org-period'].map(id=>el(id).selectedOptions[0].text).join(' · ');
    const records=visible.map(i=>{
      const r=i.r;
-     if(full)return '<div class="org-print-entry"><strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
-     return '<article class="org-brief"><b>'+esc(project(i)+(r.lead?' · '+r.lead:''))+'</b> · '+esc(r.region)+
+     if(full)return '<div class="org-print-entry">'+contextNote(i)+'<strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
+     return '<article class="org-brief">'+contextNote(i)+'<b>'+esc(project(i)+(r.lead?' · '+r.lead:''))+'</b> · '+esc(r.region)+
        '<br>'+esc(r.stage+' · '+i.period)+'<br>'+esc(i.roles.join(' / '))+' · '+esc(r.limit.replace('Inc.. ','Inc. '))+
        '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
    }).join('');
-   return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+' · '+p.aliases.join(' / ')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(selection)+'</p>'+
+   return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+' · '+p.aliases.join(' / ')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(categories[mode]+' · '+selection)+'</p><p>'+esc(descriptions[mode])+'</p>'+
      (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
-     '<p>No combined total. Missing evidence does not mean zero. Payment, spending and outcomes are unverified for these records.</p>'+(full?gaps.map(([h,t])=>'<h3>'+esc(h)+'</h3><p>'+esc(t)+'</p>').join(''):'')+'</div>';
+     (['all','questions','projects','payments'].includes(mode)?questionPanel(visible,true):'')+
+     '<p>No combined total. Provider payment and outcomes remain unverified. Missing evidence does not mean zero.</p></div>';
  }
  return {route,backlinks,suggest,print};
 };
