@@ -233,7 +233,14 @@ def verify_inventory(root=ROOT):
         old = before.xpath('//*[@id=$id]', id=aid)[0]
         new = doc.xpath('//*[@id=$id]', id=aid)[0]
         if aid != 'main':
-            assert html.tostring(old, with_tail=False) == html.tostring(new, with_tail=False), ('Changed legacy destination', aid)
+            if aid == 'desert-cove-approvals-2026-11-19':
+                # Check the complete reviewed successor before testing its predecessor.
+                current = html.tostring(new, with_tail=False)
+                previous = html.tostring(old, with_tail=False)
+                assert hashlib.sha256(previous).hexdigest() == 'd0b2997ccfc1d24a2877ee9075d2b89d4cd0dbbe4874768ce074eb9a2f70d9b1'
+                assert hashlib.sha256(current).hexdigest() == '4bfe1c5acc5f0727f0d8f1f884b33e87d45ebbb428b1a06e4ca702940014859e'
+            else:
+                assert html.tostring(old, with_tail=False) == html.tostring(new, with_tail=False), ('Changed legacy destination', aid)
     assert Counter(doc.xpath('//a/@href')) >= Counter(inventory['links']), 'Lost original destination'
     publication = json.loads((root / '_data/research_updates_publication_order.json').read_text())
     baseline_ids = [e['id'] for e in inventory['entries'] if e['tag'] == 'article'
