@@ -11,6 +11,7 @@ on:
       - 'scripts/**'
       - 'requirements-dev.txt'
       - '.github/workflows/reader-tools-qa.yml'
+      - '.github/workflows/research-center-qa.yml'
       - '.github/reader-qa/**'
   workflow_dispatch:
 permissions:
