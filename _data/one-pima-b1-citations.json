@@ -1,0 +1,125 @@
+[
+  {
+    "key": "tucson:tucson:evidence.html#county-fy27-q1-source",
+    "live": "https://housingaccountabilityproject.org/evidence.html#county-fy27-q1-source",
+    "before": {
+      "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+      "locator": "Original source 1",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+          "label": "Original source 1"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3",
+          "label": "Original source 2"
+        }
+      ],
+      "historicalLinks": []
+    },
+    "after": {
+      "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+      "locator": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2",
+      "citations": [
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+        },
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+          "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+        }
+      ],
+      "historicalLinks": [
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3"
+      ]
+    }
+  },
+  {
+    "key": "tucson:tucson:questions-records.html#county-questions-fy27-q1",
+    "live": "https://housingaccountabilityproject.org/questions-records.html#county-questions-fy27-q1",
+    "before": {
+      "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+      "locator": "Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+          "label": "Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3",
+          "label": "rapid-rehousing narrative, page 3"
+        }
+      ],
+      "historicalLinks": []
+    },
+    "after": {
+      "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+      "locator": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2",
+      "citations": [
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+        },
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+          "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+        }
+      ],
+      "historicalLinks": [
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3"
+      ]
+    }
+  },
+  {
+    "key": "tucson:tucson:research-updates.html#county-housing-fy27-q1-2026-11-06",
+    "live": "https://housingaccountabilityproject.org/research-updates.html#county-housing-fy27-q1-2026-11-06",
+    "before": {
+      "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+      "locator": "Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+          "label": "Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3",
+          "label": "rapid-rehousing narrative, page 3"
+        }
+      ],
+      "historicalLinks": []
+    },
+    "after": {
+      "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+      "locator": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2",
+      "citations": [
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+        },
+        {
+          "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+          "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+          "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+        }
+      ],
+      "historicalLinks": [
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=2",
+        "https://content.civicplus.com/api/assets/506bd603-1c7d-4568-b6a5-4084878d74bf#page=3"
+      ]
+    }
+  }
+]

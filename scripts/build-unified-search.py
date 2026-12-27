@@ -520,6 +520,15 @@ add_county_report(
     locator='CR-15 Table 3, p. 13. Section 3 Table 18, p. 37. PR-26 lines 15 and 27, pp. 85–86.',
     terms='Consolidated Annual Performance and Evaluation Report')
 
+# Restore the archived One Pima edition only on the three reviewed Search records.
+# Keep the former County addresses as historical links and the revision distinct.
+for change in load('_data/one-pima-b1-citations.json'):
+    matches=[r for r in rows if r['key']==change['key']]
+    assert len(matches)==1, change['key']
+    record=matches[0]
+    assert all(record.get(k)==v for k,v in change['before'].items()), change['key']
+    record.update(change['after'])
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
