@@ -59,7 +59,8 @@ for rec in data['records']:
   additions='<ul class="source">'+''.join('<li><a href="'+esc(c['url'])+'">'+esc(c['label'])+'</a></li>' for c in rec['citations'])+'</ul>'
   marker='<article class="evidence" id="'+rec['id']+'">'
   start=body.index(marker);end=body.index('</article>',start);body=body[:end]+additions+body[end:]
-context=load('data/next-evidence-context.json');c=context['caper'];body+='<section class="region" id="maricopa-caper-py2025"><h2>Maricopa final PY2025 CAPER: submission status and included shelter draws</h2><p>'+esc(c['submission'])+'</p><p>'+esc(c['hours'])+'</p><p>'+esc(c['draws'])+'</p><p class="meta">Submission-status evidence: County response to public records request 209, checked December 22, 2026.</p><ul class="source">'
+context=load('data/next-evidence-context.json');c=context['caper'];body+='<section class="region" id="maricopa-caper-py2025"><h2>Maricopa final PY2025 CAPER: submission status and included shelter draws</h2><p>'+esc(c['submission'])+'</p><p>'+esc(c['hours'])+'</p><p>'+esc(c['draws'])+'</p><p>'+esc(c['homeMatchComparison'])+'</p><p class="meta">Submission-status evidence: County response to public records request 209, checked December 22, 2026.</p><ul class="source">'
+for csource in c['homeMatchSources']:body+='<li><a href="'+esc(csource['url'])+'">'+esc(csource['label'])+'</a></li>'
 annual=next(g for g in load('_data/phoenix_funding.json')['gaps'] if g[0]=='Annual performance reports')
 for label,url,detail in annual[2]:body+='<li><a href="'+esc(url)+'">'+esc(label)+'</a></li>'
 body+='</ul></section>'

@@ -17,6 +17,17 @@
         "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=86",
         "label": "PR-26 line27, PDF p.86: activities3763/3764; vouchers7124617,7139694,7146298,7168828"
       }
+    ],
+    "homeMatchComparison": "For the Maricopa HOME Consortium, the County’s 2025–26 report lists $408,520.08 in current match contributions in Table 5. Table 6 totals $408,250.08, a $270 difference. The detail agrees with the reported total available after adding prior match. The County has not explained the difference in these tables. This comparison concerns match contributions, separate from reported HOME expenditures.",
+    "homeMatchSources": [
+      {
+        "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=14",
+        "label": "HOME match summary, Table 5, PDF p. 14"
+      },
+      {
+        "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=16",
+        "label": "HOME match contributions, Table 6, PDF p. 16"
+      }
     ]
   },
   "pima": {
