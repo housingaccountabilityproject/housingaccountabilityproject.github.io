@@ -40,23 +40,28 @@
   "sources": {
     "SRC-264": {
       "title": "HUD federal formula allocations · FY2020",
-      "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx"
+      "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx",
+      "limit": "Follow the related funding record for the exact row or cell and measure. On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     "SRC-265": {
       "title": "HUD federal formula allocations · FY2021",
-      "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
+      "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx",
+      "limit": "Follow the related funding record for the exact row or cell and measure. On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     "SRC-266": {
       "title": "HUD federal formula allocations · FY2022",
-      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx"
+      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx",
+      "limit": "Follow the related funding record for the exact row or cell and measure. On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     "SRC-267": {
       "title": "HUD federal formula allocations · FY2023",
-      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx"
+      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx",
+      "limit": "Follow the related funding record for the exact row or cell and measure. On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     "SRC-268": {
       "title": "HUD federal formula allocations · FY2024",
-      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx"
+      "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx",
+      "limit": "Follow the related funding record for the exact row or cell and measure. On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     "SRC-269": {
       "title": "HUD federal formula allocations · FY2025",
@@ -935,7 +940,8 @@
           "locator": "FY2020-Formula-Allocations-CPD, row 36, cell E36",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-097",
@@ -956,7 +962,8 @@
           "locator": "FY2020-Formula-Allocations-CPD, row 36, cell G36",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-070",
@@ -977,7 +984,8 @@
           "locator": "FY2020-Formula-Allocations-CPD, row 36, cell H36",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-125",
@@ -998,7 +1006,8 @@
           "locator": "FY2020-Formula-Allocations-CPD, row 36, cell I36",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2020-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-029",
@@ -1020,7 +1029,8 @@
           "locator": "FY 2021 CPD Allocations - USA, row 37, cell E37",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-098",
@@ -1041,7 +1051,8 @@
           "locator": "FY 2021 CPD Allocations - USA, row 37, cell G37",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-071",
@@ -1062,7 +1073,8 @@
           "locator": "FY 2021 CPD Allocations - USA, row 37, cell I37",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-126",
@@ -1083,7 +1095,8 @@
           "locator": "FY 2021 CPD Allocations - USA, row 37, cell J37",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-030",
@@ -1105,7 +1118,8 @@
           "locator": "FY22 CPD Formula Allocations, row 52, cell C52",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-099",
@@ -1126,7 +1140,8 @@
           "locator": "FY22 CPD Formula Allocations, row 52, cell E52",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-072",
@@ -1147,7 +1162,8 @@
           "locator": "FY22 CPD Formula Allocations, row 52, cell F52",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-127",
@@ -1168,7 +1184,8 @@
           "locator": "FY22 CPD Formula Allocations, row 52, cell G52",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2022-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-031",
@@ -1190,7 +1207,8 @@
           "locator": "CPD FY23 Formula Allocations, row 39, cell C39",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-100",
@@ -1211,7 +1229,8 @@
           "locator": "CPD FY23 Formula Allocations, row 39, cell E39",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-073",
@@ -1232,7 +1251,8 @@
           "locator": "CPD FY23 Formula Allocations, row 39, cell F39",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-128",
@@ -1253,7 +1273,8 @@
           "locator": "CPD FY23 Formula Allocations, row 39, cell G39",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2023-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-032",
@@ -1275,7 +1296,8 @@
           "locator": "FY 2024 CPD Formula Allocations, row 56, cell C56",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-101",
@@ -1296,7 +1318,8 @@
           "locator": "FY 2024 CPD Formula Allocations, row 56, cell E56",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-074",
@@ -1317,7 +1340,8 @@
           "locator": "FY 2024 CPD Formula Allocations, row 56, cell F56",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-129",
@@ -1338,7 +1362,8 @@
           "locator": "FY 2024 CPD Formula Allocations, row 56, cell G56",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2024-Formula-Allocations-All-Grantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-033",
@@ -4636,7 +4661,8 @@
           "locator": "FY 2021 CPD Allocations - USA, row 37, cell H37 (ARP)",
           "url": "https://www.hud.gov/sites/default/files/CPD/documents/fy2021-formula-allocations-AllGrantees.xlsx"
         }
-      ]
+      ],
+      "accessNote": "On December 26, 2026, the cited supporting source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding."
     },
     {
       "id": "FUND-PUB-138",

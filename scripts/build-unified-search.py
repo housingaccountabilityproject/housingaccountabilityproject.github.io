@@ -49,7 +49,7 @@ for s in p['sources']:
 # The funding register contains official source IDs that are not in the 69-row narrative crosswalk.
 for sid, item in load('_data/tucson_funding.json')['sources'].items():
     if ('tucson',sid) in existing: continue
-    rows.append(mk('tucson',sid,'Sources',item['title'], 'Tucson / Pima County', 'See source for period', [], 'Official source', '', 'Published funding source document.', 'Follow the related funding record for the exact row or cell and measure.', item['url'], item['title'], item['url']))
+    rows.append(mk('tucson',sid,'Sources',item['title'], 'Tucson / Pima County', 'See source for period', [], 'Official source', '', 'Published funding source document.', item.get('limit','Follow the related funding record for the exact row or cell and measure.'), item['url'], item['title'], item['url']))
 # Phoenix's public funding explorer has a distinct detailed register.
 funding=load('_data/phoenix_funding.json')
 for row in funding['rows']:
@@ -73,7 +73,7 @@ for row in funding['rows']:
     rows.append(record)
 for sid,doc in funding['documents'].items():
     if any(r['scope']=='phoenix' and r['id']==sid and r['type']=='Sources' for r in rows): continue
-    rows.append(mk('phoenix',sid,'Sources',doc.get('title') or 'Funding source '+sid,'Phoenix / Maricopa County','See cited record for period',[],'Official source','','Public document referenced by the funding register.','Follow a related funding record for its exact row or cell.',doc['url'],doc.get('title') or sid,doc['url'],[],doc.get('aliases','')))
+    rows.append(mk('phoenix',sid,'Sources',doc.get('title') or 'Funding source '+sid,'Phoenix / Maricopa County','See cited record for period',[],'Official source','','Public document referenced by the funding register.',doc.get('limit','Follow a related funding record for its exact row or cell.'),doc['url'],doc.get('title') or sid,doc['url'],[],doc.get('aliases','')))
 # Published project directory cards are the project inventory; no inferred IDs.
 for scope,path in [('tucson','housing-projects.html'),('phoenix','phoenix/projects.html')]:
     doc=html.parse(str(ROOT/path));base=SITE+path
