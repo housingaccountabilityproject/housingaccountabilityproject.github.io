@@ -9,6 +9,13 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ // Verify the exact county source suffix, then run the unchanged ADOH checks.
+ assert.equal(rows.length,adohCoreCount+2);
+ assert.equal(new Set(rows.map(r=>r.key)).size,adohCoreCount+2);
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,adohCoreCount+2);
+ assert.equal(createHash('sha256').update(JSON.stringify(rows.slice(adohCoreCount))).digest('hex'),
+  'b0986d620008ad8bcce59e2feb054184da8110bba61a63e88a83e20d7fd34e26','all county source fields in reviewed order');
+ rows=rows.slice(0,adohCoreCount);
  assert.equal(rows.length,adohCoreCount,'exact current core count');
  assert.equal(new Set(rows.map(r=>r.key)).size,adohCoreCount,'no duplicate keys');
  assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,adohCoreCount,'no duplicate regional IDs');

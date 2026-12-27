@@ -173,7 +173,7 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the four December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:557, dated:444,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:558, dated:445,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110',
     'TUC-D23-HTFQ1-917-26','TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','SRC-115',
@@ -186,7 +186,7 @@ const regions = [
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1693, dated:1467,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1694, dated:1468,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',

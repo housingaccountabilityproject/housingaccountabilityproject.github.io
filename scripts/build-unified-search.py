@@ -486,6 +486,40 @@ assert cray['citations'][0]['url']==cray['url']
 cray['url']=cray['citations'][0]['url']='https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-'
 cray['locator']=cray['citations'][0]['label']='City of Tucson · Craycroft Towers and Lee Street Duplexes · August 2026 notice'
 
+# Index the published county reports, keeping their existing table and narrative
+# as the reader destinations. Do not import correspondence or table amounts.
+county_page = html.parse(str(ROOT / 'december-evidence.html'))
+def add_county_report(scope, sid, anchor, url, **fields):
+    section, = county_page.xpath('//*[@id=$id]', id=anchor)
+    assert url in section.xpath('.//a/@href'), sid
+    card = mk(scope, sid, 'Sources', url=url,
+              live=SITE+'december-evidence.html#'+anchor, **fields)
+    assert not any(r['id'] == sid or r['live'] == card['live'] for r in rows), sid
+    card.update(citations=[{'url':url, 'label':card['locator']}], facetValues=[],
+                filterSourceTypes=['Plans & performance reports'], filterPrograms=[], filterPairs=[])
+    rows.append(card)
+
+pima = load('data/next-evidence-context.json')['pima']
+add_county_report(
+    'tucson', pima['sourceID'], 'pima-acfr-fy2026', pima['url']+'#page=117',
+    title='Pima County FY2026 budget and actual expenditures',
+    place='Pima County', period='FY2026', years=[2026], stage='Departmental financial report',
+    desc='Compare the original budget, final budget and actual expenditures for Community and Workforce Development across three funds.',
+    limit='The figures cover the whole department on a budgetary basis. They cannot establish housing-only spending, remaining funds, provider payments or outcomes.',
+    locator='Exhibit B-1, PDF pp. 117–119, printed pp. 96–98. Notes 2 and 4, PDF pp. 120–121.',
+    terms='Annual Comprehensive Financial Report ACFR')
+
+add_county_report(
+    'phoenix', 'PHX-SRC-MC-CAPER-PY2025', 'maricopa-caper-py2025',
+    'https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report#page=13',
+    title='Maricopa County final PY2025 CAPER and shelter draws',
+    place='Maricopa County', period='PY2025 · July 2025–June 2026', years=[2025, 2026],
+    stage='County performance report',
+    desc='Find Section 3 labor hours and the CDBG draws for A New Leaf and UMOM in the County’s July 2025–June 2026 performance report.',
+    limit='Both draws are included in reported CDBG expenditures. Provider payments and HUD acceptance remain unverified.',
+    locator='CR-15 Table 3, p. 13. Section 3 Table 18, p. 37. PR-26 lines 15 and 27, pp. 85–86.',
+    terms='Consolidated Annual Performance and Evaluation Report')
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
