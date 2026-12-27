@@ -6,7 +6,26 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const el=id=>document.getElementById(id);
  const root=el('providers'), main=el('main');
  const byKey=new Map(rows.map(r=>[r.key,r]));
- const roles={renewal_recipient:'HUD renewal recipient',esg_named:'Named ESG subrecipient or contractor',site_operator:'Site operator',approving_agency:'Approving agency'};
+ const roles={renewal_recipient:'HUD renewal recipient',esg_named:'Named ESG subrecipient or contractor',site_operator:'Site operator',approving_agency:'Approving agency',
+   plan_proponent:'Plan revision proponent',reservation:'Named in a funding reservation',
+   developer:'Project developer',county_draw:'Named in a County draw',
+   selected_partner:'Selected leasing partner',center_operator:'Assistance center operator'};
+ const programFor=(r,role)=>r.program||({county_draw:'County CDBG',center_operator:'Housing assistance',
+   selected_partner:'Master leasing',developer:'Housing development'}[role])||r.title.split(':')[0];
+ const relationshipId=e=>[e.provider,e.record,e.role].join('|');
+ function qualification(item){
+   if(item.roles.includes(roles.county_draw))return 'County CDBG activity '+item.activity+' is included in reported County spending. The draw does not establish a payment to this provider.';
+   if(item.roles.includes(roles.center_operator))return 'Native American Connections runs the assistance center. Phoenix Rescue Mission operates the shelter units separately.';
+   if(item.roles.includes(roles.selected_partner))return 'The City selected a partner. The reports do not establish an executed agreement or move-ins.';
+   if(item.roles.includes(roles.developer))return item.r.terms.includes('UMOM Housing 9, LLC')?
+      'UMOM New Day Centers developed the apartments. The HOME certificate names UMOM Housing 9, LLC separately.':
+      'Native American Connections describes development and announced a supporting grant. Opening and operating results remain unverified.';
+   if(item.roles.includes(roles.reservation))return 'The State listed a reservation. Execution and payment require separate evidence.';
+   return '';
+ }
+ const supplemental=i=>data.publishedSources?.[i.r.key]||[];
+ const roleNote=i=>qualification(i)?'<p>'+esc(qualification(i))+'</p>':'';
+ const supportLinks=i=>supplemental(i).map(c=>'<a href="'+esc(c.url)+'">'+esc(c.label)+'</a>').join(' · ');
  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const unique=xs=>[...new Set(xs)];
  const cutoff=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(data.reviewedThrough));
@@ -15,10 +34,12 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    for(const rel of data.links.filter(x=>x.provider===p.id && x.status==='verified')){
      const r=byKey.get(rel.record);
      if(!r)continue;
-     if(!records.has(r.key)) records.set(r.key,{r,roles:[],pointers:[],program:r.program||r.title.split(':')[0],
+     if(!records.has(r.key)) records.set(r.key,{r,roles:[],pointers:[],relations:[],program:programFor(r,rel.role),
        period:rel.period==='record'?r.period.split(' · ')[0]:rel.period});
      const item=records.get(r.key);
      item.roles.push(roles[rel.role]);
+     item.relations.push(relationshipId(rel));
+     if(rel.role==='county_draw')item.activity=rel.event.split(':')[1];
      item.pointers=unique(item.pointers.concat(rel.evidence));
    }
    const items=[...records.values()];
@@ -33,9 +54,9 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const label=(p,q)=>[p.id,p.name,...p.aliases].some(a=>normalize(a).includes(normalize(q)));
  const scopes=unique(organizations.flatMap(p=>p.regions)).sort();
  const opts=(all,values)=>'<option value="">'+all+'</option>'+values.map(v=>'<option>'+esc(v)+'</option>').join('');
- const metadata=p=>'<p class="org-alias">Also known as '+p.aliases.map(esc).join(' · ')+'</p>';
+ const metadata=p=>'<p class="org-alias">'+(p.aliases.includes('UMOM')?'Names in these records · ':'Also known as ')+p.aliases.map(esc).join(' · ')+'</p>';
  const regions=p=>p.regions.map(r=>'<span class="org-region">'+esc(r)+'</span>').join('');
- const initials=p=>'<span class="org-initial" aria-hidden="true">'+esc(p.aliases[0].slice(0,4))+'</span>';
+ const initials=p=>'<span class="org-initial" aria-hidden="true">'+esc(p.aliases[0].length>4?p.aliases[0].split(' ').map(w=>w[0]).join(''):p.aliases[0])+'</span>';
  function compact(p){
    return '<article class="org-card">'+initials(p)+'<div class="org-name"><h2>'+esc(p.name)+'</h2>'+metadata(p)+
      '<div class="org-tags">'+regions(p)+'</div><p class="org-roles">'+p.roles.map(esc).join(' · ')+'</p></div>'+
@@ -49,11 +70,11 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    const matches=normalize(value).length>=3&&!otherFilters?organizations.filter(p=>label(p,value)&&(!region||p.regions.includes(region))):[];
    el('org-match').innerHTML=matches.length?'<p class="kicker">Organizations &amp; Providers</p>'+matches.map(compact).join(''):'';
  }
- let profile=null,visible=[],directoryState={q:'',region:''},profileState={};
+ let profile=null,visible=[],directoryState={q:'',region:''},profileState={},pages={};
  el('org-match').addEventListener('click',e=>{
    const a=e.target.closest('.org-primary');if(!a)return;
    const id=new URLSearchParams(a.hash.slice(1)).get('provider');
-   profileState[id]=[el('region').value,'',''];
+   pages[id]=0;profileState[id]=[el('region').value,'',''];
  });
  const regionOk=(p,region)=>!region||p.regions.includes(region);
  function bar(back,title){
@@ -75,32 +96,34 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      el('org-total').textContent=found.length+' organization'+(found.length===1?'':'s');
      el('org-results').innerHTML=found.length?found.map(compact).join(''):'<p>No matching organization. Try a different name or region.</p>';
    }
-   q.oninput=update;area.onchange=()=>{profileState={};update()};update();
+   q.oninput=update;area.onchange=()=>{profileState={};pages={};update()};update();
  }
  const term=i=>i.r.period===i.period||i.r.period.startsWith(i.period+' · ')?i.r.period:i.period;
  function evidence(item){
    return item.pointers.map(ptr=>{
      const [kind,index]=ptr.split(':'),c=item.r[kind][index];
      return '<li><a rel="noopener noreferrer" href="'+esc(c.url)+'">'+esc((c.id?c.id+' · ':'')+(c.label||c.locator))+'</a></li>';
-   }).join('');
+   }).join('')+supplemental(item).map(c=>'<li><a href="'+esc(c.url)+'">'+esc(c.label)+'</a></li>').join('');
  }
  const isAward=i=>i.roles.includes(roles.renewal_recipient);
  const isPSH=i=>isAward(i)&&/\bPSH\b/.test(i.r.desc);
- const project=i=>isAward(i)?i.r.desc:i.r.title;
+ const project=i=>isAward(i)?i.r.desc:i.roles.includes(roles.reservation)?i.r.desc.split(';')[0]:i.r.title;
  const pshNote='Permanent Supportive Housing (PSH) project numbers are labels. They do not count households or units.';
  const extra=(s)=>'<span class="org-sr"> for '+esc(s)+'</span>';
  function row(i){
    const r=i.r,title=project(i),operator=i.roles.includes(roles.site_operator);
    const context=!isAward(i)&&r.desc&&r.desc!==profile.name?'<p>'+esc(r.desc)+'</p>':'';
-   const basis=operator?'Agreement cap · '+i.roles.join(' / '):r.stage;
-   const timing=operator?i.period+' · '+r.stage:i.period;
-   return '<article class="org-row" data-linked="'+esc(r.key)+'">'+
+   const contextRole=i.roles.some(s=>[roles.county_draw,roles.center_operator,roles.selected_partner,roles.developer].includes(s));
+   const basis=operator?'Agreement cap · '+i.roles.join(' / '):contextRole?
+     (i.activity?'County CDBG draw · activity '+i.activity:i.roles.join(' / ')):r.stage;
+   const timing=operator?i.period+' · '+r.stage:contextRole&&!i.activity?r.stage:i.period;
+   return '<article class="org-row" data-linked="'+esc(r.key)+'" data-relationship="'+esc(i.relations.join(' '))+'">'+
      '<div class="org-row-head"><h3>'+esc(title)+'</h3>'+(r.lead?'<strong class="org-value">'+esc(r.lead)+'</strong>':'')+'</div>'+
      '<div class="org-meta"><p class="org-stage">'+esc(basis)+'</p>'+
      '<p>'+esc(timing)+'</p><p>'+esc(r.region)+'</p></div>'+
      '<div class="org-row-links"><a href="'+esc(link(r.key))+'">Open record'+extra(title)+' <span aria-hidden="true">→</span></a></div>'+
-     '<details class="org-proof"><summary>Evidence ('+i.pointers.length+')'+extra(title)+'</summary>'+
-     '<div class="org-notes"><p><strong>'+esc(i.roles.join(' / '))+'</strong> · '+esc(term(i))+'</p>'+context+
+     '<details class="org-proof"><summary>Evidence ('+(i.pointers.length+supplemental(i).length)+')'+extra(title)+'</summary>'+
+     '<div class="org-notes"><p><strong>'+esc(i.roles.join(' / '))+'</strong> · '+esc(term(i))+'</p>'+roleNote(i)+context+
      '<p class="org-limit">'+esc(r.limit.replace('Inc.. ','Inc. '))+'</p>'+
      '<p><a href="'+esc(r.live)+'">Published section · '+esc(r.id)+'</a></p>'+
      '<h4>Sources and locators</h4><ul>'+evidence(i)+'</ul></div></details></article>';
@@ -117,12 +140,18 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    for(const item of p.items.filter(i=>i.roles.includes(roles.site_operator))) {
      parts.push(item.r.place.split(' / ').at(-1)+' identifies '+p.aliases[0]+' as the operator of '+item.program+'. The County and City approvals cover one agreement cap. They do not show a payment to the operator.');
    }
+   if(p.roles.includes(roles.plan_proponent))parts.push('The Mainstream notice concerns a proposed plan revision. It does not open a waitlist.');
+   if(p.roles.includes(roles.county_draw))parts.push('The County report identifies two activities on one source card. Each organization is linked only to its own activity.');
+   if(p.roles.includes(roles.reservation))parts.push('The State reservation list identifies proposed funding. It does not verify a payment.');
+   if(p.roles.includes(roles.center_operator))parts.push('The assistance center and shelter have separate operators.');
+   if(p.roles.includes(roles.selected_partner))parts.push('The City reported its choice of partner while the contract was still being finalized.');
    return parts.join(' ');
  }
  const pageSize=5;
  function expanded(p){
    const select=(id,title,prop)=>'<label>'+title+'<select id="'+id+'">'+opts('All '+title.toLowerCase()+'s',unique(p.items.map(prop)).sort())+'</select></label>';
-   const shortcuts=[['funding','Funding'],['services','Projects'],['payments','Payments'],['outcomes','Outcomes'],['questions','Open questions']];
+   const mixed=p.items.some(i=>i.r.type!=='Funding'&&!i.roles.includes(roles.site_operator));
+   const shortcuts=[['funding',mixed?'Records':'Funding'],['services','Projects'],['payments','Payments'],['outcomes','Outcomes'],['questions','Open questions']];
    const head=(id,title)=>'<h2 tabindex="-1" id="org-'+id+'">'+esc(title)+'</h2>';
    const jump=([id,title])=>'<button type="button" data-jump="org-'+id+'" aria-controls="org-'+id+'">'+title+'</button>';
    root.innerHTML='<div class="shell org-inner org-profile">'+
@@ -135,8 +164,8 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      '<p>Missing evidence does not mean zero.</p></div></section>'+
      '<nav class="org-quick" aria-label="Jump to a profile section">'+shortcuts.map(jump).join('')+'</nav>'+
      '<p class="org-asof">Coverage through '+esc(cutoff)+'</p>'+
-     '<section class="org-funding" aria-labelledby="org-funding">'+head('funding','Funding & contracts')+
-     '<p class="org-caution">Awards and caps cover different stages and periods. They cannot be added together.</p>'+
+     '<section class="org-funding" aria-labelledby="org-funding">'+head('funding',mixed?'Funding & other records':'Funding & contracts')+
+     '<p class="org-caution">'+(mixed?'The role and stage apply only to the listed record. Awards and other amounts cannot be added together.':'Awards and caps cover different stages and periods. They cannot be added together.')+'</p>'+
      '<details id="org-filter-panel"><summary>Filter records<span id="org-applied"></span></summary><div class="org-filters">'+
      select('org-region','Region',i=>i.r.region)+select('org-program','Program',i=>i.program)+select('org-period','Period',i=>i.period)+
      '<button class="plain" id="org-reset">Reset filters</button></div></details>'+
@@ -157,6 +186,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      else h.scrollIntoView({block:'start',behavior:'instant'});
    }
    function display(){
+     pages[p.id]=offset;
      const items=visible.slice(offset,offset+pageSize),paged=visible.length>pageSize;
      const info=paged?(offset+1)+'–'+(offset+items.length)+' of '+visible.length+' matches':visible.length+' of '+count(p.items.length);
      el('org-showing').textContent='Showing '+info;
@@ -172,16 +202,16 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
        return '<p><strong>'+esc(pr==='ESG'?'Emergency Solutions Grants (ESG)':pr)+'</strong> '+list.map(i=>'<a href="'+esc(link(i.r.key))+'">'+esc(project(i))+'</a>').join(' · ')+'</p>';
      }).join('')||'<p>No projects in this selection.</p>');
    }
-   function update(){
+   function update(restore=false){
      const [area,program,period]=profileState[p.id]=fields.map(f=>f.value);
      const selected=[area,program,period].filter(Boolean);
      el('org-applied').textContent=selected.length?' · '+selected.join(' · '):'';
      visible=p.items.filter(i=>(!area||area===i.r.region)&&(!program||program===i.program)&&(!period||period===i.period));
-     offset=0;display();
+     offset=restore&&pages[p.id]<visible.length?pages[p.id]:0;display();
      el('org-short').disabled=el('org-full').disabled=!visible.length;
      el('org-print-note').textContent=visible.length?'Print all '+visible.length+' matching record'+(visible.length===1?'':'s')+'.':'No matching records to print.';
    }
-   fields.forEach((f,i)=>{f.value=saved[i];f.onchange=update});
+   fields.forEach((f,i)=>{f.value=saved[i];f.onchange=()=>update()});
    el('org-prev').onclick=()=>{offset-=pageSize;display();focus('org-showing')};
    el('org-next').onclick=()=>{offset+=pageSize;display();focus('org-showing')};
    el('org-reset').onclick=()=>{fields.forEach(f=>f.value='');update();fields[0].focus()};
@@ -190,7 +220,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      const d=e.target.closest('details');
      if(e.key==='Escape'&&d?.open){e.stopPropagation();d.open=false;d.querySelector('summary').focus()}
    };
-   el('org-short').onclick=()=>openPrint(false);el('org-full').onclick=()=>openPrint(true);update();
+   el('org-short').onclick=()=>openPrint(false);el('org-full').onclick=()=>openPrint(true);update(true);
  }
  function route(params){
    const id=params.get('provider'),active=params.has('providers')||id!==null;
@@ -209,6 +239,10 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      let title=s.id||label.split(' · ')[0].split(',')[0];
      if(isAward(i)&&!s.id)title='HUD '+(label.match(/Round \d+/)||['award'])[0];
      if(i.roles.includes(roles.esg_named))title='Phoenix CAPER';
+     if(i.roles.includes(roles.reservation))title='State reservation list';
+     if(i.roles.includes(roles.county_draw))title='County CAPER';
+     if(i.roles.includes(roles.developer))title='Project source';
+     if(i.roles.includes(roles.plan_proponent))title='ABC notice';
      if(title==='City approval and agreement materials')title='City bulletin';
      if(title==='County approval')title=label.split(',')[0];
      return '<a href="'+esc(s.url)+'">'+esc(title+(page?' '+page[0].replace('PDF page ','p. ').replace('PDF ',''):''))+'</a>';
@@ -221,10 +255,10 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    const selection=['org-region','org-program','org-period'].map(id=>el(id).selectedOptions[0].text).join(' · ');
    const records=visible.map(i=>{
      const r=i.r;
-     if(full)return '<div class="org-print-entry"><strong>'+esc(i.roles.join(' / '))+'</strong>'+printRecord(r,true)+'</div>';
+     if(full)return '<div class="org-print-entry"><strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
      return '<article class="org-brief"><b>'+esc(project(i)+(r.lead?' · '+r.lead:''))+'</b> · '+esc(r.region)+
        '<br>'+esc(r.stage+' · '+i.period)+'<br>'+esc(i.roles.join(' / '))+' · '+esc(r.limit.replace('Inc.. ','Inc. '))+
-       '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+'</article>';
+       '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
    }).join('');
    return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+' · '+p.aliases.join(' / ')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(selection)+'</p>'+
      (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
