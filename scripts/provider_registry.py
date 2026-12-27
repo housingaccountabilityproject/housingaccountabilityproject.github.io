@@ -177,4 +177,58 @@ def project(registry,rows):
             refs=[a for a in section.xpath('.//a[@href]') if a.text_content().startswith(label)]
             require(len(refs)==1 and refs[0].get('href').startswith('https://'),'public source locator')
             supplements[key].append(dict(label=refs[0].text_content(),url=refs[0].get('href')))
-    return dict(registry,publishedSources=supplements)
+    return dict(registry,publishedSources=supplements,
+                accountability=accountability(registry,recs,Path(__file__).resolve().parents[1]))
+
+def accountability(registry, records, root):
+    """Project only reviewed relationships. No private ledger is a build input."""
+    from lxml import html
+    from urllib.parse import urlsplit
+    qkey='phoenix:phoenix:question-overview-03'
+    pairs={'phoenix:project-la-esperanza-terrace':'ORG-AZ-UMOM',
+           'phoenix:project-cross-winds-three-star-pointe':'ORG-AZ-NAC'}
+    q=records[qkey]
+    require(q['type']=='Questions' and q['id']=='question-overview-03'
+            and pin(q)=='7e3d01cfb2256dc0e8563dcfbeaff7fbc8fa56206f1ad890c4e9f893c29740a0'
+            and q['stage']=='Open question · not a finding of misuse','question identity or status changed')
+    tracker=json.loads((root/'_data/phoenix_question_cards.json').read_text(encoding='utf-8'))[q['id']]
+    require(tracker['label']=='PHX-Q-GEN-03' and tracker['status']=='Project payments not verified',
+            'tracker identity or status changed')
+    def section(file,fragment):
+        page=html.parse(str(root/file),html.HTMLParser(encoding='utf-8'))
+        matches=page.xpath('//*[@id=$f]',f=fragment)
+        require(len(matches)==1,'missing public section '+fragment)
+        return matches[0]
+    public=section('phoenix/records.html',q['id'])
+    tracker_id='need-'+q['id']
+    tracker_section=section('phoenix/questions.html',tracker_id)
+    require(all(tracker[k] in ' '.join(tracker_section.text_content().split())
+                for k in ('label','status','needed')),'question tracker changed')
+    result={}
+    for edge in registry['links']:
+        role,key=edge['role'],edge['record']
+        r=records[key]
+        categories=[]
+        if role in ('renewal_recipient','esg_named','reservation','site_operator'):
+            categories.append('funding')
+        if role in ('renewal_recipient','esg_named','reservation','site_operator','developer',
+                    'selected_partner','center_operator','plan_proponent'):
+            categories.append('projects')
+        context=None
+        questions=[]
+        if role=='county_draw':
+            context='county_draw'
+        if key in pairs:
+            require(edge['provider']==pairs[key] and role=='developer','project role changed')
+            project=section('phoenix/projects.html',r['id'])
+            require(urlsplit(r['live']).fragment==r['id'] and
+                    'records.html#'+q['id'] in project.xpath('.//a/@href') and
+                    'projects.html#'+r['id'] in public.xpath('.//a/@href'),'question backlink missing')
+            require('cumulative recipient-reported expenditures through March 31, 2026'
+                    in ' '.join(project.text_content().split()),'reported spending period changed')
+            context='project_expenditure'
+            questions.append(qkey)
+        require(categories or context or questions,'no reviewed category decision')
+        result[relationship_id(edge)]=dict(categories=categories,spendingContext=context,questions=questions)
+    return dict(byRelationship=result,questionIndex={qkey:dict(id=tracker['label'],status=tracker['status'],
+                needed=tracker['needed'],tracker='https://housingaccountabilityproject.org/phoenix/questions.html#'+tracker_id)})
