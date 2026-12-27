@@ -7,6 +7,11 @@ def predecessor_before_adoh(rows):
  raw=(ROOT/'.github/reader-qa/adoh-q1-transition.json').read_bytes()
  assert hashlib.sha256(raw).hexdigest()=='5057ac9b3a3b9383cf865d058681e736f4960087fbdcf8657f12cc690b11efac','Exact reviewed ADOH transition fixture'
  transition=json.loads(raw)
+ # Require the full selected county sources before projecting the prior inventory.
+ assert len(rows)==2266 and len({r['key'] for r in rows})==2266 and len({(r['scope'],r['id']) for r in rows})==2266
+ suffix=json.dumps(rows[2264:],ensure_ascii=False,separators=(',',':')).encode()
+ assert hashlib.sha256(suffix).hexdigest()=='b0986d620008ad8bcce59e2feb054184da8110bba61a63e88a83e20d7fd34e26','Exact reviewed county source fields and order'
+ rows=rows[:2264]
  assert len(rows)==2264 and len({r['key'] for r in rows})==2264 and len({(r['scope'],r['id']) for r in rows})==2264
  assert rows[2257:]==transition['additions'],'Every field/order of all seven reviewed additions'
  prior=deepcopy(rows[:2257])
