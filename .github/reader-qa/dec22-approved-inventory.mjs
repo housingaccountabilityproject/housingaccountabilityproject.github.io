@@ -8,6 +8,13 @@ const parseIndex=raw=>JSON.parse(raw.slice(raw.indexOf('=')+1).split(';\n',1)[0]
 const ordered=value=>Array.isArray(value)?value.map(ordered):value&&typeof value==='object'
  ? Object.fromEntries(Object.keys(value).sort().map(key=>[key,ordered(value[key])])):value;
 const digest=value=>createHash('sha256').update(JSON.stringify(ordered(value))).digest('hex');
+// B1 permits exactly the three reviewed citation transitions in historical projections.
+const b1Bytes=readFileSync(new URL('../../_data/one-pima-b1-citations.json',import.meta.url));
+assert.equal(createHash('sha256').update(b1Bytes).digest('hex'),
+ '7f907ea76813407cec4b7c5e0f1c1c839e9580108a2c6354c36156e0696ad8c5','exact B1 citation specification');
+const b1=JSON.parse(b1Bytes);
+assert.equal(b1.length,3);
+
 export const decemberAdditions=JSON.parse(readFileSync(new URL('../../data/december-evidence-records.json',import.meta.url))).records;
 // Pin the original slice by its reviewed full-field digest. The Phoenix job
 // uses a shallow checkout, so its historical commit object is not required.
@@ -26,6 +33,15 @@ const routeIDs=[
 ];
 function priorSourceRoutes(rows) {
  const copy=structuredClone(rows);
+ for(const change of b1) {
+  const matches=copy.filter(row=>row.key===change.key);
+  assert.equal(matches.length,1,change.key+' unique B1 identity');
+  for(const [field,value] of Object.entries(change.after)) {
+   assert.deepEqual(matches[0][field],value,change.key+' exact B1 '+field);
+   matches[0][field]=structuredClone(change.before[field]);
+  }
+ }
+
  // Pin the selected HUD notes by key and full wording before checking history.
  const primary=' On December 26, 2026, the cited primary source link returned HTTP 404. The original citation is retained. This access check does not change the dated finding.';
  const supporting=primary.replace('primary source','supporting source');
