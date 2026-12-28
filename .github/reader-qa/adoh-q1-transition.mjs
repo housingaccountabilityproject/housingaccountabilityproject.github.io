@@ -11,11 +11,11 @@ export const adohCoreCount=2257+adohAdditions.length;
 export function predecessorBeforeADOH(rows){
  // Verify every appended source and the four complete extended rows before
  // restoring the exact #201 projection for all previous guards.
- assert.equal(rows.length,2311);
- assert.equal(new Set(rows.map(r=>r.key)).size,2311);
- assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2311);
+ assert.equal(rows.length,2316);
+ assert.equal(new Set(rows.map(r=>r.key)).size,2316);
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2316);
  const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
- assert.equal(fullHash(rows.slice(2267)),'eb6de370fe1acd442279d7799cb79973dd699964c6b4675c57cb62d83d319579','exact 44 source cards and order');
+ assert.equal(fullHash(rows.slice(2267)),'7c8a7c695285d1812c4d710e82f084e9b2a07f28ef3c366d9d7dedce40fd12c2','exact 49 source cards and order');
  rows=rows.slice(0,2267);
  for(const [key,length,pin] of [
   [

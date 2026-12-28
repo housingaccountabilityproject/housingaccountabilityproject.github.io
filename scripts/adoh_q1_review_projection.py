@@ -9,10 +9,10 @@ def predecessor_before_adoh(rows):
  transition=json.loads(raw)
  # Require the reviewed source suffix and four complete records before
  # restoring only the prior descriptions for historical verification.
- assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2311
+ assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2316
  def full_pin(value):
   return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
- assert full_pin(rows[2267:])=='eb6de370fe1acd442279d7799cb79973dd699964c6b4675c57cb62d83d319579','exact 44 source cards and order'
+ assert full_pin(rows[2267:])=='7c8a7c695285d1812c4d710e82f084e9b2a07f28ef3c366d9d7dedce40fd12c2','exact 49 source cards and order'
  rows=rows[:2267]
  for key,length,pin in [
   [

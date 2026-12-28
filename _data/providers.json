@@ -317,6 +317,23 @@
       "id": "ORG-AZ-NCR",
       "name": "National Church Residences",
       "aliases": []
+    },
+    {
+      "id": "ORG-AZ-PCCLT",
+      "name": "Pima County Community Land Trust",
+      "aliases": [
+        "PCCLT",
+        "Pima County CLT"
+      ]
+    },
+    {
+      "id": "ORG-AZ-CCS",
+      "name": "Catholic Community Services of Southern Arizona, Inc.",
+      "aliases": [
+        "Catholic Community Services of SO AZ Inc",
+        "Catholic Community Services of Southern Arizona",
+        "CCS"
+      ]
     }
   ],
   "links": [
@@ -2091,11 +2108,12 @@
       "status": "verified",
       "evidence": [
         "roleSources:0",
-        "roleSources:1"
+        "roleSources:1",
+        "roleSources:2"
       ],
       "period": "record",
       "event": "TUC-A24-OFS-FY25",
-      "reviewedHash": "461094f9b9597e4318d4f90427b077af8e4d3813dcb28624dade9e3c966d71fd",
+      "reviewedHash": "c42c035e5e06ffd893c16777bd82fb6eb4c113011fac4fd40d2c87e21539d6f9",
       "assignment": {
         "roleLabel": "Consolidated cost reporter",
         "note": "Exit count and positive exit percentage lack a common denominator.",
@@ -3791,11 +3809,17 @@
         "roleSources:1",
         "roleSources:2",
         "roleSources:3",
-        "roleSources:4"
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10"
       ],
       "period": "record",
       "event": "TUC-PROP-PIMA-OA-FY27",
-      "reviewedHash": "64007c2b3dcc805fded7a3b75673851f27f836f84e0a875d4b4c8a16cf7e42e7",
+      "reviewedHash": "9c11dbd12fdfa666271e52121a32eef3277d6c3d576e370045358cdb6c3ec8bc",
       "assignment": {
         "roleLabel": "County approving body",
         "note": "The $3,936,620 Outside Agency approval spans multiple services. Named rows sit within the program.",
@@ -3816,11 +3840,17 @@
         "roleSources:1",
         "roleSources:2",
         "roleSources:3",
-        "roleSources:4"
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10"
       ],
       "period": "record",
       "event": "TUC-PROP-PIMA-OA-FY27",
-      "reviewedHash": "64007c2b3dcc805fded7a3b75673851f27f836f84e0a875d4b4c8a16cf7e42e7",
+      "reviewedHash": "9c11dbd12fdfa666271e52121a32eef3277d6c3d576e370045358cdb6c3ec8bc",
       "assignment": {
         "roleLabel": "Named allocation party",
         "note": "Common Unity $23,695 and Emergency Shelter Services $36,695 are two approved lines in the same cycle.",
@@ -4193,6 +4223,269 @@
           "outcomes"
         ]
       }
+    },
+    {
+      "provider": "ORG-AZ-PCCLT",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY27",
+      "reviewedHash": "9c11dbd12fdfa666271e52121a32eef3277d6c3d576e370045358cdb6c3ec8bc",
+      "assignment": {
+        "roleLabel": "Named contractor for housing counseling",
+        "note": "$60,978 ceiling. The agreement targets 150 education hours for 100 individuals and 300 counseling hours for 100 individuals. The groups may overlap.",
+        "region": "Tucson & Pima County",
+        "period": "July 2026 – June 2027",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PCCLT",
+      "record": "tucson:TUC-PROP-PCCLT-PO2500011202",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-PO2500011202",
+      "reviewedHash": "8f4671450309fbaad9f835294943c51cbe2c1cdb462d562add71a378fbccf932",
+      "assignment": {
+        "roleLabel": "Named owner and contractor",
+        "note": "$234,316 ceiling for six planned homes. The earlier eight-unit design was revised. No completion, sale or occupancy established.",
+        "region": "Tucson & Pima County",
+        "period": "Sept. 16, 2025 – Dec. 31, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PCCLT",
+      "record": "tucson:TUC-PROP-PCCLT-PO2500014201",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-PO2500014201",
+      "reviewedHash": "f005bcd25c4ad1c697de8ca37704c37acec068729e0cc0c24f4828e85d7a25be",
+      "assignment": {
+        "roleLabel": "Named owner and contractor",
+        "note": "$250,375 ceiling for two planned homes. Final reimbursement requires supporting invoices and City certificates of occupancy. No completed homes or sales established.",
+        "region": "Tucson & Pima County",
+        "period": "July 15, 2025 – Dec. 31, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PCCLT-PO2500011202",
+      "role": "purchasing_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-PO2500011202",
+      "reviewedHash": "8f4671450309fbaad9f835294943c51cbe2c1cdb462d562add71a378fbccf932",
+      "assignment": {
+        "roleLabel": "Contracting funder",
+        "note": "$234,316 ceiling for six planned homes. The earlier eight-unit design was revised. No completion, sale or occupancy established.",
+        "region": "Tucson & Pima County",
+        "period": "Sept. 16, 2025 – Dec. 31, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PCCLT-PO2500014201",
+      "role": "purchasing_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-PO2500014201",
+      "reviewedHash": "f005bcd25c4ad1c697de8ca37704c37acec068729e0cc0c24f4828e85d7a25be",
+      "assignment": {
+        "roleLabel": "Contracting funder",
+        "note": "$250,375 ceiling for two planned homes. Final reimbursement requires supporting invoices and City certificates of occupancy. No completed homes or sales established.",
+        "region": "Tucson & Pima County",
+        "period": "July 15, 2025 – Dec. 31, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CCS",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY27",
+      "reviewedHash": "9c11dbd12fdfa666271e52121a32eef3277d6c3d576e370045358cdb6c3ec8bc",
+      "assignment": {
+        "roleLabel": "Named contractor • A4 case management",
+        "note": "The $42,195 A4 budget sits inside a $130,390 ceiling for five programs. Targets include 1,200 hours for 40 households and 200 education hours for 30 households. The 85% goals concern plans and skills. Earlier Pio Decimo terms use individuals.",
+        "region": "Tucson & Pima County",
+        "period": "FY2027 • earlier terms shown separately",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CCS",
+      "record": "tucson:TUC-PROP-CCS-PO2600000868",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-CCS-PO2600000868",
+      "reviewedHash": "76e35f7385547be937296181b385d455d39aff2482596810d67320f863523053",
+      "assignment": {
+        "roleLabel": "Named contractor",
+        "note": "$29,000 ceiling. The agreement targets 480 case-management hours for 12 people and lists 60 shelter days for a target of 12. No multiplication or inference of services delivered.",
+        "region": "Tucson & Pima County",
+        "period": "January – June 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CCS",
+      "record": "tucson:TUC-PROP-CCS-PO2600000856",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-CCS-PO2600000856",
+      "reviewedHash": "1ce56ce17fb1cb25ef47082c9704c31311a5ea260f63b3c5fecda346bf0f67f4",
+      "assignment": {
+        "roleLabel": "Named contractor",
+        "note": "$29,000 ceiling, including a $20,420 direct assistance budget. The target is 60 individuals. Actual assistance paid and housing outcomes are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "January – June 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CCS",
+      "record": "tucson:TUC-PROP-CCS-FY25-AUDIT",
+      "role": "expenditure_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-CCS-FY25-AUDIT",
+      "reviewedHash": "25721336f296dce3df1099dc26e7247f39511eb6a212d83fcdda1a1e5a80c2f8",
+      "assignment": {
+        "roleLabel": "Audited expenditure reporter",
+        "note": "Catholic Community Services of Southern Arizona’s FY2025 federal award schedule reports $93,596 under Tucson CDBG agreement 20-17, $9,410 under Pima County CT-23-261 and $7,500 under County CT 22-363. It separately reports $299,332 under Tucson Continuum of Care contract 19562. These are accrued expenditures for the year ended June 30, 2025. The schedule does not establish paid cash, the housing-only share of CDBG spending, or matched housing outcomes. Its separate $979,620 Shelter and Services Program expenditure under County CT-GMI.24-265 must not be combined with local homelessness outcomes without a matched scope.",
+        "region": "Tucson & Pima County",
+        "period": "Year ended June 30, 2025",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-CCS-PO2600000868",
+      "role": "purchasing_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-CCS-PO2600000868",
+      "reviewedHash": "76e35f7385547be937296181b385d455d39aff2482596810d67320f863523053",
+      "assignment": {
+        "roleLabel": "Contracting funder",
+        "note": "$29,000 ceiling. The agreement targets 480 case-management hours for 12 people and lists 60 shelter days for a target of 12. No multiplication or inference of services delivered.",
+        "region": "Tucson & Pima County",
+        "period": "January – June 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-CCS-PO2600000856",
+      "role": "purchasing_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-CCS-PO2600000856",
+      "reviewedHash": "1ce56ce17fb1cb25ef47082c9704c31311a5ea260f63b3c5fecda346bf0f67f4",
+      "assignment": {
+        "roleLabel": "Contracting funder",
+        "note": "$29,000 ceiling, including a $20,420 direct assistance budget. The target is 60 individuals. Actual assistance paid and housing outcomes are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "January – June 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
     }
   ],
   "roleSources": {
@@ -4478,6 +4771,10 @@
       {
         "url": "https://www.ourfamilyservices.org/wp-content/uploads/2025/12/Annual-Report-2025.pdf#page=2",
         "label": "Provider FY25 annual report pp.2–3"
+      },
+      {
+        "url": "https://www.ourfamilyservices.org/wp-content/uploads/2026/03/Our-Family-Services-06.30.25-Combined-ES.pdf#page=43",
+        "label": "FY2025 audit physical PDF pp.43–44. Visually read original schedule and accrual basis. Raw PDF hash not obtained in this pass."
       }
     ],
     "tucson:TUC-A24-SAAF-FY24": [
@@ -4956,6 +5253,30 @@
       {
         "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
         "label": "Item 26, pp.6–9 and July 15 County report opening · County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Aa6ulF4wH6yk%C3%81eK7ZoZX%C3%89lmdNNSzrUGDolJz8soLY54gwySmRHqjvZpZUV%C3%8945kDVCj4RMADmMnut30frKKSC0gg%3D/#page=9",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AbetErKyRbjkgxR8wUt9lP3e8g%C3%81r2bm%C3%81Avk4dDcoJpUsM%C3%892AvUPO7tB41X6%C3%813dhJt3tRZtBjfdNAIw%C3%89JRvk9Sj4%3D/#page=6",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXaJJ%C3%89edxiNc6of4C5ulE3HTZB%C3%898SkQL6dZYOF0PxsnUNB2rnZqsJr%C3%89l5U%C3%81C7mitLp2SIJc%C3%81iyqpwH1934c%C3%89eyQ%3D/#page=7",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Aehzp0G1%C3%89%C3%8125qQVpqXDh69Ln92jBqynLhs%C3%89cpGr93uYBBtZZPmGLz3PUlNb9gOe1t6WkC0bdPfD0ljbXArwbOfM%3D/#page=48",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab4E806kAi8ZE5F6rCsatDqQhle5ZawK2gcFhemco87HAfWbkeRyVk0%C3%815Y6cZ2jtFyqlKUvCV392jKsX5AaPgic%3D/#page=7",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AWkkcVEtoux9H1h78SPR1rtMFX53%C3%81rrxRXmHHaPowL497k70l6u1SOi3uoRMao7GgtmRWazS3XrKj751SoJ2hyI%3D/#page=6",
+        "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
       }
     ],
     "tucson:TUC-PROP-PRIMAVERA-PO2600022785": [
@@ -5046,6 +5367,40 @@
       {
         "url": "https://apps.mesaaz.gov/MeetingArchive/ArchiveDocuments/Documents/%7B16589965-7A3E-426F-B734-1D4EC3DCED53%7D_0.pdf#page=2",
         "label": "Feb. 25, 2026 HRAB minutes p.2 item 4 · Mesa Human Relations Advisory Board minutes · February 25, 2026, PDF p. 2, item 4"
+      }
+    ],
+    "tucson:TUC-PROP-PCCLT-PO2500011202": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AVNlTKpHtlY5JcU04d%C3%81lU6CNVx9lKPp%C3%81kZgPHKxxJEKor2IwNiJXoux3959UPASxDgrlHMev5j9%C3%89PmhZ3RV9suo%3D/#page=4",
+        "label": "County agreement pp.4–6 and 14. Attached background and plans pp.1, 15 and 18–19. County portfolio, Barrio Anita row."
+      },
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "County agreement pp.4–6 and 14. Attached background and plans pp.1, 15 and 18–19. County portfolio, Barrio Anita row."
+      }
+    ],
+    "tucson:TUC-PROP-PCCLT-PO2500014201": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASeprIk7qHWPHzB5UYNMAN%C3%89y9lJyGHYgs%C3%810PmskOGHjGhWHj1sL5IiNcbf%C3%89mzcsmnMMjLAxhtiPhGZ1J38JztXQ%3D/#page=3",
+        "label": "County agreement pp.3–5 and 12. Plans and covenant form pp.13 and 15–16. County portfolio uses Kroger."
+      }
+    ],
+    "tucson:TUC-PROP-CCS-PO2600000868": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXALtXRaSCYx8eYBos%C3%89l%C3%811jA8%C3%810isU2d3j2x9f4uoUn2nqWNaiiVqO9PTwRqAO7C40s6ywshatqkOjDWRrM5u%C3%89w%3D/#page=7",
+        "label": "County agreement pp.7–9, 23 and 27–28. General Fund 11986CC."
+      }
+    ],
+    "tucson:TUC-PROP-CCS-PO2600000856": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AQ4a4LDMMKD8BVEMTEnPIlvOhrHxzcf9ELGZVdwNyj06SQ0F%C3%89ZhUaiRUyA946swmEdexSjSlIlTWJBPLccKVxJY%3D/#page=7",
+        "label": "County agreement pp.7–9, 23 and 27. General Fund 11986CC."
+      }
+    ],
+    "tucson:TUC-PROP-CCS-FY25-AUDIT": [
+      {
+        "url": "https://projects.propublica.org/nonprofits/display_audit/2025-06-GSAFAC-0000413390",
+        "label": "FY2025 audit PDF pp.46–49, printed schedule pp.12–15."
       }
     ]
   }
