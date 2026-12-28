@@ -54,6 +54,38 @@
       "aliases": [
         "COPA Health"
       ]
+    },
+    {
+      "aliases": [
+        "Sister Jose Women's Center"
+      ],
+      "id": "ORG-AZ-SISTER-JOSE",
+      "name": "Sister José Women’s Center"
+    },
+    {
+      "aliases": [
+        "Keys to Change",
+        "Human Services Campus, Inc."
+      ],
+      "id": "ORG-AZ-KEYS",
+      "name": "Human Services Campus, Inc. dba Keys to Change"
+    },
+    {
+      "aliases": [
+        "Central Arizona Shelter Services, Inc.",
+        "CASS",
+        "Central Arizona Shelter Services (CASS)"
+      ],
+      "id": "ORG-AZ-CASS",
+      "name": "Central Arizona Shelter Services"
+    },
+    {
+      "aliases": [
+        "ARM of Save the Family Foundation",
+        "A.R.M."
+      ],
+      "id": "ORG-AZ-ARM",
+      "name": "A.R.M. of Save the Family Foundation of Arizona"
     }
   ],
   "links": [
@@ -553,6 +585,68 @@
         "citations:0"
       ],
       "reviewedHash": "90bee4fc014bfff7e8b59c282cc36db48765d7110fa9a69cc4753b9aecb591fa"
+    },
+    {
+      "event": "SHTF:FY2026 round one:$700,000",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-SISTER-JOSE",
+      "record": "tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-sister",
+      "reviewedHash": "8d614dcd99f8fce58af771bfbb58fd328a0a34cae4bec56c20c5874ec7859e85",
+      "role": "reservation",
+      "status": "verified"
+    },
+    {
+      "event": "AZ-502:FY2025:Regional Coordinated Entry MC FY2024",
+      "evidence": [
+        "extraSources:0",
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-KEYS",
+      "record": "phoenix:PHX-FUND-1045",
+      "reviewedHash": "934444145418ddf63f00791f0743df9e45f148ad6e9a6db7ce36ed335248c36c",
+      "role": "renewal_recipient",
+      "status": "verified"
+    },
+    {
+      "event": "SHTF:FY2027 round two:Respiro Shelter",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-KEYS",
+      "record": "phoenix:PHX-D16-SHTF-27-RESPIRO",
+      "reviewedHash": "ff5e2cae066a0edd46eba324b5ac909e8ee523809e61b43b162701821325ffa3",
+      "role": "reservation",
+      "status": "verified"
+    },
+    {
+      "event": "AZ-502:FY2025:CASS Rapid Rehousing",
+      "evidence": [
+        "extraSources:0",
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-CASS",
+      "record": "phoenix:PHX-FUND-1037",
+      "reviewedHash": "ef445ba74b2dc24470ca13fef0fd9cb45126246801ca12c5cee64cb7d028b31f",
+      "role": "renewal_recipient",
+      "status": "verified"
+    },
+    {
+      "event": "SHTF:FY2026 round one:Transitional Housing",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ARM",
+      "record": "phoenix:PHX-D16-SHTF-26-ARM",
+      "reviewedHash": "2368097a6077486547ec8ee6a4d9adb3bdbd31ab27b72e849c7b8ce1328fc359",
+      "role": "reservation",
+      "status": "verified"
     }
   ]
 }
