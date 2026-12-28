@@ -12,7 +12,7 @@ def predecessor_before_adoh(rows):
  assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2311
  def full_pin(value):
   return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
- assert full_pin(rows[2267:])=='b651f5a8a7ed729113e304a6dd55885454287288378e0e5e2e1d6fd5e64fb7b2','exact 44 source cards and order'
+ assert full_pin(rows[2267:])=='eb6de370fe1acd442279d7799cb79973dd699964c6b4675c57cb62d83d319579','exact 44 source cards and order'
  rows=rows[:2267]
  for key,length,pin in [
   [

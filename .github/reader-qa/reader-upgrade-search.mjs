@@ -180,7 +180,7 @@ const regions = [
     'county-price-funding-2026','Q-012','TUC-A24-ANGELS-2026','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
     'FUND-PUB-006','FUND-PUB-005','federal-allocations-2026','lariat-village','limberlost-family-flats',
     'payments-projects-outcomes-2026-11-07','records-clarified-2026-11-07','verified-funding-2026-11-05',
-    'SRC-106','County FY27 Q1 memo','TUC-A24-OFS-FY25','SRC-126','TUC-A24-OPCS-PILOT-2021','TUC-A24-OPCS-RAND-2026','SRC-127','SRC-121','SRC-120','county-housing-fy27-q1-2026-11-06',
+    'SRC-106','County FY27 Q1 memo','TUC-A24-OFS-FY25','SRC-126','TUC-A24-OPCS-PILOT-2021','TUC-A24-OPCS-RAND-2026','SRC-127','SRC-121','SRC-120','TUC-PROP-PIMA-OA-FY27','county-housing-fy27-q1-2026-11-06',
     'pima-heat-relief-budget-2026-11-19','SRC-D21D-PRIM-PAV','privacy-correction-2026-11-06','rincon-manor-phase-i',
     'TUC-D23-HTFQ1-920-24','AZ-A24-PHA-20261227','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',

@@ -3780,6 +3780,419 @@
           "outcomes"
         ]
       }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "role": "allocation_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY27",
+      "reviewedHash": "64007c2b3dcc805fded7a3b75673851f27f836f84e0a875d4b4c8a16cf7e42e7",
+      "assignment": {
+        "roleLabel": "County approving body",
+        "note": "The $3,936,620 Outside Agency approval spans multiple services. Named rows sit within the program.",
+        "region": "Tucson & Pima County",
+        "period": "FY2027",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-OFS",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY27",
+      "reviewedHash": "64007c2b3dcc805fded7a3b75673851f27f836f84e0a875d4b4c8a16cf7e42e7",
+      "assignment": {
+        "roleLabel": "Named allocation party",
+        "note": "Common Unity $23,695 and Emergency Shelter Services $36,695 are two approved lines in the same cycle.",
+        "region": "Tucson & Pima County",
+        "period": "FY2027",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PRIMAVERA-PO2600022785",
+      "role": "purchasing_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PRIMAVERA-PO2600022785",
+      "reviewedHash": "6201000ed28e4f3a958bf05a2265ce79c34a1518e62b34927c89973bdbba7358",
+      "assignment": {
+        "roleLabel": "Contracting public agency",
+        "note": "PO2600022785 caps reimbursement at $84,780. This is part of the Outside Agency allocation.",
+        "region": "Tucson & Pima County",
+        "period": "July 2026 – June 2027",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:TUC-PROP-PRIMAVERA-PO2600022785",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PRIMAVERA-PO2600022785",
+      "reviewedHash": "6201000ed28e4f3a958bf05a2265ce79c34a1518e62b34927c89973bdbba7358",
+      "assignment": {
+        "roleLabel": "Named contractor",
+        "note": "One $84,780 cap covers Casa Paloma, Homelessness Intervention and Prevention, and supportive services.",
+        "region": "Tucson & Pima County",
+        "period": "July 2026 – June 2027",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PRIMAVERA-OA-FY26-LEDGER",
+      "role": "expense_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PRIMAVERA-OA-FY26-LEDGER",
+      "reviewedHash": "d6321ed5f9fce6a514273c9f9bf45d4163b12f05ae7cdec00754907f9feb20cd",
+      "assignment": {
+        "roleLabel": "County expense • Reporting jurisdiction",
+        "note": "The County booked $100,897 across 16 distinct entries. The available rows lack a PO and payment identifier.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:TUC-PROP-PRIMAVERA-OA-FY26-LEDGER",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PRIMAVERA-OA-FY26-LEDGER",
+      "reviewedHash": "d6321ed5f9fce6a514273c9f9bf45d4163b12f05ae7cdec00754907f9feb20cd",
+      "assignment": {
+        "roleLabel": "County expense • Named ledger vendor",
+        "note": "The County booked $100,897 across 16 distinct entries. The available rows lack a PO and payment identifier.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY23-24",
+      "role": "expense_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY23-24",
+      "reviewedHash": "ab0c025c8b11598082a4aa1127aba3dd29f4d941cd1cdb78807f40e985437c04",
+      "assignment": {
+        "roleLabel": "Reporting jurisdiction",
+        "note": "Support, shelter and domestic violence expenses were $429,414 and $428,173 in successive years. No allocation to OPCS.",
+        "region": "Tucson & Pima County",
+        "period": "FY2023 and FY2024",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-OPCS",
+      "record": "tucson:TUC-PROP-PIMA-OA-FY23-24",
+      "role": "program_operator",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-OA-FY23-24",
+      "reviewedHash": "ab0c025c8b11598082a4aa1127aba3dd29f4d941cd1cdb78807f40e985437c04",
+      "assignment": {
+        "roleLabel": "Named program organization • County report",
+        "note": "The County reports 345 served and 64 exits to permanent housing. The number leaving the program and subsequent retention are unknown.",
+        "region": "Tucson & Pima County",
+        "period": "FY2023",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:TUC-PROP-OPCS-HWP-FY24-25",
+      "role": "contributing_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-OPCS-HWP-FY24-25",
+      "reviewedHash": "04c73031085b935813ab7cc9ccd6fe02253e5299cf0d410c75507e9ce5aebcf2",
+      "assignment": {
+        "roleLabel": "City funder",
+        "note": "FY2025 records identify a $100,000 P-CHIP award and $500,000 Environmental Services allocation. The FY2024 $100,000 recommendation may overlap.",
+        "region": "Tucson & Pima County",
+        "period": "FY2024 and FY2025",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-OPCS",
+      "record": "tucson:TUC-PROP-OPCS-HWP-FY24-25",
+      "role": "program_operator",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-OPCS-HWP-FY24-25",
+      "reviewedHash": "04c73031085b935813ab7cc9ccd6fe02253e5299cf0d410c75507e9ce5aebcf2",
+      "assignment": {
+        "roleLabel": "Homeless Work Program operator",
+        "note": "Old Pueblo Community Services operates the Tucson program. City funding provides context only. No amount assigned to OPCS.",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:TUC-PROP-MDOT-CITY-20261029",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-MDOT-CITY-20261029",
+      "reviewedHash": "18bddfcdda75bdb8125d073819dfec8939e6e4978b071de2bb5bed7ef3cf8f5c",
+      "assignment": {
+        "roleLabel": "City outreach reporter",
+        "note": "The City reports 267 served and 97 helped into permanent housing. Retention, cost and any link to STAR are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "October 2025 – September 2026",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PIMA-HEAT-2026",
+      "role": "reporting_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-HEAT-2026",
+      "reviewedHash": "287dc7a72f0627900f75652f46b0c8abc88bd32641c4b27ba17432fdad94c9ba",
+      "assignment": {
+        "roleLabel": "County plan reporter",
+        "note": "The Year 2 state pass-through schedule lists $79,421.85. The three lines are components of this total.",
+        "region": "Tucson & Pima County",
+        "period": "Heat season 2026 • Year 2",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:TUC-PROP-PIMA-HEAT-2026",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-HEAT-2026",
+      "reviewedHash": "287dc7a72f0627900f75652f46b0c8abc88bd32641c4b27ba17432fdad94c9ba",
+      "assignment": {
+        "roleLabel": "Named pass-through award party",
+        "note": "STAR Village supplies • $45,000 award only.",
+        "region": "Tucson & Pima County",
+        "period": "Heat season 2026 • Year 2",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SISTER-JOSE",
+      "record": "tucson:TUC-PROP-PIMA-HEAT-2026",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-HEAT-2026",
+      "reviewedHash": "287dc7a72f0627900f75652f46b0c8abc88bd32641c4b27ba17432fdad94c9ba",
+      "assignment": {
+        "roleLabel": "Named pass-through award party",
+        "note": "Shade • $20,875 award only. No bed expansion or completion inference.",
+        "region": "Tucson & Pima County",
+        "period": "Heat season 2026 • Year 2",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:TUC-PROP-PIMA-HEAT-2026",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-HEAT-2026",
+      "reviewedHash": "287dc7a72f0627900f75652f46b0c8abc88bd32641c4b27ba17432fdad94c9ba",
+      "assignment": {
+        "roleLabel": "Named pass-through award party",
+        "note": "Burn prevention • $13,546.85 award only.",
+        "region": "Tucson & Pima County",
+        "period": "Heat season 2026 • Year 2",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:TUC-PROP-R24129-FY27",
+      "role": "budget_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-R24129-FY27",
+      "reviewedHash": "badb82ba32f95ee7cf733a1d1ac6e94ee2b9f051a0d52b5415ded7c288d8597f",
+      "assignment": {
+        "roleLabel": "Municipal budget issuer",
+        "note": "Section 8 fund budgets of $8,215,487 and $52,697,220 cover separate funds. A county fund name does not establish receipt by Pima.",
+        "region": "Tucson & Pima County",
+        "period": "FY2027",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:PHX-AM-RAPID-EXIT-S52757",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PHX-AM-RAPID-EXIT-S52757",
+      "reviewedHash": "1483468b10225172258b22a64fe4103e2dd4101a34fde2088f5d5a8cbc7b9b72",
+      "assignment": {
+        "roleLabel": "Municipal grant recipient",
+        "note": "Phoenix reports receiving a $130,000 Rapid Exit Pilot grant after S-52757. No provider disbursement or placements established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "April and July 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:PHX-AM-MESA-OTS-2025",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-AM-MESA-OTS-2025",
+      "reviewedHash": "cf912391052e39a61ae4e85880f9c09f981a42718d55dc94280497d6f75f6e18",
+      "assignment": {
+        "roleLabel": "Municipal program reporter",
+        "note": "Mesa reports 489 unique clients and 86% positive exits for Off the Streets. The exit denominator and destination definitions are missing.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2025",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
     }
   ],
   "roleSources": {
@@ -4521,6 +4934,118 @@
       {
         "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
         "label": "Pima County • Rental table • Desert Dove Apartments"
+      }
+    ],
+    "tucson:TUC-PROP-PIMA-OA-FY27": [
+      {
+        "url": "https://www.pima.gov/content/news/county-awards-nearly-4-million-through-outside-agency-program",
+        "label": "Item 26, pp.6–9 and July 15 County report opening · Pima County · July 15, 2026 report and six categories"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/73136a32-3d41-47a8-877d-970e097b35fe#page=2",
+        "label": "Item 26, pp.6–9 and July 15 County report opening · April 6 notice · RFP-CWD-OA-2026-01, PDF pp. 2 and 6"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab0%C3%89SbJ4fiGpk7SVcyGiGAW0CBkxuv%C3%8989DPmGvQIY6QoTNON9j9Tgkp%C3%89k%C3%81sV548aNeLogyTFU99LrNp1HjXmmDg%3D/#page=7",
+        "label": "Item 26, pp.6–9 and July 15 County report opening · July 14 board summary · item 26, PO2600022785, pp. 6–9"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AZhSe3e0uCi8%C3%81Qpedpt0raYHJrgbhxBh7vyEAAsi3jInkuYZk9r4au1BnWMmuVlm3ifygSTWkLTYPAItO1UooMw%3D/#page=11",
+        "label": "Item 26, pp.6–9 and July 15 County report opening · County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+        "label": "Item 26, pp.6–9 and July 15 County report opening · County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
+      }
+    ],
+    "tucson:TUC-PROP-PRIMAVERA-PO2600022785": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab0%C3%89SbJ4fiGpk7SVcyGiGAW0CBkxuv%C3%8989DPmGvQIY6QoTNON9j9Tgkp%C3%89k%C3%81sV548aNeLogyTFU99LrNp1HjXmmDg%3D/#page=13",
+        "label": "§§1–2 pp.10–11, §5 pp.13–16 and signatures p.26 · Pima County PO2600022785 · terms, signatures and exhibits A1–A3"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+        "label": "§§1–2 pp.10–11, §5 pp.13–16 and signatures p.26 · County contracts search · PO2600022785"
+      }
+    ],
+    "tucson:TUC-PROP-PRIMAVERA-OA-FY26-LEDGER": [
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=614487D4A9FD6F1FC88239212A003E17&embed=n",
+        "label": "OpenBooks Dec. 15 extract • CWD 10068CC / 50138SC • Sept. 10, 2025 to March 9, 2026 · Pima County OpenBooks · FY2026, CWD 10068CC, Expense, 50138SC"
+      },
+      {
+        "url": "https://pima.legistar.com/LegislationDetail.aspx?FullText=1&GUID=B97D3901-6D99-4AE9-9193-92AB9D5342ED&ID=7448193&Options=&Search=",
+        "label": "OpenBooks Dec. 15 extract • CWD 10068CC / 50138SC • Sept. 10, 2025 to March 9, 2026 · Pima County Board File 18959 · July 1, 2025, Primavera rows"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AV0hPmABNmojulQpZCo3IoDe2vLXdSvZ9XHLhIt7ixkv4omfe8M3btRWTB2CL8fzfBJ%C3%89e%C3%89FWxLPX9QxzN5hiSVs%3D/#page=6",
+        "label": "OpenBooks Dec. 15 extract • CWD 10068CC / 50138SC • Sept. 10, 2025 to March 9, 2026 · Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXiv8o6SwexVxIch0g0kkyMcyM5NmI8nHDQ1tno9%C3%81NCNn1Rad5JSC7LTMAek9K%C3%81ZByc7446QZXIEagyszNgvAUc%3D/#page=6",
+        "label": "OpenBooks Dec. 15 extract • CWD 10068CC / 50138SC • Sept. 10, 2025 to March 9, 2026 · Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+        "label": "OpenBooks Dec. 15 extract • CWD 10068CC / 50138SC • Sept. 10, 2025 to March 9, 2026 · Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
+      }
+    ],
+    "tucson:TUC-PROP-PIMA-OA-FY23-24": [
+      {
+        "url": "https://content.civicplus.com/api/assets/ce055222-22ca-47c3-9a3b-afb65af82e17#page=20",
+        "label": "Biennial report p.6 category bars · Pima County biennial report · p. 20, program caption"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/ce055222-22ca-47c3-9a3b-afb65af82e17#page=6",
+        "label": "Biennial report p.6 category bars · Pima County biennial report · p. 6, category expenses"
+      }
+    ],
+    "tucson:TUC-PROP-OPCS-HWP-FY24-25": [
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/prior-budgets/february-4-2025-study-session.pdf#page=6",
+        "label": "Feb. 4 study session p.6 and FY2024 P-CHIP list p.6 · Tucson study session · February 4, 2025, Attachment A, PDF p. 6"
+      },
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/fy24-hcd-p-chip-grant-list.pdf#page=6",
+        "label": "Feb. 4 study session p.6 and FY2024 P-CHIP list p.6 · FY2024 P-CHIP General Fund grants · p. 6, program expansion"
+      }
+    ],
+    "tucson:TUC-PROP-MDOT-CITY-20261029": [
+      {
+        "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/43085c8",
+        "label": "Oct. 29, 2026 letter • Expanded Multidisciplinary Street Outreach bullet · Mayor Romero letter · October 29, 2026, expanded street outreach"
+      }
+    ],
+    "tucson:TUC-PROP-PIMA-HEAT-2026": [
+      {
+        "url": "https://content.civicplus.com/api/assets/56347a24-47cf-4151-98e1-b7946b2b3eca#page=18",
+        "label": "Appendix A, PDF p.18, printed p.15 • Year 2 table · Pima County 2026 Heat Season Plan · Appendix A, PDF p. 18, printed p. 15"
+      }
+    ],
+    "tucson:TUC-PROP-R24129-FY27": [
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/fy27-budget/r24129.pdf#page=14",
+        "label": "R24129 Schedule E pp.14–15, Schedule F p.20, FD209/210 · Tucson Resolution 24129 · Schedule E, PDF pp. 14–15 and footnotes"
+      },
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/fy27-budget/r24129.pdf#page=20",
+        "label": "R24129 Schedule E pp.14–15, Schedule F p.20, FD209/210 · Resolution 24129 · Schedule F, PDF p. 20, FD209 and FD210"
+      }
+    ],
+    "phoenix:PHX-AM-RAPID-EXIT-S52757": [
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/4-8-26%20Formal%20Results%20-%20FINAL.pdf#page=3",
+        "label": "April 8 results p.3 item 26 and July newsletter grant paragraph · Phoenix City Council formal results · April 8, 2026, p. 3, item 26"
+      },
+      {
+        "url": "https://action.phoenix.gov/v.pl?e8c219c84733be457dcc5599f771f6bbeb8fb6559707e0d6=",
+        "label": "April 8 results p.3 item 26 and July newsletter grant paragraph · Phoenix Office of Homeless Solutions newsletter · July 2026, Rapid Exit Pilot"
+      }
+    ],
+    "phoenix:PHX-AM-MESA-OTS-2025": [
+      {
+        "url": "https://apps.mesaaz.gov/MeetingArchive/ArchiveDocuments/Documents/%7B16589965-7A3E-426F-B734-1D4EC3DCED53%7D_0.pdf#page=2",
+        "label": "Feb. 25, 2026 HRAB minutes p.2 item 4 · Mesa Human Relations Advisory Board minutes · February 25, 2026, PDF p. 2, item 4"
       }
     ]
   }
