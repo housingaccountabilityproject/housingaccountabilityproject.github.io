@@ -290,6 +290,33 @@
       "id": "ORG-AZ-TEMPE",
       "name": "City of Tempe",
       "aliases": []
+    },
+    {
+      "id": "ORG-AZ-GILBERT",
+      "name": "Town of Gilbert",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-GORMAN",
+      "name": "Gorman & Company",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-MAG",
+      "name": "Maricopa Association of Governments",
+      "aliases": [
+        "MAG"
+      ]
+    },
+    {
+      "id": "ORG-AZ-MERCY-MP",
+      "name": "Mercy Housing Mountain Plains",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-NCR",
+      "name": "National Church Residences",
+      "aliases": []
     }
   ],
   "links": [
@@ -3005,6 +3032,754 @@
           "funding"
         ]
       }
+    },
+    {
+      "provider": "ORG-AZ-GORMAN",
+      "record": "tucson:sugar-hill-on-stone",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "EPHD:SUGAR-HILL:2026",
+      "reviewedHash": "6da27a6450e43f3a9fde7a4134328ffafcb8f76654e9a06cc5eeece5e6fe8fb5",
+      "assignment": {
+        "roleLabel": "Named co-developer",
+        "note": "Sugar Hill only. Ownership, payments and resident move-ins are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "December 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GORMAN",
+      "record": "phoenix:project-centerline-on-glendale",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "project-centerline-on-glendale",
+      "reviewedHash": "e98ecd10a719d558b3ac45b859cf41e0a1ad46d89091c607d6f648801972182e",
+      "assignment": {
+        "roleLabel": "Named development partner",
+        "note": "Both phases form one project here. County funding does not identify a payment to this developer.",
+        "region": "Phoenix & Maricopa County",
+        "period": "March 2025 opening",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MERCY-MP",
+      "record": "phoenix:project-the-cascalote",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "project-the-cascalote",
+      "reviewedHash": "3fcf4f7f527b6f257ea866ee0efd83b20778a73a9bb2eb2d16ed76546d8a787f",
+      "assignment": {
+        "roleLabel": "Named regional developer",
+        "note": "Glendale development only. No property-company identity or payment is inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "October 2025 opening",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MERCY-MP",
+      "record": "tucson:limberlost-family-flats",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "limberlost-family-flats",
+      "reviewedHash": "6ddc820bdb979f9744e353b98574ee46b690fc3d6f5c243d5aacaba16b39c6e0",
+      "assignment": {
+        "roleLabel": "Developer listed by Pima County",
+        "note": "The parcel and final unit count remain unresolved. This listing establishes neither ownership nor construction.",
+        "region": "Tucson & Pima County",
+        "period": "February 17, 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-NCR",
+      "record": "phoenix:phoenix:PHX-WEB-032",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-WEB-032",
+      "reviewedHash": "8260fc6ff703f765228ae42588ce93d2d39a57c4e8463aee9ce7999c8c1b947d",
+      "assignment": {
+        "roleLabel": "Reopening report issuer",
+        "note": "Phoenix reopening report only. No borrower, payment or current occupancy is inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "August 25, 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MAG",
+      "record": "phoenix:dec22:PHX-PIT-REPORT",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-PIT-REPORT",
+      "reviewedHash": "f3525d60b8cdfd0c2ec8528e97ae4036e3681a756673d60bf1b772c0494170a0",
+      "assignment": {
+        "roleLabel": "Regional report preparer",
+        "note": "Prepared the regional count report. A one-night count cannot establish service delivery or housing outcomes.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2026 count",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GILBERT",
+      "record": "phoenix:PHX-A24-AZCEND-SEFA-FY25",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "AZCEND:324000462:FY25",
+      "reviewedHash": "013ce76211631a7f9e23a177f03dc3189ffc2bd80d4feccddb185920864becf9",
+      "assignment": {
+        "roleLabel": "CDBG pass-through town",
+        "note": "Agreement 324000462 only. The expense is reported by AZCEND. Town cash disbursement is unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHANDLER",
+      "record": "phoenix:PHX-A24-AZCEND-SEFA-FY25",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "AZCEND:13-14CDBTPF-CCCC:2014",
+      "reviewedHash": "013ce76211631a7f9e23a177f03dc3189ffc2bd80d4feccddb185920864becf9",
+      "assignment": {
+        "roleLabel": "Facility loan pass-through city",
+        "note": "Loan 13-14CDBTPF-CCCC is a prior balance. Federal program numbers differ. No new cash is established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025 balance on 2014 loan",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:PHX-A24-PRM-SEFA-FY25",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "GLENDALE:HOME:C24-0518",
+      "reviewedHash": "ee77e4a79e99e80edf585887701aa9469a442b90eb991ad7d84122db289ce0be",
+      "assignment": {
+        "roleLabel": "HOME pass-through city",
+        "note": "Contract C24-0518 appears in both schedules. Do not add the repeated amount or infer cash settlement.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2024 and FY2025",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:PHX-A25-GLENDALE-RRH-FY26",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-A25-GLENDALE-RRH-FY26",
+      "reviewedHash": "2b978c62c2e850fec0d9ff4faadfd4dc6f996bce3cf9827ad3d867cb1fadbb4f",
+      "assignment": {
+        "roleLabel": "Rapid rehousing report issuer",
+        "note": "Use 32 exits as the denominator for the 29 permanent destinations. Subsequent retention is unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025–26",
+        "categories": [
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:PHX-A25-MESA-CDBG-CASS-FY25",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-A25-MESA-CDBG-CASS-FY25",
+      "reviewedHash": "d36e25eb655762577856adcd6a2f17095498d6c7fc37e6fa4d5a6119c8f43e52",
+      "assignment": {
+        "roleLabel": "CDBG reporting city",
+        "note": "Two cancellations and reprogramming. The reported amounts differ. No cash settlement is established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2024–25",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CASS",
+      "record": "phoenix:PHX-A25-MESA-CDBG-CASS-FY25",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "PHX-A25-MESA-CDBG-CASS-FY25",
+      "reviewedHash": "d36e25eb655762577856adcd6a2f17095498d6c7fc37e6fa4d5a6119c8f43e52",
+      "assignment": {
+        "roleLabel": "Named party to cancelled contracts",
+        "note": "Cancellation at the agency’s request. Proposed service counts are not delivery. The amount difference is unresolved.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2024–25",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MARICOPA",
+      "record": "phoenix:project-alta-vista-ranch",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "project-alta-vista-ranch",
+      "reviewedHash": "4423f62f7092254d3c1aec13376846a0d04e0aba78098d6503c6035b30670cef",
+      "assignment": {
+        "roleLabel": "County ARPA funding partner",
+        "note": "Homeownership development. Approval does not establish homeowner payments.",
+        "region": "Phoenix & Maricopa County",
+        "period": "May 2022 approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MARICOPA",
+      "record": "phoenix:project-solana-villas",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "project-solana-villas",
+      "reviewedHash": "1b6e20bdfad0e81c14383f9ae0b4d5d6a449d12451c270a8e2ea521bc4c9e9b3",
+      "assignment": {
+        "roleLabel": "County ARPA funding partner",
+        "note": "County funding covers part of the development. No household placement is inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "March 2025 opening report",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MARICOPA",
+      "record": "phoenix:project-the-cascalote",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "project-the-cascalote",
+      "reviewedHash": "3fcf4f7f527b6f257ea866ee0efd83b20778a73a9bb2eb2d16ed76546d8a787f",
+      "assignment": {
+        "roleLabel": "County ARPA funding partner",
+        "note": "Project-level support only. No developer payment or resident outcome is established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "April 2022 approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MARICOPA",
+      "record": "phoenix:project-centerline-on-glendale",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "project-centerline-on-glendale",
+      "reviewedHash": "e98ecd10a719d558b3ac45b859cf41e0a1ad46d89091c607d6f648801972182e",
+      "assignment": {
+        "roleLabel": "County ARPA funding partner",
+        "note": "Both phases appear once. The reported support does not establish a developer payment.",
+        "region": "Phoenix & Maricopa County",
+        "period": "March 2025 opening report",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:the-safford",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "the-safford",
+      "reviewedHash": "d8e05a0ab950c74398b687a2a8e324b849185cb2427b8438c503a4349aa875f8",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Financing for The Safford, separate from any Town of Marana activity. Disbursement is unverified.",
+        "region": "Tucson & Pima County",
+        "period": "April 2025 loan approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:belvedere-terrace",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "belvedere-terrace",
+      "reviewedHash": "81516b9b72f74a4191db8ddcc9b0c4d8e436b77e96b0b5afbdc5298c3e728929",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Gap support is only part of the project budget. Payment and occupancy are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "August 19, 2024 approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:rincon-manor-phase-i",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "rincon-manor-phase-i",
+      "reviewedHash": "66579199a8c042ccb8603fcac2aa4e74c67c6289a6ec3ecfd4ea586c5cbfea1e",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Rincon Manor is separate from El Rincón. Approval is not payment or occupancy.",
+        "region": "Tucson & Pima County",
+        "period": "May 6, 2025 approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:rio-azul-phase-ii",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "rio-azul-phase-ii",
+      "reviewedHash": "499114f2b44bf62c5f2a03a70d3e3736e884ab2ef6e46eb2cd23b1c7fabe109b",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Phase II only. The original phase and payments are separate questions.",
+        "region": "Tucson & Pima County",
+        "period": "July 15, 2025 approval",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:rio-mercado",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "rio-mercado",
+      "reviewedHash": "ffea90c4c1cf8540323a9733d6da3d3dad27ed6b71e0eb332580c398ca887dc4",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "The Board allowed negotiations for new development. This vote does not establish payment.",
+        "region": "Tucson & Pima County",
+        "period": "June 20, 2023 vote",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:talavera-apartments",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "talavera-apartments",
+      "reviewedHash": "5f7cb77c8d4fec6b9284a887fd59288481d3b4d0a24bd1601064d6c90fde78ab",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Negotiations for preservation of existing apartments. No new construction or payment is inferred.",
+        "region": "Tucson & Pima County",
+        "period": "June 20, 2023 vote",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:drexel-commons",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "drexel-commons",
+      "reviewedHash": "110405b22cc9d5fbfb9241b60ce2bb9fe0c1ab481803eb860a91a4d2d7c8804d",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "County support is separate from state tax credits. No disbursement is established.",
+        "region": "Tucson & Pima County",
+        "period": "February 17, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:el-rincon",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:2026:EL-RINCON",
+      "reviewedHash": "7a870dd111b53ec874f4c8a33b9c8bef0f1817b60191fcaa5e36779ddf194bd9",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "One approval across two sites. State credits are separate from the County role.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026 County register",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:shasta-apartments",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:2026:SHASTA",
+      "reviewedHash": "0d420dc1a9556852aa82fccc903d522f15b63f3e50d292147c139c9382afc902",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Planning-stage funding only. Neither disbursement nor occupied apartments are established.",
+        "region": "Tucson & Pima County",
+        "period": "February 17, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:limberlost-family-flats",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "limberlost-family-flats",
+      "reviewedHash": "6ddc820bdb979f9744e353b98574ee46b690fc3d6f5c243d5aacaba16b39c6e0",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Gap funding approval only. Parcel and unit counts differ between sources.",
+        "region": "Tucson & Pima County",
+        "period": "February 17, 2026",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:emery-park-place",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "EV-5de981bfa4f83c82",
+      "reviewedHash": "7c8fbec95dfad63240d64fb7fd456e783d0979bb6746b59c9681a184b713e9ac",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "The County lists a completed development. That listing does not establish payment or occupancy.",
+        "region": "Tucson & Pima County",
+        "period": "2025 completion listing",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:lariat-village",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "lariat-village",
+      "reviewedHash": "88b61dbb27ed2925d55d44138023c7fcc2113ce938e18d2b4a519beef89404ef",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "County gap support only. Completed construction does not establish occupancy.",
+        "region": "Tucson & Pima County",
+        "period": "2026 completion listing",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:west-point-apartments-ii",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "west-point-apartments-ii",
+      "reviewedHash": "d129907c8a1137d29b630f97e380f07ec18316c6a6d2d13e651b61118617321f",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "The listing names La Frontera Partners. No link to La Frontera Center or tenant outcomes is inferred.",
+        "region": "Tucson & Pima County",
+        "period": "2026 completion listing",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:rio-azul-phase-i",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "rio-azul-phase-i",
+      "reviewedHash": "cbfc88b6c43b97c19920e5456d99489c94b6d8bdd9d782e9480c17f4e9e07884",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "The original development is separate from Phase II. This listing does not document leasing.",
+        "region": "Tucson & Pima County",
+        "period": "2025 completion listing",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:desert-dove-apartments",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "desert-dove-apartments",
+      "reviewedHash": "257a10dd270fc19153cf29e06a57d52efd47fe4d2b18b8652b14bceefb6cd082",
+      "assignment": {
+        "roleLabel": "County gap funding approval",
+        "note": "Funding approval only. The one-unit discrepancy remains unresolved.",
+        "region": "Tucson & Pima County",
+        "period": "2026 completion listing",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:project-pub-002",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:CRAYCROFT-LEE",
+      "reviewedHash": "e3060bbafb20e88ed219e9b8fdfe0da9e2142e6ec0211e89e6eb0d7102cfba6d",
+      "assignment": {
+        "roleLabel": "County preservation listing",
+        "note": "Preservation listing only. The voucher allocation does not establish execution or new housing.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026 County register",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-FHR",
+      "record": "tucson:talavera-apartments",
+      "role": "project_partner",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "talavera-apartments",
+      "reviewedHash": "5f7cb77c8d4fec6b9284a887fd59288481d3b4d0a24bd1601064d6c90fde78ab",
+      "assignment": {
+        "roleLabel": "Named rehabilitation partner",
+        "note": "Preservation of existing apartments only. No paid amount or resident outcome is established.",
+        "region": "Tucson & Pima County",
+        "period": "June 2023 proposal",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-OPCS",
+      "record": "tucson:TUC-A24-OPCS-RAND-2026",
+      "role": "service_provider",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-A24-OPCS-RAND-2026",
+      "reviewedHash": "a9b36ea6d3a0e91ff4af6aeff906e02a5ced094037c0ba233aad83bd5c45db8e",
+      "assignment": {
+        "roleLabel": "Housing First service organization",
+        "note": "RAND identifies the role on PDF pp. 18 and 21. Follow-up groups differ. Results describe the program, not causation.",
+        "region": "Tucson & Pima County",
+        "period": "Jan 2023–Jun 2025 evaluation",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
     }
   ],
   "roleSources": {
@@ -3614,6 +4389,138 @@
       {
         "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
         "label": "City ACOP draft, p. 124 • GHA division context only"
+      }
+    ],
+    "phoenix:project-centerline-on-glendale": [
+      {
+        "url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3219",
+        "label": "Maricopa County • March 7, 2025 • Centerline opening and ARPA summary"
+      },
+      {
+        "url": "https://www.gormanusa.com/centerline-on-glendale-opens-marks-turning-point-in-arizonas-housing-landscape/",
+        "label": "Gorman & Company • May 9, 2025 • development and partners"
+      }
+    ],
+    "phoenix:project-the-cascalote": [
+      {
+        "url": "https://www.maricopa.gov/m/newsflash/home/detail/3491",
+        "label": "Maricopa County • October 23, 2025 • development and Board approval"
+      },
+      {
+        "url": "https://www.mercyhousing.org/2026/03/the-cascalote-starts-to-bloom/",
+        "label": "Mercy Housing • March 12, 2026 • opening paragraphs"
+      }
+    ],
+    "tucson:limberlost-family-flats": [
+      {
+        "url": "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects",
+        "label": "Pima County • February 17, 2026 • rental awards, Limberlost"
+      },
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Board-approved projects • rental table, Limberlost Family Flats"
+      }
+    ],
+    "phoenix:phoenix:PHX-WEB-032": [
+      {
+        "url": "https://www.nationalchurchresidences.org/blog/memorial-towers-grand-reopening/",
+        "label": "National Church Residences • August 26, 2026 • Memorial Towers opening paragraph"
+      }
+    ],
+    "phoenix:dec22:PHX-PIT-REPORT": [
+      {
+        "url": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/",
+        "label": "2026 accessible PIT report • preparation credit at end of report"
+      }
+    ],
+    "phoenix:PHX-A25-GLENDALE-RRH-FY26": [
+      {
+        "url": "https://www.glendaleaz.gov/files/assets/city/v/1/community-services/documents/fy-2025-26-caper.pdf#page=10",
+        "label": "City of Glendale FY2025–26 Consolidated Annual Performance and Evaluation Report · PDF p.10 / printed p.10, CR-25"
+      }
+    ],
+    "phoenix:PHX-A25-MESA-CDBG-CASS-FY25": [
+      {
+        "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/grants/communitydev/plansreports/fy-24.25-caper.pdf",
+        "label": "City of Mesa Consolidated Annual Performance Evaluation Report, FY2024/2025 · PDF p.5, printed p.4 and PDF p.31, printed p.30, CR-45"
+      }
+    ],
+    "phoenix:project-alta-vista-ranch": [
+      {
+        "url": "https://www.maricopa.gov/m/newsflash/home/detail/3613",
+        "label": "Maricopa County • March 10, 2026 • Board approval paragraph"
+      }
+    ],
+    "phoenix:project-solana-villas": [
+      {
+        "url": "https://ready.maricopa.gov/m/newsflash/Home/Detail/3215",
+        "label": "Maricopa County • March 3, 2025 • ARPA approval paragraph"
+      }
+    ],
+    "tucson:the-safford": [
+      {
+        "url": "https://www.pima.gov/content/news/supervisors-advance-affordable-housing-with-funding-and-zoning-approvals",
+        "label": "Pima County • April 3, 2025 • loan approval paragraphs"
+      }
+    ],
+    "tucson:belvedere-terrace": [
+      {
+        "url": "https://www.pima.gov/content/news/supervisors-approve-funding-for-low-income-housing",
+        "label": "Pima County • August 20, 2024 • first three paragraphs"
+      }
+    ],
+    "tucson:rincon-manor-phase-i": [
+      {
+        "url": "https://www.pima.gov/content/news/board-of-supervisors-approve-funding-for-rincon-manor-project",
+        "label": "Pima County • May 6, 2025 • opening vote and project paragraphs"
+      }
+    ],
+    "tucson:rio-azul-phase-ii": [
+      {
+        "url": "https://www.pima.gov/content/news/board-approves-two-contracts-for-affordable-housing",
+        "label": "Pima County • July 16, 2025 • second agreement bullet"
+      }
+    ],
+    "tucson:rio-mercado": [
+      {
+        "url": "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects",
+        "label": "Pima County • June 21, 2023 • first proposal bullet"
+      }
+    ],
+    "tucson:talavera-apartments": [
+      {
+        "url": "https://www.pima.gov/content/news/supervisors-approve-two-affordable-housing-projects",
+        "label": "Pima County • June 21, 2023 • second proposal bullet"
+      }
+    ],
+    "tucson:drexel-commons": [
+      {
+        "url": "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects",
+        "label": "Pima County • February 17 awards • rental bullet 5"
+      }
+    ],
+    "tucson:lariat-village": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Rental table • Lariat Village"
+      }
+    ],
+    "tucson:west-point-apartments-ii": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Rental table • West Point Apartments II"
+      }
+    ],
+    "tucson:rio-azul-phase-i": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Rental table • Rio Azul Apartments, 13-unit row"
+      }
+    ],
+    "tucson:desert-dove-apartments": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Rental table • Desert Dove Apartments"
       }
     ]
   }

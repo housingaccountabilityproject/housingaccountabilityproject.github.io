@@ -181,7 +181,10 @@ def validate(registry,rows):
     frozen = dict(registry, providers=registry['providers'][:38], links=registry['links'][:113])
     frozen['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in frozen['links'] if 'assignment' in e}
     require(pin(frozen)=='a0b65a450ef6eac918c0dbd410cf5aeb95d2cb2eb793b15db2b59b3242fdafca','prior registry change')
-    require(pin(registry)=='26eeb813e6ae17ea12c3e7454148d8aa25bbce1cc5ff2c6694179ee3a76e1a6f','unreviewed registry change')
+    predecessor = dict(registry, providers=registry['providers'][:45], links=registry['links'][:149])
+    predecessor['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in predecessor['links'] if 'assignment' in e}
+    require(pin(predecessor)=='26eeb813e6ae17ea12c3e7454148d8aa25bbce1cc5ff2c6694179ee3a76e1a6f','stage B registry change')
+    require(pin(registry)=='0e849c0468405de553cd7cf693db8c14bc23cf835d9dfdf4ce83d5f9518d169a','unreviewed registry change')
     return registry
 
 def relationship_id(edge):
