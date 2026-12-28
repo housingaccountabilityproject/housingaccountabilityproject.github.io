@@ -9,6 +9,41 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ // Verify every appended source and the four complete extended rows before
+ // restoring the exact #201 projection for all previous guards.
+ assert.equal(rows.length,2298);
+ assert.equal(new Set(rows.map(r=>r.key)).size,2298);
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2298);
+ const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ assert.equal(fullHash(rows.slice(2267)),'565a47f1bcbd9877f8ea46f02149f9b7966cfe7d0f9b6de6ec89762c7fa188b7','exact 31 source cards and order');
+ rows=rows.slice(0,2267);
+ for(const [key,length,pin] of [
+  [
+    "phoenix:PHX-FM17-HSC-CEILING",
+    526,
+    "3917de27a048d40c120f63258bff19293c54fa91fa3755fb92f416cdc77120b3"
+  ],
+  [
+    "phoenix:PHX-SRC-034",
+    51,
+    "f92c6521fb1d7cc5a6c5a91067855079f45a33233b67ea47d0ed8596f175cf8d"
+  ],
+  [
+    "phoenix:PHX-SRC-MC-CAPER-PY2025",
+    125,
+    "78f601b88c48f312ade7fe812950c480cfab9f502ad31fdab2228197ca7ef7ef"
+  ],
+  [
+    "tucson:tucson:evidence.html#src-023",
+    476,
+    "5a09ebd207c1fa954225b2b78fd819d6a568d54c4eec963f8058c45222d61e0a"
+  ]
+]) {
+  const i=rows.findIndex(r=>r.key===key);
+  assert(i>=0,key);
+  assert.equal(fullHash(rows[i]),pin,key+' full reviewed row');
+  rows[i]={...rows[i],desc:rows[i].desc.slice(0,length)};
+ }
  // Verify the exact Gila River card and county source suffix before the unchanged ADOH checks.
  assert.equal(rows.length,adohCoreCount+3);
  const gila=rows.at(-1);

@@ -72,15 +72,38 @@ const caperPeriods={
  'Where are the final Phoenix annual performance reports?':['2021/2022','2023/2024','2024/2025','2025/2026'],
  'Where is the final Maricopa County PY2025 performance report?':['2025/2026']
 };
-function match(x,tokens,raw,approx=false){
- if(!tokens.length) return {x,score:0,why:[]};
- // A dollar query must match a currency amount, including cents. A vote or grant ID cannot supply $0.
- if(/^\$\s*(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw)){
-  const wanted=Number(raw.replace(/[$,\s]/g,''));
-  const values=[x.lead,x.desc,x.limit,x.title,x.stage,x.period,x.place,x.locator,x.terms,x.published,...(x.evidenceNotes||[]),...(x.citations||[]).map(c=>c.label)].join(' ');
-  const equal=[...values.matchAll(/\$\s*(\d[\d,]*(?:\.\d+)?)/g)].some(m=>Number(m[1].replace(/,/g,''))===wanted);
-  return equal?{x,score:1,why:['exact amount']}:null;
+// Currency markers distinguish dollars from dates, record numbers and unit counts.
+// Scale decimal strings to cents without floating point rounding or truncation.
+const money=/(?:\bUS\s*\$|\$|\bUSD)\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(million|thousand|m|k)\b)?(?!\w|[.,]\d|\s*%)/gi;
+function cents([,number,unit]){
+ const [whole,fraction='']=number.replace(/,/g,'').split('.');
+ const places=unit?(/^m/i.test(unit)?8:5):2;
+ if(fraction.length>places)return null;
+ return (whole+fraction.padEnd(places,'0')).replace(/^0+(?=\d)/,'');
+}
+function dollarQuery(raw){
+ const m=raw.matchAll(money).next().value;
+ if(m&&m[0]===raw)return cents(m);
+ // Incomplete or malformed amounts must not fall through to ordinary numeric tokens.
+ if(/^(?:US\s*\$|\$|USD(?=\s*\d))[\d.,\s/–—-]*(?:[a-z]*|%)$/i.test(raw))return null;
+}
+const amounts=new WeakMap();
+function hasAmount(x,wanted){
+ if(!amounts.has(x)){
+  const values=new Set();
+  const fields=[x.lead,x.desc,x.limit,x.title,x.stage,x.period,x.place,x.locator,x.terms,x.published,...(x.evidenceNotes||[]),...(x.citations||[]).map(c=>c.label)];
+  // Flattened historical tables can join a value to the next capitalized heading.
+  for(const field of fields)if(field)for(const m of String(field).replace(/(\d)(?=[A-Z][a-z]{2,})/g,'$1 ').matchAll(money)){
+   const value=cents(m);
+   if(value!==null)values.add(value);
+  }
+  amounts.set(x,values);
  }
+ return amounts.get(x).has(wanted);
+}
+function match(x,tokens,raw,approx=false,wanted){
+ if(wanted!==undefined)return wanted!==null&&hasAmount(x,wanted)?{x,score:1,why:['exact amount']}:null;
+ if(!tokens.length) return {x,score:0,why:[]};
  if(x.id && exactId(x.id)===exactId(raw)) return {x,score:10000,why:['exact ID']};
  const hits=tokens.map(t=>x.match.filter(([_, words])=>words.some(w=>w===t||(/^[a-z]{4,}$/.test(t)&&w.startsWith(t)))).map(([label])=>label));
  const misses=hits.map((h,i)=>h.length?null:tokens[i]).filter(Boolean);
@@ -197,7 +220,9 @@ function render(){
  const fundingBrowse=norm(raw)==='funding';
  const range=/\b(20\d{2})\s*(?:[-–—/]|to)\s*(20\d{2}|\d{2})\b/i.exec(raw);
  const caperRange=range&&voc(raw).includes('caper')?range[1]+'/'+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2]):'';
- const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>((r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw))||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))), sourceId=(/^[a-z]+-[a-z0-9-]+$/i.test(raw)&&rows.some(r=>r.type==='Sources'&&r.id&&r.id.toLowerCase()===raw.toLowerCase()))||/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
+ // Explicit currency takes priority over numeric aliases such as 160325.
+ const wanted=dollarQuery(searchRaw);
+ const tokens=[...new Set(voc(caperRange?searchRaw.replace(range[0],''):searchRaw))], isId=wanted===undefined&&(/^(?:(?:fund-pub|phx-fund|q|f|bell)-[a-z0-9-]+)$/i.test(raw)||rows.some(r=>((r.type==='Funding'||r.passage)&&r.id&&exactId(r.id)===exactId(raw))||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw)))), sourceId=(/^[a-z]+-[a-z0-9-]+$/i.test(raw)&&rows.some(r=>r.type==='Sources'&&r.id&&r.id.toLowerCase()===raw.toLowerCase()))||/^(?:src-\d+|phx-[a-z0-9]+(?:-[a-z0-9]+)*-\d+)$/i.test(raw);
  const queryId=exactId(raw);
  const canonicalSource=sourceId && rows.find(r=>r.type==='Sources' && r.recordAliases?.length && exactId(r.id)===queryId);
  function sourceIdMatch(r){
@@ -213,7 +238,7 @@ function render(){
  // remain indexed and available to ordinary queries and their existing URLs.
  const pitIntent=/(?:\bpit\b|\bpoint[\s-]+in[\s-]+time\b|\bhomeless(?:ness)?\s+counts?\b)/i.test(searchRaw);
  const searchRows=sets.filter(r=>(!pitIntent||r.pitReport)&&(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
- const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:10000,why:['exact ID']}:null):sourceId?sourceIdMatch(r):match(r,tokens,raw,approx)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
+ const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:10000,why:['exact ID']}:null):sourceId?sourceIdMatch(r):match(r,tokens,raw,approx,wanted)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
  let found=collect(), close=false;
  if(!found.length&&!isId&&!sourceId&&!caperRange&&!fundingBrowse){found=collect(true);close=found.length>0}
  foundMatches=found;

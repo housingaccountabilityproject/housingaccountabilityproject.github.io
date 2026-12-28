@@ -68,6 +68,12 @@ v=context['pima'];body+='<section class="region" id="pima-acfr-fy2026"><h2>'+esc
 for row in v['rows']:body+='<tr><th scope="row">'+esc(row['fund'])+'</th>'+''.join('<td class="amount">$'+number(row[k])+'</td>' for k in ['original','final','actual'])+'<td><a href="'+esc(v['url'])+'#page='+str(row['page'])+'">PDF p.'+str(row['page'])+' / printed '+str(row['printed'])+'</a></td></tr>'
 body+='</tbody></table><p>'+esc(v['limits'])+'</p><p class="source"><a href="'+esc(v['url'])+'#page=120">Budgetary basis, Note2</a> · <a href="'+esc(v['url'])+'#page=121">Variance explanation, Note4</a></p></section>'
 g=context['gilaRiver'];body+='<section class="region" id="gila-river-ihbg-2026-03"><h2>'+esc(g['title'])+'</h2><p class="meta">'+esc(g['id']+' · '+g['recipient']+' · Grant '+g['grant']+' · Project '+g['project']+' · '+g['geography'])+'</p><p>'+esc(g['wording'])+'</p><p class="source"><a href="'+esc(g['source_url'])+'">'+esc(g['locator'])+'</a></p></section>'
+# Source cards share the existing evidence page, one destination per source.
+for item in load('_data/reviewed-source-cards.json')['additions']:
+ links=''.join('<li><a href="'+esc(c['url'])+'">'+esc(c['label'])+'</a></li>' for c in item['citations'])
+ body+=('<article class="evidence" id="'+esc(item['id'])+'"><span class="pill">'+esc(item['stage'])+'</span>'
+        '<h2>'+esc(item['title'])+'</h2><p class="meta">'+esc(' · '.join((item['id'],item['place'],item['period'])))+'</p>'
+        '<p>'+esc(item['desc'])+'</p><ul class="source">'+links+'</ul></article>')
 (R/'december-evidence.html').write_text(page('Funding decisions and service reports',body))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:

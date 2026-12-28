@@ -86,6 +86,40 @@
       ],
       "id": "ORG-AZ-ARM",
       "name": "A.R.M. of Save the Family Foundation of Arizona"
+    },
+    {
+      "aliases": [
+        "Solari"
+      ],
+      "id": "ORG-AZ-SOLARI",
+      "name": "Solari Inc"
+    },
+    {
+      "aliases": [
+        "CPLC",
+        "Chicanos Por La Causa"
+      ],
+      "id": "ORG-AZ-CPLC",
+      "name": "Chicanos Por La Causa, Inc."
+    },
+    {
+      "aliases": [],
+      "id": "ORG-AZ-FRONTERA-CENTER",
+      "name": "La Frontera Center, Inc."
+    },
+    {
+      "aliases": [
+        "Primavera Foundation, Inc."
+      ],
+      "id": "ORG-AZ-PRIMAVERA",
+      "name": "The Primavera Foundation Inc."
+    },
+    {
+      "aliases": [
+        "ADOH"
+      ],
+      "id": "ORG-AZ-ADOH",
+      "name": "Arizona Department of Housing"
     }
   ],
   "links": [
@@ -421,7 +455,7 @@
       "evidence": [
         "citations:0"
       ],
-      "reviewedHash": "ccf8cfde282eeef97fc1ab63cf02e8b3979d15fc92e37920bb407a7392d0f30d"
+      "reviewedHash": "799fbfbbd44d16a5fecc6763fd2d0c00e8d336b7fb5ed071a71089291903c129"
     },
     {
       "provider": "ORG-AZ-NAC",
@@ -560,7 +594,7 @@
       "evidence": [
         "citations:0"
       ],
-      "reviewedHash": "ccf8cfde282eeef97fc1ab63cf02e8b3979d15fc92e37920bb407a7392d0f30d"
+      "reviewedHash": "799fbfbbd44d16a5fecc6763fd2d0c00e8d336b7fb5ed071a71089291903c129"
     },
     {
       "provider": "ORG-AZ-JUSTA",
@@ -646,6 +680,247 @@
       "record": "phoenix:PHX-D16-SHTF-26-ARM",
       "reviewedHash": "2368097a6077486547ec8ee6a4d9adb3bdbd31ab27b72e849c7b8ce1328fc359",
       "role": "reservation",
+      "status": "verified"
+    },
+    {
+      "event": "AZ-502:FY2025:Solari - HMIS Renewal Project Application FY 2024",
+      "evidence": [
+        "extraSources:0",
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-SOLARI",
+      "record": "phoenix:PHX-FUND-1047",
+      "reviewedHash": "6ffd408212ca77686c67ff9d300461ce8dcf128823461eeabefb935e30cc4e83",
+      "role": "renewal_recipient",
+      "status": "verified"
+    },
+    {
+      "event": "PHX-FUND-0219",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-CPLC",
+      "record": "phoenix:PHX-FUND-0219",
+      "reviewedHash": "277d86738be13cab713635719603982c586f8e8fe1a842df185138b648929c63",
+      "role": "esg_named",
+      "status": "verified"
+    },
+    {
+      "event": "SHTF:FY2027 round two:$140,000",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-FRONTERA-CENTER",
+      "record": "tucson:tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "reviewedHash": "5eea3301abd84988cfae1105e71649fe7e24feb75d3607479c1b8a003699d1f1",
+      "role": "reservation",
+      "status": "verified"
+    },
+    {
+      "event": "SHTF:FY2026 round one:$1,000,000",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-prim",
+      "reviewedHash": "055a2a4361c7dfe788f558831ab25ba5fa7118e1bf90c8f9f9837eec839beb13",
+      "role": "reservation",
+      "status": "verified"
+    },
+    {
+      "event": "EV-83ee74c5c8a7aeab",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-ARHS",
+      "reviewedHash": "c9826b63b96af033d20a576c28964d0a0f684efd7d39ee85c5dcf958ed0977f6",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-933ff2fddc2eff5f",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-BROADWAY2",
+      "reviewedHash": "321e23f8c3171f6e3310ee5605bcfdf0f7396b61e4ffe468e227a66ef0fa297e",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-853abbdb39c1cf6b",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-CHOLLA",
+      "reviewedHash": "31c9cd359f88216a772c6967633d98bb280ce42b295ce7cd9e1a2a519c6405e6",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-e96e81ce7dc0aa38",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-DORSEY",
+      "reviewedHash": "300485cbd40451ac47503135970d9d4a6e699bf5e140df56abc17c3dacf9483d",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-cf24dd258cb88baa",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-ESTRELLA",
+      "reviewedHash": "b8f60234385f925e9bc5a332debdddfbe04a571c0f775220005f90b0a4018cc6",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-3a4a1cbb2f04ceef",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-FELIX",
+      "reviewedHash": "d1421409234f150b9e19c5887ef6abdaad5a0200446f730a809f51b4a12eb733",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-95c9d328275074ae",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-MARBELLA",
+      "reviewedHash": "09b162b12c6bf98c5cd092a4e2f23264c7cc99bc9f7f2adc6a9eda1ed13a4a6e",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-0144b9d0dd4ca345",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-MORELAND",
+      "reviewedHash": "fb5adac80612c9e2407335c9d2d47e146d6e98400f6b99fd40547707c70486d4",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-5f2b4b9c35947aa4",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-RECKER",
+      "reviewedHash": "e857119ab2eebadb19dbb661dabe6bbad0a271aa49a11a45b62ac060a0919fd3",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-5da96d9bc67ae8a3",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-SALTRIVER2",
+      "reviewedHash": "d54adbc5325bb01650e4d7840e57c093293ff4d114dee4f810442dbc42f7c4c2",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-ca4c4f10a1783636",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D16-LIHTC-WILDROSE",
+      "reviewedHash": "cfc0dcaedb60a1b52d633d7b169e89ed089c30dc8dc749eca48701c6cd134e42",
+      "role": "annual_credit_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-d00f61681d778329",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D23-HTFQ1-412-24",
+      "reviewedHash": "1deba410157f775e934f5fd1acd1ad50e12899ba413e37418b0ad043cde75c84",
+      "role": "quarterly_spending_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-ddff2c2f75a42af5",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "phoenix:PHX-D23-HTFQ1-912-26",
+      "reviewedHash": "a7e605eb28d0a6f75d04644de8327e6f38f0565f139459591ea1f44c122274e0",
+      "role": "quarterly_spending_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-d47dc407ee1b6f5c",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "tucson:TUC-D23-HTFQ1-917-26",
+      "reviewedHash": "f8f3cd2aff077d0938a4eeef779724fde81dbeedca2c8a97d8d52f994821672c",
+      "role": "quarterly_spending_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-a48e28e979bae3fe",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "tucson:TUC-D23-HTFQ1-920-24",
+      "reviewedHash": "015f85dd63d60bcbf6e7804784df5d3bd753f28016d0c55bcdc26efe272ddada",
+      "role": "quarterly_spending_reporter",
+      "status": "verified"
+    },
+    {
+      "event": "EV-71c4c3d1cde014af",
+      "evidence": [
+        "citations:0"
+      ],
+      "period": "record",
+      "provider": "ORG-AZ-ADOH",
+      "record": "tucson:TUC-D23-HTFQ1-925-24",
+      "reviewedHash": "93fdf5dfde7d2a270c75801753151b80e7327bcbf03c86661c8610e721dd2cbd",
+      "role": "quarterly_spending_reporter",
       "status": "verified"
     }
   ]

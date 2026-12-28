@@ -14,6 +14,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    selected_partner:'Master leasing',developer:'Housing development'}[role])||r.title.split(':')[0];
  const relationshipId=e=>[e.provider,e.record,e.role].join('|');
  function qualification(item){
+   if(item.view?.note)return item.view.note;
    if(item.roles.includes(roles.county_draw))return 'County CDBG activity '+item.activity+' is included in reported County spending. The draw does not establish a payment to this provider.';
    if(item.roles.includes(roles.center_operator))return 'Native American Connections runs the assistance center. Phoenix Rescue Mission operates the shelter units separately.';
    if(item.roles.includes(roles.selected_partner))return 'The City selected a partner. The reports do not establish an executed agreement or move-ins.';
@@ -44,7 +45,9 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      if(!records.has(r.key)) records.set(r.key,{r,roles:[],pointers:[],relations:[],program:programFor(r,rel.role),
        period:rel.period==='record'?r.period.split(' · ')[0]:rel.period});
      const item=records.get(r.key);
-     item.roles.push(roles[rel.role]);
+     const view=byRelationship[relationshipId(rel)];
+     if(view.label)item.view=view;
+     item.roles.push(view.roleLabel||roles[rel.role]);
      item.relations.push(relationshipId(rel));
      if(rel.role==='county_draw')item.activity=rel.event.split(':')[1];
      item.pointers=unique(item.pointers.concat(rel.evidence));
@@ -61,9 +64,9 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const label=(p,q)=>[p.id,p.name,...p.aliases].some(a=>normalize(a).includes(normalize(q)));
  const scopes=unique(organizations.flatMap(p=>p.regions)).sort();
  const opts=(all,values)=>'<option value="">'+all+'</option>'+values.map(v=>'<option>'+esc(v)+'</option>').join('');
- const metadata=p=>'<p class="org-alias">'+(p.aliases.includes('UMOM')?'Names in these records · ':'Also known as ')+p.aliases.map(esc).join(' · ')+'</p>';
+ const metadata=p=>!p.aliases.length?'':'<p class="org-alias">'+(p.aliases.includes('UMOM')||p.id==='ORG-AZ-PRIMAVERA'?'Names in these records · ':'Also known as ')+p.aliases.map(esc).join(' · ')+'</p>';
  const regions=p=>p.regions.map(r=>'<span class="org-region">'+esc(r)+'</span>').join('');
- const initials=p=>'<span class="org-initial" aria-hidden="true">'+esc(p.aliases[0].length>4?p.aliases[0].split(' ').map(w=>w[0]).join(''):p.aliases[0])+'</span>';
+ const initials=p=>'<span class="org-initial" aria-hidden="true">'+esc(!p.aliases.length?p.name.split(' ').slice(0,3).map(w=>w[0]).join(''):p.id==='ORG-AZ-ADOH'?'AZ':p.aliases[0].length>4?p.aliases[0].split(' ').map(w=>w[0]).join(''):p.aliases[0])+'</span>';
  function compact(p){
    return '<article class="org-card">'+initials(p)+'<div class="org-name"><h2>'+esc(p.name)+'</h2>'+metadata(p)+
      '<div class="org-tags">'+regions(p)+'</div><p class="org-roles">'+p.roles.map(esc).join(' · ')+'</p></div>'+
@@ -115,12 +118,12 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const isAward=i=>i.roles.includes(roles.renewal_recipient);
  const isPSH=i=>isAward(i)&&/\bPSH\b/.test(i.r.desc);
  const sister=i=>i.r.key==='tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-sister';
- const project=i=>sister(i)?'Overnight Shelter Operations':isAward(i)?i.r.desc:i.roles.includes(roles.reservation)?i.r.desc.split(';')[0]:i.r.title;
+ const project=i=>i.view?i.view.label:sister(i)?'Overnight Shelter Operations':isAward(i)?i.r.desc:i.roles.includes(roles.reservation)?i.r.desc.split(';')[0]:i.r.title;
  const pshNote='Permanent Supportive Housing (PSH) project numbers are labels. They do not count households or units.';
  const extra=(s)=>'<span class="org-sr"> for '+esc(s)+'</span>';
  function row(i){
    const r=i.r,title=project(i),operator=i.roles.includes(roles.site_operator);
-   const context=!sister(i)&&!isAward(i)&&r.desc&&r.desc!==profile.name?'<p>'+esc(r.desc)+'</p>':'';
+   const context=!i.view&&!sister(i)&&!isAward(i)&&r.desc&&r.desc!==profile.name?'<p>'+esc(r.desc)+'</p>':'';
    const contextRole=i.roles.some(s=>[roles.county_draw,roles.center_operator,roles.selected_partner,roles.developer].includes(s));
    const basis=operator?'Agreement cap · '+i.roles.join(' / '):contextRole?
      (i.activity?'County CDBG draw · activity '+i.activity:i.roles.join(' / ')):r.stage;
@@ -157,11 +160,13 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  function contextNote(i){
    const context=decisions(i).find(a=>a.spendingContext)?.spendingContext;
    if(!context)return '';
+   if(context==='state_report')return '<p class="org-context">ADOH reports state expenditure. The report does not establish that ADOH paid or received cash.</p>';
    const label=context==='county_draw'?'County draw · activity '+i.activity:
      'Project expenditure reported by the recipient through March 31, 2026';
    return '<p class="org-context">'+esc(label)+'. Provider receipt is unverified.</p>';
  }
  function overview(p){
+   if(p.items[0]?.view)return p.items.length===1?p.items[0].view.note:'The state reports these records. Regions describe the records. They do not establish the service area, the payee or a housing outcome.';
    const parts=[];
    if(p.roles.includes(roles.renewal_recipient))parts.push('HUD names this organization as a Continuum of Care renewal recipient. Each project counts once, even when both a round announcement and a project summary list it.');
    if(p.roles.includes(roles.esg_named))parts.push('The Emergency Solutions Grants (ESG) form lists subrecipients and contractors together. It does not specify which role applies here.');
@@ -187,6 +192,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      '<section class="org-overview" aria-label="Overview">'+
      '<div class="org-heading">'+initials(p)+'<div><p class="kicker">'+p.items.length+' verified record link'+(p.items.length===1?'':'s')+'</p><h1 id="org-title" tabindex="-1">'+esc(p.name)+'</h1>'+metadata(p)+'</div></div>'+
      '<div class="org-tags">'+regions(p)+'</div>'+
+     (p.items[0]?.view?'<p class="org-roles">'+esc(p.roles.join(' · '))+'</p>':'')+
      '<div class="org-status"><div><strong>Payments</strong> Unverified</div><div><strong>Outcomes</strong> Unverified</div>'+
      '<p>Missing evidence does not mean zero.</p></div></section>'+
      '<div class="org-quick" role="group" aria-label="Filter by evidence category">'+buttons+'</div>'+
@@ -294,9 +300,11 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      const [kind,index]=ptr.split(':'),s=i.r[kind][index],label=s.label||s.locator;
      const page=label.match(/PDF (?:page |pp?\. ?)[0-9–-]+/i);
      let title=s.id||label.split(' · ')[0].split(',')[0];
-     if(isAward(i)&&!s.id)title='HUD '+(label.match(/Round \d+/)||['award'])[0];
-     if(i.roles.includes(roles.esg_named))title='Phoenix CAPER';
-     if(i.roles.includes(roles.reservation))title='State reservation list';
+     if(i.view&&i.r.program==='LIHTC')title='ADOH LIHTC report';
+     if(i.view&&i.r.id.includes('HTFQ1-'))title='ADOH Q1 report';
+     if((isAward(i)||i.r.id==='PHX-FUND-1047')&&!s.id)title='HUD '+(label.match(/Round \d+/)||['award'])[0];
+     if(i.roles.includes(roles.esg_named)||i.r.id==='PHX-FUND-0219')title='Phoenix CAPER';
+     if(i.roles.includes(roles.reservation)||i.view&&i.r.stage.startsWith('Reservation,'))title='State reservation list';
      if(i.roles.includes(roles.county_draw))title='County CAPER';
      if(i.roles.includes(roles.developer))title='Project source';
      if(i.roles.includes(roles.plan_proponent))title='ABC notice';
@@ -312,13 +320,13 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    const selection=['org-region','org-program','org-period'].map(id=>el(id).selectedOptions[0].text).join(' · ');
    const records=visible.map(i=>{
      const r=i.r;
-     if(full)return '<div class="org-print-entry">'+(sister(i)?'<h3>'+esc(project(i))+'</h3>':'')+contextNote(i)+'<strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
+     if(full)return '<div class="org-print-entry">'+(sister(i)?'<h3>'+esc(project(i))+'</h3>':'')+contextNote(i)+'<strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(i.view?{...r,title:project(i),desc:''}:r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
      return '<article class="org-brief">'+contextNote(i)+'<b>'+esc(project(i)+(r.lead?' · '+r.lead:''))+'</b> · '+esc(r.region)+
        '<br>'+esc(r.stage+' · '+i.period)+'<br>'+esc(i.roles.join(' / '))+' · '+esc(r.limit.replace('Inc.. ','Inc. '))+
        '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
    }).join('');
-   return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+' · '+p.aliases.join(' / ')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(categories[mode]+' · '+selection)+'</p><p>'+esc(descriptions[mode])+'</p>'+
-     (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
+   return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+(p.aliases.length?' · '+p.aliases.join(' / '):'')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(categories[mode]+' · '+selection)+'</p><p>'+esc(descriptions[mode])+'</p>'+
+     (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full&&!(p.items.length===1&&p.items[0].view)?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
      (['all','questions','projects','payments'].includes(mode)?questionPanel(visible,true):'')+
      '<p>No combined total. Provider payment and outcomes remain unverified. Missing evidence does not mean zero.</p></div>';
  }

@@ -173,20 +173,20 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the four December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:558, dated:445,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:571, dated:458,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110',
     'TUC-D23-HTFQ1-917-26','TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','SRC-115',
-    'county-price-funding-2026','Q-012','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
+    'county-price-funding-2026','Q-012','TUC-A24-ANGELS-2026','SRC-101','county-price-records-2026','county-housing-funding-2026-11-08',
     'FUND-PUB-006','FUND-PUB-005','federal-allocations-2026','lariat-village','limberlost-family-flats',
     'payments-projects-outcomes-2026-11-07','records-clarified-2026-11-07','verified-funding-2026-11-05',
-    'SRC-106','County FY27 Q1 memo','SRC-126','SRC-127','SRC-121','SRC-120','county-housing-fy27-q1-2026-11-06',
+    'SRC-106','County FY27 Q1 memo','TUC-A24-OFS-FY25','SRC-126','TUC-A24-OPCS-PILOT-2021','TUC-A24-OPCS-RAND-2026','SRC-127','SRC-121','SRC-120','county-housing-fy27-q1-2026-11-06',
     'pima-heat-relief-budget-2026-11-19','SRC-D21D-PRIM-PAV','privacy-correction-2026-11-06','rincon-manor-phase-i',
-    'TUC-D23-HTFQ1-920-24','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
+    'TUC-D23-HTFQ1-920-24','AZ-A24-PHA-20261227','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1695, dated:1469,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1705, dated:1479,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -369,9 +369,17 @@ try {
   }
   async function expected(page,{scope,ids,term}) {
     const byId=new Map((await index(page,scope)).map(r=>[r.id,r]));
+    // Exactly one cross-region dashboard matches this query. Check its
+    // scope before adding it to the otherwise Tucson-only expected map.
+    if(term==='Tucson House'){
+      const dashboard=(await index(page,'shared')).filter(row=>row.id==='AZ-A24-PHA-20261227');
+      assert.equal(dashboard.length,1);
+      assert(!byId.has(dashboard[0].id));
+      byId.set(dashboard[0].id,dashboard[0]);
+    }
     const rows=ids.map(id=>{assert(byId.has(id),scope+' missing '+id);return byId.get(id);});
     if(term==='Tucson House'){
-      // F-012 still ranks sixth. The three pinned December source matches
+      // F-012 still ranks sixth. The December sources and five added matches
       // are listed explicitly above; no production matcher generates this oracle.
       const finding=(await publicCards(page,scope)).find(row=>row.id==='F-012');
       assert.equal(finding.live,site+'/findings.html#f-012');
@@ -399,7 +407,8 @@ try {
       assert.equal(rows.filter(r=>r.years.length).length,dated);
       assert.equal(rows.filter(r=>!r.years.length).length,total-dated);
       const shared=await index(page,'shared');
-      const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id);
+      const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id)
+        .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025"]);
       assert.deepEqual(shared.map(r=>r.id).sort(),['SRC-D16-HTFQ3','SRC-D16-LIHTC2026','SRC-D16-SHTF2627',shelterId,...addedShared].sort());
       assert(shared.filter(r=>!addedShared.includes(r.id)).every(r=>r.region==='Arizona — both regions' && r.years.length));
       assert(shared.every(r=>r.years.length));
@@ -577,12 +586,33 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total+14+(await publicCards(page,scope)).length);
+      assert.equal(await count(page),total+22+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);
       }
       await page.screenshot({path:join(output,scope+'-search-phone.png')});
+      if(scope==='phoenix'){
+        // A reservation or loan ceiling remains described in its original terms.
+        // Count this record, since other records may truthfully cite the same amount.
+        const key='phoenix:phoenix:PHX-WEB-009';
+        for(const [query,hits] of [
+          ['$43,100,000.00',1],['$ 43.1 MiLLiOn',1],['$43.1m',1],
+          ['$43,100,000.01',0],['$43.10',0],['$43,10',0],['$132',0]
+        ]){
+          await search(page,query);
+          assert.equal(await card(page,key).count(),hits,key+' '+query);
+          await fits(page);
+        }
+        const ceiling='phoenix:PHX-FM17-HSC-CEILING';
+        for(const [query,hits] of [
+          ['160325',1],['26-2622',1],['$160,325',0],['$262,622',0],
+          ['$5,125,000',1],['$5.125 million',1],['$5.125',0],['$5,125,000.01',0]
+        ]){
+          await search(page,query);
+          assert.equal(await card(page,ceiling).count(),hits,ceiling+' '+query);
+        }
+      }
     });
   }
   for(const year of Object.keys(yearIds)) await run('phoenix-funding-year-'+year,phoenix,async page=>{

@@ -539,6 +539,33 @@ for change in load('_data/one-pima-b1-citations.json'):
     assert all(record.get(k)==v for k,v in change['before'].items()), change['key']
     record.update(change['after'])
 
+# Extend four existing descriptions only. Keep their original evidence routes.
+reviewed_sources=load('_data/reviewed-source-cards.json')
+for change in reviewed_sources['descriptions']:
+    target, = [row for row in rows if row['key']==change['key']]
+    assert target['desc']==change['before'] and change['after'].startswith(change['before']+' ')
+    target['desc']=change['after']
+
+# Single source identities. Financial figures stay in the reviewed narrative.
+for item in reviewed_sources['additions']:
+    sid=item['id']
+    assert not any(r['id']==sid or sid in r.get('recordAliases',[]) for r in rows)
+    section, = county_page.xpath('//*[@id=$id]',id=sid)
+    assert section.xpath('./h2/text()')==[item['title']]
+    assert section.xpath('./p[not(@class)]/text()')==[item['desc']]
+    assert section.xpath('.//a/@href')==[c['url'] for c in item['citations']]
+    row=mk(item['scope'],sid,'Sources',title=item['title'],place=item['place'],
+           period=item['period'],years=item['years'],stage=item['stage'],
+           url=item['citations'][0]['url'],locator=item['locator'],
+           live=SITE+'december-evidence.html#'+sid)
+    # Preserve punctuation and dated qualifications, including historical
+    # references to corrected draft schedules in final audit findings.
+    row.update(desc=item['desc'],citations=item['citations'],facetValues=[],
+               filterSourceTypes=item['sourceTypes'],filterPrograms=[],filterPairs=[])
+    if item['scope']=='shared':
+        row['region']=item['place']
+    rows.append(row)
+
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
