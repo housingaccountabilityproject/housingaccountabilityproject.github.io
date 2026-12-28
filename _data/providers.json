@@ -255,6 +255,41 @@
       "id": "ORG-AZ-TUCSON",
       "name": "City of Tucson",
       "aliases": []
+    },
+    {
+      "id": "ORG-AZ-COPE",
+      "name": "COPE Community Services",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-EPHD",
+      "name": "El Pueblo Housing Development",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-GILA-RIVER",
+      "name": "Gila River Pima-Maricopa Indian Community",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-BRINSHORE-AZ",
+      "name": "Brinshore Arizona",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-MESA",
+      "name": "City of Mesa",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-SCOTTSDALE",
+      "name": "City of Scottsdale",
+      "aliases": []
+    },
+    {
+      "id": "ORG-AZ-TEMPE",
+      "name": "City of Tempe",
+      "aliases": []
     }
   ],
   "links": [
@@ -2196,6 +2231,780 @@
           "outcomes"
         ]
       }
+    },
+    {
+      "provider": "ORG-AZ-COPE",
+      "record": "tucson:shasta-apartments",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:2026:SHASTA",
+      "reviewedHash": "0d420dc1a9556852aa82fccc903d522f15b63f3e50d292147c139c9382afc902",
+      "assignment": {
+        "roleLabel": "County-listed developer",
+        "note": "Shasta planning only. Operator, completion and payment are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "February 17, 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-EPHD",
+      "record": "tucson:el-rincon",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:2026:EL-RINCON",
+      "reviewedHash": "7a870dd111b53ec874f4c8a33b9c8bef0f1817b60191fcaa5e36779ddf194bd9",
+      "assignment": {
+        "roleLabel": "County-listed developer",
+        "note": "County project role only. No ownership share, tax credit proceeds or completion established.",
+        "region": "Tucson & Pima County",
+        "period": "2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-EPHD",
+      "record": "tucson:project-pub-002",
+      "role": "listed_developer",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PIMA:CRAYCROFT-LEE",
+      "reviewedHash": "e3060bbafb20e88ed219e9b8fdfe0da9e2142e6ec0211e89e6eb0d7102cfba6d",
+      "assignment": {
+        "roleLabel": "County-listed developer",
+        "note": "The notice describes a planned transfer. Transfer, operation and closing remain unverified.",
+        "region": "Tucson & Pima County",
+        "period": "August 2026 notice",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-EPHD",
+      "record": "tucson:project-pub-003",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "EPHD:MILAGRO:2026",
+      "reviewedHash": "019c732c87baec666e8db74ddc3f62844cddd6ac2823e8e63741529ca9198dfb",
+      "assignment": {
+        "roleLabel": "Project briefing author",
+        "note": "The City reports different apartment counts. Final count and current occupancy are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "November 5, 2026 briefing",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-EPHD",
+      "record": "tucson:sugar-hill-on-stone",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "EPHD:SUGAR-HILL:2026",
+      "reviewedHash": "6da27a6450e43f3a9fde7a4134328ffafcb8f76654e9a06cc5eeece5e6fe8fb5",
+      "assignment": {
+        "roleLabel": "Project briefing author",
+        "note": "The briefing describes construction. The City reports the opening separately. Occupancy is unverified.",
+        "region": "Tucson & Pima County",
+        "period": "November 5, 2026 briefing",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GILA-RIVER",
+      "record": "phoenix:GRIC-IHBG-2026-03",
+      "role": "tribal_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "55IT0401760:2026-03",
+      "reviewedHash": "41cfd39d760b875c09e82ca7e7d6d6b0608377a50af288e15aea19bd97db63a2",
+      "assignment": {
+        "roleLabel": "Named IHBG recipient and reporter",
+        "note": "Tribal figures cover both counties together. No county split, confirmed cash receipt, move-in or retention measure.",
+        "region": "Maricopa and Pinal counties combined",
+        "period": "October 2025 – September 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-BRINSHORE-AZ",
+      "record": "phoenix:phoenix:PHX-WEB-007",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "ADOH:TC-1148-26",
+      "reviewedHash": "66568951fcca52835cec288fe9a6db5fd2253546bae55d76ac0475a9d4e003d7",
+      "assignment": {
+        "roleLabel": "Named in the state project list",
+        "note": "Brinshore Arizona, LLC appears in a combined ownership and developer field. Its specific role, share and receipt are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2026 reservation list",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:PHX-FUND-0161",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ005:FSS25",
+      "reviewedHash": "01829fd5ce4946c9eaefcd656f1f9a97ec2df69184772980d3025218d2b29511",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Mesa (AZ005). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ005",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ005:FSS26",
+      "reviewedHash": "1ef7c32c7d8ed3688ae77fe5013645834464de07754528498870e1f0a90def0e",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Mesa (AZ005). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:PHX-FUND-0162",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ005:VASH-24",
+      "reviewedHash": "1166b7158fcb15953b1b4f99bd9ab5cd0c7225629bdf43dbc360985dfbdebc24",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "City of Mesa Housing Authority (AZ005). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "phoenix:dec22:PHX-D21-VFEES-25-AZ005",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ005:VFEES-25",
+      "reviewedHash": "735d60753634f4ff1b8943e96d1188bb70564828e5fc804978283d95954c68a7",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "City of Mesa Housing Authority (AZ005). Fee award only. No additional vouchers or payment established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SCOTTSDALE",
+      "record": "phoenix:PHX-FUND-0413",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ032:FSS25",
+      "reviewedHash": "d1a8187d7b64671688af12818e81db184bf914664f0c05b119cd3362ce3a3acb",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Scottsdale Housing Agency (AZ032). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SCOTTSDALE",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ032",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ032:FSS26",
+      "reviewedHash": "50022838086fdf9df6ecb1527809ec4074f5ab8663df6d8dd73d1febd01e49a2",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Scottsdale Housing Agency (AZ032). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SCOTTSDALE",
+      "record": "phoenix:PHX-FUND-1125",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ032:VASH-24",
+      "reviewedHash": "fbb194d61227036899dff5367f8f043d6026643601079d0fa38a37ae57edf710",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "Scottsdale Housing Agency (AZ032). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SCOTTSDALE",
+      "record": "phoenix:dec22:PHX-D21-VFEES-25-AZ032",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ032:VFEES-25",
+      "reviewedHash": "359dbee893eb34d5d6eeef34ae4300a17d00984cfe76209519c65d8d9e1f8e1b",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "Scottsdale Housing Agency (AZ032). Fee award only. No additional vouchers or payment established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "phoenix:PHX-FUND-0414",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ031:FSS25",
+      "reviewedHash": "6fceaaf08a6d91b73bc6b48dfa69bf86d02bdf86d7fb980f7d9eac65b57ce297",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Tempe Housing Services (AZ031). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ031",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ031:FSS26",
+      "reviewedHash": "4c2f4531404f114e0384d5885f0fc517e915fc9a1ffd4d741608bad55a69c1ab",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Tempe Housing Services (AZ031). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "phoenix:PHX-FUND-1224",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ031:VASH-25",
+      "reviewedHash": "45d3a1dadf592859120980e4ba46c4dbabe71a71e68e15e26f83376a21355439",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "Tempe Housing Authority (AZ031). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "phoenix:dec22:PHX-D21-VFEES-25-AZ031",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ031:VFEES-25",
+      "reviewedHash": "ffa6399cdfa7ed7c57de41d6d5b998e66184c413f31e178475434fe10e71baec",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "Tempe Housing Authority (AZ031). Fee award only. No additional vouchers or payment established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:PHX-FUND-0385",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ001:FSS25",
+      "reviewedHash": "2488a9de9acf822343cf8fa6e9b98085e5096c57f9ee98dec30aee2a467af87b",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Phoenix Housing Department (AZ001). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ001",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ001:FSS26",
+      "reviewedHash": "bd41d7efd9995e5ea9cb3df2da4e8c4e6862b4efe00fce4dcd2bad0964bb2fe7",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Phoenix Housing Department (AZ001). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:PHX-FUND-0386",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ001:VASH-24",
+      "reviewedHash": "962912b56d7f0a222186c0922fd38767ecf9a184bcc2abac0229d3e53fa7be69",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "City of Phoenix Housing Department (AZ001). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:dec22:PHX-D21-VFEES-25-AZ001",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ001:VFEES-25",
+      "reviewedHash": "9bd98ae7a17d9eae89144fe9dad1829d4a2ce86823d9e4b746ce8991b43368fe",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "City of Phoenix Housing Department (AZ001). Fee award only. No additional vouchers or payment established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:dec22:TUC-D21-FSS25-AZ004",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ004:FSS25",
+      "reviewedHash": "56d5d435a2210e291bd628dfdef20d4cbedc41450e521f24642a42dbd4d2a901",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Tucson (AZ004). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:dec22:TUC-D21-FSS26-AZ004",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ004:FSS26",
+      "reviewedHash": "6a7545e6426fa22898768257631fcf743d227b5e8377b236054722221fd1cf46",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Tucson (AZ004). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:dec22:TUC-D21-VASH-24-AZ004",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ004:VASH-24",
+      "reviewedHash": "cfd4bdc2974c8c92a3ccc2622cc6f200241a9bf14ebb6dc8b1d89a587ea4967c",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "City of Tucson (AZ004). No lease-up, cash receipt or move-in established.",
+        "region": "Tucson & Pima County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:dec22:TUC-D21-VASH-25-AZ004",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ004:VASH-25",
+      "reviewedHash": "46ef2567e0fb6204955c4feb69a8460275cad93a7b95d3aee2dbe60b3c45629b",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "City of Tucson Housing and Community Development (AZ004). No lease-up, cash receipt or move-in established.",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:dec22:TUC-D21-VFEES-25-AZ004",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ004:VFEES-25",
+      "reviewedHash": "d1d70f6937e0e54358cfaa2bc44bfb8f4d8314c61eeeac321679c12b871fb01e",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "Tucson Housing and Community Development (AZ004). Fee award only. No additional vouchers or payment established.",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHANDLER",
+      "record": "phoenix:PHX-FUND-0132",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ028:FSS25",
+      "reviewedHash": "eae2605886fa09ee88fe87f111ee5f707b7650e193f6234a3a799824fcaba52e",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "City of Chandler (AZ028). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHANDLER",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ028",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ028:FSS26",
+      "reviewedHash": "088685a6d3b237b39199dec45875782e4ed80e6d6d9dd9d2dd889a835bcb7ea6",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "City of Chandler (AZ028). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHANDLER",
+      "record": "phoenix:PHX-FUND-0133",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "HUD:AZ028:VASH-24",
+      "reviewedHash": "b21ef69b6d60581043740958c3c5cbe0edc434381815f49f5b173f627dc7453a",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "City of Chandler (AZ028). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:PHX-FUND-0571",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ003:FSS25",
+      "reviewedHash": "bf8b556af26505c35f29f8046c8e313102b98d32a69c064671ab3b7fd6df1bc7",
+      "assignment": {
+        "roleLabel": "FSS coordinator funding",
+        "note": "Glendale Housing Authority (AZ003). Funding announcement. Hiring, spending and household outcomes are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:dec22:PHX-D21-FSS26-AZ003",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ003:FSS26",
+      "reviewedHash": "3fafa1eaa0cd130c1045181a837637c21f0940b79c2ad37dadf2cd71118497ad",
+      "assignment": {
+        "roleLabel": "FSS renewal after offset",
+        "note": "Glendale Housing Authority (AZ003). Only the net award is shown. No payment or hiring inferred.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2026",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:PHX-FUND-0572",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ003:VASH-24",
+      "reviewedHash": "1928b0dce94b57ef5ffd9a23fe30ae2028e4bda46f22d34df413fc20739f2143",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "Glendale Housing Authority (AZ003). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "2024",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:PHX-FUND-0573",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ003:VASH-25",
+      "reviewedHash": "a49630ba5367575543782cb198081791c7fbe1e00eb931782247304eb294a5b0",
+      "assignment": {
+        "roleLabel": "HUD-VASH budget authority",
+        "note": "Glendale Housing Authority (AZ003). No lease-up, cash receipt or move-in established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "phoenix:dec22:PHX-D21-VFEES-25-AZ003",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "HUD:AZ003:VFEES-25",
+      "reviewedHash": "363d6c7992b93bd59a27507c39562fd3ebdc7d310a0fba099065325581128bfe",
+      "assignment": {
+        "roleLabel": "HUD-VASH administrative fees",
+        "note": "City of Glendale Housing Authority (AZ003). Fee award only. No additional vouchers or payment established.",
+        "region": "Phoenix & Maricopa County",
+        "period": "FY2025",
+        "categories": [
+          "funding"
+        ]
+      }
     }
   ],
   "roleSources": {
@@ -2517,6 +3326,294 @@
       {
         "url": "https://oan.srpmic-nsn.gov/srpmic-officially-opens-new-transitional-housing-property/",
         "label": "SRPMIC March10 2025 tribal press"
+      }
+    ],
+    "tucson:shasta-apartments": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Shasta Apartments • Developer, district 3"
+      },
+      {
+        "url": "https://www.pima.gov/content/news/pima-county-awards-5m-for-nine-affordable-housing-projects",
+        "label": "February 17 approvals • Shasta Apartments"
+      }
+    ],
+    "tucson:el-rincon": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • El Rincón • Developer, district 5"
+      },
+      {
+        "url": "https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1",
+        "label": "ADOH • TC-1137-26, combined party field"
+      }
+    ],
+    "tucson:project-pub-002": [
+      {
+        "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+        "label": "Pima County • Craycroft Towers / Lee Street • Developer, district 5"
+      },
+      {
+        "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-",
+        "label": "City notice • proposed transfer, opening description"
+      }
+    ],
+    "tucson:project-pub-003": [
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf#page=15",
+        "label": "EPHD briefing • Milagro, pp. 12 and 15"
+      }
+    ],
+    "tucson:sugar-hill-on-stone": [
+      {
+        "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf#page=19",
+        "label": "EPHD briefing • Sugar Hill, pp. 19–20"
+      },
+      {
+        "url": "https://www.elpueblohousing.org/home/sugar-hill",
+        "label": "EPHD • Sugar Hill project information"
+      }
+    ],
+    "phoenix:GRIC-IHBG-2026-03": [
+      {
+        "url": "https://www.mygilariver.com/view/download.php/department-of-community-housing-programs/user_file_68#page=1",
+        "label": "Tribal report • p. 1 recipient and grant, p. 2 geography"
+      },
+      {
+        "url": "https://www.mygilariver.com/view/download.php/department-of-community-housing-programs/user_file_68#page=10",
+        "label": "Tribal report • p. 10 project 2026-03, §1.9"
+      },
+      {
+        "url": "https://www.mygilariver.com/view/download.php/department-of-community-housing-programs/user_file_68#page=19",
+        "label": "Tribal report • p. 19 §5, project 2026-03, columns O–Q"
+      }
+    ],
+    "phoenix:phoenix:PHX-WEB-007": [
+      {
+        "url": "https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1",
+        "label": "ADOH • Moreland II, TC-1148-26, Ownership & Developer"
+      }
+    ],
+    "phoenix:PHX-FUND-0161": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ005 • amount and positions"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ005": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ005 • net after offset"
+      }
+    ],
+    "phoenix:PHX-FUND-0162": [
+      {
+        "url": "https://www.hud.gov/sites/dfiles/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ005 • budget authority"
+      },
+      {
+        "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/grants/communitydev/mesa-25-29-conplan-full-draft-3.17-clean3_27_25.pdf#page=192",
+        "label": "City consolidated plan draft, p. 192 • MHA department context only"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-VFEES-25-AZ005": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+        "label": "HUD • VFEES-25 • p. 11, AZ005 • FEES"
+      },
+      {
+        "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/grants/communitydev/mesa-25-29-conplan-full-draft-3.17-clean3_27_25.pdf#page=192",
+        "label": "City consolidated plan draft, p. 192 • MHA department context only"
+      }
+    ],
+    "phoenix:PHX-FUND-0413": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ032 • amount and positions"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ032": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ032 • net after offset"
+      }
+    ],
+    "phoenix:PHX-FUND-1125": [
+      {
+        "url": "https://www.hud.gov/sites/dfiles/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ032 • budget authority"
+      },
+      {
+        "url": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/housing/hcv-forms/sha-administrative-plan-2025.pdf#page=13",
+        "label": "City administrative plan, p. 13 • SHA program authority"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-VFEES-25-AZ032": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+        "label": "HUD • VFEES-25 • p. 12, AZ032 • FEES"
+      },
+      {
+        "url": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/housing/hcv-forms/sha-administrative-plan-2025.pdf#page=13",
+        "label": "City administrative plan, p. 13 • SHA program authority"
+      }
+    ],
+    "phoenix:PHX-FUND-0414": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ031 • amount and positions"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ031": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ031 • net after offset"
+      }
+    ],
+    "phoenix:PHX-FUND-1224": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY25-HUD-VASH-Awards-List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-25 • p. 1, AZ031 • budget authority"
+      },
+      {
+        "url": "https://www.tempe.gov/home/showpublisheddocument/116747/639064281319330000#page=31",
+        "label": "City plan, p. 31 • Housing Services and THA"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-VFEES-25-AZ031": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=12",
+        "label": "HUD • VFEES-25 • p. 12, AZ031 • FEES"
+      },
+      {
+        "url": "https://www.tempe.gov/home/showpublisheddocument/116747/639064281319330000#page=31",
+        "label": "City plan, p. 31 • Housing Services and THA"
+      }
+    ],
+    "phoenix:PHX-FUND-0385": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ001 • amount and positions"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ001": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ001 • net after offset"
+      }
+    ],
+    "phoenix:PHX-FUND-0386": [
+      {
+        "url": "https://www.hud.gov/sites/dfiles/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ001 • budget authority"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-VFEES-25-AZ001": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+        "label": "HUD • VFEES-25 • p. 11, AZ001 • FEES"
+      }
+    ],
+    "tucson:dec22:TUC-D21-FSS25-AZ004": [
+      {
+        "url": "https://content.govdelivery.com/attachments/USHUDPIH/2026/06/24/file_attachments/3693376/FY25%20FSS%20Funding%20Announcement%202026.06.24.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ004 • amount and positions"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • combined FY2025 rounds, Arizona AZ004"
+      }
+    ],
+    "tucson:dec22:TUC-D21-FSS26-AZ004": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ004 • net after offset"
+      }
+    ],
+    "tucson:dec22:TUC-D21-VASH-24-AZ004": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ004 • budget authority"
+      }
+    ],
+    "tucson:dec22:TUC-D21-VASH-25-AZ004": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY25-HUD-VASH-Awards-List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-25 • p. 1, AZ004 • budget authority"
+      }
+    ],
+    "tucson:dec22:TUC-D21-VFEES-25-AZ004": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+        "label": "HUD • VFEES-25 • p. 11, AZ004 • FEES"
+      }
+    ],
+    "phoenix:PHX-FUND-0132": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ028 • amount and positions"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ028": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ028 • net after offset"
+      }
+    ],
+    "phoenix:PHX-FUND-0133": [
+      {
+        "url": "https://www.hud.gov/sites/dfiles/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ028 • budget authority"
+      }
+    ],
+    "phoenix:PHX-FUND-0571": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FSS-FY25-Combined-R1-and-R2-Announcement-1.pdf#page=1",
+        "label": "HUD • FSS25 • p. 1, AZ003 • amount and positions"
+      },
+      {
+        "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
+        "label": "City ACOP draft, p. 124 • GHA division context only"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-FSS26-AZ003": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FSS-Renewal-Announcement.pdf#page=1",
+        "label": "HUD • FSS26 • p. 1, AZ003 • net after offset"
+      },
+      {
+        "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
+        "label": "City ACOP draft, p. 124 • GHA division context only"
+      }
+    ],
+    "phoenix:PHX-FUND-0572": [
+      {
+        "url": "https://www.hud.gov/sites/dfiles/PIH/documents/2024-HUD-VASH-Awards_List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-24 • p. 1, AZ003 • budget authority"
+      },
+      {
+        "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
+        "label": "City ACOP draft, p. 124 • GHA division context only"
+      }
+    ],
+    "phoenix:PHX-FUND-0573": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY25-HUD-VASH-Awards-List-by-PHA.pdf#page=1",
+        "label": "HUD • VASH-25 • p. 1, AZ003 • budget authority"
+      },
+      {
+        "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
+        "label": "City ACOP draft, p. 124 • GHA division context only"
+      }
+    ],
+    "phoenix:dec22:PHX-D21-VFEES-25-AZ003": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/OCIR-Template-Filetwo-2026-102-PHVP.pdf#page=11",
+        "label": "HUD • VFEES-25 • p. 11, AZ003 • FEES"
+      },
+      {
+        "url": "https://www.glendaleaz.com/UserFiles/Servers/Server_15209001/File/Departments/Community%20Services/Community%20Housing%20Division/Docs/New%20Docs/ACOP%20draft%20NM.pdf#page=124",
+        "label": "City ACOP draft, p. 124 • GHA division context only"
       }
     ]
   }
