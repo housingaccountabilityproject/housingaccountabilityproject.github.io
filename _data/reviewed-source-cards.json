@@ -1123,9 +1123,9 @@
       "years": [
         2027
       ],
-      "stage": "FY2027 • Board approval across multiple services",
-      "desc": "On July 14, 2026, Pima County approved $3,936,620 for its Outside Agency program. The total covers multiple services. It includes $36,695 for Our Family Services’ emergency shelter and $23,695 for Common Unity. Compared with April recommendations, Basic Needs rose $15,000 and the Prosperity Initiative fell $15,000. The total stayed the same. Approval alone does not establish payment or housing outcomes.",
-      "locator": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9.",
+      "stage": "FY2027 • County approvals and Our Family Services reimbursement terms",
+      "desc": "On July 14, 2026, Pima County approved $3,936,620 for its Outside Agency program. The total covers multiple services. It includes $36,695 for Our Family Services’ emergency shelter and $23,695 for Common Unity. Compared with April recommendations, Basic Needs rose $15,000 and the Prosperity Initiative fell $15,000. The total stayed the same.\n\nThe signed agreement with Our Family Services (PO2600022762) caps reimbursement for those same two programs at $60,390 for July 2026 through June 2027. Common Unity aims to provide 8,875 housing nights for 24 individuals, with a goal of at least 24 people moving to permanent housing at completion. Emergency Shelter targets 454 nights for eight households, with a goal of at least six families making that transition. The agreement does not document payments, actual transitions or housing retention.",
+      "locator": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes.",
       "citations": [
         {
           "url": "https://www.pima.gov/content/news/county-awards-nearly-4-million-through-outside-agency-program",
@@ -1138,6 +1138,14 @@
         {
           "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab0%C3%89SbJ4fiGpk7SVcyGiGAW0CBkxuv%C3%8989DPmGvQIY6QoTNON9j9Tgkp%C3%89k%C3%81sV548aNeLogyTFU99LrNp1HjXmmDg%3D/#page=7",
           "label": "July 14 board summary · item 26, PO2600022785, pp. 6–9"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AZhSe3e0uCi8%C3%81Qpedpt0raYHJrgbhxBh7vyEAAsi3jInkuYZk9r4au1BnWMmuVlm3ifygSTWkLTYPAItO1UooMw%3D/#page=11",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
         }
       ],
       "sourceTypes": [
@@ -1177,13 +1185,14 @@
       "scope": "tucson",
       "title": "Primavera’s FY2026 county expense postings",
       "place": "Tucson–Pima",
-      "period": "FY2026",
+      "period": "FY2025–26",
       "years": [
+        2025,
         2026
       ],
-      "stage": "FY2026 • recorded expenses and separate approved amounts",
-      "desc": "Pima County recorded $100,897 in 16 distinct FY2026 expense entries for The Primavera Foundation in its support, shelter and domestic violence services category. That equals the combined amount approved for three Primavera programs. The export lacks a contract reference and transaction IDs, so it cannot confirm which invoices the entries cover, whether money reached the provider or what housing outcomes followed.",
-      "locator": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows.",
+      "stage": "FY2025–26 • signed reimbursement limits and FY2026 County expenses",
+      "desc": "Pima County recorded 16 distinct FY2026 expense entries totaling $100,897 for The Primavera Foundation. That matches the amount approved for three programs and the signed extension for July 2025 through June 2026. The County renumbered the agreement from PO2400016248 to PO2500020445. The $100,897 extension raised the original $97,641 reimbursement limit to $198,538 over two years. The entries match the provider, period and General Fund cost center, but lack contract and transaction IDs. They cannot confirm individual invoices, cleared payments, spending by program or housing outcomes.",
+      "locator": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes.",
       "citations": [
         {
           "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=614487D4A9FD6F1FC88239212A003E17&embed=n",
@@ -1192,6 +1201,18 @@
         {
           "url": "https://pima.legistar.com/LegislationDetail.aspx?FullText=1&GUID=B97D3901-6D99-4AE9-9193-92AB9D5342ED&ID=7448193&Options=&Search=",
           "label": "Pima County Board File 18959 · July 1, 2025, Primavera rows"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AV0hPmABNmojulQpZCo3IoDe2vLXdSvZ9XHLhIt7ixkv4omfe8M3btRWTB2CL8fzfBJ%C3%89e%C3%89FWxLPX9QxzN5hiSVs%3D/#page=6",
+          "label": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXiv8o6SwexVxIch0g0kkyMcyM5NmI8nHDQ1tno9%C3%81NCNn1Rad5JSC7LTMAek9K%C3%81ZByc7446QZXIEagyszNgvAUc%3D/#page=6",
+          "label": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+          "label": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows. PO2400016248, PDF pp. 6–7, 9 and 22. PO2500020445 Amendment 1, PDF pp. 6–8. Search Pima County contracts by either PO if the document link changes."
         }
       ],
       "sourceTypes": [

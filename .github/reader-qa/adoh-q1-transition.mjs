@@ -15,7 +15,7 @@ export function predecessorBeforeADOH(rows){
  assert.equal(new Set(rows.map(r=>r.key)).size,2311);
  assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2311);
  const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
- assert.equal(fullHash(rows.slice(2267)),'b651f5a8a7ed729113e304a6dd55885454287288378e0e5e2e1d6fd5e64fb7b2','exact 44 source cards and order');
+ assert.equal(fullHash(rows.slice(2267)),'eb6de370fe1acd442279d7799cb79973dd699964c6b4675c57cb62d83d319579','exact 44 source cards and order');
  rows=rows.slice(0,2267);
  for(const [key,length,pin] of [
   [

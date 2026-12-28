@@ -55,7 +55,7 @@ def validate(registry,rows):
             aliases[term]=pid
     reserved=set()
     for pid,digest in REVIEWED_GROUPS.items():
-        group=sorted((e for e in registry['links'] if e['provider']==pid),key=lambda e:e['record'])
+        group=sorted((e for e in registry['links'][:183] if e['provider']==pid),key=lambda e:e['record'])
         require(pin([providers.get(pid),group])==digest,'reviewed organization or relationships changed '+pid)
         reserved.update(e['record'] for e in group)
     require(sum(e['record'] in reserved for e in registry['links'])==len(reserved),'repeated reviewed event')
@@ -184,7 +184,10 @@ def validate(registry,rows):
     predecessor = dict(registry, providers=registry['providers'][:45], links=registry['links'][:149])
     predecessor['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in predecessor['links'] if 'assignment' in e}
     require(pin(predecessor)=='26eeb813e6ae17ea12c3e7454148d8aa25bbce1cc5ff2c6694179ee3a76e1a6f','stage B registry change')
-    require(pin(registry)=='0e849c0468405de553cd7cf693db8c14bc23cf835d9dfdf4ce83d5f9518d169a','unreviewed registry change')
+    prior = dict(registry, links=registry['links'][:183])
+    prior['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in prior['links'] if 'assignment' in e}
+    require(pin(prior)=='0e849c0468405de553cd7cf693db8c14bc23cf835d9dfdf4ce83d5f9518d169a','prior NGPC registry change')
+    require(pin(registry)=='e892aee7b3fae2bf5a0f2c2e0868cdb90e9d8f5cdbea87ed286f3edc1dce3fc9','unreviewed registry change')
     return registry
 
 def relationship_id(edge):
