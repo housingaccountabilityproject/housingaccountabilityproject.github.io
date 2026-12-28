@@ -186,7 +186,7 @@ const regions = [
     'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1705, dated:1479,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1707, dated:1481,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
