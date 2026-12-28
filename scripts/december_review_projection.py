@@ -27,6 +27,17 @@ def legacy_projection(rows):
  previous={r['key']:r for r in baseline}
  corrections=('tucson:project-pub-002','phoenix:phoenix:resource-motel-eligibility')
  assert digest([r for r in rows if r['key'] in corrections])=='12341d496c00008890e445fab7c63e14828e7b4f84213336eae6da66ef7a7f03'
+ # Pin all three One Pima transitions and the complete signed-agreement
+ # record before checking their historical fields on this private copy.
+ keys=[change['key'] for change in json.loads((ROOT/'_data/one-pima-b1-citations.json').read_text())]
+ assert len(set(keys))==len(keys)==3
+ dc='tucson:tucson:desert-cove-approvals-2026-11-19'
+ assert digest([r for r in rows if r['key'] in keys+[dc]])=='76d8dcbb80ede044da6c47083241a6ebef701efb6496388c94f59312e64c466f'
+ for key in keys:
+  for field in ('url','locator','citations','historicalLinks'):
+   current[key][field]=previous[key][field]
+ for field in ('citations','limit'):
+  current[dc][field]=previous[dc][field]
  for key in corrections:
   for field in (('url','locator','citations') if key==corrections[0] else ('desc',)):
    current[key][field]=previous[key][field]

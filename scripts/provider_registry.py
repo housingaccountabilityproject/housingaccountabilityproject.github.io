@@ -8,7 +8,17 @@ import unicodedata
 # Each role defines an admissible record class and evidence test. Add new roles
 # deliberately. Name matching alone is never sufficient to assign one.
 ROLES = {'renewal_recipient', 'esg_named', 'site_operator', 'approving_agency',
-         'plan_proponent','reservation','center_operator','developer','selected_partner','county_draw'}
+         'plan_proponent','reservation','center_operator','developer','selected_partner','county_draw',
+         'annual_credit_reporter','quarterly_spending_reporter'}
+
+# Exact identity, aliases, roles, evidence pointers, event IDs and Search hashes.
+REVIEWED_GROUPS = {
+    'ORG-AZ-SOLARI': 'e36d654784772874b3cfcb457a2ab8c3bd7374429c2f43d2f845a52f132e4994',
+    'ORG-AZ-CPLC': '77e1b2bd8113313dd6576200ab8ee95a2f949053e0cd1b69ed10f7e761c8fae1',
+    'ORG-AZ-FRONTERA-CENTER': 'e3b4ac61d28d5764ee3432d365187c7144d6cc46edc35f992e83880c643eba1b',
+    'ORG-AZ-PRIMAVERA': '85bb5fb730b6e1e7f1a71d00f73c4fb50b87908a48e4f92cc8192d5969e20a57',
+    'ORG-AZ-ADOH': 'ff47e28fcaf9944863c6754cf492ef218fb51695bc64be26c00c4fbd0e9c9420',
+}
 
 def normalized(s):
     return ' '.join(re.findall(r'\w+', unicodedata.normalize('NFKC',s).casefold()))
@@ -41,6 +51,12 @@ def validate(registry,rows):
             term=normalized(name)
             require(len(term)>=3 and term not in aliases,'ambiguous alias '+term)
             aliases[term]=pid
+    reserved=set()
+    for pid,digest in REVIEWED_GROUPS.items():
+        group=sorted((e for e in registry['links'] if e['provider']==pid),key=lambda e:e['record'])
+        require(pin([providers.get(pid),group])==digest,'reviewed organization or relationships changed '+pid)
+        reserved.update(e['record'] for e in group)
+    require(sum(e['record'] in reserved for e in registry['links'])==len(reserved),'repeated reviewed event')
     awards=set()
     for edge in registry['links']:
         shape(edge,'provider record role status evidence period event reviewedHash')
@@ -98,6 +114,15 @@ def validate(registry,rows):
                           r['desc']=='United Methodist Outreach Ministries (New Day Center / UMOM)'))
                     and 'citations:0' in edge['evidence']
                     and edge['period']=='record','ESG attribution')
+        elif role in ('annual_credit_reporter','quarterly_spending_reporter'):
+            require(pid=='ORG-AZ-ADOH' and r['type']=='Funding' and key in reserved,'reviewed state report only')
+            if role=='annual_credit_reporter':
+                require(r['program']=='LIHTC' and r['period'].startswith('FY2026')
+                        and r['stage']=='Annual federal tax-credit reservation; not cash','annual credit')
+            else:
+                require(r['program']=='State Housing Trust Fund' and r['period'].startswith('SFY2027 Q1')
+                        and r['stage'].startswith('Quarterly reported HTF expenditure')
+                        and r['desc'].startswith('Contract '+r['id'].split('HTFQ1-')[-1]+':'),'quarterly spending')
         elif role=='plan_proponent':
             require(r['type']=='Updates' and r['place']==providers[pid]['name']
                     and r['desc'].startswith(r['place']+' proposes changes')
@@ -228,7 +253,34 @@ def accountability(registry, records, root):
                     in ' '.join(project.text_content().split()),'reported spending period changed')
             context='project_expenditure'
             questions.append(qkey)
+        view={}
+        pid=edge['provider']
+        if pid=='ORG-AZ-SOLARI':
+            categories=['funding']
+            view=dict(label=r['desc'],roleLabel='HUD CoC renewal recipient for HMIS',
+                      note='HMIS coordination only. The FY2024 wording belongs to the title. HUD awarded this renewal in FY2025. Housing operation is unverified.')
+        elif pid=='ORG-AZ-CPLC':
+            categories=['funding']
+            view=dict(label=r['title'],roleLabel='Reported ESG subrecipient or contractor',
+                      note='Phoenix reports a subgrant or contract award. The form does not distinguish the two roles.')
+        elif pid in ('ORG-AZ-FRONTERA-CENTER','ORG-AZ-PRIMAVERA'):
+            title='Magnotto House' if pid=='ORG-AZ-FRONTERA-CENTER' else 'Men’s Shelter, Casa Paloma, Family Pathways and Star Village'
+            require(title.replace(', ',' / ').replace(' and ',' / ') in r['limit'],'reservation heading')
+            view=dict(label=title,roleLabel='Named state reservation party',
+                      note='One reservation for the listed party. Execution and payment remain unverified.')
+        elif role=='annual_credit_reporter':
+            categories=['funding','projects']
+            view=dict(label=r['desc'].split(';')[0],roleLabel='State reporter of annual federal credits',
+                      note='ADOH reports the annual reservation. The report does not establish an agency receipt, developer payment or occupancy.')
+        elif role=='quarterly_spending_reporter':
+            categories=['projects']
+            context='state_report'
+            contract=r['id'].split('HTFQ1-')[-1]
+            caution={'917-26':' Tucson appears in the name. Phoenix is the listed city. Service area is unconfirmed.',
+                     '925-24':' COPE appears in the title. The name alone does not identify the recipient.'}.get(contract,'')
+            view=dict(label=r['title'].split(' — HTF Q1 SFY2027')[0],roleLabel='State reporter of quarterly HTF spending',
+                      note='Contract '+contract+'. ADOH reports the expenditure. The record does not establish who paid or received cash.'+caution)
         require(categories or context or questions,'no reviewed category decision')
-        result[relationship_id(edge)]=dict(categories=categories,spendingContext=context,questions=questions)
+        result[relationship_id(edge)]=dict(categories=categories,spendingContext=context,questions=questions,**view)
     return dict(byRelationship=result,questionIndex={qkey:dict(id=tracker['label'],status=tracker['status'],
                 needed=tracker['needed'],tracker='https://housingaccountabilityproject.org/phoenix/questions.html#'+tracker_id)})

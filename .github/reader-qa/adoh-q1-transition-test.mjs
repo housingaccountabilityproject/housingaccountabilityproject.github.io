@@ -7,15 +7,21 @@ const rows=parse(readFileSync(new URL('../../assets/unified-search-data.js',impo
 assert.equal(verifyDecemberInventory(rows).length,2177);
 const before=predecessorBeforeADOH(rows);
 assert.equal(before.length,2257);
-assert.equal(rows.length+128,2395);
+assert.equal(rows.length+128,2426);
 assert.deepEqual(rows.filter(r=>r.pitReport),before.filter(r=>r.pitReport),'PIT cards unchanged in full');
 assert.equal(rows.find(r=>r.id==='PHX-D16-HTF-538-25').lead,'$55,248.53');
 const mutations=[
- ['Gila River changed amount',r=>{r.at(-1).desc=r.at(-1).desc.replace('535,800','535,801');}],
- ['Gila River changed source',r=>{r.at(-1).url='https://example.invalid/';}],
- ['Gila River changed outcome',r=>{r.at(-1).desc+=' Housing retention verified.';}],
- ['Gila River duplicate',r=>{r.push(structuredClone(r.at(-1)));}],
- ['Gila River missing',r=>{r.pop();}],
+ ['Gila River changed amount',r=>{r[2266].desc=r[2266].desc.replace('535,800','535,801');}],
+ ['Gila River changed source',r=>{r[2266].url='https://example.invalid/';}],
+ ['Gila River changed outcome',r=>{r[2266].desc+=' Housing retention verified.';}],
+ ['Gila River duplicate',r=>{r.push(structuredClone(r[2266]));}],
+ ['Gila River missing',r=>{r.splice(2266,1);}],
+ ['audit source missing',r=>{r.pop();}],
+ ['audit duplicate',r=>{r[2267]=structuredClone(r[2268]);}],
+ ['audit citation',r=>{r.at(-1).citations[0].url='https://example.invalid/';}],
+ ['audit amount',r=>{r[2267].desc=r[2267].desc.replace('23,875,929','23,875,930');}],
+ ['audit outcome',r=>{r[2267].desc+=' Payment verified.';}],
+ ['county draw',r=>{r.find(x=>x.id==='PHX-SRC-MC-CAPER-PY2025').desc+=' Payment verified.';}],
  ['unrelated pre-December record field',r=>{r[0].lead='$1';}],
  ['unrelated December amount',r=>{r[2177].amountUSD+=1;}],
  ['unrelated December citation',r=>{r[2177].citations[0].url='https://example.invalid/unreviewed';}],
@@ -39,6 +45,6 @@ const mutations=[
  ['PIT year changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').years=[2027];}],
 ];
 for(const [label,mutate] of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');}
-const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2395,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2426,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
 console.log(JSON.stringify(result));
