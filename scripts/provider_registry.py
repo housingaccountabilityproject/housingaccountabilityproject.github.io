@@ -34,8 +34,10 @@ def pin(row):
     return hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False,
                                      separators=(',',':')).encode()).hexdigest()
 
+REVIEWED_ASSIGNMENTS = ('allocation_jurisdiction', 'audited_administrator', 'audited_jurisdiction', 'audited_recipient', 'audited_reporter', 'budget_reporter', 'cdbg_activity', 'ceiling_party', 'contractor', 'contributing_city', 'cost_reporter', 'council_authorizer', 'county_expense', 'evaluation_jurisdiction', 'expenditure_reporter', 'expense_reporter', 'home_participant', 'home_reporter', 'named_organization', 'pilot_payer', 'pilot_services', 'program_operator', 'project_jurisdiction', 'project_partner', 'project_reporter', 'purchasing_county', 'reporting_city', 'reporting_county', 'reporting_division', 'reporting_jurisdiction', 'service_provider', 'service_reporter', 'shelter_operator', 'state_pass_through', 'tribal_reporter', 'voucher_agency')
+
 def validate(registry,rows):
-    shape(registry,'version reviewedThrough providers links')
+    shape(registry,'version reviewedThrough providers links roleSources')
     require(registry['version']==1,'schema version')
     date.fromisoformat(registry['reviewedThrough'])
     records={r['key']:r for r in rows}
@@ -59,10 +61,11 @@ def validate(registry,rows):
     require(sum(e['record'] in reserved for e in registry['links'])==len(reserved),'repeated reviewed event')
     awards=set()
     for edge in registry['links']:
-        shape(edge,'provider record role status evidence period event reviewedHash')
+        mapped='assignment' in edge
+        shape(edge,'provider record role status evidence period event reviewedHash'+(' assignment' if mapped else ''))
         pid,key,role=edge['provider'],edge['record'],edge['role']
         require(pid in providers and key in records,'missing canonical identity')
-        require(role in ROLES and edge['status']=='verified','unreviewed role')
+        require(role in (REVIEWED_ASSIGNMENTS if mapped else ROLES) and edge['status']=='verified','unreviewed role')
         require((pid,key,role) not in seen,'duplicate edge')
         seen.add((pid,key,role))
         # One decision/award may cite several sources. Never count source
@@ -75,23 +78,33 @@ def validate(registry,rows):
         require(edge['period'] and (edge['period']=='record' or edge['period'] in r['desc']),'unsupported period')
         require(edge['evidence'] and len(set(edge['evidence']))==len(edge['evidence']),'evidence references')
         for ptr in edge['evidence']:
-            require(re.fullmatch(r'(citations|extraSources):[0-9]+',ptr),'bad evidence pointer')
+            require(re.fullmatch(r'roleSources:[0-9]+' if mapped else r'(citations|extraSources):[0-9]+',ptr),'bad evidence pointer')
             kind,i=ptr.split(':')
-            require(int(i)<len(r.get(kind,[])),'missing citation')
-            ref=r[kind][int(i)]
+            refs=registry['roleSources'].get(key,[]) if mapped else r.get(kind,[])
+            require(int(i)<len(refs),'missing citation')
+            ref=refs[int(i)]
             require(ref.get('url','').startswith('https://') and (ref.get('label') or ref.get('locator')),'missing locator')
         official=providers[pid]['name']
         name=normalized(official)
         short=official.removesuffix(', Inc.')
         if role!='site_operator':
             require(edge['period']=='record','unexpected period override')
-        if role not in ('site_operator','center_operator','approving_agency'):
+        if mapped:
+            require(edge['evidence']==['roleSources:'+str(i) for i in range(len(registry['roleSources'][key]))],'exact role sources')
+        elif role not in ('site_operator','center_operator','approving_agency'):
             expected=['citations:'+str(i) for i in range(len(r['citations']))]
             if role=='renewal_recipient':expected.insert(0,'extraSources:0')
             require(edge['evidence']==expected,'required record evidence')
         if role in ('selected_partner','plan_proponent'):
             require(edge['event']==r['id'],'wrong event')
-        if role=='renewal_recipient':
+        if mapped:
+            spec=edge['assignment']
+            shape(spec,'roleLabel note region period categories')
+            require(spec['period'] and spec['region'] and spec['roleLabel'],'empty role or scope')
+            require(spec['categories'] and set(spec['categories'])<=set('funding projects payments outcomes'.split()),'unreviewed category')
+            refs=registry['roleSources'].get(key)
+            require(refs and all(s['url'].startswith('https://') and s['label'] for s in refs),'missing role source')
+        elif role=='renewal_recipient':
             require(r['stage']=='HUD renewal award' and r['program']=='Continuum of Care'
                     and r['type']=='Funding' and edge['period']=='record','award basis')
             award_key='AZ-502:FY2025:'+r['desc']
@@ -162,6 +175,10 @@ def validate(registry,rows):
                     for ptr in edge['evidence']),'operator citation')
     require(len({relationship_id(e) for e in registry['links']})==len(seen),'relationship ID collision')
     require(providers and {pid for pid,_,_ in seen}==set(providers),'unlinked provider')
+    require(len({(e['provider'],e['record']) for e in registry['links']})==len(seen),'duplicate organization and record')
+    require(set(registry['roleSources'])=={e['record'] for e in registry['links'] if 'assignment' in e},'source coverage')
+    # Freeze the complete reviewed relationship set, including cross-record roles and locators.
+    require(pin(registry)=='f733f6a6bf221537724b061ff253cf648569df367d8d2fd72528c43f8f0cd97c','unreviewed registry change')
     return registry
 
 def relationship_id(edge):
@@ -255,7 +272,13 @@ def accountability(registry, records, root):
             questions.append(qkey)
         view={}
         pid=edge['provider']
-        if pid=='ORG-AZ-SOLARI':
+        if 'assignment' in edge:
+            spec=edge['assignment']
+            categories=spec['categories']
+            context='role_context' if 'payments' in categories else None
+            view=dict(label=r['title'],mapped=True,roleLabel=spec['roleLabel'],note=spec['note'],
+                      region=spec['region'],period=spec['period'])
+        elif pid=='ORG-AZ-SOLARI':
             categories=['funding']
             view=dict(label=r['desc'],roleLabel='HUD CoC renewal recipient for HMIS',
                       note='HMIS coordination only. The FY2024 wording belongs to the title. HUD awarded this renewal in FY2025. Housing operation is unverified.')
