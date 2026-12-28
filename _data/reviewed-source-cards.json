@@ -626,8 +626,8 @@
         2025
       ],
       "stage": "Audited costs • separate provider results",
-      "desc": "Our Family Services reported $2,137,245 in client housing costs in its audited FY2025 statements. This total includes $956,525 in family housing and $1,180,720 in homeless youth services. These expenses span funding sources. The statements do not establish which households received individual grant funds or retained housing. The provider separately reported 979 people exiting homelessness and 92% positive housing exits. The report does not establish that the 979 are the numerator for that percentage.",
-      "locator": "Feb 24, 2026 audit pp.8–9, 42–44. Annual report pp.2–3, excluding pre-audit finance.",
+      "desc": "Our Family Services reported $2,137,245 in client housing costs in its audited FY2025 statements. This total includes $956,525 in family housing and $1,180,720 in homeless youth services. These expenses span funding sources. The statements do not establish which households received individual grant funds or retained housing. The provider separately reported 979 people exiting homelessness and 92% positive housing exits. The report does not establish that the 979 are the numerator for that percentage. Its federal award schedule reports $322,142 in Transitional Living for Homeless Youth expenditures for the year ended June 30, 2025, using accrual accounting. The three entries have no specific award IDs. They cannot be assigned to the later HHS award 90CX7565 or to County contracts from this schedule.",
+      "locator": "Feb 24, 2026 audit pp.8–9, 42–44. Annual report pp.2–3, excluding pre-audit finance. Federal schedule PDF p.43, ALN 93.550; basis p.44.",
       "citations": [
         {
           "url": "https://www.ourfamilyservices.org/wp-content/uploads/2026/03/Our-Family-Services-06.30.25-Combined-ES.pdf#page=8",
@@ -636,6 +636,10 @@
         {
           "url": "https://www.ourfamilyservices.org/wp-content/uploads/2025/12/Annual-Report-2025.pdf#page=2",
           "label": "Provider FY25 annual report pp.2–3"
+        },
+        {
+          "url": "https://www.ourfamilyservices.org/wp-content/uploads/2026/03/Our-Family-Services-06.30.25-Combined-ES.pdf#page=43",
+          "label": "FY2025 audit physical PDF pp.43–44. Visually read original schedule and accrual basis. Raw PDF hash not obtained in this pass."
         }
       ],
       "sourceTypes": [
@@ -1124,8 +1128,8 @@
         2027
       ],
       "stage": "FY2027 • County approvals and Our Family Services reimbursement terms",
-      "desc": "On July 14, 2026, Pima County approved $3,936,620 for its Outside Agency program. The total covers multiple services. It includes $36,695 for Our Family Services’ emergency shelter and $23,695 for Common Unity. Compared with April recommendations, Basic Needs rose $15,000 and the Prosperity Initiative fell $15,000. The total stayed the same.\n\nThe signed agreement with Our Family Services (PO2600022762) caps reimbursement for those same two programs at $60,390 for July 2026 through June 2027. Common Unity aims to provide 8,875 housing nights for 24 individuals, with a goal of at least 24 people moving to permanent housing at completion. Emergency Shelter targets 454 nights for eight households, with a goal of at least six families making that transition. The agreement does not document payments, actual transitions or housing retention.",
-      "locator": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes.",
+      "desc": "On July 14, 2026, Pima County approved $3,936,620 for its Outside Agency program. The total covers multiple services. It includes $36,695 for Our Family Services’ emergency shelter and $23,695 for Common Unity. Compared with April recommendations, Basic Needs rose $15,000 and the Prosperity Initiative fell $15,000. The total stayed the same.\n\nThe signed agreement with Our Family Services (PO2600022762) caps reimbursement for those same two programs at $60,390 for July 2026 through June 2027. Common Unity aims to provide 8,875 housing nights for 24 individuals, with a goal of at least 24 people moving to permanent housing at completion. Emergency Shelter targets 454 nights for eight households, with a goal of at least six families making that transition. The agreement does not document payments, actual transitions or housing retention.\n\nThe County’s earlier signed agreement with Our Family Services covered July 2024 through June 2025 with a $64,988 reimbursement ceiling. Amendment 1 renumbered PO2400011734 as PO2500020670 and added $68,244 for July 2025 through June 2026, raising the two-year limit to $133,232. The extension budgets $40,675 for Emergency Shelter and $27,569 for Common Unity. These terms do not establish expenses, payments or achieved housing outcomes.\n\nPima County’s signed FY2027 housing counseling agreement with Pima County Community Land Trust (PO2600022777) sets a $60,978 reimbursement ceiling for July 2026 through June 2027. It targets 150 education hours for 100 individuals and 300 counseling hours for 100 individuals. The groups may overlap. The agreement does not establish actual counseling completions, home purchases, payments or housing retention.\n\nPima County’s signed FY2027 agreement with Catholic Community Services of SO AZ Inc (PO2600022696) covers five programs with a combined $130,390 ceiling. Its homeless-family case-management exhibit budgets $42,195 within that total. It targets 1,200 case-management hours for 40 households and 200 education hours for 30 households. The 85% goals concern developing a permanent-housing plan and improving knowledge or skills, rather than documented moves. The two participant groups may overlap. The agreement does not establish payments or achieved housing outcomes.\n\nThe earlier Pio Decimo case-management agreement, PO2400009688, set a $44,961 FY2025 limit. Its renumbered extension, PO2500020617, added $46,589 for FY2026, bringing the two-year ceiling to $91,550. Earlier targets use individuals and the FY2027 exhibit uses households, so the counts are not directly comparable.",
+      "locator": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8.",
       "citations": [
         {
           "url": "https://www.pima.gov/content/news/county-awards-nearly-4-million-through-outside-agency-program",
@@ -1146,6 +1150,30 @@
         {
           "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
           "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Aa6ulF4wH6yk%C3%81eK7ZoZX%C3%89lmdNNSzrUGDolJz8soLY54gwySmRHqjvZpZUV%C3%8945kDVCj4RMADmMnut30frKKSC0gg%3D/#page=9",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AbetErKyRbjkgxR8wUt9lP3e8g%C3%81r2bm%C3%81Avk4dDcoJpUsM%C3%892AvUPO7tB41X6%C3%813dhJt3tRZtBjfdNAIw%C3%89JRvk9Sj4%3D/#page=6",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXaJJ%C3%89edxiNc6of4C5ulE3HTZB%C3%898SkQL6dZYOF0PxsnUNB2rnZqsJr%C3%89l5U%C3%81C7mitLp2SIJc%C3%81iyqpwH1934c%C3%89eyQ%3D/#page=7",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Aehzp0G1%C3%89%C3%8125qQVpqXDh69Ln92jBqynLhs%C3%89cpGr93uYBBtZZPmGLz3PUlNb9gOe1t6WkC0bdPfD0ljbXArwbOfM%3D/#page=48",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab4E806kAi8ZE5F6rCsatDqQhle5ZawK2gcFhemco87HAfWbkeRyVk0%C3%815Y6cZ2jtFyqlKUvCV392jKsX5AaPgic%3D/#page=7",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AWkkcVEtoux9H1h78SPR1rtMFX53%C3%81rrxRXmHHaPowL497k70l6u1SOi3uoRMao7GgtmRWazS3XrKj751SoJ2hyI%3D/#page=6",
+          "label": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9. Our Family Services PO2600022762, PDF pp. 8–9, 11 and 24. Common Unity budget and goals pp. 28–29. Emergency Shelter budget and goals pp. 33–34. Search Pima County contracts by PO if the document link changes. OFS original PDF pp.6,9,22,26–27,31–32; Amendment 1 pp.6–8. PCCLT counseling pp.7–9,22,26–27. CCS FY27 original pp.12–13,28,44,47–48. Prior base pp.7–9,23,28. Amendment pp.6–8."
         }
       ],
       "sourceTypes": [
@@ -1246,6 +1274,122 @@
       "sourceTypes": [
         "Board & council records",
         "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PCCLT-PO2500011202",
+      "scope": "tucson",
+      "title": "Barrio Anita Casitas • County agreement",
+      "place": "Tucson–Pima",
+      "period": "September 16, 2025–December 31, 2026",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Signed General Fund ceiling and planned development",
+      "desc": "Pima County’s signed Barrio Anita Casitas agreement with Pima County Community Land Trust (PO2500011202) sets a $234,316 General Fund ceiling for six planned homeownership units in Tucson. The original term runs September 16, 2025–December 31, 2026. The attached report records a reduction from eight planned units to six without changing the amount. Final reimbursement requires documentation including City certificates of occupancy. The agreement does not establish payment, completed homes, sales or occupancy. The County portfolio lists 2026; a current construction and availability schedule remains unverified.",
+      "locator": "County original PDF pp.1,4–6,14–15,18–19. County portfolio, New development for homeownership, Barrio Anita row.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AVNlTKpHtlY5JcU04d%C3%81lU6CNVx9lKPp%C3%81kZgPHKxxJEKor2IwNiJXoux3959UPASxDgrlHMev5j9%C3%89PmhZ3RV9suo%3D/#page=4",
+          "label": "County original PDF pp.1,4–6,14–15,18–19. County portfolio, New development for homeownership, Barrio Anita row."
+        },
+        {
+          "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+          "label": "County original PDF pp.1,4–6,14–15,18–19. County portfolio, New development for homeownership, Barrio Anita row."
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PCCLT-PO2500014201",
+      "scope": "tucson",
+      "title": "Barrio Kroeger Lane Infill • County agreement",
+      "place": "Tucson–Pima",
+      "period": "July 15, 2025–December 31, 2026",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Signed General Fund ceiling and planned development",
+      "desc": "Pima County’s signed Barrio Kroeger Lane Infill agreement with Pima County Community Land Trust (PO2500014201) sets a $250,375 General Fund ceiling for two planned homeownership units in Tucson. Its original term runs July 15, 2025–December 31, 2026. The agreement requires supported invoices and City certificates of occupancy for the final reimbursement. It does not establish actual payment, completed units, sales or current occupancy.",
+      "locator": "County original PDF pp.3–5,12–13,15–16. Kroger is the County portfolio alias; the signed contract spells Kroeger.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASeprIk7qHWPHzB5UYNMAN%C3%89y9lJyGHYgs%C3%810PmskOGHjGhWHj1sL5IiNcbf%C3%89mzcsmnMMjLAxhtiPhGZ1J38JztXQ%3D/#page=3",
+          "label": "County original PDF pp.3–5,12–13,15–16. Kroger is the County portfolio alias; the signed contract spells Kroeger."
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-CCS-PO2600000868",
+      "scope": "tucson",
+      "title": "Casa de Respiro • FY2026 County agreement",
+      "place": "Tucson–Pima",
+      "period": "January 1–June 30, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Signed General Fund ceiling and service targets",
+      "desc": "Pima County’s signed Casa de Respiro agreement with Catholic Community Services (PO2600000868) sets a $29,000 cost-reimbursement ceiling for January–June 2026. The contract targets 480 case-management hours for 12 individuals and lists 60 days of shelter for a target of 12 individuals. These are planned measures. The agreement does not establish payments, actual service counts, permanent housing placements or retention.",
+      "locator": "Physical PDF pp.7–9,23,27–28. General Fund 11986CC. Do not multiply the printed 60-day unit by 12.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AXALtXRaSCYx8eYBos%C3%89l%C3%811jA8%C3%810isU2d3j2x9f4uoUn2nqWNaiiVqO9PTwRqAO7C40s6ywshatqkOjDWRrM5u%C3%89w%3D/#page=7",
+          "label": "Physical PDF pp.7–9,23,27–28. General Fund 11986CC. Do not multiply the printed 60-day unit by 12."
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-CCS-PO2600000856",
+      "scope": "tucson",
+      "title": "CCS housing and utilities assistance • FY2026 agreement",
+      "place": "Tucson–Pima",
+      "period": "January 1–June 30, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "Signed General Fund ceiling and financial-assistance target",
+      "desc": "Pima County’s signed Emergency Assistance Housing & Utilities agreement with Catholic Community Services (PO2600000856) sets a $29,000 reimbursement ceiling for January–June 2026. The budget includes $20,420 for direct financial assistance and a target of 60 individuals. The agreement does not document assistance actually paid, people served, permanent housing or retention.",
+      "locator": "Physical PDF pp.7–9,23,27. General Fund 11986CC. Distinct from Casa de Respiro and Outside Agency A4.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AQ4a4LDMMKD8BVEMTEnPIlvOhrHxzcf9ELGZVdwNyj06SQ0F%C3%89ZhUaiRUyA946swmEdexSjSlIlTWJBPLccKVxJY%3D/#page=7",
+          "label": "Physical PDF pp.7–9,23,27. General Fund 11986CC. Distinct from Casa de Respiro and Outside Agency A4."
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-CCS-FY25-AUDIT",
+      "scope": "tucson",
+      "title": "CCS • FY2025 audited federal expenditures",
+      "place": "Tucson–Pima",
+      "period": "Year ended June 30, 2025",
+      "years": [
+        2025
+      ],
+      "stage": "Audited accrued expenditures • contract identifiers and scope limits",
+      "desc": "Catholic Community Services of Southern Arizona’s FY2025 federal award schedule reports $93,596 under Tucson CDBG agreement 20-17, $9,410 under Pima County CT-23-261 and $7,500 under County CT 22-363. It separately reports $299,332 under Tucson Continuum of Care contract 19562. These are accrued expenditures for the year ended June 30, 2025. The schedule does not establish paid cash, the housing-only share of CDBG spending, or matched housing outcomes. Its separate $979,620 Shelter and Services Program expenditure under County CT-GMI.24-265 must not be combined with local homelessness outcomes without a matched scope.",
+      "locator": "Original FAC-copy PDF pp.46–49, printed schedule pp.12–15. FAC ID 2025-06-GSAFAC-0000413390. Original SHA-256 in source register.",
+      "citations": [
+        {
+          "url": "https://projects.propublica.org/nonprofits/display_audit/2025-06-GSAFAC-0000413390",
+          "label": "Original FAC-copy PDF pp.46–49, printed schedule pp.12–15. FAC ID 2025-06-GSAFAC-0000413390. Original SHA-256 in source register."
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
       ]
     }
   ],
