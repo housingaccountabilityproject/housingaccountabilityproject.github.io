@@ -114,12 +114,13 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  }
  const isAward=i=>i.roles.includes(roles.renewal_recipient);
  const isPSH=i=>isAward(i)&&/\bPSH\b/.test(i.r.desc);
- const project=i=>isAward(i)?i.r.desc:i.roles.includes(roles.reservation)?i.r.desc.split(';')[0]:i.r.title;
+ const sister=i=>i.r.key==='tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-sister';
+ const project=i=>sister(i)?'Overnight Shelter Operations':isAward(i)?i.r.desc:i.roles.includes(roles.reservation)?i.r.desc.split(';')[0]:i.r.title;
  const pshNote='Permanent Supportive Housing (PSH) project numbers are labels. They do not count households or units.';
  const extra=(s)=>'<span class="org-sr"> for '+esc(s)+'</span>';
  function row(i){
    const r=i.r,title=project(i),operator=i.roles.includes(roles.site_operator);
-   const context=!isAward(i)&&r.desc&&r.desc!==profile.name?'<p>'+esc(r.desc)+'</p>':'';
+   const context=!sister(i)&&!isAward(i)&&r.desc&&r.desc!==profile.name?'<p>'+esc(r.desc)+'</p>':'';
    const contextRole=i.roles.some(s=>[roles.county_draw,roles.center_operator,roles.selected_partner,roles.developer].includes(s));
    const basis=operator?'Agreement cap · '+i.roles.join(' / '):contextRole?
      (i.activity?'County CDBG draw · activity '+i.activity:i.roles.join(' / ')):r.stage;
@@ -311,7 +312,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    const selection=['org-region','org-program','org-period'].map(id=>el(id).selectedOptions[0].text).join(' · ');
    const records=visible.map(i=>{
      const r=i.r;
-     if(full)return '<div class="org-print-entry">'+contextNote(i)+'<strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
+     if(full)return '<div class="org-print-entry">'+(sister(i)?'<h3>'+esc(project(i))+'</h3>':'')+contextNote(i)+'<strong>'+esc(i.roles.join(' / '))+'</strong>'+roleNote(i)+printRecord(r,true)+(supplemental(i).length?'<p>'+supportLinks(i)+'</p>':'')+'</div>';
      return '<article class="org-brief">'+contextNote(i)+'<b>'+esc(project(i)+(r.lead?' · '+r.lead:''))+'</b> · '+esc(r.region)+
        '<br>'+esc(r.stage+' · '+i.period)+'<br>'+esc(i.roles.join(' / '))+' · '+esc(r.limit.replace('Inc.. ','Inc. '))+
        '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
