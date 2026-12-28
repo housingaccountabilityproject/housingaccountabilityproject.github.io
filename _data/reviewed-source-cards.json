@@ -294,7 +294,7 @@
         2027
       ],
       "stage": "Executed ceiling • bills • service events",
-      "desc": "Pima County and Community Bridges signed a $1,860,851.98 agreement for short-term sobering services under the SAFR program. The June 23, 2026 amendment added $2.2 million, bringing the maximum to $4,060,851.98 through June 30, 2027. January and February 2026 bills totaled $184,251. Payment remains unverified. The University of Arizona RISE evaluation commissioned through Community Bridges reported 138 people and 149 admissions from January 1 through March 22. It reported a discharge referral rate of nearly 96%. The County noted positive patient experiences, documentation gaps and 11 of 19 positions filled in late March. Referrals do not establish completed care, housing placements or retention.",
+      "desc": "Pima County and Community Bridges signed a $1,860,851.98 agreement for short-term sobering services under the SAFR program. The June 23, 2026 amendment added $2.2 million, bringing the maximum to $4,060,851.98 through June 30, 2027. January and February 2026 bills totaled $184,251. Payment remains unverified. The University of Arizona RISE evaluation commissioned through Community Bridges reported 138 people and 149 admissions from January 1 through March 22. It reported a discharge referral rate of nearly 96%. The County noted positive patient experiences, documentation gaps and 11 of 19 positions filled in late March. Referrals do not establish completed care, housing placements or retention. The Arizona Attorney General’s regional table reports $681,067.23 disbursed for the SAFR Center Sobering Facility from May 1 through June 30, 2026, and lists Pima County Pooled Jurisdictions as the recipient. The table does not identify individual invoices, confirmed provider receipt or housing outcomes.",
       "locator": "OnBase, WD No PO2500035010. Original p.13, amendment 1 pp.4–5. May 1 Health Director memo pp.2–5 with Apr 13 RISE midpoint, PDF pp.8–9, 19 and 31, figures 6 and 13. Board file 20386.",
       "citations": [
         {
@@ -312,6 +312,10 @@
         {
           "url": "https://pima.legistar.com/LegislationDetail.aspx?ID=8074883&GUID=2F61350F-93C3-43A7-8995-C67592D40257&Options=&Search=",
           "label": "Legistar File20386"
+        },
+        {
+          "url": "https://www.azag.gov/issues/opioids/one-arizona-agreement/regions",
+          "label": "Arizona Attorney General, One Arizona Regions, Pima County Expenditures, SAFR Center Sobering Facility, May–June 2026"
         }
       ],
       "sourceTypes": [
@@ -883,6 +887,52 @@
         {
           "url": "https://oan.srpmic-nsn.gov/srpmic-officially-opens-new-transitional-housing-property/",
           "label": "SRPMIC March10 2025 tribal press · March 10, 2025 tribal account of Feb 7 opening and Feb 8 initial move-ins."
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "PHX-A25-GLENDALE-RRH-FY26",
+      "scope": "phoenix",
+      "title": "Glendale FY2025–26 rapid rehousing exits",
+      "place": "City of Glendale, Maricopa County",
+      "period": "FY2025–26",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Reported program exits",
+      "desc": "Glendale’s FY2025–26 CAPER reports that its ESG-funded rapid rehousing program served 65 people. Of 32 people who exited during the reporting period, 29 exited to permanent housing destinations. The report does not establish subsequent housing retention.",
+      "locator": "PDF p.10 / printed p.10, CR-25",
+      "citations": [
+        {
+          "url": "https://www.glendaleaz.gov/files/assets/city/v/1/community-services/documents/fy-2025-26-caper.pdf#page=10",
+          "label": "City of Glendale FY2025–26 Consolidated Annual Performance and Evaluation Report · PDF p.10 / printed p.10, CR-25"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "PHX-A25-MESA-CDBG-CASS-FY25",
+      "scope": "phoenix",
+      "title": "Mesa FY2024–25 CDBG cancellation and reported amounts",
+      "place": "City of Mesa, Maricopa County",
+      "period": "July 1, 2024–June 30, 2025",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "Reported cancellation and reprogramming",
+      "desc": "Mesa’s FY2024–25 CAPER reports that two CASS CDBG public-service contracts were cancelled at the agency’s request and $118,069 was reprogrammed to the City’s Homeowner Emergency Repair Program. For a contract proposed to serve 17 people, the report lists $23,524 in one section and $23,542 in another. The $18 difference remains unresolved.",
+      "locator": "PDF p.5, printed p.4 and PDF p.31, printed p.30, CR-45",
+      "citations": [
+        {
+          "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/grants/communitydev/plansreports/fy-24.25-caper.pdf",
+          "label": "City of Mesa Consolidated Annual Performance Evaluation Report, FY2024/2025 · PDF p.5, printed p.4 and PDF p.31, printed p.30, CR-45"
         }
       ],
       "sourceTypes": [
