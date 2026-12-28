@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedThrough": "2026-12-26",
+  "reviewedThrough": "2026-12-27",
   "providers": [
     {
       "id": "ORG-AZ-CBI",
@@ -39,6 +39,20 @@
       "name": "A New Leaf, Inc.",
       "aliases": [
         "A New Leaf"
+      ]
+    },
+    {
+      "id": "ORG-AZ-JUSTA",
+      "name": "Justa Center",
+      "aliases": [
+        "Justa Center Inc."
+      ]
+    },
+    {
+      "id": "ORG-AZ-COPA",
+      "name": "Copa Health, Inc.",
+      "aliases": [
+        "COPA Health"
       ]
     }
   ],
@@ -515,6 +529,30 @@
         "citations:0"
       ],
       "reviewedHash": "ccf8cfde282eeef97fc1ab63cf02e8b3979d15fc92e37920bb407a7392d0f30d"
+    },
+    {
+      "provider": "ORG-AZ-JUSTA",
+      "record": "phoenix:PHX-D16-SHTF-26-JUSTA",
+      "role": "reservation",
+      "status": "verified",
+      "period": "record",
+      "event": "SHTF:FY2026 round one:Transitional Housing",
+      "evidence": [
+        "citations:0"
+      ],
+      "reviewedHash": "b70772540f6b4424f056d903ab7405605255a3a5c598b9944b308b8d0e8f10c5"
+    },
+    {
+      "provider": "ORG-AZ-COPA",
+      "record": "phoenix:PHX-D16-SHTF-26-COPA",
+      "role": "reservation",
+      "status": "verified",
+      "period": "record",
+      "event": "SHTF:FY2026 round one:Pathways of Hope",
+      "evidence": [
+        "citations:0"
+      ],
+      "reviewedHash": "90bee4fc014bfff7e8b59c282cc36db48765d7110fa9a69cc4753b9aecb591fa"
     }
   ]
 }
