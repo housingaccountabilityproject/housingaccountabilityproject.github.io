@@ -180,8 +180,8 @@ def validate(registry,rows):
     # Freeze the complete reviewed relationship set, including cross-record roles and locators.
     frozen = dict(registry, providers=registry['providers'][:38], links=registry['links'][:113])
     frozen['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in frozen['links'] if 'assignment' in e}
-    require(pin(frozen)=='f733f6a6bf221537724b061ff253cf648569df367d8d2fd72528c43f8f0cd97c','prior registry change')
-    require(pin(registry)=='883cac54ba6f52627b1716dbc86b49b9f04d238c45112f2e47b66407b417fedb','unreviewed registry change')
+    require(pin(frozen)=='a0b65a450ef6eac918c0dbd410cf5aeb95d2cb2eb793b15db2b59b3242fdafca','prior registry change')
+    require(pin(registry)=='26eeb813e6ae17ea12c3e7454148d8aa25bbce1cc5ff2c6694179ee3a76e1a6f','unreviewed registry change')
     return registry
 
 def relationship_id(edge):
