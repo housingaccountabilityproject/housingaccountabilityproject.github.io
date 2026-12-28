@@ -7,7 +7,7 @@ const rows=parse(readFileSync(new URL('../../assets/unified-search-data.js',impo
 assert.equal(verifyDecemberInventory(rows).length,2177);
 const before=predecessorBeforeADOH(rows);
 assert.equal(before.length,2257);
-assert.equal(rows.length+128,2428);
+assert.equal(rows.length+128,2439);
 assert.deepEqual(rows.filter(r=>r.pitReport),before.filter(r=>r.pitReport),'PIT cards unchanged in full');
 assert.equal(rows.find(r=>r.id==='PHX-D16-HTF-538-25').lead,'$55,248.53');
 const mutations=[
@@ -45,6 +45,6 @@ const mutations=[
  ['PIT year changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').years=[2027];}],
 ];
 for(const [label,mutate] of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');}
-const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2428,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2439,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
 console.log(JSON.stringify(result));

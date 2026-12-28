@@ -938,6 +938,294 @@
       "sourceTypes": [
         "Plans & performance reports"
       ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-OA-FY23-24",
+      "scope": "tucson",
+      "title": "Pima County’s Outside Agency program and reported housing exits",
+      "place": "Tucson–Pima",
+      "period": "FY2023–24",
+      "years": [
+        2023,
+        2024
+      ],
+      "stage": "FY2023 program output and FY2023–24 category expenses",
+      "desc": "Pima County reports that Old Pueblo Community Services’ Homeless Work Program served 345 people in FY2023 and that 64 exited to permanent housing. The caption gives no total count of leavers or follow-up on housing retention. The County reports $429,414 in FY2023 expenses and $428,173 in FY2024 expenses for the broader support, shelter and domestic violence services category. Those totals cannot be assigned to this program.",
+      "locator": "Pima County Outside Agency Program, Biennial Impact Report FY2023 & FY2024, p. 20 Homeless Work Program caption and p. 6 Support, Shelter & Domestic Violence Services bars",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/ce055222-22ca-47c3-9a3b-afb65af82e17#page=20",
+          "label": "Pima County biennial report · p. 20, program caption"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/ce055222-22ca-47c3-9a3b-afb65af82e17#page=6",
+          "label": "Pima County biennial report · p. 6, category expenses"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-MDOT-CITY-20261029",
+      "scope": "tucson",
+      "title": "Tucson street outreach and reported moves into permanent housing",
+      "place": "Tucson–Pima",
+      "period": "October 2025–September 2026",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "October 2025–September 2026 • City-reported move-ins",
+      "desc": "Tucson reports that its multidisciplinary street outreach team served 267 people experiencing homelessness from October 2025 through September 2026 and helped 97 people move into permanent housing. The City’s summary does not establish how long they remained housed or the cost of those moves.",
+      "locator": "October 29, 2026 Mayor Romero letter, Expanded Multidisciplinary Street Outreach bullet",
+      "citations": [
+        {
+          "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/43085c8",
+          "label": "Mayor Romero letter · October 29, 2026, expanded street outreach"
+        }
+      ],
+      "sourceTypes": [
+        "Notices"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-HEAT-2026",
+      "scope": "tucson",
+      "title": "Pima County heat-relief awards for STAR Village and two other recipients",
+      "place": "Tucson–Pima",
+      "period": "2026 heat season · Year 2",
+      "years": [
+        2026
+      ],
+      "stage": "Year 2 ADHS pass-through awards",
+      "desc": "Pima County’s 2026 Heat Season Plan lists $79,421.85 in second-year heat-relief awards under state pass-through funding. This includes $45,000 to Primavera Foundation for STAR Village supplies, $20,875 to Sister José’s Women’s Center for shade and $13,546.85 to Tucson for burn prevention. The awards do not establish payments, program operating costs or housing outcomes.",
+      "locator": "Pima County 2026 Heat Season Plan Appendix A, PDF p.18, printed p.15, Year 2 subrecipient award table",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/56347a24-47cf-4151-98e1-b7946b2b3eca#page=18",
+          "label": "Pima County 2026 Heat Season Plan · Appendix A, PDF p. 18, printed p. 15"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports",
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-R24129-FY27",
+      "scope": "tucson",
+      "title": "Tucson’s FY2027 Section 8 budget",
+      "place": "Tucson–Pima",
+      "period": "FY2027",
+      "years": [
+        2027
+      ],
+      "stage": "FY2027 adopted budget",
+      "desc": "Tucson’s FY2027 budget lists $8,215,487 for the Section 8 Pima County Housing Fund and $52,697,220 for the Section 8 Housing Fund, a combined $60,912,707. The FY2026 “actual” column includes estimates. The budget does not show payments to landlords or how many households leased homes.",
+      "locator": "Resolution 24129, Schedule E PDF pp.14–15, footnotes, Schedule F p.20 FD209/FD210",
+      "citations": [
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/fy27-budget/r24129.pdf#page=14",
+          "label": "Tucson Resolution 24129 · Schedule E, PDF pp. 14–15 and footnotes"
+        },
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/fy27-budget/r24129.pdf#page=20",
+          "label": "Resolution 24129 · Schedule F, PDF p. 20, FD209 and FD210"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "PHX-AM-RAPID-EXIT-S52757",
+      "scope": "phoenix",
+      "title": "Phoenix Rapid Exit Pilot grant",
+      "place": "Phoenix–Maricopa",
+      "period": "April and July 2026",
+      "years": [
+        2026
+      ],
+      "stage": "April 8 adoption and July 2026 reported receipt",
+      "desc": "Phoenix adopted ordinance S-52757 on April 8, 2026. In July the City reported receiving a $130,000 Garcia Family Foundation grant for the Rapid Exit Pilot, which offers flexible assistance to help people leave City shelters. These records do not establish actual spending, move-in counts or housing retention.",
+      "locator": "April 8, 2026 City Council formal results p. 3, item 26, S-52757. July 2026 Office of Homeless Solutions newsletter, “New Grant Funding Supports Rapid Housing Solutions”. Both directly checked.",
+      "citations": [
+        {
+          "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/4-8-26%20Formal%20Results%20-%20FINAL.pdf#page=3",
+          "label": "Phoenix City Council formal results · April 8, 2026, p. 3, item 26"
+        },
+        {
+          "url": "https://action.phoenix.gov/v.pl?e8c219c84733be457dcc5599f771f6bbeb8fb6559707e0d6=",
+          "label": "Phoenix Office of Homeless Solutions newsletter · July 2026, Rapid Exit Pilot"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records",
+        "Notices"
+      ]
+    },
+    {
+      "id": "PHX-AM-MESA-OTS-2025",
+      "scope": "phoenix",
+      "title": "Mesa Off the Streets shelter outcomes in 2025",
+      "place": "Phoenix–Maricopa",
+      "period": "Calendar 2025",
+      "years": [
+        2025
+      ],
+      "stage": "Calendar 2025 clients and reported exit rate",
+      "desc": "Mesa reports that Off the Streets served 489 unique clients in 2025 and had an 86% positive exit rate. The minutes do not give the number of people who exited or define positive destinations. The rate does not establish how many people moved into permanent housing or stayed housed.",
+      "locator": "City of Mesa February 25, 2026 Human Relations Advisory Board minutes, PDF p. 2 item 4. Directly checked.",
+      "citations": [
+        {
+          "url": "https://apps.mesaaz.gov/MeetingArchive/ArchiveDocuments/Documents/%7B16589965-7A3E-426F-B734-1D4EC3DCED53%7D_0.pdf#page=2",
+          "label": "Mesa Human Relations Advisory Board minutes · February 25, 2026, PDF p. 2, item 4"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "AZ-SRC-SLFRF-20260930",
+      "scope": "shared",
+      "title": "Arizona recovery funds · outreach, rental assistance and 2-1-1",
+      "place": "Arizona statewide",
+      "period": "Through September 30, 2026",
+      "years": [
+        2026
+      ],
+      "stage": "September 30, 2026 cumulative state report and rounded comparison",
+      "desc": "Arizona’s September 30, 2026 recovery-fund report lists $9,326,956.06 for Human Services Campus bridge housing outreach in both the budget and expenditure columns. The June allocation was $10 million. Reported expenditure stayed level. The state also reduced its cumulative rental assistance expansion expenditure from about $76,080,127 in June to $75,498,793.15 in September. It reports $10 million spent on 2-1-1 through September. These figures do not explain the revisions or establish payments to individual providers, service continuity or housing outcomes.",
+      "locator": "Executive pp.1,3,5. JLBC Table 2 p.8 rows 21 and 29, p.11 row 145.",
+      "citations": [
+        {
+          "url": "https://www.azjlbc.gov/units/arpaquarterlyreport111826.pdf#page=3",
+          "label": "Arizona executive report · pp. 1, 3 and 5"
+        },
+        {
+          "url": "https://www.azjlbc.gov/units/jlbcalphabeticalrestatementofexecutivequarterlyarpareport111826.pdf#page=8",
+          "label": "JLBC Table 2 · p. 8, rows 21 and 29, and p. 11, row 145"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports",
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-OA-FY27",
+      "scope": "tucson",
+      "title": "Pima County’s FY2027 Outside Agency approvals",
+      "place": "Tucson–Pima",
+      "period": "FY2027",
+      "years": [
+        2027
+      ],
+      "stage": "FY2027 • Board approval across multiple services",
+      "desc": "On July 14, 2026, Pima County approved $3,936,620 for its Outside Agency program. The total covers multiple services. It includes $36,695 for Our Family Services’ emergency shelter and $23,695 for Common Unity. Compared with April recommendations, Basic Needs rose $15,000 and the Prosperity Initiative fell $15,000. The total stayed the same. Approval alone does not establish payment or housing outcomes.",
+      "locator": "County July 15, 2026 report, opening and six categories. April 6 notice RFP-CWD-OA-2026-01, PDF pp. 2 and 6. July 14 meeting summary, item 26, in PO2600022785 pp. 6–9, especially pp. 7 and 9.",
+      "citations": [
+        {
+          "url": "https://www.pima.gov/content/news/county-awards-nearly-4-million-through-outside-agency-program",
+          "label": "Pima County · July 15, 2026 report and six categories"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/73136a32-3d41-47a8-877d-970e097b35fe#page=2",
+          "label": "April 6 notice · RFP-CWD-OA-2026-01, PDF pp. 2 and 6"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab0%C3%89SbJ4fiGpk7SVcyGiGAW0CBkxuv%C3%8989DPmGvQIY6QoTNON9j9Tgkp%C3%89k%C3%81sV548aNeLogyTFU99LrNp1HjXmmDg%3D/#page=7",
+          "label": "July 14 board summary · item 26, PO2600022785, pp. 6–9"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records",
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PRIMAVERA-PO2600022785",
+      "scope": "tucson",
+      "title": "Primavera’s FY2027 reimbursement agreement",
+      "place": "Tucson–Pima",
+      "period": "July 1, 2026–June 30, 2027",
+      "years": [
+        2026,
+        2027
+      ],
+      "stage": "July 1, 2026–June 30, 2027 • executed cost-reimbursement ceiling",
+      "desc": "Pima County’s signed agreement PO2600022785 caps reimbursement to The Primavera Foundation at $84,780 for July 2026 through June 2027. It budgets $26,195 for Casa Paloma, $29,195 for Homelessness Intervention and Prevention and $29,390 for supportive services. These personnel budgets are part of the County’s Outside Agency awards. The agreement calls for monthly invoices and service reports, quarterly performance reports and an annual report. It does not show payments, services delivered or housing placements.",
+      "locator": "Pima County PO2600022785, pp. 10–11 §§1–2, pp. 13–16 §5, p. 26 signatures, exhibits A1–A3 pp. 29–31, 34–36 and 39–41. County contracts search by PO if the document route changes.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ab0%C3%89SbJ4fiGpk7SVcyGiGAW0CBkxuv%C3%8989DPmGvQIY6QoTNON9j9Tgkp%C3%89k%C3%81sV548aNeLogyTFU99LrNp1HjXmmDg%3D/#page=13",
+          "label": "Pima County PO2600022785 · terms, signatures and exhibits A1–A3"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429",
+          "label": "County contracts search · PO2600022785"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PRIMAVERA-OA-FY26-LEDGER",
+      "scope": "tucson",
+      "title": "Primavera’s FY2026 county expense postings",
+      "place": "Tucson–Pima",
+      "period": "FY2026",
+      "years": [
+        2026
+      ],
+      "stage": "FY2026 • recorded expenses and separate approved amounts",
+      "desc": "Pima County recorded $100,897 in 16 distinct FY2026 expense entries for The Primavera Foundation in its support, shelter and domestic violence services category. That equals the combined amount approved for three Primavera programs. The export lacks a contract reference and transaction IDs, so it cannot confirm which invoices the entries cover, whether money reached the provider or what housing outcomes followed.",
+      "locator": "Pima County OpenBooks, export updated Dec. 15, 2026. THE PRIMAVERA FOUNDATION INC, FY2026, General Fund, CWD 10068CC, Expense, 50138SC. Posted Sept. 10, 2025–March 9, 2026. Board File 18959, July 1, 2025, three Primavera rows.",
+      "citations": [
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=614487D4A9FD6F1FC88239212A003E17&embed=n",
+          "label": "Pima County OpenBooks · FY2026, CWD 10068CC, Expense, 50138SC"
+        },
+        {
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?FullText=1&GUID=B97D3901-6D99-4AE9-9193-92AB9D5342ED&ID=7448193&Options=&Search=",
+          "label": "Pima County Board File 18959 · July 1, 2025, Primavera rows"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets",
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-OPCS-HWP-FY24-25",
+      "scope": "tucson",
+      "title": "Tucson funding for the Homeless Work Program",
+      "place": "Tucson–Pima",
+      "period": "FY2024 and FY2025",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "FY2024 recommendation and FY2025 reported award and allocation",
+      "desc": "Tucson’s FY2025 budget update reports a $100,000 P-CHIP award and a $500,000 Environmental Services allocation for the Homeless Work Program, operated by Old Pueblo Community Services. The FY2024 grant list shows a $100,000 recommendation for expansion. The records do not establish whether the two $100,000 entries represent separate awards, how much was paid or how many participants obtained or retained housing.",
+      "locator": "City of Tucson SS/FEB04-25-23, Feb. 4, 2025, Attachment A, PDF p. 6 (printed p. 5), Tucson Homeless Work Program. FY2024 P-CHIP General Fund grants, p. 6, Old Pueblo Community Services, Homeless Work Program Expansion row.",
+      "citations": [
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/prior-budgets/february-4-2025-study-session.pdf#page=6",
+          "label": "Tucson study session · February 4, 2025, Attachment A, PDF p. 6"
+        },
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/fy24-hcd-p-chip-grant-list.pdf#page=6",
+          "label": "FY2024 P-CHIP General Fund grants · p. 6, program expansion"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records",
+        "Award tables & datasets"
+      ]
     }
   ],
   "descriptions": [
