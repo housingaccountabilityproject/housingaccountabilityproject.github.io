@@ -34,7 +34,7 @@ def pin(row):
     return hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False,
                                      separators=(',',':')).encode()).hexdigest()
 
-REVIEWED_ASSIGNMENTS = ('allocation_jurisdiction', 'audited_administrator', 'audited_jurisdiction', 'audited_recipient', 'audited_reporter', 'budget_reporter', 'cdbg_activity', 'ceiling_party', 'contractor', 'contributing_city', 'cost_reporter', 'council_authorizer', 'county_expense', 'evaluation_jurisdiction', 'expenditure_reporter', 'expense_reporter', 'home_participant', 'home_reporter', 'named_organization', 'pilot_payer', 'pilot_services', 'program_operator', 'project_jurisdiction', 'project_partner', 'project_reporter', 'purchasing_county', 'reporting_city', 'reporting_county', 'reporting_division', 'reporting_jurisdiction', 'service_provider', 'service_reporter', 'shelter_operator', 'state_pass_through', 'tribal_reporter', 'voucher_agency')
+REVIEWED_ASSIGNMENTS = ('allocation_jurisdiction', 'audited_administrator', 'audited_jurisdiction', 'audited_recipient', 'audited_reporter', 'budget_reporter', 'cdbg_activity', 'ceiling_party', 'contractor', 'contributing_city', 'cost_reporter', 'council_authorizer', 'county_expense', 'evaluation_jurisdiction', 'expenditure_reporter', 'expense_reporter', 'home_participant', 'home_reporter', 'listed_developer', 'named_hud_agency', 'named_organization', 'pilot_payer', 'pilot_services', 'program_operator', 'project_jurisdiction', 'project_partner', 'project_reporter', 'purchasing_county', 'reporting_city', 'reporting_county', 'reporting_division', 'reporting_jurisdiction', 'service_provider', 'service_reporter', 'shelter_operator', 'state_pass_through', 'tribal_reporter', 'voucher_agency')
 
 def validate(registry,rows):
     shape(registry,'version reviewedThrough providers links roleSources')
@@ -178,7 +178,10 @@ def validate(registry,rows):
     require(len({(e['provider'],e['record']) for e in registry['links']})==len(seen),'duplicate organization and record')
     require(set(registry['roleSources'])=={e['record'] for e in registry['links'] if 'assignment' in e},'source coverage')
     # Freeze the complete reviewed relationship set, including cross-record roles and locators.
-    require(pin(registry)=='f733f6a6bf221537724b061ff253cf648569df367d8d2fd72528c43f8f0cd97c','unreviewed registry change')
+    frozen = dict(registry, providers=registry['providers'][:38], links=registry['links'][:113])
+    frozen['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in frozen['links'] if 'assignment' in e}
+    require(pin(frozen)=='f733f6a6bf221537724b061ff253cf648569df367d8d2fd72528c43f8f0cd97c','prior registry change')
+    require(pin(registry)=='883cac54ba6f52627b1716dbc86b49b9f04d238c45112f2e47b66407b417fedb','unreviewed registry change')
     return registry
 
 def relationship_id(edge):
