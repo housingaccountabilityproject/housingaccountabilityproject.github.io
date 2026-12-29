@@ -170,20 +170,20 @@ function priorInventory(all,aliases) {
   return prior;
 }
 
-// Keep the approved 749ab1e rankings with the four December matches inserted.
+// Keep the approved 749ab1e rankings with the reviewed December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:606, dated:493,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:623, dated:510,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110',
     'TUC-D23-HTFQ1-917-26','TUC-PROP-HUD-PICTURE-2025-PIMA','TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','TUC-PROP-MDOT-CITY-20261029','TUC-PROP-R24129-FY27','SRC-115',
-    'county-price-funding-2026','Q-012','TUC-A24-ANGELS-2026','SRC-101','TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26','county-price-records-2026','county-housing-funding-2026-11-08',
-    'FUND-PUB-006','FUND-PUB-005','federal-allocations-2026','lariat-village','limberlost-family-flats',
+    'county-price-funding-2026','Q-012','TUC-A24-ANGELS-2026','TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27','SRC-101','TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26','county-price-records-2026','county-housing-funding-2026-11-08',
+    'TUC-A24-PC13-2025','FUND-PUB-006','SRC-083','FUND-PUB-005','federal-allocations-2026','TUC-A24-ICS-FY26','lariat-village','limberlost-family-flats',
     'payments-projects-outcomes-2026-11-07','records-clarified-2026-11-07','verified-funding-2026-11-05',
-    'SRC-106','County FY27 Q1 memo','TUC-A24-OFS-FY25','SRC-126','TUC-A24-OPCS-PILOT-2021','TUC-A24-OPCS-RAND-2026','SRC-127','SRC-121','SRC-120','TUC-PROP-PIMA-OA-FY27','county-housing-fy27-q1-2026-11-06',
+    'SRC-106','County FY27 Q1 memo','TUC-A24-OFS-FY25','TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE','AZ-PROP-DES-PIMA-CAN-SFY26-27','SRC-126','TUC-A24-OPCS-PILOT-2021','TUC-A24-OPCS-RAND-2026','SRC-127','SRC-121','SRC-120','TUC-PROP-PIMA-OA-FY27','county-housing-fy27-q1-2026-11-06',
     'pima-heat-relief-budget-2026-11-19','SRC-D21D-PRIM-PAV','privacy-correction-2026-11-06','rincon-manor-phase-i',
-    'TUC-D23-HTFQ1-920-24','AZ-A24-PHA-20261227','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
-    'talavera-apartments','the-safford','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
+    'TUC-D23-HTFQ1-920-24','TUC-PROP-SAAF-FY25-AUDITED-HUD','AZ-A24-PHA-20261227','TUC-D16-SHTF-27-MAGNOTTO','TUC-D16-HTF-568-24','TUC-D16-HTF-503-26','sugar-hill-on-stone',
+    'talavera-apartments','the-safford','TUC-PROP-TPCH-STELLA-FY25-PATHWAYS','Q-016','additional-record-questions-2026','Q-004','county-questions-fy27-q1',
     'Q-003','upcoming-housing-measures-2026-11-07',
    ]},
   {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1709, dated:1483,
@@ -408,7 +408,8 @@ try {
       assert.equal(rows.filter(r=>!r.years.length).length,total-dated);
       const shared=await index(page,'shared');
       const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id)
-        .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025","AZ-SRC-SLFRF-20260930","AZ-PROP-SOLARI-FY2025-H2O"]);
+        .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025","AZ-SRC-SLFRF-20260930","AZ-PROP-SOLARI-FY2025-H2O",
+          "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026"]);
       assert.deepEqual(shared.map(r=>r.id).sort(),['SRC-D16-HTFQ3','SRC-D16-LIHTC2026','SRC-D16-SHTF2627',shelterId,...addedShared].sort());
       assert(shared.filter(r=>!addedShared.includes(r.id)).every(r=>r.region==='Arizona — both regions' && r.years.length));
       assert(shared.every(r=>r.years.length));
@@ -586,7 +587,7 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total+24+(await publicCards(page,scope)).length);
+      assert.equal(await count(page),total+28+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);

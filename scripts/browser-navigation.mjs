@@ -7,7 +7,7 @@ export async function openNavigation(page) {
 }
 export async function openResearchMenu(page) {
   await openNavigation(page);
-  const menu=page.locator('.hap-primary > details').filter({has:page.getByText('Research & Reports',{exact:true})});
+  const menu=page.locator('.hap-primary > details').filter({has:page.getByText('Research Reports',{exact:true})});
   assert.equal(await menu.count(),1);
   if(await menu.getAttribute('open')===null) await menu.locator(':scope > summary').click();
 }
@@ -29,7 +29,7 @@ export async function selectSearchRegion(page, scope) {
 
 // Readers can still reach each original collection through the regional overview.
 export async function followLibraryRoute(page, region, topic) {
-  await openResearchMenu(page);
+  await openNavigation(page);
   await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).click();
   await page.waitForURL(url=>url.pathname==='/library.html');
   if(topic==='Search'){

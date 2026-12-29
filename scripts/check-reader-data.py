@@ -6,6 +6,8 @@ from lxml import html,etree
 from datetime import datetime
 import json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
+from approved_library_filters import is_approved_library_filter, verify_library_filters
+verify_library_filters(ROOT)
 from site_inspection_preservation import ATOM_FEED_ID, verify_atom_feed
 files=[*ROOT.glob('*.html'),*ROOT.glob('reports/*.html')]
 pages={('tucson/index.html' if p.name=='index.html' else p.relative_to(ROOT).as_posix()):html.parse(str(ROOT/'tucson/index.html' if p.name=='index.html' else p)) for p in files if not p.name.startswith('google')}
@@ -34,7 +36,7 @@ for rel,doc in pages.items():
   dest=dest.resolve() if u.path else (ROOT/actual_rel)
   if dest.is_dir():dest=dest/'index.html'
   assert dest.exists(),('missing local link',rel,href)
-  if u.fragment and dest.suffix=='.html':assert html.parse(str(dest)).xpath('//*[@id=$id]',id=unquote(u.fragment)),('missing anchor',rel,href)
+  if u.fragment and dest.suffix=='.html' and not is_approved_library_filter(rel, href):assert html.parse(str(dest)).xpath('//*[@id=$id]',id=unquote(u.fragment)),('missing anchor',rel,href)
 # A deferred helper cannot satisfy a synchronous consumer, even when listed first.
 for source_file in ROOT.rglob('*.html'):
  if 'node_modules' in source_file.parts:continue

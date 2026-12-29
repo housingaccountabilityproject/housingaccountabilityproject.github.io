@@ -59,13 +59,13 @@ try {
       assert.deepEqual(await footer.locator('.hap-utility a').allTextContents(),['About','Contact','Privacy','Updates feed']);
       assert.equal(await footer.getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
       await openNavigation(page);
-      assert.deepEqual(await page.locator('.hap-primary > *').evaluateAll(nodes=>nodes.map(n=>n.tagName==='DETAILS'?n.querySelector('summary').textContent:n.textContent)),['Regions','Research & Reports','Search Records','Housing Help']);
-      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Research Library','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','Point-in-Time homelessness reports','December funding and service reports','Federal homelessness funding court tracker','How we evaluate evidence']);
-      assert.equal(await page.locator('.hap-primary > a').evaluate(a=>a.pathname),'/search.html');
+      assert.deepEqual(await page.locator('.hap-primary > *').evaluateAll(nodes=>nodes.map(n=>n.tagName==='DETAILS'?n.querySelector('summary').textContent:n.textContent)),['Regions','Research Library','Research Reports','Search Records','Housing Help']);
+      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Point-in-Time homelessness reports','Tucson Housing Funding and Outcomes','Phoenix Housing Funding and Outcomes','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','December funding and service reports','Federal homelessness funding court tracker','How we evaluate evidence']);
+      assert.deepEqual(await page.locator('.hap-primary > a').evaluateAll(nodes=>nodes.map(a=>a.pathname)),['/library.html','/search.html']);
       const reports=page.locator('.hap-primary > details').nth(1);
       await reports.locator(':scope > summary').click();
       const reportBox=await reports.locator('div').boundingBox();
-      assert(reportBox.x>=0 && reportBox.x+reportBox.width<=width+1,path+' Research & Reports menu fits at '+width+'px: '+JSON.stringify(reportBox));
+      assert(reportBox.x>=0 && reportBox.x+reportBox.width<=width+1,path+' Research Reports menu fits at '+width+'px: '+JSON.stringify(reportBox));
       await page.keyboard.press('Escape');
       assert.equal(await reports.getAttribute('open'),null);
       assert(await reports.locator('summary').evaluate(n=>n===document.activeElement));

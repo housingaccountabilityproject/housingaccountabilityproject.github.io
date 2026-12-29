@@ -4,6 +4,7 @@ from pathlib import Path
 import json,html,re,hashlib
 from lxml import html as lh
 import site_menu
+import library_guide
 R=Path(__file__).resolve().parents[1]
 def esc(s):return html.escape(str(s or ''),quote=True)
 def number(v):return '—' if v is None else format(v,',')
@@ -17,6 +18,7 @@ def page(title,body):
  analytics=lh.tostring(library.xpath('//script[@data-goatcounter]')[0],encoding='unicode')
  utility=lh.tostring(library.xpath('//footer//div[@class="hap-utility"]')[0],encoding='unicode')
  output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Housing Accountability Project</title><link rel="canonical" href="https://housingaccountabilityproject.org/'+('point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html')+'"><link rel="alternate" type="application/atom+xml" href="feed.xml" title="HAP research updates"><link rel="stylesheet" href="assets/site-menu.css"><script src="assets/site-menu.js" defer></script><link rel="stylesheet" href="assets/december-reports.css"></head><body class="arizona" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main" tabindex="-1">'+body+'</main><footer><p>Housing Accountability Project · Public research with original sources and stated limits.</p><a href="library.html">Research Library</a>'+utility+'</footer>'+analytics+'</body></html>\n'
+ output=output.replace('src="assets/site-menu.js"','src="'+library_guide.asset('assets/site-menu.js')+'"',1)
  return output.replace('href="assets/site-menu.css"', 'href="assets/site-menu.css?v='+menu_css_version+'"', 1)
 (R/'assets/december-reports.css').write_text(css+'\n')
 pit=load('data/point-in-time-counts.json');body='<div class="intro"><p class="meta">Research Library / Homelessness outcomes</p><h1>Point-in-Time homelessness counts</h1><p>Historical one-night counts, original source reports and documented counting methods for both regions.</p><nav class="jumps" aria-label="Report sections"><a href="#tucson-pima">Tucson &amp; Pima</a><a href="#phoenix-maricopa">Phoenix &amp; Maricopa</a><a href="#methods">Methods and limits</a></nav><p class="meta">Sources checked '+esc(pit['observedAtTucson'])+'.</p><button class="print-control" type="button" onclick="window.print()">Print / Save full report PDF</button></div>'
@@ -74,11 +76,12 @@ for item in load('_data/reviewed-source-cards.json')['additions']:
  body+=('<article class="evidence" id="'+esc(item['id'])+'"><span class="pill">'+esc(item['stage'])+'</span>'
         '<h2>'+esc(item['title'])+'</h2><p class="meta">'+esc(' · '.join((item['id'],item['place'],item['period'])))+'</p>'
         '<p>'+esc(item['desc'])+'</p><ul class="source">'+links+'</ul></article>')
-(R/'december-evidence.html').write_text(page('Funding decisions and service reports',body))
+(R/'december-evidence.html').write_text(library_guide.december(page('Funding decisions and service reports',body)))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'
  fragment=start+'<section class="wrap" aria-label="Historical counts and recent evidence"><h2>Historical counts and recent evidence</h2><p><a href="point-in-time.html'+anchor+'">Point-in-Time homelessness counts — historical charts and original reports</a></p><p><a href="december-evidence.html'+('#tucson' if anchor=='#tucson-pima' else '#phoenix' if anchor else '')+'">Funding decisions, service reports and policy records</a></p></section>'+end
+ if name=='library.html':fragment=fragment.replace('<p><a href="december-evidence.html">Funding decisions, service reports and policy records</a></p>','')
  if start in s:s=re.sub(re.escape(start)+r'.*?'+re.escape(end),lambda _:fragment,s,flags=re.S)
  else:s=s.replace('</main>',fragment+'</main>')
  p.write_text(s)

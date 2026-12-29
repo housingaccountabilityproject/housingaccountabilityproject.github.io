@@ -8,7 +8,19 @@
 .hap-dropdown{position:relative;margin:0}.hap-dropdown summary{display:flex;gap:.45em;align-items:center;list-style:none}.hap-dropdown summary::-webkit-details-marker{display:none}.hap-dropdown summary::after{content:"▾"}.hap-dropdown[open] summary::after{content:"▴"}
 .hap-dropdown>div{display:grid;position:absolute;top:100%;right:0;min-width:200px;background:#fffdf6;border:1px solid #a9a294;border-radius:5px;padding:.2rem;box-shadow:0 8px 18px #172e2926}.hap-dropdown>div a{display:block}
 .hap-menu-head :focus-visible{outline:3px solid #8c371c;outline-offset:2px}.hap-utility{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding:.6rem 0}.city-footer>.hap-utility{width:min(1180px,calc(100% - 32px));margin-inline:auto}
-@media(max-width:700px){.hap-menu-shell{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:66px;padding-block:.35rem}.hap-menu-toggle{border:1px solid #5b7569;background:#fffdf6;border-radius:5px;min-width:64px}.hap-menu-head.hap-enhanced .hap-menu-toggle{display:block}.hap-primary{grid-column:1/-1;display:grid;padding:.2rem 0 .55rem;gap:0}.hap-menu-head.hap-enhanced .hap-menu-toggle[aria-expanded="false"]+.hap-primary{display:none}.hap-primary>:not(:last-child){border-bottom:1px solid #d2cdbf}.hap-dropdown>div{position:static;box-shadow:none;background:transparent;border:0;padding:0 0 .3rem .8rem}.hap-brand img{width:34px;height:34px}}
+@media(max-width:1060px){.hap-menu-shell{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:66px;padding-block:.35rem}.hap-menu-toggle{border:1px solid #5b7569;background:#fffdf6;border-radius:5px;min-width:64px}.hap-menu-head.hap-enhanced .hap-menu-toggle{display:block}.hap-primary{grid-column:1/-1;display:grid;padding:.2rem 0 .55rem;gap:0}.hap-menu-head.hap-enhanced .hap-menu-toggle[aria-expanded="false"]+.hap-primary{display:none}.hap-primary>:not(:last-child){border-bottom:1px solid #d2cdbf}.hap-dropdown>div{position:static;box-shadow:none;background:transparent;border:0;padding:0 0 .3rem .8rem}.hap-brand img{width:34px;height:34px}}
 @media print{.hap-menu-head,.hap-utility{display:none!important}}
 
-@media(max-width:700px){.hap-menu-head .hap-menu-shell,.hap-menu-head .hap-primary,.hap-menu-head .hap-dropdown,.hap-menu-head .hap-dropdown>div{min-width:0;max-width:100%}.hap-menu-head .hap-primary,.hap-menu-head .hap-dropdown>div{width:100%}.hap-menu-head .hap-dropdown>div a{overflow-wrap:anywhere}}
+@media(max-width:1060px){.hap-menu-head .hap-menu-shell,.hap-menu-head .hap-primary,.hap-menu-head .hap-dropdown,.hap-menu-head .hap-dropdown>div{min-width:0;max-width:100%}.hap-menu-head .hap-primary,.hap-menu-head .hap-dropdown>div{width:100%}.hap-menu-head .hap-dropdown>div a{overflow-wrap:anywhere}}
+.hap-menu-head .hap-primary>details>div{padding:.5rem}
+.hap-menu-head .hap-primary .report-nav>div{width:min(25rem,90vw);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.hap-menu-head .report-nav span,.hap-kicker{font:bold .8rem/1.5 system-ui;color:#823e25;letter-spacing:.08em;text-transform:uppercase}
+.hap-menu-head .report-nav span{padding:.65rem .55rem .15rem;border-top:1px solid #c3d3c9}
+.hap-menu-head .report-nav span:first-child{border:0}
+.hap-menu-head .hap-primary a,.hap-menu-head .hap-primary summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:44px;letter-spacing:normal}
+.hap-menu-head .hap-primary a:focus-visible,.hap-menu-head .hap-primary summary:focus-visible{outline-offset:-3px}
+.hap-menu-head .hap-primary summary{justify-content:space-between}
+.hap-menu-head .hap-primary .report-nav div a{font-size:15px;line-height:1.35}
+.hap-menu-head .hap-primary div a:hover{background:#edf1e8}
+@media(max-width:1060px){.hap-menu-head .hap-primary .report-nav>div{width:auto;max-height:none;overflow:visible}.hap-menu-head .hap-primary>details>div{padding:.1rem 0 .6rem .7rem}.hap-menu-head .hap-primary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:730px){.hap-brand span{overflow-wrap:anywhere}.hap-menu-head .hap-brand{font-size:15px;gap:.45rem}.hap-menu-head .hap-menu-shell{column-gap:8px}}

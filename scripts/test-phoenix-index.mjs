@@ -326,7 +326,23 @@ try {
       assert.notEqual(await locator.getAttribute('open'), null, 'already-open source note stays open');
       const navigation = page.getByRole('navigation', {name: 'Main menu', exact:true});
       await openNavigation(page);
-      assert.equal(await navigation.locator('a').count(), 12);
+      // Exact approved Library / Reports destinations, including order and hrefs.
+      assert.deepEqual(await navigation.locator('a').evaluateAll(nodes=>nodes.map(a=>[a.textContent.trim(),a.pathname+a.hash])),[
+        ['Tucson & Pima County','/tucson.html'],
+        ['Phoenix & Maricopa County','/phoenix.html'],
+        ['Research Library','/library.html'],
+        ['Point-in-Time homelessness reports','/point-in-time.html'],
+        ['Tucson Housing Funding and Outcomes','/reports/tucson-housing-funding-outcomes-2026.html'],
+        ['Phoenix Housing Funding and Outcomes','/phoenix/inaugural-report.html'],
+        ['Research Updates','/research-updates.html'],
+        ['Arizona Housing Research Snapshot (Nov. 14, 2026)','/updates/2026-11-14-arizona-housing-research.html'],
+        ['December funding and service reports','/december-evidence.html'],
+        ['Federal homelessness funding court tracker','/hud-coc-funding-court-tracker.html'],
+        ['How we evaluate evidence','/research.html#standards'],
+        ['Search Records','/search.html'],
+        ['Tucson & Pima County housing help','/housing-help.html'],
+        ['Phoenix & Maricopa County housing help','/phoenix/housing-help.html'],
+      ], 'Exact reviewed main menu destinations');
       const research=navigation.locator('details').nth(1);
       await research.locator('summary').press('Enter');
       assert.equal(await research.getByRole('link',{name:'How we evaluate evidence',exact:true}).evaluate(a=>a.pathname+a.hash),'/research.html#standards');

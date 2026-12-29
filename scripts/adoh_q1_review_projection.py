@@ -7,11 +7,24 @@ def predecessor_before_adoh(rows):
  raw=(ROOT/'.github/reader-qa/adoh-q1-transition.json').read_bytes()
  assert hashlib.sha256(raw).hexdigest()=='5057ac9b3a3b9383cf865d058681e736f4960087fbdcf8657f12cc690b11efac','Exact reviewed ADOH transition fixture'
  transition=json.loads(raw)
+ def full_pin(value):
+  return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+ # Validate the new suffix and all eight extensions before replaying #210.
+ raw=(ROOT/'.github/reader-qa/p8-p14-transition.json').read_bytes()
+ assert hashlib.sha256(raw).hexdigest()=='bb5b38ff9645b533dcc6ac8dc8e0c23cc1cafec4f6f26f96a2f25c7492461d23'
+ review=json.loads(raw)
+ assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2360
+ assert full_pin(rows[2339:])==review['additions'],'exact 21 new sources, order and citations'
+ rows=rows[:2339]
+ for key,length,citations,locator,after,before in review['extensions']:
+  i,=[n for n,row in enumerate(rows) if row['key']==key]
+  assert full_pin(rows[i])==after,key+' current row'
+  r=rows[i]
+  rows[i]=dict(r,desc=r['desc'][:length],citations=r['citations'][:citations],locator=r['locator'][:locator])
+  assert full_pin(rows[i])==before,key+' #210 row'
  # Require the reviewed source suffix and four complete records before
  # restoring only the prior descriptions for historical verification.
  assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2339
- def full_pin(value):
-  return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
  assert full_pin(rows[2267:])=='49a0f74decce40f4c208b18565d1a17d58470105cb5429b9ec4d824c656a3c78','exact 72 source cards and order'
  rows=rows[:2267]
  for key,length,citations,pin in [
