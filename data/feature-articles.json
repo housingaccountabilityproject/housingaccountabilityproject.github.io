@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-28",
+  "features": {
+    "pima-safr": {
+      "region": "tucson",
+      "placement": "lead",
+      "path": "2026-12-28-pima-safr-contract.html",
+      "markdown": "_data/feature-articles/pima-safr.md",
+      "title": "Pima County’s $4.06 Million Sobering Facility Contract: What Do the Records Show?",
+      "shortTitle": "Pima County’s $4.06 Million Sobering Facility Contract",
+      "teaser": "HAP matched $681,067.23 in reported expenditures to County records. What do those records reveal about spending, services and outcomes?",
+      "qualifier": "A $4,060,851.98 contractual ceiling and five matching County expense entries do not establish individual cleared payments or housing outcomes. The evaluation reports discharge referrals, not confirmed placements.",
+      "label": "Research reviewed December 28, 2026"
+    },
+    "pima-portfolio": {
+      "region": "tucson",
+      "placement": "reading",
+      "path": "2026-12-28-pima-affordable-portfolio.html",
+      "markdown": "_data/feature-articles/pima-portfolio.md",
+      "title": "Nearly $21 Million, 28 Projects: Where Are Pima County’s Affordable Homes?",
+      "teaser": "The County dates its 1,857-unit portfolio total to February 2026. Explore the linked inventory's reported completions and delivery gaps.",
+      "qualifier": "The 1,857-unit total is dated February 2026; status labels in the linked project inventory may reflect later updates. Neither is a current occupancy or move-in count. Approved gap funding is distinct from disbursement and total project cost.",
+      "label": "February 2026 portfolio total · reviewed December 28, 2026"
+    },
+    "phoenix-audit": {
+      "region": "phoenix",
+      "placement": "lead",
+      "path": "2026-12-28-maricopa-cdbg-audit.html",
+      "markdown": "_data/feature-articles/phoenix-audit.md",
+      "title": "Nearly $3 Million in Maricopa County Grants: Can the Public Follow the Money?",
+      "teaser": "State auditors found errors in federal reporting for five community development subawards. With the County’s year-end correction target approaching, HAP examines what the audit established and what still needs to be verified.",
+      "qualifier": "The $2,975,127 is a five-subaward sample; not all activities are housing-specific. The $766,648 repeated amendment is a reporting entry, not repeated payment. December 31 is a County corrective-action target, not verified completion.",
+      "label": "FY2025 single audit · reviewed December 28, 2026"
+    },
+    "phoenix-rio-fresco": {
+      "region": "phoenix",
+      "placement": "reading",
+      "path": "2026-12-28-phoenix-rio-fresco.html",
+      "markdown": "_data/feature-articles/phoenix-rio-fresco.md",
+      "title": "Phoenix’s $23.88 Million Rio Fresco Shelter Contract: What Has It Delivered?",
+      "teaser": "Phoenix has authorized nearly $23.88 million for its Rio Fresco shelter contract through June 2027. Public records show a reported $1.02 million disbursement and earlier shelter activity; HAP asks how those records connect to people obtaining permanent housing.",
+      "qualifier": "The $23,875,929 cumulative contract ceiling is not paid cash. The $1,021,327 reported disbursement is one separately dated program item; 2025 shelter counts are a historical snapshot, not permanent placements.",
+      "label": "Contract through June 2027 · historical service snapshot"
+    }
+  }
+}

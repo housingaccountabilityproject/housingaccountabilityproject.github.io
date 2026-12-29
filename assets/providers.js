@@ -3,6 +3,10 @@
 window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const data=window.HAP_PROVIDER_REGISTRY, searchTitle=document.title;
  if (!data) return;
+ const reviewed=window.HAP_PROVIDER_OVERVIEWS;
+ if(!reviewed || reviewed.reviewedThrough!==data.reviewedThrough || reviewed.profiles.length!==data.providers.length)throw Error('Reviewed provider overview missing or out of date');
+ const detailById=new Map(reviewed.profiles.map(p=>[p.id,p]));
+ if(detailById.size!==data.providers.length || data.providers.some(p=>detailById.get(p.id)?.name!==p.name))throw Error('Provider overview identity mismatch');
  const el=id=>document.getElementById(id);
  const root=el('providers'), main=el('main');
  const byKey=new Map(rows.map(r=>[r.key,r]));
@@ -73,6 +77,26 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
  const opts=(all,values)=>'<option value="">'+all+'</option>'+values.map(v=>'<option>'+esc(v)+'</option>').join('');
  const metadata=p=>!p.aliases.length?'':'<p class="org-alias">'+(mapped(p)||p.aliases.includes('UMOM')||p.id==='ORG-AZ-PRIMAVERA'?'Names in these records · ':'Also known as ')+p.aliases.map(esc).join(' · ')+'</p>';
  const regions=p=>p.regions.map(r=>'<span class="org-region">'+esc(r)+'</span>').join('');
+ function publicOverview(p,printing=false){
+   const info=detailById.get(p.id);
+   const line=(label,value)=>'<div><dt>'+esc(label)+'</dt><dd>'+value+'</dd></div>';
+   const text=x=>esc(x||'Not independently verified');
+   const address=info.addressStatus==='safety_withheld'?'Withheld for location safety':
+     info.addressStatus==='not_verified'?'Administrative or mailing address not independently verified':
+     (info.addressStatus==='affiliate_contact'?'Affiliate contact · ':info.addressStatus==='partial'?'Partial address · ':'')+
+     (info.addressLabel?info.addressLabel+' · ':'')+info.administrativeAddress;
+   const phone=info.phone?'<a href="tel:'+esc(info.phone.replace(/[^+\d]/g,''))+'">'+esc(info.phone)+'</a>'+
+     (info.phoneStatus==='affiliate_contact'?' · affiliate contact':''):'Phone not independently verified';
+   const website=info.website?'<a href="'+esc(info.website)+'" rel="noopener noreferrer">Official website</a>':'Independent website not verified';
+   const email=info.generalEmail?'<a href="mailto:'+esc(info.generalEmail)+'">'+esc(info.generalEmail)+'</a>':'No verified general inbox';
+   return '<section class="org-facts" aria-labelledby="'+(printing?'org-facts-print-title':'org-facts-title')+'"><h2 id="'+(printing?'org-facts-print-title':'org-facts-title')+'">Organization overview</h2><dl>'+
+     line('Organization type',text(info.organizationType))+line('Purpose',text(info.purpose))+
+     line('Service area',text(info.serviceArea))+line('Public administrative or mailing address',esc(address))+
+     line('General phone',phone)+line('Website',website)+line('General inbox',email)+
+     line('Official contact or identity source','<a href="'+esc(info.contactOrIdentitySource)+'" rel="noopener noreferrer">Open official source</a>')+
+     (info.additionalSource?line('Additional source','<a href="'+esc(info.additionalSource)+'" rel="noopener noreferrer">Open supporting source</a>'):'')+
+     '</dl><p class="org-facts-note">'+esc(info.notes)+' General contact is not housing intake. Verified '+esc(info.verifiedDate)+'.</p></section>';
+ }
  const initials=p=>'<span class="org-initial" aria-hidden="true">'+esc(mapped(p)?p.name.split(' ').slice(0,3).map(w=>w[0]).join(''):!p.aliases.length?p.name.split(' ').slice(0,3).map(w=>w[0]).join(''):p.id==='ORG-AZ-ADOH'?'AZ':p.aliases[0].length>4?p.aliases[0].split(' ').map(w=>w[0]).join(''):p.aliases[0])+'</span>';
  function compact(p){
    return '<article class="org-card">'+initials(p)+'<div class="org-name"><h2>'+esc(p.name)+'</h2>'+metadata(p)+
@@ -235,6 +259,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
      (p.items[0]?.view?'<p class="org-roles">'+esc(p.roles.join(' · '))+'</p>':'')+
      '<div class="org-status">'+status(p)+
      '<p>Missing evidence does not mean zero.</p></div></section>'+
+     publicOverview(p)+
      '<div class="org-quick" role="group" aria-label="Filter by evidence category">'+buttons+'</div>'+
      '<p class="org-asof">Coverage through '+esc(cutoff)+'</p>'+
      '<section class="org-funding" id="org-results-panel" aria-labelledby="org-funding">'+
@@ -369,6 +394,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
        '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
    }).join('');
    return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+(p.aliases.length?' · '+p.aliases.join(' / '):'')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(categories[mode]+' · '+selection)+'</p><p>'+esc(guide(p,mode))+'</p>'+
+     publicOverview(p,true)+
      (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full&&!(p.items.length===1&&p.items[0].view)?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
      (['all','questions','projects','payments'].includes(mode)?questionPanel(visible,true):'')+
      '<p>No combined total. '+(mapped(p)?'Cash receipt and housing retention remain unverified unless established for the same activity and period.':'Provider payment and outcomes remain unverified.')+' Missing evidence does not mean zero.</p></div>';

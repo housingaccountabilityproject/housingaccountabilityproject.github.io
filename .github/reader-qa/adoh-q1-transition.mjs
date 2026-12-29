@@ -11,12 +11,22 @@ export const adohCoreCount=2257+adohAdditions.length;
 export function predecessorBeforeADOH(rows){
  // Verify every appended source and the four complete extended rows before
  // restoring the exact #201 projection for all previous guards.
- assert.equal(rows.length,2316);
- assert.equal(new Set(rows.map(r=>r.key)).size,2316);
- assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2316);
+ assert.equal(rows.length,2339);
+ assert.equal(new Set(rows.map(r=>r.key)).size,2339);
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2339);
  const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
- assert.equal(fullHash(rows.slice(2267)),'7c8a7c695285d1812c4d710e82f084e9b2a07f28ef3c366d9d7dedce40fd12c2','exact 49 source cards and order');
+ assert.equal(fullHash(rows.slice(2267)),'49a0f74decce40f4c208b18565d1a17d58470105cb5429b9ec4d824c656a3c78','exact 72 source cards and order');
  rows=rows.slice(0,2267);
+ // Reverse only the three exact P6 enhancements before historical guards.
+ for(const [key,length,citations,pin] of [
+  ['tucson:tucson:evidence.html#src-023',788,1,'baf7562909d84de1eb3edb68a5c3d2d938a579d2075babf77f703060c315a41f'],
+  ['tucson:tucson:evidence.html#src-074',47,1,'065d24e8a6ab7a12398937ccb2ae1846c5c5b9f882711220528f29c68ef416be'],
+  ['tucson:tucson:evidence.html#src-108',54,1,'a6d7e5f917a6a038d7554d8e280a3f418686baa0c5276fa4c24d4be83197cce5']
+ ]){
+  const i=rows.findIndex(r=>r.key===key);assert(i>=0,key);
+  assert.equal(fullHash(rows[i]),pin,key+' exact P6 full row');
+  rows[i]={...rows[i],desc:rows[i].desc.slice(0,length),citations:rows[i].citations.slice(0,citations)};
+ }
  for(const [key,length,pin] of [
   [
     "phoenix:PHX-FM17-HSC-CEILING",

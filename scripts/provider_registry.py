@@ -180,17 +180,26 @@ def validate(registry,rows):
     # Freeze the complete reviewed relationship set, including cross-record roles and locators.
     frozen = dict(registry, providers=registry['providers'][:38], links=registry['links'][:113])
     frozen['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in frozen['links'] if 'assignment' in e}
-    require(pin(frozen)=='fde85a8b00b569fd2573c7564cd836ce8402e6d83388f7c387dae28c65f64a0b','prior registry change')
+    require(pin(frozen)=='0a22d9e629059d6b77111fd3c7ca68b617913f8d4e88958a1bb9a60b1a6ae731','prior registry change')
     predecessor = dict(registry, providers=registry['providers'][:45], links=registry['links'][:149])
     predecessor['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in predecessor['links'] if 'assignment' in e}
-    require(pin(predecessor)=='831955072ae9c4030686fe86f5fda24b8ec624f4c035c4e4da4b9bed06661da8','stage B registry change')
+    require(pin(predecessor)=='acd283c906b0ce44e9ae297746b5de7765310bd8e83283e70015e30c8edc33a3','stage B registry change')
     prior = dict(registry, providers=registry['providers'][:50], links=registry['links'][:183])
     prior['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in prior['links'] if 'assignment' in e}
-    require(pin(prior)=='dd095a0ad6e01f96009a85b46a6d8e67ae2f7ca22aa48e5d745d25d0c208d2ef','prior NGPC registry change')
+    require(pin(prior)=='d153aa1ca2a5435a615a993ddafd7fcce451e4cdfaaf151ce8fc373903832678','prior NGPC registry change')
     parent = dict(registry, providers=registry['providers'][:50], links=registry['links'][:201])
     parent['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in parent['links'] if 'assignment' in e}
-    require(pin(parent)=='c95443400f722dff93bcfff8f246ae40512e1ee507cbc6801e7c2f1e9611c1a4','prior P2 registry change')
-    require(pin(registry)=='5a285ef04a20005273211172c7a17a6e839360a739943bca9626de4e87c48dad','unreviewed registry change')
+    require(pin(parent)=='18a44e248322fb020b09f6a9ae8ac58b918870df4aa73ba028ea45755d89dcde','prior P2 registry change')
+    reviewed = dict(registry, links=registry['links'][:219])
+    reviewed['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in reviewed['links'] if 'assignment' in e}
+    require(pin(reviewed)=='50bf562181f842b095c66ade5f7f10f007cf5352fd715ba5a7697f8877591d7f','prior P6 seven-link registry change')
+    primary = dict(registry, links=registry['links'][:229])
+    primary['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in primary['links'] if 'assignment' in e}
+    require(pin(primary)=='083ef522ac7e95d491497b6f0fe958378c2c6381c3ebf11f67032234b769f86d','prior P6 primary registry change')
+    vendor = dict(registry, links=registry['links'][:232])
+    vendor['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in vendor['links'] if 'assignment' in e}
+    require(pin(vendor)=='1c4ef26e379c4d6d4b2a951df0edaaadf42f9872a2603586cc46f2e25bf51f02','prior vendor option registry change')
+    require(pin(registry)=='9293d6e96b13918dd422320d0e1dcc5bed77710ee6bdcd1e95bcecb1d6825b19','unreviewed registry change')
     return registry
 
 def relationship_id(edge):

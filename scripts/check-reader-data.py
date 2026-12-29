@@ -52,7 +52,8 @@ index=json.loads(idx)
 # duplicate research results. They still receive all landmark/link checks above.
 editorial={p for p,d in pages.items() if d.xpath('//body[@data-editorial-navigation="true"]')}
 update_archives={p for p in pages if re.fullmatch(r'research-updates-archive(?:-(?:[2-9]|[1-9][0-9]+))?\.html',p)}
-assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html','point-in-time.html','december-evidence.html'} | update_archives
+feature_articles = {item['path'] for item in json.loads((ROOT/'data/feature-articles.json').read_text())['features'].values()}
+assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html','point-in-time.html','december-evidence.html'} | update_archives | feature_articles
 # The cross-regional court tracker has its own publication and is not a
 # Tucson-only search record. Its live links still receive the same checks.
 assert 'search-all.html' not in pages, 'Retired Classic Search route restored'
@@ -129,4 +130,5 @@ old={p:(ROOT/p).read_bytes() for p in ['feed.xml','assets/search-index.js','data
 subprocess.run(['python','scripts/build-reader-data.py'],cwd=ROOT,check=True)
 subprocess.run(['python','scripts/build-search-source-urls.py'],cwd=ROOT,check=True)
 assert all((ROOT/p).read_bytes()==b for p,b in old.items())
+subprocess.run(['python','-B','scripts/test-provider-overviews.py'],cwd=ROOT,check=True)
 print(f'PASS: {len(pages)} pages; local links, unique IDs, landmarks, analytics/discovery; {len(index["records"])} search sections; 69 sources; 15 mappings; {len(entries)-1} timestamp-verified historical feed entries plus one exact editorial entry; deterministic generation.')

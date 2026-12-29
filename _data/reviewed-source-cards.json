@@ -728,7 +728,7 @@
         2026
       ],
       "stage": "Capacity and service events",
-      "desc": "Sister José reports that its January 2026 expansion increased capacity from 42 to 54 shelter beds. It separately reports 23,861 guest visits, 17,486 overnight stays and 111,000 meals for FY2026. These counts measure service use, not distinct guests or permanent housing outcomes.",
+      "desc": "Sister José reports that its January 2026 expansion increased capacity from 42 to 54 shelter beds. It separately reports 23,861 guest visits, 17,486 overnight stays and 111,000 meals for FY2026. These counts measure service use, not distinct guests or permanent housing outcomes. Separately, its independent audit for the year ended June 30, 2025 reports $454,571 in governmental grant revenue and $2,299,798 in program service expenses within $3,114,466 total expenses. These all-source accounting figures include allocated and noncash costs; they do not establish grant-specific cash payments or housing placements. The FY2025 period is separate from the FY2026 service-use figures above.",
       "locator": "Provider expansion timeline and FY26 impact metrics.",
       "citations": [
         {
@@ -738,6 +738,10 @@
         {
           "url": "https://sisterjose.org/impact/",
           "label": "FY26 Impact"
+        },
+        {
+          "url": "https://sisterjose.org/wp-content/uploads/2026/06/FinancialStatements25.pdf#page=7",
+          "label": "FY2025 independent audit p.7"
         }
       ],
       "sourceTypes": [
@@ -1391,6 +1395,640 @@
       "sourceTypes": [
         "Plans & performance reports"
       ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-CAPER-PY2024",
+      "scope": "tucson",
+      "title": "Pima County PY2024 CDBG and ESG CAPER",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Pima County’s posted PY2024 CAPER (July 1, 2024–June 30, 2025) reports $2,567,968 in CDBG resources and $4,198,656 expended during the program year; ESG resources and reported expenditures are each $234,278 (CR-15, PDF p. 7). Its ESG section reports 37,975 shelter bed-nights provided out of 39,875 available across six programs and 697 clients served (CR-70, p. 30). These are County-reported program measures, not settled provider payments, unique permanent housing placements or retention. The 38% permanent-exit figure appears in a performance-standards passage without a verified numerator or denominator. Final HUD submission and acceptance have not been verified.",
+      "locator": "CR-15 p.7; CR-70 p.30",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/7f527900-32c7-4299-8e5d-d21260f9440c#page=7",
+          "label": "CR-15 p.7"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/7f527900-32c7-4299-8e5d-d21260f9440c#page=30",
+          "label": "CR-70 p.30"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-CAPER-PY2025",
+      "scope": "tucson",
+      "title": "Pima County draft PY2025 CDBG and ESG CAPER",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Pima County’s draft PY2025 CAPER (July 1, 2025–June 30, 2026) reports $2,593,824 in CDBG resources and $1,272,532 expended; ESG resources are $225,693 and reported expenditures $91,236 (CR-15, PDF p. 7). Its seven displayed ESG award rows total $210,693 (pp. 24–25). A separately signed Green Valley Assistance Services MAP-ES subaward, PO2500031605, provides $15,000 in federal ESG funds for October 1, 2025–September 30, 2026; including that distinct amount bridges the schedule to $225,693. The signed term overlaps but differs from the CAPER year. This bridge does not verify an amended final CAPER, payment or achieved outcome. The draft separately reports 135 homeowner housing units rehabilitated against a target of 160 (p. 2). Final HUD submission/acceptance, recipient cash settlement, permanent placements and retention remain unverified.",
+      "locator": "CR-15 p.7; CR-05 p.2; ESG subrecipient schedule pp.24–25; PO2500031605 physical pp.6,26–28",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=7",
+          "label": "CR-15 p.7"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=2",
+          "label": "CR-05 p.2"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=24",
+          "label": "ESG subrecipient schedule pp.24–25"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AcjiKodPiwBvCTJx91TtIu0B32%C3%811eaFxa5hFRD%C3%89z9S0ufVQF2OqWmfRFu7eEAf5J3%C3%89lA9yY2%C3%89TJYoJcR3SB4HJE%3D/",
+          "label": "PO2500031605 physical pp.6,26–28"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-VALLEY-ESG-2024-2026",
+      "scope": "tucson",
+      "title": "Valley Assistance • three County ESG agreements",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Pima County’s signed Green Valley Assistance Services agreements provide $30,000 federal ESG for homelessness prevention in October 2024–September 2025 (PO2500000952), and separate October 2025–September 2026 ceilings of $15,000 for MAP-ES emergency shelter (PO2500031605) and $23,342 for prevention (PO2500031606). Each requires an equal match; matching funds are not additional federal awards. The operative prevention exhibits differ from cover-page shelter wording. Shelter targets include a printed “9 (80%)” out of 12 people/families; 9/12 is 75%, so the target wording requires clarification. The agreements do not establish paid reimbursements, actual permanent housing placements or retention.",
+      "locator": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AcjiKodPiwBvCTJx91TtIu0B32%C3%811eaFxa5hFRD%C3%89z9S0ufVQF2OqWmfRFu7eEAf5J3%C3%89lA9yY2%C3%89TJYoJcR3SB4HJE%3D/",
+          "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Abo%C3%81W%C3%89r3%C3%81xboe4NcUvRABNh5aNlg6%C3%89Mg2uHJGsZ%C3%81mobTz%C3%81DAaty4Aq14XLxvRhKftSQCRBCYjgEJbOGFKIDpusc%3D/",
+          "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+        },
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Adzy8Vaq9t23XN9GlT%C3%89K7G%C3%81qZcG9StoxXTYWsqHYdgs%C3%81V%C3%89Y6atq5C9C8kKkm%C3%815VfY5aEXKaEUszlKc6IEpgEPws%3D/",
+          "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "scope": "tucson",
+      "title": "County FY2026 provider expense postings",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Deduplicated Pima County FY2026 OpenBooks exports report signed net expense postings of −$154,355.69 for Our Family Services, −$327,660.76 for Catholic Community Services of Southern Arizona, −$227,384.64 for Green Valley Assistance Services and −$8,025 for Family Housing Resources. The totals span different programs and are not a housing-only spending total. Narrower Homeless Services Grants postings include −$34,945.61 for Valley and −$4,725 for FHR; these are included in the vendor totals, not additional amounts. The exports lack transaction descriptions/IDs needed to match particular agreements, invoices or cleared warrants/EFTs. Expense and liability rows remain separate. FHR may be a landlord/payee rather than the operator of a County ESG grant. These data do not establish settled cash, household counts or housing outcomes.",
+      "locator": "Saved original FY2026 exports; exact row/record IDs and cost-center crosswalks in linked source archives",
+      "citations": [
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=C43BC944678A070C60830C5145839C9C",
+          "label": "Saved original FY2026 exports; exact row/record IDs and cost-center crosswalks in linked source archives"
+        },
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=E847F336F79D499BA71A867C42ABF963&embed=n",
+          "label": "Saved original FY2026 exports; exact row/record IDs and cost-center crosswalks in linked source archives"
+        },
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=4A829F52747FB7EAE246A839BAAFEB61&embed=n",
+          "label": "Saved original FY2026 exports; exact row/record IDs and cost-center crosswalks in linked source archives"
+        },
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=72366F6902DE1248AA5516775A271D93&embed=n",
+          "label": "Saved original FY2026 exports; exact row/record IDs and cost-center crosswalks in linked source archives"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-COMPASS-FY2022-AUDIT",
+      "scope": "tucson",
+      "title": "Compass Affordable Housing • FY2022 audited grant expenses",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2022
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Compass Affordable Housing, Inc. and affiliates reported $394,549 in Continuum of Care expenditures for the year ended June 30, 2022: $52,165 under HUD award AZ0120L9T011807, $187,414 under Pima County CT-CR-20-467 and $154,970 under CT-CR-21-390. The same accrual-basis schedule reports $83,965 under County ERA contract CT-CR-22-134. These are recipient accounting expenditures, not verified settled payments or matched housing placements. The audit’s $2,590,000 HOME figure represents reported outstanding loans and must not be counted as new annual cash. Its printed HUD subtotal and financial-assistance reconciliation require separate clarification.",
+      "locator": "Physical PDF pp25–27 / printed22–24",
+      "citations": [
+        {
+          "url": "https://pdf.guidestar.org/PDF_Images/A133/2022/860/708/24190720221.pdf#page=25",
+          "label": "Physical PDF pp25–27 / printed22–24"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-EMERGE-FY2025-AUDIT",
+      "scope": "tucson",
+      "title": "Emerge • FY2025 audited federal award expenditures",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Tucson Centers for Women and Children, Inc., doing business as Emerge Center Against Domestic Abuse, reports FY2025 modified-accrual expenditures of $73,174 under City ESG contract 19371, $207,193 under City CoC contract 19593 and $261,324 under HUD award AZ0147L9T012309. The same schedule reports County CDBG PO2400006968 at $60,543 and ESG PO2500000412 at $43,949. These are recipient-reported audited expenses for July 1, 2024–June 30, 2025. They do not establish cleared City or County payments, a grant-specific permanent housing cohort or retention. The separately reported $250,000 City CDBG facility draw at IDIS 5263 has not been reconciled to these audit rows.",
+      "locator": "Physical PDF pp28–29 / printed25–26",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000393938#page=28",
+          "label": "Physical PDF pp28–29 / printed25–26"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-LAFRONTERA-FY2025-PATH",
+      "scope": "tucson",
+      "title": "La Frontera Center • FY2025 PATH audited expenditures",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "La Frontera Center, Inc.’s audit reports $389,948 in federal PATH expenditures under AHCCCS identifying number AHCCCS17-137969 for October 1, 2024–September 30, 2025. The schedule uses accrual accounting. The separate PATH program records associate La Frontera with Pima, but the exact executed instrument’s geographic allocation has not been verified. This amount is not an independently established Pima cash payment or matched count of move-ins, permanent exits or retained housing.",
+      "locator": "Physical PDF pp42–43 / printed10–11",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000421158#page=42",
+          "label": "Physical PDF pp42–43 / printed10–11"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "AZ-PROP-SOLARI-FY2025-H2O",
+      "scope": "shared",
+      "title": "Solari • statewide FY2025 H2O accounting",
+      "place": "Statewide context",
+      "period": "Dated source context",
+      "years": [
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Solari, Inc.’s independent audit reports $13,203,884 in recognized H2O coordination contract revenue and $10,785,629 in H2O functional expenses for the year ended September 30, 2025. These are statewide administrator accounting measures, not Pima-specific housing expenditure or cleared provider payments. The audit explains that most claim-administration and outreach payments are recorded as revenue with offsetting contractor expense. The figures must not be added to overlapping state or downstream provider totals. The audit does not supply a matched county allocation, permanent move-in cohort or retention measure.",
+      "locator": "Physical PDF pp6–7,11,14 / printed4–5,9,12",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000401018#page=7",
+          "label": "Physical PDF pp6–7,11,14 / printed4–5,9,12"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-FHR-CY2024-2025-IRS",
+      "scope": "tucson",
+      "title": "Family Housing Resources • 2024–2025 reported program expenses",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2024,
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Family Housing Resources, Inc. (EIN 86-0750139) reports $849,199 in Housing Support expenses and $850,648 in Education and Counseling expenses on its calendar 2025 IRS Form 990. The corresponding calendar 2024 figures are $837,182 and $998,332. These are organization-wide tax-reported program costs, including property activity outside Pima County. They do not establish County grant expenditures, cleared payments, occupied homes or retained housing. The 2025 filing’s broad program narrative does not resolve the timing of services that the provider’s newer notice says ended during 2025.",
+      "locator": "2024 physical PDF p2 PartIII and AdditionalData pp13–14; 2025 official IRS member 202632589349300843_public.xml, EIN/period header, Form990 PartIII ProgramServiceExpenseGrp",
+      "citations": [
+        {
+          "url": "https://apps.irs.gov/pub/epostcard/cor/860750139_202412_990_2025073023622088.pdf#page=2",
+          "label": "2024 physical PDF p2 PartIII and AdditionalData pp13–14; 2025 official IRS member 202632589349300843_public.xml, EIN/period header, Form990 PartIII ProgramServiceExpenseGrp"
+        },
+        {
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_09A.zip",
+          "label": "2024 physical PDF p2 PartIII and AdditionalData pp13–14; 2025 official IRS member 202632589349300843_public.xml, EIN/period header, Form990 PartIII ProgramServiceExpenseGrp"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-ADE-EHCY-FY27-PIMA",
+      "scope": "tucson",
+      "title": "FY2027 education access allocations • seven Pima-coded LEAs",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2027
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Arizona’s FY2027 Education for Homeless Children and Youth allocation table lists seven Pima-coded education agencies with $182,345.67 in allocations. The recipient IDs cover Amphitheater, Flowing Wells, Marana, Math and Science Success Academy, STEM Arizona, Sunnyside and Vail. These are education-access allocations; the table does not establish payments, Pima-only services, housing placements or retention.",
+      "locator": "ADE FY27 allocation PDF p.1, exact CTDS rows; county coordinator roster pp.1,7,11,15–17",
+      "citations": [
+        {
+          "url": "https://www.azed.gov/sites/default/files/2026-08/FY27%20EHCY%20Allocations_Final.pdf",
+          "label": "ADE FY27 allocation PDF p.1, exact CTDS rows; county coordinator roster pp.1,7,11,15–17"
+        },
+        {
+          "url": "https://gme.azed.gov/DocumentLibrary/ViewDocument.aspx?DocumentKey=2354545.0&inline=true",
+          "label": "ADE FY27 allocation PDF p.1, exact CTDS rows; county coordinator roster pp.1,7,11,15–17"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-SALA-EELS-CY2022-24",
+      "scope": "tucson",
+      "title": "Southern Arizona Legal Aid • Pima EELS audited program costs",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Southern Arizona Legal Aid’s audited supplementary schedules report Pima County Emergency Eviction Legal Services expenses of $222,500 for calendar 2022, $153,507 for 2023 and $107,002 for 2024, a three-year total of $483,009. Separately recognized vendor-contract revenues were $222,500, $190,500 and $124,500. These are recipient accounting measures. They are not additional funds to add to County expenditure reports and do not establish cleared payments, evictions prevented or housing retention.",
+      "locator": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2022-06-GSAFAC-0000035579#page=34",
+          "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+        },
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000037972#page=34",
+          "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+        },
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000368551#page=34",
+          "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-SU2J-CY2025",
+      "scope": "tucson",
+      "title": "Step Up to Justice • reported 2025 service access",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Step Up to Justice’s 2025 Annual Update reports 1,347 applicants served and 421 clinics across its civil-law programs. It labels housing as 29% of services and lists a $567,608 annual budget. The report does not establish a housing-only applicant count, actual program expenditure, evictions prevented, permanent placements or retention.",
+      "locator": "Provider 2025 Annual Update PDF pp.1,3",
+      "citations": [
+        {
+          "url": "https://static1.squarespace.com/static/62a0eb347e546879aec4303f/t/69c2c5034f279a5cdb45cd0d/1774372099634/2025%2BSU2J%2BAnnual%2BUpdate.pdf",
+          "label": "Provider 2025 Annual Update PDF pp.1,3"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-COURT-ACCESS-2025",
+      "scope": "tucson",
+      "title": "Pima eviction-hearing access • dated court presentation",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2023,
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "An October 2025 Arizona court presentation reports 20,849 “total appearances” and a 59.3% average initial eviction-hearing appearance rate for July 12, 2023–August 31, 2025. The presentation’s count and denominator wording require clarification. This Consolidated Justice Court/Tucson context does not establish County-wide attendance, legal-aid participation, favorable judgments, evictions prevented or housing retention.",
+      "locator": "October23 2025 AJC information packet physical p.10 / printed p.9 slide18",
+      "citations": [
+        {
+          "url": "https://www.azcourts.gov/Portals/0/84/MeetingMaterials/2025/Arizona%20Commission%20on%20Access%20to%20Justice-Oct%202025.pdf?ver=wnvtYRzMtSxNrIZf_4lyHg%3D%3D#page=10",
+          "label": "October23 2025 AJC information packet physical p.10 / printed p.9 slide18"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PIMA-HEAT-20250722",
+      "scope": "tucson",
+      "title": "Pima County’s July2025 heat-relief awards",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Pima County’s July 22, 2025 announcement reports $162,832.28 in state-backed heat-relief awards to four partners: $95,350 to Sister José Women’s Center, $12,720.28 to Azara Branch, $18,500 to St. Francis Shelter Community and $36,262 to The Homing Project. These are award figures for heat-relief infrastructure, supplies and services. They do not establish disbursement, completed installation or permanent housing outcomes. The awards are distinct from the County’s second-year 2026 heat-relief table.",
+      "locator": "County July22 2025 news, recipient and scope list",
+      "citations": [
+        {
+          "url": "https://www.pima.gov/content/news/health-department-awards-state-funding-to-partners",
+          "label": "County July22 2025 news, recipient and scope list"
+        }
+      ],
+      "sourceTypes": [
+        "Notices"
+      ]
+    },
+    {
+      "id": "TUC-PROP-OPCS-VETERANS-PERMITS-2026",
+      "scope": "tucson",
+      "title": "OPCS Veterans Center • building permit completion trail",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "The City’s retained 2026 permit records mark TC-COM-1223-02916 (BLDG9) and TC-COM-1223-02945 (BLDG2) Complete. BLDG9 lists passed Building Final/CofO inspections on April 13, Engineering Final April 16, Plumbing Final April 20 and Fire Final June 3; BLDG2 lists Engineering Final passed June 26. Both document indexes link final certificate records. The certificate PDFs were not inspected, and these building-specific permit entries do not establish the entire site’s completed unit count, occupied beds, VA grant expenditure, move-ins or retention.",
+      "locator": "Permit Reviews / Completed Inspections / Documents; certificate indexes doc6772306 and doc6781632 only",
+      "citations": [
+        {
+          "url": "https://pro.tucsonaz.gov/permitdetails/TC-COM-1223-02916/",
+          "label": "Permit Reviews / Completed Inspections / Documents; certificate indexes doc6772306 and doc6781632 only"
+        },
+        {
+          "url": "https://pro.tucsonaz.gov/permitdetails/TC-COM-1223-02945/",
+          "label": "Permit Reviews / Completed Inspections / Documents; certificate indexes doc6772306 and doc6781632 only"
+        }
+      ],
+      "sourceTypes": [
+        "Certificates & inspections"
+      ]
+    },
+    {
+      "id": "TUC-PROP-PMHDC-FY25-AUDIT",
+      "scope": "tucson",
+      "title": "PMHDC FY2025 • rural housing loan accounting",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "PPEP Microbusiness and Housing Development Corporation’s FY2025 audit reports $927,312 under USDA Rural Rental Housing Loans (ALN 10.415). Its notes identify $922,267 of outstanding Don Frew Apartments debt at June 30, 2025. The separate schedule reports $12,436 USDA interest subsidy and $129,812 under HUD rental assistance contract AZ16R000007. These are distinct loan-program, debt and subsidy measures and must not be added as new cash spending. The HUD contract-to-property linkage, Section 521 payments, occupancy and retention remain unverified.",
+      "locator": "PDF pp.36,38 SEFA and loan notes; pp.20–21 debt note",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412103#page=36",
+          "label": "PDF pp.36,38 SEFA and loan notes; pp.20–21 debt note"
+        },
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412103#page=38",
+          "label": "PDF pp.36,38 SEFA and loan notes; pp.20–21 debt note"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-SOUTH-TUCSON-FY25-AUDIT",
+      "scope": "tucson",
+      "title": "South Tucson FY2025 • audited housing expenditure and controls",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "The City of South Tucson’s FY2025 combined audit reports modified-accrual federal expenditures of $879,709 for Public and Indian Housing (ALN 14.850), $986,466 for Housing Choice Vouchers (14.871) and $402,570 for the Public Housing Capital Fund (14.872). The audit identifies general-ledger/HUD financial-schedule reconciliation and independent eligibility-review deficiencies; they are classified as significant deficiencies, with unmodified opinions and questioned costs unknown for the eligibility findings. Management’s stated corrective implementation is not independently verified closure. The expenditures do not establish cleared landlord payments, new placements or retention.",
+      "locator": "PDF pp.75–76 SEFA/basis; pp.78–83 findings2025-002/101/102; classifications/opinions pp.71,73,77",
+      "citations": [
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412501#page=75",
+          "label": "PDF pp.75–76 SEFA/basis; pp.78–83 findings2025-002/101/102; classifications/opinions pp.71,73,77"
+        },
+        {
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412501#page=78",
+          "label": "PDF pp.75–76 SEFA/basis; pp.78–83 findings2025-002/101/102; classifications/opinions pp.71,73,77"
+        }
+      ],
+      "sourceTypes": [
+        "Audits"
+      ]
+    },
+    {
+      "id": "TUC-PROP-HUD-PICTURE-2025-PIMA",
+      "scope": "tucson",
+      "title": "HUD 2025 Picture • Tucson, South Tucson and Pima agencies",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "HUD’s Picture of Subsidized Households snapshot dated December 31, 2025 lists occupied units separately for Tucson (AZ004: public housing 928, vouchers 4,301), South Tucson (AZ025: public housing 133, vouchers 88) and Pima County (AZ033: vouchers 750). The corresponding reported average months from waiting-list entry to admission are 45, 15, 9, 23 and 17. Tenant records may span the preceding 18 months and have reporting lag; these historical agency/program measures are not current vacancy, available-voucher or expected-wait advice, issuance-to-lease times, new placements or retention.",
+      "locator": "PHA_EXTRACT rows1121,1126,1176,1179,1202, columns K/L/M/N/BR/U; dictionary pp.3,6",
+      "citations": [
+        {
+          "url": "https://www.huduser.gov/portal/datasets/pictures/files/PHA_2025_2020census.xlsx",
+          "label": "PHA_EXTRACT rows1121,1126,1176,1179,1202, columns K/L/M/N/BR/U; dictionary pp.3,6"
+        },
+        {
+          "url": "https://www.huduser.gov/portal/datasets/pictures/dictionary_2025.pdf",
+          "label": "PHA_EXTRACT rows1121,1126,1176,1179,1202, columns K/L/M/N/BR/U; dictionary pp.3,6"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-ROSAC-Q3-20261217",
+      "scope": "tucson",
+      "title": "Pima County ROSAC • October invoices and Q3 service reporting",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "Pima County’s December 17, 2026 ROSAC update lists invoices through October of $237,844 for Justice Services Peer Navigation, $279,660 for Justice Services Co-Response (RISE), $408,699 for The Haven and $524,192 for Community Partners Integrated Healthcare. Separate signed internal MOUs set ceilings of $626,470 for Peer Navigation and $597,305 for Co-Response. The County reports more than 400 justice-involved individuals seen in Q3, 25 Co-Response referrals, 208 individuals entering stable housing after Haven programming and 98 CPIH members referred after justice/hospital release. The report does not establish cleared provider payments, common/unique cohorts, permanent-only move-ins or retention. RISE co-response is distinct from the University of Arizona SAFR evaluation; SAFR and Desert Cove results are expressly deferred to a later memo.",
+      "locator": "ROSAC PDF pp.3–5; TC and RISE MOU pp.3–5 signatures, pp.6–9 scopes/budgets",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/1f82a49e-199c-4be8-8a2b-bad373ee3697#page=4",
+          "label": "ROSAC PDF pp.3–5; TC and RISE MOU pp.3–5 signatures, pp.6–9 scopes/budgets"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/1f82a49e-199c-4be8-8a2b-bad373ee3697#page=5",
+          "label": "ROSAC PDF pp.3–5; TC and RISE MOU pp.3–5 signatures, pp.6–9 scopes/budgets"
+        },
+        {
+          "url": "https://pima.legistar.com/View.ashx?GUID=1B2F6902-CB93-4AFF-ABB7-DA25607E3656&ID=15049443&M=F",
+          "label": "ROSAC PDF pp.3–5; TC and RISE MOU pp.3–5 signatures, pp.6–9 scopes/budgets"
+        },
+        {
+          "url": "https://pima.legistar.com/View.ashx?GUID=6F25D9DF-38C1-4441-A854-D53C7E2020C2&ID=15049444&M=F",
+          "label": "ROSAC PDF pp.3–5; TC and RISE MOU pp.3–5 signatures, pp.6–9 scopes/budgets"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports",
+        "Board & council records"
+      ]
+    },
+    {
+      "id": "TUC-PROP-TRANSITION-CENTER-CY2025",
+      "scope": "tucson",
+      "title": "Pima Transition Center • historical 2025 service and shelter measures",
+      "place": "Tucson–Pima",
+      "period": "Dated source context",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "Reported source evidence; see limitations",
+      "desc": "The County Transition Center’s 2025 annual report lists 2,470 unique service recipients and 11,621 points of service during calendar 2025. It reports 132 temporary shelter placements since opening through the report’s cutoff. Shelter-placement counts are distinct from unique service recipients, and the report does not establish new permanent housing placements or retention. These historical measures are not attributed to the separate 2026 opioid-funded project or its invoices.",
+      "locator": "Annual report PDF pp.6,28; County March11 2026 transmittal p1",
+      "citations": [
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/92efb7f5-f861-41f9-8050-06ee3ef63886#page=6",
+          "label": "Annual report PDF pp.6,28; County March11 2026 transmittal p1"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/92efb7f5-f861-41f9-8050-06ee3ef63886#page=28",
+          "label": "Annual report PDF pp.6,28; County March11 2026 transmittal p1"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/9c91ce09-70c5-471f-ba2c-ef6f82344ffd",
+          "label": "Annual report PDF pp.6,28; County March11 2026 transmittal p1"
+        }
+      ],
+      "sourceTypes": [
+        "Plans & performance reports"
+      ]
+    },
+    {
+      "id": "TUC-PROP-EMERGE-PIMA-FY26-EXPENSES",
+      "scope": "tucson",
+      "title": "Emerge County FY2026 reported expense postings",
+      "place": "Tucson–Pima",
+      "period": "County FY2026, July 1, 2025-June 30, 2026",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "County accounting expense postings; amount-level award comparison",
+      "desc": "Pima County's FY2026 OpenBooks export for Tucson Center for Women and Children (Emerge) shows eight distinct Homeless Services Grants expense postings totaling $78,010: $33,010 posted July 1, 2025, and $45,000 posted May 1 and 15, 2026. The $33,010 equals the Board-approved ESG shelter amount for PO2500000412; the $45,000 equals Emerge's row in the draft PY2025 CAPER. These are amount-level comparisons, not PO or payment joins. Nine separate General Fund support, shelter and domestic-violence expense postings total $115,798, corresponding in amount and FY2025/26 category to the Board's Outside Agency recommendation. The export has no PO, federal award or invoice field establishing exact attribution. These are County accounting postings, not proof of cleared provider payments, permanent housing placements or retention.",
+      "locator": "OpenBooks unique.csv 11342CC eight rows and 10068CC nine rows; County Board File18442; draft CAPER ESG schedule PDF p24; July 1, 2025 Board meeting agenda PDF p5",
+      "citations": [
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=A4E4F9A528E938B24668E874EB1B7E74&embed=n",
+          "label": "Official source 1 · OpenBooks unique.csv 11342CC eight rows and 10068CC nine rows; County Board File18442; draft CAPER ESG schedule PDF p24; July 1, 2025 Board meeting agenda PDF p5"
+        },
+        {
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=B2B54AEB-64AF-4CD3-924E-A7A6D32DE35E&ID=7246932&Options=&Search=",
+          "label": "Official source 2 · OpenBooks unique.csv 11342CC eight rows and 10068CC nine rows; County Board File18442; draft CAPER ESG schedule PDF p24; July 1, 2025 Board meeting agenda PDF p5"
+        },
+        {
+          "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=24",
+          "label": "Official source 3 · OpenBooks unique.csv 11342CC eight rows and 10068CC nine rows; County Board File18442; draft CAPER ESG schedule PDF p24; July 1, 2025 Board meeting agenda PDF p5"
+        },
+        {
+          "url": "https://pima.legistar.com/View.ashx?GUID=F311C9B3-32FC-4FC4-83D9-5620C973B99C&ID=1235767&M=A#page=5",
+          "label": "Official source 4 · OpenBooks unique.csv 11342CC eight rows and 10068CC nine rows; County Board File18442; draft CAPER ESG schedule PDF p24; July 1, 2025 Board meeting agenda PDF p5"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-SISTER-JOSE-PIMA-LEDGER-FY26",
+      "scope": "tucson",
+      "title": "Sister José • Pima County FY2026 expense postings",
+      "place": "Tucson–Pima",
+      "period": "County FY2026 (July 2025–June 2026)",
+      "years": [
+        2025,
+        2026
+      ],
+      "stage": "County-reported accounting expense, not confirmed payment",
+      "desc": "Pima County's FY2026 OpenBooks vendor export for Sister José Women's Center has 44 distinct expense postings totaling $178,004.83 across four cost centers, after removing four repeated rows and separating liability entries. This includes $33,500 in Homeless Services Grants and $15,000 in support/shelter services. Their amounts match separate shelter and Gateway to Housing lines in County action plans, but the export lacks contract, invoice and transaction identifiers to prove exact award attribution or cleared payment. Another $40,000 expense entry falls under crisis resources and matches a food-assistance recommendation; $89,504.83 falls under a health-assurance cost center. These are not additional housing awards or verified permanent placements or retention.",
+      "locator": "OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line",
+      "citations": [
+        {
+          "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=C3D8460195F41D0A2ABC6789ACCC0BAA&embed=n",
+          "label": "Official source 1 · OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line"
+        },
+        {
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?FullText=1&GUID=CC7028F5-02F7-4132-8FBB-DCC3960728C3&ID=6653577&Options=&Search=",
+          "label": "Official source 2 · OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line"
+        },
+        {
+          "url": "https://pima.legistar.com/LegislationDetail.aspx?FullText=1&GUID=B97D3901-6D99-4AE9-9193-92AB9D5342ED&ID=7448193&Options=&Search=",
+          "label": "Official source 3 · OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line"
+        },
+        {
+          "url": "https://pima.legistar.com/View.ashx?GUID=6AE65744-3A3D-451B-B0B9-0948AFBC0D00&ID=1330097&M=M#page=13",
+          "label": "Official source 4 · OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line"
+        }
+      ],
+      "sourceTypes": [
+        "Award tables & datasets"
+      ]
+    },
+    {
+      "id": "TUC-PROP-EL-CAMINO-PO2500034691",
+      "scope": "tucson",
+      "title": "El Camino — signed Pima County gap funding agreement",
+      "place": "Tucson–Pima (South Tucson)",
+      "period": "December 2, 2025–December 31, 2027 agreement term",
+      "years": [
+        2025,
+        2027
+      ],
+      "stage": "Signed County not-to-exceed construction funding agreement; delivery and payments unverified",
+      "desc": "Pima County’s signed PO2500034691 with Casa Maria Tucson sets a $375,000 maximum for El Camino construction funding through December 31, 2027. The agreement describes preservation of 18 studio homes and one property-manager unit, 19 physical units in all. It requires documented invoices and a final certificate of occupancy for the final invoice. The attached signed covenant states a 30-year affordability term from recordation; a recorded instrument and date are not verified. The agreement names South Tucson for construction permits and City of Tucson for final certificates; that jurisdiction difference remains unresolved. This record does not establish reimbursement, completed work, occupied homes or housing retention.",
+      "locator": "Physical PDF pp.4–6, 14–16, 18–19, 24–25; printed agreement pp.1–3 and 11, covenant pp.1–2 and 6–7.",
+      "citations": [
+        {
+          "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ATxOvLI0b%C3%81t3VvoP1rdhm3R20RCpZcPHgleLnnD%C3%81z4nt9UnOr15F868g6fyrwsA3WsSfHc0ZvJmEUFHW0WoQHEo%3D/",
+          "label": "Official source 1 · Physical PDF pp.4–6, 14–16, 18–19, 24–25; printed agreement pp.1–3 and 11, covenant pp.1–2 and 6–7."
+        }
+      ],
+      "sourceTypes": [
+        "Board & council records"
+      ]
     }
   ],
   "descriptions": [
@@ -1412,7 +2050,43 @@
     {
       "key": "tucson:tucson:evidence.html#src-023",
       "before": "Corrected Tucson PR-26 and CR-15 narrative rechecked November 6, 2026; broader CAPER verification remains selective  The City CAPER includes its prior-year coding adjustment explanation on PDF page 148, the corrected Tucson PR-26 Financial Summary on page 149 and supporting detail on page 150. The original PR-26 shows $4,717,936.37 in expenditures and $349,468 in current-year program income. Other schedules, including PR-91 details, are not all re-verified in this update.",
-      "after": "Corrected Tucson PR-26 and CR-15 narrative rechecked November 6, 2026; broader CAPER verification remains selective  The City CAPER includes its prior-year coding adjustment explanation on PDF page 148, the corrected Tucson PR-26 Financial Summary on page 149 and supporting detail on page 150. The original PR-26 shows $4,717,936.37 in expenditures and $349,468 in current-year program income. Other schedules, including PR-91 details, are not all re-verified in this update. For Emerge, Tucson’s September 23, 2025 schedule shows $250,000 funded and drawn under CDBG activity 5263, marked complete April 21, 2025. The annual and cumulative figures cover the same draw. The beneficiary fields do not establish how many people used the service. The draw does not confirm provider receipt."
+      "after": "Corrected Tucson PR-26 and CR-15 narrative rechecked November 6, 2026; broader CAPER verification remains selective  The City CAPER includes its prior-year coding adjustment explanation on PDF page 148, the corrected Tucson PR-26 Financial Summary on page 149 and supporting detail on page 150. The original PR-26 shows $4,717,936.37 in expenditures and $349,468 in current-year program income. Other schedules, including PR-91 details, are not all re-verified in this update. For Emerge, Tucson’s September 23, 2025 schedule shows $250,000 funded and drawn under CDBG activity 5263, marked complete April 21, 2025. The annual and cumulative figures cover the same draw. The beneficiary fields do not establish how many people used the service. The draw does not confirm provider receipt. Separate original environmental notices identify Rincon Manor’s proposed $500,000 regular HOME funding under M-23-DC-04-0229 (December 6, 2024 notice) and Sleepy Hollow Estates’ proposed $2,000,000 HOME-ARP funding under M-21-DP-04-0229 (June 27, 2023 review). Sleepy Hollow’s review describes 44 total planned homes; the CAPER’s five HOME-assisted units are a different count. These notice/review estimates do not establish executed project draws, completed homes, move-ins or retention.",
+      "citationsAdd": [
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/2024-12-6-12th-fonsi-rrof-noi-eng-span.pdf",
+          "label": "Rincon December 6 2024 original notice; Sleepy Hollow PDF pp.1–2,4; existing CAPER PDF p40"
+        },
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/2023-6-27-sleepy-hollow-estates-err-web.pdf#page=2",
+          "label": "Rincon December 6 2024 original notice; Sleepy Hollow PDF pp.1–2,4; existing CAPER PDF p40"
+        }
+      ]
+    },
+    {
+      "key": "tucson:tucson:evidence.html#src-074",
+      "before": "Tucson row 41. HUD fiscal-year allocation file.",
+      "after": "Tucson row 41. HUD fiscal-year allocation file. The same HUD FY2026 workbook lists Pima County (key 049019, row 44) with $2,468,397 CDBG and $227,970 ESG. These are County formula allocations, distinct from Tucson’s row 41 and from program-year expenditure, signed provider ceilings or payments. A prior local plan’s $2,593,824 CDBG/$225,693 ESG planning figures are a different stage; the respective differences are −$125,427 and +$2,277, not evidence of missing funds.",
+      "citationsAdd": [
+        {
+          "url": "https://www.hud.gov/sites/default/files/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx",
+          "label": "FY26 CPD Formula Allocations D44/G44 key049019; prior Board plan Resolution2026-20/File20089 pp8–9"
+        }
+      ]
+    },
+    {
+      "key": "tucson:tucson:evidence.html#src-108",
+      "before": "Fiscal year ended June 30, 2025; SEFA and basis notes.",
+      "after": "Fiscal year ended June 30, 2025; SEFA and basis notes. In the same FY2025 SEFA, Lead Hazard Reduction award AZLHD051524 records $142,319 in federal expenditures, including $3,406 reported provided to subrecipients; the older AZLHB072319 award records $47,232 (PDF p.6). The City’s February 26, 2025 environmental review identifies AZLHD0515-24 as a $4,050,000 Lead Hazard Reduction/Healthy Homes award with a separate estimated $400,000 CDBG match. The expenditure does not establish award-specific completed repairs or settled contractor payments. HOME grant-wide FY2025 expenditures are $421,852 for M22DC040229, $331,820 for M23DC040229 and $4,297,606 for HOME-ARP M21DP040229 (PDF p.3); these are not project-specific expenditures.",
+      "citationsAdd": [
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/city-of-tucson-fy2025-single-audit-final.pdf#page=6",
+          "label": "City FY25 audit PDF pp.3,6; City LHRHH ERR pp.2–4, HEROS 900000010445427"
+        },
+        {
+          "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/2025-tucson-lhrhh-program-tier-1-err.pdf#page=2",
+          "label": "City FY25 audit PDF pp.3,6; City LHRHH ERR pp.2–4, HEROS 900000010445427"
+        }
+      ]
     }
   ]
 }

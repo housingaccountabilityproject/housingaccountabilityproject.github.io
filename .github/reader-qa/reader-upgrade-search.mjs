@@ -173,7 +173,7 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the four December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:584, dated:471,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:606, dated:493,
    term:'Tucson House', ids:[
     'SRC-111','SRC-109','tucson-house-community-services-2026-11-19','project-pub-005','SRC-110',
     'TUC-D23-HTFQ1-917-26','TUC-PIT-REPORT','SRC-D22-TUC-300-STRATEGY','TUC-PROP-MDOT-CITY-20261029','TUC-PROP-R24129-FY27','SRC-115',
