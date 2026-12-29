@@ -551,6 +551,18 @@ for change in reviewed_sources['descriptions']:
         if citation['url'] not in {c['url'] for c in target['citations']}:
             target['citations'].append(citation)
 
+# Preserve existing project and source identities, routes and historical citations.
+for change in reviewed_sources['recordExtensions']:
+    target, = [row for row in rows if row['key']==change['key']]
+    assert target['desc']==change['before']
+    assert change['after'].startswith((change['before']+' ', change['before']+'\n\n'))
+    target['desc']=change['after']
+    for citation in change['citationsAdd']:
+        assert citation['url'].startswith('https://') and citation['url'] not in {c['url'] for c in target['citations']}
+        target['citations'].append(citation)
+    if change['locatorAdd']:
+        target['locator']=' · '.join(filter(None,[target['locator'],change['locatorAdd']]))
+
 # Single source identities. Financial figures stay in the reviewed narrative.
 for item in reviewed_sources['additions']:
     sid=item['id']

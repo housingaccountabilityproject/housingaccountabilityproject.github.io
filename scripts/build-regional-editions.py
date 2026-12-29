@@ -2,6 +2,7 @@
 """Place existing published reporting in regional editions; never ingest drafts."""
 from pathlib import Path
 import site_menu
+import library_guide
 from reader_help_content import load as load_reader_help, render_phoenix_link, render_records_guide
 import runpy
 from html import escape
@@ -429,7 +430,7 @@ def library():
                     + inline + center + extra_html + '</section>')
     content += '</div></section>' + reports + reference
     page = shell(None, 'Research Library', '<main id="main" class="wrap statewide" tabindex="-1">' + content + '</main>')
-    return page.replace('</head>', styles + '</head>', 1)
+    return library_guide.library(page.replace('</head>', styles + '</head>', 1))
 
 
 def homepage():

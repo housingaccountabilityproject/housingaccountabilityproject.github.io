@@ -58,7 +58,13 @@ def validate(registry,rows):
         group=sorted((e for e in registry['links'][:183] if e['provider']==pid),key=lambda e:e['record'])
         require(pin([providers.get(pid),group])==digest,'reviewed organization or relationships changed '+pid)
         reserved.update(e['record'] for e in group)
-    require(sum(e['record'] in reserved for e in registry['links'])==len(reserved),'repeated reviewed event')
+    require(sum(e['record'] in reserved for e in registry['links'][:234])==len(reserved),'repeated reviewed event')
+    # The same Rodeo record now also identifies Habitat. The ADOH role remains a
+    # single quarterly state report. No additional award or provider cash event.
+    overlap = [(e['provider'],e['record'],e['role']) for e in registry['links'][234:]
+               if e['record'] in reserved]
+    require(overlap==[('ORG-AZ-HABITAT-TUC','tucson:TUC-D23-HTFQ1-920-24','named_organization')],
+            'unreviewed repeat or missing Rodeo role')
     awards=set()
     for edge in registry['links']:
         mapped='assignment' in edge
@@ -177,6 +183,34 @@ def validate(registry,rows):
     require(providers and {pid for pid,_,_ in seen}==set(providers),'unlinked provider')
     require(len({(e['provider'],e['record']) for e in registry['links']})==len(seen),'duplicate organization and record')
     require(set(registry['roleSources'])=={e['record'] for e in registry['links'] if 'assignment' in e},'source coverage')
+    # Freeze the selected provider roles and the complete current record pins.
+    require(pin(registry)=='23382f3a69eb1402f9802e2c142cafe5ba6a1186a06cda2ac158dfae8d28f756','unreviewed provider change')
+    # Reconstruct the exact #210 prefix for all historical checks. Only these
+    # four record versions changed across the seven pre-existing relationships.
+    transitions = {
+        'shared:AZ-A24-PHA-20261227': (
+            '35a4cd2eeb8c143372ef8042a2ca51e5e1f0ece7b9ceb1999f721c433aba7d1f',
+            '83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd'),
+        'tucson:TUC-A24-PC13-2025': (
+            'f0aa494fd856a6a2e344f27c007bafcab2d431487959ae13e49179d74eb95b68',
+            '82e7922f481b0d490d4beb503c9bfe5fdcaa03d795503b2f4af0e48a2ab9d7ee'),
+        'tucson:TUC-A24-ICS-FY26': (
+            '2f7e4618272c95223d942ac1d2116c355212da08fadeb31473fc9cc2639235a5',
+            '34004b807bdd8bcb49a35f0806a8b05c4792166583f2b680d4bd924c10c31dcb'),
+        'tucson:rincon-manor-phase-i': (
+            '66579199a8c042ccb8603fcac2aa4e74c67c6289a6ec3ecfd4ea586c5cbfea1e',
+            '7ea76cfba79a34737049d6095da0f87f0e77b0cfe3201651b5423bd126612aa6'),
+    }
+    candidate = registry
+    registry = dict(candidate, providers=candidate['providers'][:52],
+                    links=[dict(e) for e in candidate['links'][:234]])
+    registry['roleSources'] = {e['record']:candidate['roleSources'][e['record']]
+                               for e in registry['links'] if 'assignment' in e}
+    for e in registry['links']:
+        if e['record'] in transitions:
+            earlier,current = transitions[e['record']]
+            require(e['reviewedHash']==current,'changed successor record pin')
+            e['reviewedHash'] = earlier
     # Freeze the complete reviewed relationship set, including cross-record roles and locators.
     frozen = dict(registry, providers=registry['providers'][:38], links=registry['links'][:113])
     frozen['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in frozen['links'] if 'assignment' in e}
@@ -200,7 +234,7 @@ def validate(registry,rows):
     vendor['roleSources'] = {e['record']:registry['roleSources'][e['record']] for e in vendor['links'] if 'assignment' in e}
     require(pin(vendor)=='1c4ef26e379c4d6d4b2a951df0edaaadf42f9872a2603586cc46f2e25bf51f02','prior vendor option registry change')
     require(pin(registry)=='9293d6e96b13918dd422320d0e1dcc5bed77710ee6bdcd1e95bcecb1d6825b19','unreviewed registry change')
-    return registry
+    return candidate
 
 def relationship_id(edge):
     # Stable under filtering, record reordering, renaming a provider or updating a citation.

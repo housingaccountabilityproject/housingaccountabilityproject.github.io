@@ -4,7 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {checkHousingHelpFullPrint} from './housing-help-print-check.mjs';
-import {openNavigation,openResearchMenu,selectSearchRegion} from './browser-navigation.mjs';
+import {openNavigation,selectSearchRegion} from './browser-navigation.mjs';
 
 const base=process.env.EDITION_TEST_BASE_URL||'http://127.0.0.1:8794';
 const server=process.env.EDITION_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8794','--bind','127.0.0.1'],{stdio:'ignore'});
@@ -53,7 +53,7 @@ try{
   const homepage=await open(width,'index.html');const standard=await brandMetrics(homepage);
   assert.deepEqual(standard.lines,['Housing Accountability','Project']);
   assert.equal(standard.name,'Housing Accountability Project home');assert(standard.loaded);
-  assert.equal(standard.width,width<=700?34:40);assert.equal(standard.height,standard.width);
+  assert.equal(standard.width,width<=1060?34:40);assert.equal(standard.height,standard.width);
   await homepage.close();
   const mastheads=[];
   for(const scope of ['tucson','phoenix']){
@@ -64,7 +64,7 @@ try{
    assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');
    await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
-   await openResearchMenu(page);
+   await openNavigation(page);
    await page.getByRole('navigation',{name:'Main menu',exact:true}).getByRole('link',{name:'Research Library',exact:true}).press('Enter');
    assert.equal(new URL(page.url()).pathname,'/library.html');
    assert.equal(new URL(page.url()).hash,'#'+scope);

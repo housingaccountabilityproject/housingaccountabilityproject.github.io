@@ -334,6 +334,69 @@
         "Catholic Community Services of Southern Arizona",
         "CCS"
       ]
+    },
+    {
+      "id": "ORG-AZ-CHRPA",
+      "name": "Community Home Repair Projects of Arizona, Inc.",
+      "aliases": [
+        "CHRPA",
+        "Community Home Repair"
+      ]
+    },
+    {
+      "id": "ORG-AZ-SALA",
+      "name": "Southern Arizona Legal Aid, Inc.",
+      "aliases": [
+        "SALA",
+        "Southern Arizona Legal Aid"
+      ]
+    },
+    {
+      "id": "ORG-AZ-VALLEY",
+      "name": "Green Valley Assistance Services, Inc.",
+      "aliases": [
+        "Valley Assistance Services",
+        "Green Valley Assistance Services"
+      ]
+    },
+    {
+      "id": "ORG-AZ-SOUTH-TUCSON",
+      "name": "City of South Tucson",
+      "aliases": [
+        "City of South Tucson Housing Authority",
+        "South Tucson Housing Authority",
+        "STHA"
+      ]
+    },
+    {
+      "id": "ORG-AZ-TMM",
+      "name": "TMM Family Services, Inc.",
+      "aliases": [
+        "TMM Family Services",
+        "TMMFS"
+      ]
+    },
+    {
+      "id": "ORG-AZ-TOKA",
+      "name": "Tohono O’odham Ki:Ki Association",
+      "aliases": [
+        "TOKA",
+        "Tohono Oodham KiKi Association"
+      ]
+    },
+    {
+      "id": "ORG-AZ-TUCSON-IDA",
+      "name": "Tucson Industrial Development Authority",
+      "aliases": [
+        "Tucson IDA"
+      ]
+    },
+    {
+      "id": "ORG-AZ-HUDSON-HOUSING",
+      "name": "Hudson Housing Capital LLC",
+      "aliases": [
+        "Hudson Housing Capital"
+      ]
     }
   ],
   "links": [
@@ -1564,7 +1627,7 @@
       ],
       "period": "record",
       "event": "AZ-A24-PHA-20261227",
-      "reviewedHash": "35a4cd2eeb8c143372ef8042a2ca51e5e1f0ece7b9ceb1999f721c433aba7d1f",
+      "reviewedHash": "83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd",
       "assignment": {
         "roleLabel": "AZ004 housing agency",
         "note": "Administers AZ033 separately. Compare like denominators only.",
@@ -1592,7 +1655,7 @@
       ],
       "period": "record",
       "event": "AZ-A24-PHA-20261227",
-      "reviewedHash": "35a4cd2eeb8c143372ef8042a2ca51e5e1f0ece7b9ceb1999f721c433aba7d1f",
+      "reviewedHash": "83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd",
       "assignment": {
         "roleLabel": "AZ033 reporting jurisdiction",
         "note": "Tucson administers this code.",
@@ -1620,7 +1683,7 @@
       ],
       "period": "record",
       "event": "AZ-A24-PHA-20261227",
-      "reviewedHash": "35a4cd2eeb8c143372ef8042a2ca51e5e1f0ece7b9ceb1999f721c433aba7d1f",
+      "reviewedHash": "83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd",
       "assignment": {
         "roleLabel": "AZ001 agency for lease and occupancy measures",
         "note": "No shortfall award year.",
@@ -1648,7 +1711,7 @@
       ],
       "period": "record",
       "event": "AZ-A24-PHA-20261227",
-      "reviewedHash": "35a4cd2eeb8c143372ef8042a2ca51e5e1f0ece7b9ceb1999f721c433aba7d1f",
+      "reviewedHash": "83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd",
       "assignment": {
         "roleLabel": "AZ880 voucher agency only",
         "note": "No CoC attribution.",
@@ -1776,7 +1839,7 @@
       ],
       "period": "record",
       "event": "TUC-A24-PC13-2025",
-      "reviewedHash": "f0aa494fd856a6a2e344f27c007bafcab2d431487959ae13e49179d74eb95b68",
+      "reviewedHash": "82e7922f481b0d490d4beb503c9bfe5fdcaa03d795503b2f4af0e48a2ab9d7ee",
       "assignment": {
         "roleLabel": "PC13 budget and reported expenditures",
         "note": "Quarter and cumulative scopes overlap.",
@@ -2090,7 +2153,7 @@
       ],
       "period": "record",
       "event": "TUC-A24-ICS-FY26",
-      "reviewedHash": "2f7e4618272c95223d942ac1d2116c355212da08fadeb31473fc9cc2639235a5",
+      "reviewedHash": "34004b807bdd8bcb49a35f0806a8b05c4792166583f2b680d4bd924c10c31dcb",
       "assignment": {
         "roleLabel": "Audited shelter and utility expense reporter",
         "note": "Mixed funding.",
@@ -3455,7 +3518,7 @@
       ],
       "period": "record",
       "event": "rincon-manor-phase-i",
-      "reviewedHash": "66579199a8c042ccb8603fcac2aa4e74c67c6289a6ec3ecfd4ea586c5cbfea1e",
+      "reviewedHash": "7ea76cfba79a34737049d6095da0f87f0e77b0cfe3201651b5423bd126612aa6",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Rincon Manor is separate from El Rincón. Approval is not payment or occupancy.",
@@ -4996,6 +5059,1035 @@
           "payments"
         ]
       }
+    },
+    {
+      "provider": "ORG-AZ-CHRPA",
+      "record": "tucson:TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9"
+      ],
+      "period": "record",
+      "event": "TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "reviewedHash": "9a520823bf6b518d773aa1359c112c48c6265254405856cb57fbc9d60ec06a02",
+      "assignment": {
+        "roleLabel": "named County agreement recipient and repair-program implementer",
+        "note": "Five separately dated signed ceilings, contract repair targets; no payment or completed repair",
+        "region": "Tucson & Pima County",
+        "period": "FY2024–27",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHRPA",
+      "record": "tucson:TUC-SRC-CHRPA-OPENBOOKS-FY26",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-SRC-CHRPA-OPENBOOKS-FY26",
+      "reviewedHash": "fc3c08ec79ccafdca18dc01214995715b2af110b275b7ec41162dd23e04a82fe",
+      "assignment": {
+        "roleLabel": "named County vendor in FY2026 accounting export",
+        "note": "Two June 1 10010CC signed expense entries $24,554.25 + $5,861.75 = $30,416; no PO, invoice or cleared-cash join",
+        "region": "Tucson & Pima County",
+        "period": "FY2026",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHRPA",
+      "record": "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "reviewedHash": "dde4751e76ab5a42345b7eaadcb625e5a9c006d3bed54365580af22d1bf3fd82",
+      "assignment": {
+        "roleLabel": "specifically named FY2026 rural CSBG expenditure reference",
+        "note": "December minutes p3 say $3,750 fully expended; not a second award or settled cash. 737/807 County-wide household reports are not CHRPA outcomes",
+        "region": "Tucson & Pima County",
+        "period": "FY2026–27 and earlier minutes",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SALA",
+      "record": "tucson:TUC-PROP-SALA-EELS-CY2022-24",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-SALA-EELS-CY2022-24",
+      "reviewedHash": "8a26df0bc7a23546e45fa458ee5e574c80f762c29881339df0a092547b55c95e",
+      "assignment": {
+        "roleLabel": "audited Pima EELS expense and revenue reporter, CY2022–24",
+        "note": "Audited expenses and separately recognized vendor revenue are accounting measures, not settled cash, evictions prevented or retention.",
+        "region": "Tucson & Pima County",
+        "period": "Dated source context",
+        "categories": [
+          "projects",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-VALLEY",
+      "record": "tucson:TUC-PROP-PIMA-CAPER-PY2025",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-CAPER-PY2025",
+      "reviewedHash": "6af5f71d836a704a8998442a5cdcf4e6117cdd133e14ecce463306c524fa7601",
+      "assignment": {
+        "roleLabel": "separate signed MAP-ES subaward party named in draft CAPER bridge",
+        "note": "Draft CAPER and differing contract year, no payment or outcomes",
+        "region": "Tucson & Pima County",
+        "period": "Dated source context",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-VALLEY",
+      "record": "tucson:TUC-PROP-VALLEY-ESG-2024-2026",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-VALLEY-ESG-2024-2026",
+      "reviewedHash": "13bcdaae1155c321737976f295c3689a651349bb2ab98424afcb1f29a75e417a",
+      "assignment": {
+        "roleLabel": "named recipient/implementer for three distinct signed ESG agreement periods",
+        "note": "Three agreements live in one source card and one provider–record pair; cover/exhibit disagreement retained; targets not outcomes; no reimbursement proof",
+        "region": "Tucson & Pima County",
+        "period": "Dated source context",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-VALLEY",
+      "record": "tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "reviewedHash": "6388d204b0a7c5a8793bd5ea3e810b72609e96bd580980dc2df011225be8286d",
+      "assignment": {
+        "roleLabel": "named vendor in County signed net expense export",
+        "note": "FY26 signed net -$227,384.64 all-program posting, narrower Homeless Services -$34,945.61 included; no exact contract/PO/invoice or cleared-payment join",
+        "region": "Tucson & Pima County",
+        "period": "Dated source context",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-HABITAT-TUC",
+      "record": "tucson:TUC-D23-HTFQ1-920-24",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "TUC-D23-HTFQ1-920-24",
+      "reviewedHash": "015f85dd63d60bcbf6e7804784df5d3bd753f28016d0c55bcdc26efe272ddada",
+      "assignment": {
+        "roleLabel": "named State HTF Rodeo project organization",
+        "note": "Role only; quarterly expenditure is state report context, no cash-to-provider or current delivered count claim",
+        "region": "Tucson & Pima County",
+        "period": "SFY2027 Q1: July 1–September 30, 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SOUTH-TUCSON",
+      "record": "shared:AZ-A24-PHA-20261227",
+      "role": "named_hud_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6"
+      ],
+      "period": "record",
+      "event": "AZ-A24-PHA-20261227",
+      "reviewedHash": "83d7f915f92421712de637b0439e558a9ae3656b7a72c68bd8bfa042db0971bd",
+      "assignment": {
+        "roleLabel": "Named HUD voucher/public housing agency AZ025",
+        "note": "Public housing and Housing Choice Voucher administrator under AZ025; City is the municipal auditee. Separate from AZ004 and AZ033.",
+        "region": "Tucson & Pima County",
+        "period": "HCV Sep 30, 2026 • IMS/PIC Dec 26, 2026",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-ADOH",
+      "record": "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "role": "expense_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "reviewedHash": "0cac9d9970ea31c852e60bb666525ad5273ca5e297f6f057808377b20715edfc",
+      "assignment": {
+        "roleLabel": "State payer and OpenBooks recorded-expense reporting agency; payee exactly OLD PUEBLO COMMUNITY FOUNDATION",
+        "note": "State payer/official recorded expense reporter",
+        "region": "Tucson & Pima County",
+        "period": "FY2024–27 • December 28, 2026 snapshot",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-COMPASS",
+      "record": "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11",
+        "roleSources:12",
+        "roleSources:13",
+        "roleSources:14",
+        "roleSources:15",
+        "roleSources:16",
+        "roleSources:17",
+        "roleSources:18"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "reviewedHash": "41a07d6078cadf3c1f60175662bee47534b504fa2c72569b17602e4119455d3a",
+      "assignment": {
+        "roleLabel": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-DES",
+      "record": "tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "role": "state_pass_through",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "reviewedHash": "2a67316963613d9b28e03322d40c54d636f85ae8bf34d14653e22d4ef99d5fe7",
+      "assignment": {
+        "roleLabel": "State issuer/obligation schedule administrator",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "SFY2026–27",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-DES",
+      "record": "shared:AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26",
+      "role": "reporting_division",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26",
+      "reviewedHash": "67cf59138a9a0fc04d7b485bf96d695956f65f962834477eae29dc137d3e75eb",
+      "assignment": {
+        "roleLabel": "State review system oversight context; no specific payment or performance attribution beyond report",
+        "note": "State policy issuer/disburser under current Rev16A. State LIHEAP administering agency, HHS state-level funding/service reporter context only",
+        "region": "Arizona — both regions",
+        "period": "FY2024–26",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-EMERGE",
+      "record": "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11",
+        "roleSources:12",
+        "roleSources:13",
+        "roleSources:14",
+        "roleSources:15",
+        "roleSources:16",
+        "roleSources:17",
+        "roleSources:18"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "reviewedHash": "41a07d6078cadf3c1f60175662bee47534b504fa2c72569b17602e4119455d3a",
+      "assignment": {
+        "roleLabel": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-HABITAT-TUC",
+      "record": "tucson:TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
+      "reviewedHash": "800005d43ecbbb0ada920004190c53bc4f8881e96078769f3317d04e6c8f75bb",
+      "assignment": {
+        "roleLabel": "Named signed development/reimbursement counterparty",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "2025–28 agreements",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-HUDSON-HOUSING",
+      "record": "tucson:project-pub-005",
+      "role": "project_partner",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "project-pub-005",
+      "reviewedHash": "7095002a8a58d44f6ea40d95ca978cd62a3eb460a76ecec4eaaf57007ab5783f",
+      "assignment": {
+        "roleLabel": "Financing participant’s self-reported closing collaboration; exact fund/affiliate/amount held",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "See record for dated milestones",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-OPCS",
+      "record": "tucson:TUC-PROP-OPCS-CY23-24-AUDITED-HUD",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-OPCS-CY23-24-AUDITED-HUD",
+      "reviewedHash": "5b0c4a70c4883cbe57e4a13d20937f73cb6b114af790f6822361344e67645bd4",
+      "assignment": {
+        "roleLabel": "Audited City CDBG recipient EIN 86-0836556; not state payee identity",
+        "note": "Audited CoC direct/City pass-through recipient, exact periods separate. Audited direct YHDP recipient, no shelter/outcome inference",
+        "region": "Tucson & Pima County",
+        "period": "CY2023–24",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PCCLT",
+      "record": "tucson:TUC-PROP-PCCLT-COUNSELING-FY25-26",
+      "role": "contractor",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-COUNSELING-FY25-26",
+      "reviewedHash": "e45ede03aead42cca3ec91973e11c03dd3b28bf91ee9a2a7ba2f5630caefa3dd",
+      "assignment": {
+        "roleLabel": "Named counseling cost-reimbursement party under two annual terms",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "FY2025–26",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "reviewedHash": "0cac9d9970ea31c852e60bb666525ad5273ca5e297f6f057808377b20715edfc",
+      "assignment": {
+        "roleLabel": "Exact named payee in state expense rows; not proof of settlement or project-specific expenditure",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "FY2024–27 • December 28, 2026 snapshot",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "role": "allocation_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "reviewedHash": "2a67316963613d9b28e03322d40c54d636f85ae8bf34d14653e22d4ef99d5fe7",
+      "assignment": {
+        "roleLabel": "Named County allocation schedule counterparty/administrator; allocation stage only",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "SFY2026–27",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "shared:AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26",
+      "role": "reporting_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26",
+      "reviewedHash": "67cf59138a9a0fc04d7b485bf96d695956f65f962834477eae29dc137d3e75eb",
+      "assignment": {
+        "roleLabel": "County reported historical navigator and delay context",
+        "note": "County historical staff training/delegated backlog support in June2025",
+        "region": "Tucson & Pima County",
+        "period": "FY2024–26",
+        "categories": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
+      "reviewedHash": "800005d43ecbbb0ada920004190c53bc4f8881e96078769f3317d04e6c8f75bb",
+      "assignment": {
+        "roleLabel": "County funding agreement counterparty",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "2025–28 agreements",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PCCLT-COUNSELING-FY25-26",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PCCLT-COUNSELING-FY25-26",
+      "reviewedHash": "e45ede03aead42cca3ec91973e11c03dd3b28bf91ee9a2a7ba2f5630caefa3dd",
+      "assignment": {
+        "roleLabel": "County contract funder/administrator",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "FY2025–26",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "role": "reporting_county",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "reviewedHash": "dde4751e76ab5a42345b7eaadcb625e5a9c006d3bed54365580af22d1bf3fd82",
+      "assignment": {
+        "roleLabel": "County CAAB reporter and administering agency",
+        "note": "County procurement/selection administrator",
+        "region": "Tucson & Pima County",
+        "period": "FY2026–27 and earlier minutes",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:project-pub-005",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "project-pub-005",
+      "reviewedHash": "7095002a8a58d44f6ea40d95ca978cd62a3eb460a76ecec4eaaf57007ab5783f",
+      "assignment": {
+        "roleLabel": "County IGA gap funder",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "See record for dated milestones",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:tucson:evidence.html#src-112",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "SRC-112",
+      "reviewedHash": "5d658623ca36db721b690b8f4817c6d4d46751ee1fd67666aa538943f755031d",
+      "assignment": {
+        "roleLabel": "County signed gap-financing IGA funder",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "Scanned original inspected visually and with OCR: packet September 25, 2025; requested meeting October 14, 2025. Contract duration and originating budget are separately identified.",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11",
+        "roleSources:12",
+        "roleSources:13",
+        "roleSources:14",
+        "roleSources:15",
+        "roleSources:16",
+        "roleSources:17",
+        "roleSources:18"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "reviewedHash": "41a07d6078cadf3c1f60175662bee47534b504fa2c72569b17602e4119455d3a",
+      "assignment": {
+        "roleLabel": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PRIMAVERA",
+      "record": "tucson:TUC-PROP-PRIMAVERA-HISTORICAL-CITY-AUDIT",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PRIMAVERA-HISTORICAL-CITY-AUDIT",
+      "reviewedHash": "7071c1de7f19d91ba0cb9686ff4686659a89ad35f76765825ca66907ced612e5",
+      "assignment": {
+        "roleLabel": "Audited City CDBG nonloan cost and separate loan-accounting context",
+        "note": "Audited City CoC recipient cost, separate FY24/FY25",
+        "region": "Tucson & Pima County",
+        "period": "Historical grant and loan reporting",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SAAF",
+      "record": "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11",
+        "roleSources:12",
+        "roleSources:13",
+        "roleSources:14",
+        "roleSources:15",
+        "roleSources:16",
+        "roleSources:17",
+        "roleSources:18"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "reviewedHash": "41a07d6078cadf3c1f60175662bee47534b504fa2c72569b17602e4119455d3a",
+      "assignment": {
+        "roleLabel": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SAAF",
+      "record": "tucson:TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "reviewedHash": "8c79444fd9200d7b2e8f39cb09bf4ea7f96935e89267a63e308023b1f72542c6",
+      "assignment": {
+        "roleLabel": "Audited local City ESG pass-through recipient expenditure",
+        "note": "Audited HOPWA recipient; local pass-through and direct scopes separate; direct geography held. Audited City CoC ECHO pass-through recipient expenditure",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SAAF",
+      "record": "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "reviewedHash": "dde4751e76ab5a42345b7eaadcb625e5a9c006d3bed54365580af22d1bf3fd82",
+      "assignment": {
+        "roleLabel": "Named FY24 rural CSBG utilization subject; County-reported percentage only",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "FY2026–27 and earlier minutes",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TMM",
+      "record": "tucson:TUC-PROP-TMM-FY25-HOME-LOANS",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-TMM-FY25-HOME-LOANS",
+      "reviewedHash": "92270a70da4deec41cd1ababcf76cb8a4e027828ccaaa61ebc4b9b1efa0f42a8",
+      "assignment": {
+        "roleLabel": "Audited City CoC nonloan pass-through recipient expense",
+        "note": "Audited HOME continuing loan accounting, not operating expense or new disbursement",
+        "region": "Tucson & Pima County",
+        "period": "FY2025",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TOKA",
+      "record": "tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "reviewedHash": "fb1fde1760243bf65558528dfefdc57f4861f7528d69d066141464bf182b2ce7",
+      "assignment": {
+        "roleLabel": "Exact named TDHE federal grantee UEI VZ7JZDAL8SB1; obligations vs cumulative federal outlays; place field not county allocation",
+        "note": "",
+        "region": "Tribal-wide/multi-county",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7"
+      ],
+      "period": "record",
+      "event": "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "reviewedHash": "0cac9d9970ea31c852e60bb666525ad5273ca5e297f6f057808377b20715edfc",
+      "assignment": {
+        "roleLabel": "Exact named payee in state expense rows; not proof of settlement or project-specific expenditure",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "FY2024–27 • December 28, 2026 snapshot",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "role": "named_organization",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11",
+        "roleSources:12",
+        "roleSources:13",
+        "roleSources:14",
+        "roleSources:15",
+        "roleSources:16",
+        "roleSources:17",
+        "roleSources:18"
+      ],
+      "period": "record",
+      "event": "TUC-PROP-COC-EXACT-OUTLAYS-20261228",
+      "reviewedHash": "41a07d6078cadf3c1f60175662bee47534b504fa2c72569b17602e4119455d3a",
+      "assignment": {
+        "roleLabel": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "December 28, 2026 snapshot",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:project-pub-005",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "project-pub-005",
+      "reviewedHash": "7095002a8a58d44f6ea40d95ca978cd62a3eb460a76ecec4eaaf57007ab5783f",
+      "assignment": {
+        "roleLabel": "City signed IGA intermediary to named project borrower",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "See record for dated milestones",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:tucson:evidence.html#src-112",
+      "role": "project_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "SRC-112",
+      "reviewedHash": "5d658623ca36db721b690b8f4817c6d4d46751ee1fd67666aa538943f755031d",
+      "assignment": {
+        "roleLabel": "City IGA counterparty and project jurisdiction",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "Scanned original inspected visually and with OCR: packet September 25, 2025; requested meeting October 14, 2025. Contract duration and originating budget are separately identified.",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON-IDA",
+      "record": "tucson:project-pub-005",
+      "role": "project_partner",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "project-pub-005",
+      "reviewedHash": "7095002a8a58d44f6ea40d95ca978cd62a3eb460a76ecec4eaaf57007ab5783f",
+      "assignment": {
+        "roleLabel": "Issuer-reported bond issuance; not developer, housing provider or recipient cash",
+        "note": "",
+        "region": "Tucson & Pima County",
+        "period": "See record for dated milestones",
+        "categories": [
+          "funding",
+          "projects"
+        ]
+      }
     }
   ],
   "roleSources": {
@@ -6015,6 +7107,434 @@
       {
         "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=C3D8460195F41D0A2ABC6789ACCC0BAA&embed=n",
         "label": "OpenBooks CSV exact cost-center rows by RECORD NUMBER; File17314 FY2024/25 ESG shelter lines; File18959 FY2025/26 Gateway line; Apr21 2026 Board summary p.13 food line"
+      }
+    ],
+    "tucson:TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AYjZyXId7ykUn7eFjpvLkOYsYqs5FaqWDe9ER%C3%8173B%C3%81jRHhs6Lzg4vSHUi3%C3%89lecdq6%C3%816uTqqDbmK9xrcp1cC7SUA%3D/",
+        "label": "onbase.pima.gov • PO2500020629-1 pp1,6–8"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AQXHjyclugCCf77ofduyQzUdj5x301xRa%C3%81LD4T4dxcpAjohIrc4qw7aoOJ03YybHCjYOBLWyDXxygnF8n4Q455o%3D/",
+        "label": "onbase.pima.gov • PO2400012729 pp1,8,11,13,27"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AVYlvwMuAJkdZKYjxI9%C3%89BcrWlQvBE8cwVKdAclPo0%C3%81uNbkvF61S2sAyjdSgk02e7FQucvHEQBoqKuxidri9UY8M%3D/",
+        "label": "onbase.pima.gov • PO2600003583 pp1–2,11,14,17,31"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AQ8yTIgT8gFmqZgZK53LtRIzZFIAIudpvAvZAqhEAQOuqlcEN4nJhce%C3%81490G%C3%81oFd%C3%813i4dgWh2A10OxOMOp0W58U%3D/",
+        "label": "onbase.pima.gov • PO2600000881 pp1–2,9–10,23"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AUK2ZGqvATlBFbcTEnNCektQZsOt56MPNttdTbIxyB4Hbt7bRX8ltUdks2VewVZKQRX%C3%890jXryHL%C3%89bBBjkZ7IL0c%3D/",
+        "label": "onbase.pima.gov • PO2600022708 pp1–2,10,23"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASZbpIlQEsuqxarvZ%C3%816yjDgFznQ2Cmo2w%C3%81gzYL06msQrNFFtahBmt7DXI%C3%89C7qysvYuocHsIBBehLdIKKUIy9SHo%3D/",
+        "label": "onbase.pima.gov • Physical PDF pp7–8 legal entity/cost center/term; p10 §§5.2–5.4 invoice conditions; p23 signatures; pp24–26 de-identified reporting and geography; p28 budget; p29 targets"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASoi1sdnUEtt100mWBt2GzKtKfn7LsB%C3%89rNbk%C3%89sKhJ1Z2D6bwXbfH2UqDwvlcuKOncpUpMLUrZKO69v3OyteMCBE%3D/",
+        "label": "onbase.pima.gov • Physical PDF p3 (printed p1) FAIN/ALN/UEI/subaward; p4 effective term; pp6–7 §§8.5–8.9 invoices and FSR; p22 signed; pp23,25 scope/FNPI contractual targets; p29 Ex B budget and reimbursement"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AZemo9scjKTG%C3%81ko8AGOhoT0m%C3%81aN1uX%C3%817KsFnvzfYh7qbt7SQI6C40jGxK4qmmnLkJESrRA7OoY32Io25vlVYWY8%3D/",
+        "label": "onbase.pima.gov • Physical PDF p4 FAIN/ALN/UEI and award, p6 §8.1, p7 §§8.5–8.7 invoice/FSR; p23 signatures, p29 targets, p35 Ex B budget"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Ad2yb5Vf%C3%89thfH0XeJjH5sSKgkfKPNf4kqZc9CBNQkcZWPyotOd2Ruc%C3%89kJrMXYyme5ykFufdEpHEryv5PsTmHIaE%3D/",
+        "label": "onbase.pima.gov • Physical PDF p3 Euna/FAIN; pp4–5 signed amendment increase/cumulative and periods; p6 targets/budget, p7 signatures"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ATgTkj2HNMFkzBjOAw2sZoh8fL4DJa5EZ%C3%819kpS33wtRDhEBJOFL1mID%C3%893AkG18v%C3%81jx4ZVTR0adiLAj72qNIsUA0%3D/",
+        "label": "onbase.pima.gov • Physical PDF p3 Euna/FAIN; pp5–6 cap increase/extension and targets; p7 signatures, p8 budget"
+      }
+    ],
+    "tucson:TUC-SRC-CHRPA-OPENBOOKS-FY26": [
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=C73104C0EFFA65298F18DF94657734AE&embed=n",
+        "label": "pimacountyaz.opengov.com • OpenBooks FY2026 original CSV 10010CC record IDs a86bbe0362869001094864039fbb0001 and 78689fe5d60c9001a958f4b565d40000"
+      },
+      {
+        "url": "https://pima.legistar.com/LegislationDetail.aspx?GUID=B97D3901-6D99-4AE9-9193-92AB9D5342ED&ID=7448193&Options=&Search=",
+        "label": "pima.legistar.com • County Board File18959"
+      }
+    ],
+    "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE": [
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/60a0727b-6c6e-47e8-b1ef-dc02829d799b?cache=1800#page=3",
+        "label": "content.civicplus.com • Dec. 9, 2025 original PDF p.3"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/2f486521-6892-4465-afde-fedd17df1b0f?cache=1800#page=2",
+        "label": "content.civicplus.com • June 23, 2026 PDF p.2"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/9955d6cc-eaba-4743-8b18-9f43cf559cce?cache=1800#page=2",
+        "label": "content.civicplus.com • Sept. 22, 2026 draft PDF p.2"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/ce770aa6-5b0e-4fba-b525-eec4699621f3#page=1",
+        "label": "content.civicplus.com • pp1–2, V.A.a and V.B.a"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/81bd2230-b9df-4c82-be0a-b0a1c28f671f?cache=1800#page=2",
+        "label": "content.civicplus.com • p2 VI.a and VI.b; p3 FY2023–24 monitoring"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/a2038834-8899-4c1e-a2d2-714ea94d0292#page=2",
+        "label": "content.civicplus.com • p2 V.A.1–2"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/cd3035b1-981f-4c92-8fe5-50085c45dc18",
+        "label": "content.civicplus.com • Sept17 2024 minutes pp1–3"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/1d13d21b-0633-46f3-b848-4075249b230d?cache=1800",
+        "label": "content.civicplus.com • Nov18 2024 minutes pp1–2"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/a043af12-6900-40eb-9d5b-054e8b323ec3",
+        "label": "content.civicplus.com • updated RFP pp1,3–4"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/cd917fea-561d-4b62-a3b4-6248ea096195?cache=1800",
+        "label": "content.civicplus.com • April8 2025 minutes pp2–4"
+      }
+    ],
+    "tucson:TUC-PROP-SALA-EELS-CY2022-24": [
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2022-06-GSAFAC-0000035579#page=34",
+        "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000037972#page=34",
+        "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000368551#page=34",
+        "label": "Each original audit PDF physical p.34 / printed p.32, named Pima County Emergency Eviction Legal Services column"
+      }
+    ],
+    "tucson:TUC-PROP-PIMA-CAPER-PY2025": [
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=7",
+        "label": "CR-15 p.7"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=2",
+        "label": "CR-05 p.2"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/c5b70000-bcae-4159-8e2e-d638cc0c8e62#page=24",
+        "label": "ESG subrecipient schedule pp.24–25"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AcjiKodPiwBvCTJx91TtIu0B32%C3%811eaFxa5hFRD%C3%89z9S0ufVQF2OqWmfRFu7eEAf5J3%C3%89lA9yY2%C3%89TJYoJcR3SB4HJE%3D/",
+        "label": "PO2500031605 physical pp.6,26–28"
+      }
+    ],
+    "tucson:TUC-PROP-VALLEY-ESG-2024-2026": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AcjiKodPiwBvCTJx91TtIu0B32%C3%811eaFxa5hFRD%C3%89z9S0ufVQF2OqWmfRFu7eEAf5J3%C3%89lA9yY2%C3%89TJYoJcR3SB4HJE%3D/",
+        "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Abo%C3%81W%C3%89r3%C3%81xboe4NcUvRABNh5aNlg6%C3%89Mg2uHJGsZ%C3%81mobTz%C3%81DAaty4Aq14XLxvRhKftSQCRBCYjgEJbOGFKIDpusc%3D/",
+        "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Adzy8Vaq9t23XN9GlT%C3%89K7G%C3%81qZcG9StoxXTYWsqHYdgs%C3%81V%C3%89Y6atq5C9C8kKkm%C3%815VfY5aEXKaEUszlKc6IEpgEPws%3D/",
+        "label": "PO2500000952 pp.6,24–26; PO2500031605 pp.6,26–28; PO2500031606 pp.5,25–27"
+      }
+    ],
+    "tucson:TUC-D23-HTFQ1-920-24": [
+      {
+        "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=33",
+        "label": "SRC-D23-HTFQ1 PDF p.33; p.34 key"
+      },
+      {
+        "url": "https://housing.az.gov/spring-2025-e-newsletter",
+        "label": "ADOH · Spring 2025"
+      },
+      {
+        "url": "https://housing.az.gov/sites/default/files/2025-07/ADOH%20Newsletter%20-%20Spring%202025%20-%20Volume%202.pdf#page=15",
+        "label": "ADOH · Spring 2025, PDF p.15"
+      }
+    ],
+    "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228": [
+      {
+        "url": "https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/7a048837-fbc2-457a-95c5-c481d2118387?savedViewId=6f7aeac0-20e7-4708-89a8-ae03615b1853",
+        "label": "controlpanel.opengov.com • Arizona OpenBooks • expense records 202593000817962, 202593000817963, 2025112901344062, 2025112901344065, 2025112901344066, 20263300742429, 202542600163253, 20257200165011, 20257200165013, 202642500605835, 20257200616776, 20257200616777, 202662700814892, 202592000673299, 202592000673300, 20251100591204, 202532800341251, 202532800341252, 202532800341254, 202532800341256, 202532800341257, 202532800341258, 202653001043143, 202653001043144, 202633100781971, 202633100781974, 202633100781979, 202612700140878, 202612700140880, 202681800901362, 2025103000661919, 2025103000661920, 202553100331266, 202553100331267, 202532800653153, 202642501515116, 202473100641701, 2024103000274920, 2024103000546113, 2024103000546382, 2024103000546383, 2024103000546384, 2024103000546385, 2024112800269732, 20251100291289, 20253100220361, 20253100220362, 20253100220363, 20253100220364, 202612701429523"
+      },
+      {
+        "url": "https://www.azauditor.gov/sites/default/files/2025-10/24-114_Report_2.pdf#page=58",
+        "label": "www.azauditor.gov • PDF p58 / printed b-12, Table 9"
+      },
+      {
+        "url": "https://pima.legistar.com/ViewReport.ashx?Extra=WithText&GID=243&GUID=58986FE8-1621-49AA-8452-5A5E106A8C37&ID=1610791&M=R&N=Master&Title=Legislation+Details+%28With+Text%29#page=1",
+        "label": "pima.legistar.com • p1 File 2280 / CT-CD-12-343 A2, Jan7 2014"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/ce4dc774-0f54-4a34-905f-e0a03f89139c#page=2",
+        "label": "content.civicplus.com • p2 Nov5 2013 Board memo; historical dba"
+      },
+      {
+        "url": "https://openbooks.az.gov/content-and-financial-data-disclaimers",
+        "label": "openbooks.az.gov • State of Arizona Disclaimer and Downloads"
+      },
+      {
+        "url": "https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/43d2d4ad-28a6-43f1-b1c3-0b5240ac70bc?savedViewId=6f7aeac0-20e7-4708-89a8-ae03615b1853",
+        "label": "controlpanel.opengov.com • Arizona OpenBooks • expense records 202691100815794, 202691100815795, 202691100844823, 202611401560826, 202611401560830, 2026112801668682, 2026112801668683, 2026112801668684, 2026112801668686, 2026112801689097, 2026112801689098, 202691100744971"
+      },
+      {
+        "url": "https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/bee998b6-8c70-457d-969a-176e042e7e8f?savedViewId=6f7aeac0-20e7-4708-89a8-ae03615b1853",
+        "label": "controlpanel.opengov.com • Arizona OpenBooks • expense records 202691101386092 · Arizona OpenBooks • expense records 2026112800181361, 202691101495442, 202691101495444, 2026112800925752, 2026112800925755, 2026112800925756 · Arizona OpenBooks • expense records 202691101495441, 202691100004342, 202691100045094, 202691100045095, 202691100744956, 202691100828249"
+      },
+      {
+        "url": "https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/0695480b-df85-4f68-ba60-1a3bf1b094d9?savedViewId=6f7aeac0-20e7-4708-89a8-ae03615b1853",
+        "label": "controlpanel.opengov.com • Arizona OpenBooks • expense records 202691101461844"
+      }
+    ],
+    "tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228": [
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0147L9T012309_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0147L9T012309 • award record"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000393938#page=28",
+        "label": "app.fac.gov • physical p28 printed25"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0120L9T011807_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0120L9T011807 • award record"
+      },
+      {
+        "url": "https://pdf.guidestar.org/PDF_Images/A133/2022/860/708/24190720221.pdf#page=25",
+        "label": "pdf.guidestar.org • physical pp25–27"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0268D9T012400_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0268D9T012400 • award record"
+      },
+      {
+        "url": "https://www.hud.gov/sites/dfiles/CPD/documents/CoC/CoC-2024-AZ_Press.pdf#page=1",
+        "label": "www.hud.gov • AZ-501 project award table; unique named amount matching direct prime grant"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0267L9T012400_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0267L9T012400 • award record"
+      },
+      {
+        "url": "https://www.hud.gov/sites/dfiles/CPD/documents/CoC/CoC-2024-AZ_Press.pdf#page=2",
+        "label": "www.hud.gov • AZ-501 project award table; unique named amount matching direct prime grant"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0269L9T012400_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0269L9T012400 • award record"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0268D9T012501_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0268D9T012501 • award record"
+      },
+      {
+        "url": "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=8",
+        "label": "tpch.net • exact FAIN crosswalk"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0267L9T012501_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0267L9T012501 • award record"
+      },
+      {
+        "url": "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=17",
+        "label": "tpch.net • exact FAIN crosswalk"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0269L9T012501_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0269L9T012501 • award record"
+      },
+      {
+        "url": "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=13",
+        "label": "tpch.net • exact FAIN crosswalk"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0218Y9T012505_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0218Y9T012505 • award record"
+      },
+      {
+        "url": "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=14",
+        "label": "tpch.net • exact FAIN crosswalk"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0239H9T012501_086/",
+        "label": "api.usaspending.gov • USAspending • AZ0239H9T012501 • award record"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/OCHCO/documents/ALL-Press-Round-3.pdf#page=5",
+        "label": "www.hud.gov • prior master SRC-058 p5, row159; current web index corroborates named $395,603"
+      }
+    ],
+    "tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27": [
+      {
+        "url": "https://des.az.gov/sites/default/files/media/CAN_Alert_06-30-25_SFY26.pdf",
+        "label": "des.az.gov • p22 initialSFY26"
+      },
+      {
+        "url": "https://des.az.gov/sites/default/files/media/CAN_Alert_01-16-26_SFY26_0.pdf",
+        "label": "des.az.gov • p12 revisedcontractschedule, p21"
+      },
+      {
+        "url": "https://des.az.gov/sites/default/files/media/CAN_Alert_05-22-26_SFY27.pdf",
+        "label": "des.az.gov • pp2–3,17,28; table-heading anomaly retained"
+      },
+      {
+        "url": "https://des.az.gov/sites/default/files/media/CAN_Alert_10-22-25_SFY26.pdf",
+        "label": "des.az.gov • pp1–3,15,26–28"
+      }
+    ],
+    "shared:AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26": [
+      {
+        "url": "https://liheappm.acf.gov/sites/default/files/private/congress/profiles/2024/FY2024_Arizona_Profile.pdf",
+        "label": "liheappm.acf.gov • p1 May30 2025 profile"
+      },
+      {
+        "url": "https://liheappm.acf.gov/sites/default/files/private/pm/exec-summaries/2024/FY2024ExecutiveSummary-AZ.pdf",
+        "label": "liheappm.acf.gov • p1 May31 summary"
+      },
+      {
+        "url": "https://des.az.gov/sites/default/files/dl/CCSD-LIHEAP-Policy.pdf",
+        "label": "des.az.gov • Rev16A pp21–24,36,38"
+      },
+      {
+        "url": "https://des.az.gov/services/basic-needs/shelter-housing/utility-assistance/liheap-faqs",
+        "label": "des.az.gov • FAQ information/closure section, Dec28 snapshot"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/cd917fea-561d-4b62-a3b4-6248ea096195?cache=1800",
+        "label": "content.civicplus.com • April8 2025 minutes pp2–4"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/az-pimacounty/81bd2230-b9df-4c82-be0a-b0a1c28f671f?cache=1800",
+        "label": "content.civicplus.com • June10 2025 minutes p2"
+      },
+      {
+        "url": "https://www.pima.gov/content/news/pima-county-helps-residents-access-power-az-utility-assistance",
+        "label": "www.pima.gov • July23,2026 program description"
+      },
+      {
+        "url": "https://des.az.gov/liheap",
+        "label": "des.az.gov • PowerAZ exhaustion announcement and archived program scope, read Dec28"
+      },
+      {
+        "url": "https://des.az.gov/liheap/dashboard",
+        "label": "des.az.gov • dashboard reporting scope still unverified"
+      }
+    ],
+    "tucson:TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AeAARWFjwLuHkm6odDHdMKqGQE%C3%81v1iNl4%C3%8961mWlJIGN6xAiVNjeYwjHOI5opubkHMzvB9emeElqt2aGHZIZocmM%3D/",
+        "label": "onbase.pima.gov • physical pp4–5 (printed contract pp1–2), p13 signed (printed p10); 24 pages"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AWRmKiKnc4mz19RfBrrny8%C3%81UKLhAQJGv5%C3%81PxK%C3%81GUGhiVydpYDFpjA7PubsoqkIn%C3%81I86LB0I2N9%C3%81JSAI67%C3%81XmxaY%3D/",
+        "label": "onbase.pima.gov • physical pp4–5 (printed pp1–2), p14 blank signature version and p15 signed (printed p11); 34 pages"
+      }
+    ],
+    "tucson:project-pub-005": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASO5bwu2K9kmWD%C3%89HEcCBTRRFVPnbtha7gYOQrXfndmw%C3%81%C3%89uFcczTxexinXq%C3%81XIXCVFeoRJuv8S9jZ1BWU8yWcxzM%3D/",
+        "label": "physical pp4–7 IGA §§1–4 and project scope; pp10–11 signed counterparts; p17 form covenant; p28 additional cure party; 30 pages"
+      },
+      {
+        "url": "https://www.tucsonida.org/post/tucson-house-welcomes-residents-to-newly-remodeled-apartments",
+        "label": "Oct 18, 2026 article paragraph reporting tax-exempt bond issuance; BlogPosting metadata datePublished"
+      },
+      {
+        "url": "https://www.hudsonhousing.com/news-items/2025-housing-milestones",
+        "label": "2025 Housing Milestones; Tucson, AZ / Tucson House Apartments section"
+      }
+    ],
+    "tucson:TUC-PROP-OPCS-CY23-24-AUDITED-HUD": [
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000045810",
+        "label": "app.fac.gov • original PDF p39 printed p10; p41 printed p12 · original PDF p39 printed p10, p41 printed p12"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000377951",
+        "label": "app.fac.gov • original PDF p37 printed p10, p39 printed p12; finding 2024-001 p35 printed p8 · original PDF p37 printed p10, p39 printed p12 · original PDF p37 printed p10 and p39 printed p12"
+      }
+    ],
+    "tucson:TUC-PROP-PCCLT-COUNSELING-FY25-26": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AYZ%C3%812Cllf8SScoZc71z%C3%817spK3eHvRE6P2nJN9urLy1GdwuWKomgTCx98ceRGRrI7f8bH2oKzcM1vEaVjMplAhaY%3D/",
+        "label": "onbase.pima.gov • Physical PDF p5 entity/account/cap; pp6,8 term/compensation invoices; p21 signatures, p22 scope/geography; p25 budget; p26 targets"
+      },
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/AQUhW9diE7RbnVm%C3%89DrqOgeC5AikX67fBtL4LQc%C3%81uEOg5o2UgzOjAFSxd8o6q7%C3%89SLT6%C3%812ajAGowqwynFDefsRCwU%3D/",
+        "label": "onbase.pima.gov • Physical PDF p5 former PO, increase/term/cumulative cap; p6 budget and target revisions; p7 signatures"
+      }
+    ],
+    "tucson:tucson:evidence.html#src-112": [
+      {
+        "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASV0v7ikTUmbMkXn%C3%812bbLQck2QwbI3756m0QRBx6Frqw6TFAQh9PuJanszwkiPo6e0sWrX3EQp0EBebF%C3%89KH2zAQ%3D/",
+        "label": "physical pp4–6 IGA scope and §§1–5, p9 signed; 19 pages"
+      }
+    ],
+    "tucson:TUC-PROP-PRIMAVERA-HISTORICAL-CITY-AUDIT": [
+      {
+        "url": "https://primavera.org/wp-content/uploads/2026/03/Primavera-Foundation-06.30.24-SA-ES.pdf",
+        "label": "primavera.org • PDF p12 printed p10; loans and accrual p14 printed p12 · PDF p12 printed p10, p14 printed p12"
+      },
+      {
+        "url": "https://primavera.org/wp-content/uploads/2026/03/Primavera-Foundation-06.30.25-SA-ES-1.pdf",
+        "label": "primavera.org • PDF p12 printed p10; notes p14 printed p12 · PDF p12 printed p10, p14 printed p12"
+      }
+    ],
+    "tucson:TUC-PROP-SAAF-FY25-AUDITED-HUD": [
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412593",
+        "label": "app.fac.gov • original PDF p41 printed p10; accrual basis p43 printed p12 · original PDF p41 (printed p10), p43 (printed p12); p41 visual confirmed · original PDF p41 (printed p10), p43 (printed p12)"
+      }
+    ],
+    "tucson:TUC-PROP-TMM-FY25-HOME-LOANS": [
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000403741",
+        "label": "app.fac.gov • original PDF p29 printed p10; accrual and loan note p30 printed p11 · original PDF pp29–30 printed pp10–11, note 4 Loan Programs"
+      }
+    ],
+    "tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS": [
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_23ICAZ02920_086/",
+        "label": "api.usaspending.gov • USAspending • 23ICAZ02920 • award record"
+      },
+      {
+        "url": "https://archives.hud.gov/news/2023/IHBG2023Chart.pdf#page=2",
+        "label": "archives.hud.gov • physical PDF page 2; matching legal recipient/amount/project or formula row"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_24IXAZ02920_086/",
+        "label": "api.usaspending.gov • USAspending • 24IXAZ02920 • award record"
+      },
+      {
+        "url": "https://archives.hud.gov/news/2025/ONAP-FY2024-IHBG-COMP.pdf#page=1",
+        "label": "archives.hud.gov • physical PDF page 1; matching legal recipient/amount/project or formula row"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_22GC0402920_086/",
+        "label": "api.usaspending.gov • USAspending • 22GC0402920 • award record"
+      },
+      {
+        "url": "https://archives.hud.gov/news/2023/Grantee_Listing.pdf#page=3",
+        "label": "archives.hud.gov • physical PDF page 3; matching legal recipient/amount/project or formula row"
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_22RP0402920_086/",
+        "label": "api.usaspending.gov • USAspending • 22RP0402920 • award record"
+      },
+      {
+        "url": "https://archives.hud.gov/news/2022/ICDBG_ARP_Round_4_Awards.pdf#page=2",
+        "label": "archives.hud.gov • physical PDF page 2; matching legal recipient/amount/project or formula row"
       }
     ]
   }

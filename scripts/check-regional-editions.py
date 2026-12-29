@@ -12,6 +12,8 @@ import sys
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
+from approved_library_filters import is_approved_library_filter, verify_library_filters
+verify_library_filters(ROOT)
 sys.path.insert(0, str(ROOT / '.github/reader-qa'))
 from generated_funding_fragments import resolves_generated_fragment
 from org_search_preservation import verify_transition
@@ -730,7 +732,7 @@ def destination(path, href):
     if target.endswith('/'):
         target += 'index.html'
     assert (ROOT / target).is_file(), ('Missing route', path, href)
-    if url.fragment and target.endswith('.html'):
+    if url.fragment and target.endswith('.html') and not is_approved_library_filter(path, href):
         anchors = html.parse(str(ROOT / target)).xpath('//*[@id=$id]', id=unquote(url.fragment))
         assert len(anchors) == 1 or (not anchors and resolves_generated_fragment(ROOT, ROOT / target, unquote(url.fragment))), ('Missing deep link', path, href)
     return target

@@ -29,15 +29,21 @@ def header(page):
     regions = dropdown(page, 'Regions', [('Tucson & Pima County','tucson.html'),('Phoenix & Maricopa County','phoenix.html')])
     help_menu = dropdown(page, 'Housing Help', [('Tucson & Pima County housing help','housing-help.html'),('Phoenix & Maricopa County housing help','phoenix/housing-help.html')])
     library = 'library.html#' + page.split('.')[0] if page in {'tucson.html','phoenix.html'} else 'library.html'
-    research = dropdown(page, 'Research & Reports', [
-        ('Research Library', library),
-        ('Research Updates', 'research-updates.html'),
-        ('Arizona Housing Research Snapshot (Nov. 14, 2026)', 'updates/2026-11-14-arizona-housing-research.html'),
-        ('Point-in-Time homelessness reports', 'point-in-time.html'),
-        ('December funding and service reports', 'december-evidence.html'),
-        ('Federal homelessness funding court tracker', 'hud-coc-funding-court-tracker.html'),
-        ('How we evaluate evidence', 'research.html#standards'),
-    ])
+    research = (
+        link(page, 'Research Library', library) +
+        '<details class="hap-dropdown report-nav"><summary>Research Reports</summary><div>'
+        '<span>Across both regions</span>' +
+        link(page, 'Point-in-Time homelessness reports', 'point-in-time.html') +
+        '<span>Regional reports</span>' +
+        link(page, 'Tucson Housing Funding and Outcomes', 'reports/tucson-housing-funding-outcomes-2026.html') +
+        link(page, 'Phoenix Housing Funding and Outcomes', 'phoenix/inaugural-report.html') +
+        '<span>Updates and reference</span>' +
+        link(page, 'Research Updates', 'research-updates.html') +
+        link(page, 'Arizona Housing Research Snapshot (Nov. 14, 2026)', 'updates/2026-11-14-arizona-housing-research.html') +
+        link(page, 'December funding and service reports', 'december-evidence.html') +
+        link(page, 'Federal homelessness funding court tracker', 'hud-coc-funding-court-tracker.html') +
+        link(page, 'How we evaluate evidence', 'research.html#standards') +
+        '</div></details>')
     return (f'<header class="hap-menu-head"><div class="hap-menu-shell"><a class="hap-brand brand-home" href="{relative(page, "index.html")}" '
             f'aria-label="Housing Accountability Project home"><img src="{relative(page, "assets/brand/logo-mark.svg")}" alt="" width="46" height="46">'
             '<span>Housing Accountability<br>Project</span></a><button type="button" class="hap-menu-toggle" aria-expanded="false" aria-controls="hap-primary">Menu</button>'

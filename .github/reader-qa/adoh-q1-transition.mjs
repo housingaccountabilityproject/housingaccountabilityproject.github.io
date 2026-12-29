@@ -9,12 +9,27 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ // Check complete current rows before restoring exactly the #210 inventory.
+ const raw=readFileSync(new URL('./p8-p14-transition.json',import.meta.url));
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'bb5b38ff9645b533dcc6ac8dc8e0c23cc1cafec4f6f26f96a2f25c7492461d23');
+ const review=JSON.parse(raw);
+ assert.equal(rows.length,2360);
+ assert.equal(new Set(rows.map(r=>r.key)).size,2360);
+ assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2360);
+ assert.equal(fullHash(rows.slice(2339)),review.additions,'exact 21 new sources, order and citations');
+ rows=rows.slice(0,2339);
+ for(const [key,length,citations,locator,after,before] of review.extensions){
+  const i=rows.findIndex(r=>r.key===key);assert(i>=0,key);
+  const r=rows[i];assert.equal(fullHash(r),after,key+' current row');
+  rows[i]={...r,desc:r.desc.slice(0,length),citations:r.citations.slice(0,citations),locator:r.locator.slice(0,locator)};
+  assert.equal(fullHash(rows[i]),before,key+' #210 row');
+ }
  // Verify every appended source and the four complete extended rows before
  // restoring the exact #201 projection for all previous guards.
  assert.equal(rows.length,2339);
  assert.equal(new Set(rows.map(r=>r.key)).size,2339);
  assert.equal(new Set(rows.map(r=>r.scope+':'+r.id)).size,2339);
- const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
  assert.equal(fullHash(rows.slice(2267)),'49a0f74decce40f4c208b18565d1a17d58470105cb5429b9ec4d824c656a3c78','exact 72 source cards and order');
  rows=rows.slice(0,2267);
  // Reverse only the three exact P6 enhancements before historical guards.

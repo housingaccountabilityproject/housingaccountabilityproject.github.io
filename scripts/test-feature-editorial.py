@@ -48,7 +48,7 @@ for region,lead,second,old in [('tucson','pima-safr','pima-portfolio','tucson-ho
     assert page.xpath('//*[@class="landing-help"]//a[@href=$href]',href='archive-'+region+'.html#'+old)
     assert page.xpath('//*[@class="landing-help"]//a[@href=$href]',href='housing-help.html' if region=='tucson' else 'phoenix/housing-help.html')
     prior=html.fromstring(subprocess.check_output(['git','show','HEAD:archive-'+region+'.html'],cwd=ROOT))
-    old_row=deepcopy(archive.xpath('//*[@data-story=$id]',id=old)[0]); old_row.attrib.pop('id')
+    old_row=archive.xpath('//*[@data-story=$id]',id=old)[0]
     assert etree.tostring(old_row)==etree.tostring(prior.xpath('//*[@data-story=$id]',id=old)[0]), ('historical archive text changed',old)
 
 safr=html.parse(str(ROOT/FEATURES['pima-safr']['path'])).xpath('//article')[0].text_content()
@@ -68,9 +68,9 @@ index=(ROOT/'assets/unified-search-data.js').read_text()
 rows=json.JSONDecoder().raw_decode(index.split('window.HAP_UNIFIED_RECORDS=',1)[1])[0]
 passages=json.JSONDecoder().raw_decode(index.split('window.HAP_PUBLIC_PASSAGES=',1)[1])[0]['cards']
 reg=json.JSONDecoder().raw_decode((ROOT/'assets/provider-registry.js').read_text().split('window.HAP_PROVIDER_REGISTRY=',1)[1])[0]
-assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2339,128,52,234,180)
+assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2360,128,60,272,199)
 assert not any(any(item['path'] in x.get('url','') for item in FEATURES.values()) for x in rows)
 assert (ROOT/'feed.xml').read_bytes()==subprocess.check_output(['git','show','HEAD:feed.xml'],cwd=ROOT)
 sitemap=(ROOT/'sitemap.xml').read_text()
 assert all(sitemap.count('https://housingaccountabilityproject.org/'+item['path'])==1 for item in FEATURES.values())
-print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,519 identity/234-link union; historic Atom unchanged.')
+print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,548 identity/272-link union; historic Atom unchanged.')

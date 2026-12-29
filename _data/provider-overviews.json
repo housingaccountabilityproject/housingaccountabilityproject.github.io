@@ -720,7 +720,7 @@
         "FHR"
       ],
       "organizationType": "Nonprofit housing development and management organization",
-      "purpose": "Affordable housing development/management; certain former counseling programs discontinued",
+      "purpose": "Affordable housing development and management. FHR reports ending HUD Housing Counseling, Housing Stability and Navigation, and CCLA support in 2025. Its published portfolio headline describes 182 Tucson homes and 48 Benson homes; the detailed Tucson property figures total 180, leaving a two-home discrepancy. These are provider-reported portfolio figures, not verified occupancy or current availability.",
       "serviceArea": "Tucson and Southern Arizona",
       "recordRegions": [
         "tucson"
@@ -1618,6 +1618,255 @@
       "verifiedDate": "2026-12-28",
       "sourceMethod": "official page read or official record plus earlier verified source",
       "notes": "Separate Pio Decimo program and current intake eligibility; no confidential program address."
+    },
+    {
+      "id": "ORG-AZ-CHRPA",
+      "name": "Community Home Repair Projects of Arizona, Inc.",
+      "aliases": [
+        "CHRPA",
+        "Community Home Repair"
+      ],
+      "organizationType": "Nonprofit",
+      "purpose": "nonprofit home repair and accessibility-modification organization",
+      "serviceArea": "Tucson and Pima County; contract-specific service scopes apply",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "contractor",
+        "named_organization"
+      ],
+      "existingRelationships": 3,
+      "administrativeAddress": "PO Box 26215, Tucson, AZ 85726-6215",
+      "addressLabel": "public mailing address, not project or client location",
+      "addressStatus": "verified_public",
+      "phone": "520-745-2055",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://www.chrpaz.org/",
+      "contactOrIdentitySource": "https://chrpaz.org/Contact-Us.html",
+      "additionalSource": "https://www.chrpaz.org/Services.html",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-SALA",
+      "name": "Southern Arizona Legal Aid, Inc.",
+      "aliases": [
+        "SALA",
+        "Southern Arizona Legal Aid"
+      ],
+      "organizationType": "Independent nonprofit",
+      "purpose": "Independent civil legal aid nonprofit; audited EELS recipient accounting reporter; legal services, not a shelter operator or landlord",
+      "serviceArea": "Pima and Santa Cruz office; nine southern/eastern Arizona counties and separately documented tribal service areas. Pima EELS program relationship only",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "audited_recipient"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "2343 E. Broadway Blvd., Suite 200, Tucson, AZ 85719-6007",
+      "addressLabel": "Administrative office",
+      "addressStatus": "verified_public",
+      "phone": "520-623-9461",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://www.sazlegalaid.org/",
+      "contactOrIdentitySource": "https://www.sazlegalaid.org/connect-with-us/",
+      "additionalSource": "https://www.sazlegalaid.org/about-us/",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-VALLEY",
+      "name": "Green Valley Assistance Services, Inc.",
+      "aliases": [
+        "Valley Assistance Services",
+        "Green Valley Assistance Services"
+      ],
+      "organizationType": "Independent nonprofit",
+      "purpose": "Independent nonprofit benefits/resource and MAP A Plan rent/mortgage assistance organization; named County ESG agreement party and vendor; not a government agency",
+      "serviceArea": "Green Valley/Pima County; separate Tubac/Santa Cruz office. Contract service geography must follow each agreement",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "contractor",
+        "named_organization"
+      ],
+      "existingRelationships": 3,
+      "administrativeAddress": "3950 S. Camino del Heroe, Green Valley, AZ 85614",
+      "addressLabel": "Administrative office",
+      "addressStatus": "verified_public",
+      "phone": "520-625-5966",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": "info@valleyassistanceservices.org",
+      "website": "https://valleyassistanceservices.org/",
+      "contactOrIdentitySource": "https://valleyassistanceservices.org/contact-us/",
+      "additionalSource": "https://valleyassistanceservices.org/about-us/our-locations-service-areas/",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-SOUTH-TUCSON",
+      "name": "City of South Tucson",
+      "aliases": [
+        "City of South Tucson Housing Authority",
+        "South Tucson Housing Authority",
+        "STHA"
+      ],
+      "organizationType": "Municipal government / separately coded public housing agency",
+      "purpose": "Public housing and Housing Choice Voucher administrator under AZ025; City is the municipal auditee. Separate from AZ004 and AZ033.",
+      "serviceArea": "City of South Tucson, Pima County; HUD agency-specific reporting",
+      "recordRegions": [
+        "shared"
+      ],
+      "documentedRecordRoles": [
+        "named_hud_agency"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "1713 S 3rd Ave, South Tucson, AZ 85713",
+      "addressLabel": "Official housing authority administrative office",
+      "addressStatus": "verified_public",
+      "phone": "520-623-8481",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": "stha@southtucson.org",
+      "website": "https://www.southtucsonaz.gov/stha",
+      "contactOrIdentitySource": "https://www.southtucsonaz.gov/stha",
+      "additionalSource": "https://www.southtucsonaz.gov/contact-us",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-TMM",
+      "name": "TMM Family Services, Inc.",
+      "aliases": [
+        "TMM Family Services",
+        "TMMFS"
+      ],
+      "organizationType": "Nonprofit affordable housing/services organization",
+      "purpose": "Named FY25 audited recipient/borrower; distinct City CoC nonloan expenditure and HOME continuing loan accounting",
+      "serviceArea": "Tucson/Pima local operations; only specific source-scoped pass-through jurisdiction, no attribution of all organization spending to Pima",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "audited_recipient"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "1550 N Country Club Rd, Tucson, AZ 85716",
+      "addressLabel": "Provider explicitly labels administration offices; appointment required, not emergency shelter or residential location",
+      "addressStatus": "verified_public",
+      "phone": "520-322-9557",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": "reception2@tmmfs.org",
+      "website": "https://tmmfs.org/",
+      "contactOrIdentitySource": "https://tmmfs.org/contact/",
+      "additionalSource": "https://tmmfs.org/about/",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-TOKA",
+      "name": "Tohono O’odham Ki:Ki Association",
+      "aliases": [
+        "TOKA",
+        "Tohono Oodham KiKi Association"
+      ],
+      "organizationType": "Distinct tribally designated housing entity (TDHE), not the sovereign Nation or development LLC",
+      "purpose": "Named federal grantee and tribal housing administrator; distinct award events and federal outlay fields",
+      "serviceArea": "Tribal-wide/multi-county; federal award-level place Sells, Pima County; distribution among counties not verified",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "named_organization"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "PO Box 790, Sells, AZ 85634",
+      "addressLabel": "Official organizational mailing address; no residence or project site",
+      "addressStatus": "verified_public",
+      "phone": "520-383-2202",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://tokahousing.org/",
+      "contactOrIdentitySource": "https://tokahousing.org/contact-us/",
+      "additionalSource": "https://www.hud.gov/sites/dfiles/PIH/documents/Tribe-TDHE-Contact-List.pdf#page=79",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-TUCSON-IDA",
+      "name": "Tucson Industrial Development Authority",
+      "aliases": [
+        "Tucson IDA"
+      ],
+      "organizationType": "Government-affiliated financing entity; separate from Pima IDA and municipal City government",
+      "purpose": "Issuer-reported tax-exempt bond issuance for Tucson House; not direct housing operator",
+      "serviceArea": "Tucson project/City financing jurisdiction",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "project_partner"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "600 S Meyer Ave, Tucson, Arizona",
+      "addressLabel": "Official organization office footer; ZIP not independently stated, not guessed",
+      "addressStatus": "partial",
+      "phone": null,
+      "phoneLabel": null,
+      "phoneStatus": "not_verified",
+      "generalEmail": "admin@tucsonida.org",
+      "website": "https://www.tucsonida.org/",
+      "contactOrIdentitySource": "https://www.tucsonida.org/about",
+      "additionalSource": "https://www.tucsonida.org/post/tucson-house-welcomes-residents-to-newly-remodeled-apartments",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
+    },
+    {
+      "id": "ORG-AZ-HUDSON-HOUSING",
+      "name": "Hudson Housing Capital LLC",
+      "aliases": [
+        "Hudson Housing Capital"
+      ],
+      "organizationType": "Private affordable-housing financing/investment firm",
+      "purpose": "Self-reported financing collaborator in Tucson House closing; precise project investment affiliate/instrument held",
+      "serviceArea": "National firm; Tucson House is documented local project connection. HQ in New York, not local office or service eligibility",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "project_partner"
+      ],
+      "existingRelationships": 1,
+      "administrativeAddress": "630 Fifth Avenue, 28th Floor, New York, NY 10111",
+      "addressLabel": "Official headquarters, outside Pima; no local address asserted",
+      "addressStatus": "verified_public",
+      "phone": "212-218-4488",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://hudsonhousing.com/",
+      "contactOrIdentitySource": "https://hudsonhousing.com/contact",
+      "additionalSource": "https://hudsonhousing.com/legal",
+      "verifiedDate": "2026-12-28",
+      "sourceMethod": "Official sources in the December 28 provider review",
+      "notes": ""
     }
   ]
 }

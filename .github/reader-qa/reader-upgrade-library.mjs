@@ -64,6 +64,7 @@ try {
     ['Maricopa County Assessor','https://mcassessor.maricopa.gov/'],
     ['Maricopa County Recorder','https://recorder.maricopa.gov/recorder/'],
     ['602-262-6811','tel:+16022626811'],
+    ['City records directory','#city-records-directory'],
   ];
   for (const [region, edition, first, browse, funding] of [
     ['tucson','/tucson.html','/reports/tucson-housing-funding-outcomes-2026.html','Browse Tucson & Pima County','/funding-explorer.html'],
@@ -87,7 +88,9 @@ try {
           return hrefs.length-new Set(hrefs).size;
         });
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
-        assert.equal(await page.locator('main a:not(#official-phoenix-records a):not([href="https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf"]):not([href="funding-explorer.html#adoh-q1-2027-tucson"]):not([href="phoenix/records.html#adoh-q1-2027-phoenix"])').count(),25,
+        assert.deepEqual(await page.locator('.hap-choice a:not(.hap-action)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+          ["search.html#hap-search=%7B%22version%22%3A1%2C%22surface%22%3A%22unified-search%22%2C%22state%22%3A%7B%22q%22%3A%22EFSP%22%2C%22region%22%3A%22%22%2C%22type%22%3A%22%22%2C%22year%22%3A%22%22%2C%22program%22%3A%22%22%2C%22stage%22%3A%22%22%2C%22facet%22%3A%22%22%2C%22subject%22%3A%22%22%2C%22page%22%3A1%2C%22size%22%3A6%7D%7D", "search.html#hap-search=%7B%22version%22%3A1%2C%22surface%22%3A%22unified-search%22%2C%22state%22%3A%7B%22q%22%3A%22%5C%22Operating%20Fund%5C%22%22%2C%22region%22%3A%22%22%2C%22type%22%3A%22%22%2C%22year%22%3A%22%22%2C%22program%22%3A%22%22%2C%22stage%22%3A%22%22%2C%22facet%22%3A%22%22%2C%22subject%22%3A%22%22%2C%22page%22%3A1%2C%22size%22%3A6%7D%7D", "december-evidence.html#archive"], 'two exact Search filters and archive');
+        assert.equal(await page.locator('main a:not(.hap-choice a:not(.hap-action)):not(#official-phoenix-records a):not([href="https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf"]):not([href="funding-explorer.html#adoh-q1-2027-tucson"]):not([href="phoenix/records.html#adoh-q1-2027-phoenix"])').count(),25,
           'Preserve all original Library destinations');
         assert.deepEqual(await page.locator('main a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).filter(href=>href==='https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf'||href==='funding-explorer.html#adoh-q1-2027-tucson'||href==='phoenix/records.html#adoh-q1-2027-phoenix')),
           ['https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf','funding-explorer.html#adoh-q1-2027-tucson','phoenix/records.html#adoh-q1-2027-phoenix'], 'exact three reviewed ADOH Library destinations');
@@ -105,10 +108,10 @@ try {
           ['library-by-region','official-phoenix-records-title','library-reports','library-reference','']);
         const recent=page.getByRole('region',{name:'Historical counts and recent evidence',exact:true});
         assert.equal(await recent.getByRole('heading',{level:2}).innerText(),'Historical counts and recent evidence');
-        assert.deepEqual(await recent.locator('a').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('href')])),
-          decemberReports,'exactly the two approved December report destinations');
+        assert.deepEqual(await page.locator('section[aria-label="Historical counts and recent evidence"] a, .hap-choice .hap-action').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('href')])),
+          [...decemberReports].reverse(),'exactly the two approved December report destinations');
         for(const [name,target]of decemberReports){
-          const link=recent.getByRole('link',{name,exact:true});
+          const link=(target==='december-evidence.html'?page.locator('.hap-choice'):recent).getByRole('link',{name,exact:true});
           assert(await link.isVisible());
           await link.focus();
           assert(await link.evaluate(a=>a.matches(':focus-visible')),'New report link has visible keyboard focus');
