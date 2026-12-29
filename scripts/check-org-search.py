@@ -19,6 +19,12 @@ OLD_ARCHIVES = {'research-updates-archive.html',
                 *(f'research-updates-archive-{n}.html' for n in range(2, 7))}
 CURRENT_ARCHIVE = 'archive-tucson.html'
 RETIRED_ROUTES = {'watch-phoenix.html', 'watch-tucson.html', 'search-all.html'}
+FEATURE_ARTICLES = {
+    '2026-12-28-pima-safr-contract.html',
+    '2026-12-28-pima-affordable-portfolio.html',
+    '2026-12-28-maricopa-cdbg-audit.html',
+    '2026-12-28-phoenix-rio-fresco.html',
+}
 TEST_EXPECTATION_BASE = 'f5935cd29716452c9db5691669b9dab13aa69d09'
 HOMEPAGE_RELEASE_BASE = '1c9d6146757bc03c358cdfb01c7f260b46a82264'
 HOMEPAGE_RELEASE_PATHS = {
@@ -158,6 +164,14 @@ def main():
             rows.append({'file': name, 'canonical': current})
     assert set(redirects) == OLD_ARCHIVES
     assert html.parse(str(output / CURRENT_ARCHIVE)).xpath('//*[@id="archived-updates"]')
+    # The frozen migration inventory above still pins its 35 historical
+    # canonicals. Admit only the four separately reviewed new feature routes.
+    for name in sorted(FEATURE_ARTICLES):
+        expected_url = ORIGIN + '/' + name
+        assert (ROOT / name).is_file() and (output / name).is_file(), ('Feature route missing', name)
+        assert canonical((ROOT / name).read_bytes()) == expected_url, ('Feature source canonical', name)
+        assert canonical((output / name).read_bytes()) == expected_url, ('Feature output canonical', name)
+        rows.append({'file': name, 'canonical': expected_url})
     canonical_urls = {r['canonical'] for r in rows}
     # Only the Phoenix compatibility entry shares another page's canonical.
     assert len(canonical_urls) == len(rows) - 1 == len(new_urls)
