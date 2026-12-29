@@ -54,6 +54,13 @@ def entries(raw, root=ROOT):
         title = clean(headings[0].text_content())
         paragraphs = node.xpath('./p[not(contains(concat(" ",normalize-space(@class)," ")," meta "))]')
         summary = textwrap.shorten(clean(paragraphs[0].text_content()), width=330, placeholder='…') if paragraphs else title
+        if node.get('id') == 'pima-rural-csbg-faq-2026-12-02':
+            # Keep the dated article intact. Both summary lists use the reviewed Search text.
+            assert hashlib.sha256(summary.encode()).hexdigest() == 'c4a6c2cbe4e0485254f51f1afa1aab64e121d8bb7320c23388b1640e52de8cd0'
+            catalog = json.loads((root / 'data/category-search.json').read_text())['records']
+            card, = [r for r in catalog if r['key'] == 'tucson:research-updates.html#' + node.get('id')]
+            summary, = card['summary']
+            assert hashlib.sha256(summary.encode()).hexdigest() == '37c4ec1c85e6796f14e9ba86ccf926bed4abb572a39f82d0771d38a770c300f9'
         result[node.get('id')] = {'id': node.get('id'), 'title': title,
                                  'date_label': clean(meta[0].text_content()) if meta else 'Original article dates and sources are retained in full.',
                                  'summary': summary}

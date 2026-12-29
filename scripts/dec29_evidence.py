@@ -14,7 +14,7 @@ def approved():
  data=(ROOT/'_data/dec29-reviewed-evidence.json').read_bytes()
  assert hashlib.sha256(data).hexdigest()==INPUT_SHA256,'unreviewed December 29 evidence input'
  return json.loads(data)
-def apply_records(rows):
+def apply_records(rows, archive=None):
  t=approved();result={r['key']:r for r in rows};assert len(result)==len(rows)==2360
  for c in t['changes']:
   key=c['key'];assert result.get(key)==c['before'],('December 29 predecessor changed',key)
@@ -24,7 +24,7 @@ def apply_records(rows):
    assert c['after']['type']=='Sources' and not c['after']['filterPrograms'] and not c['after']['filterSourceTypes']
   result[key]=copy.deepcopy(c['after'])
  assert len(result)==2405 and len(t['changes'])==63
- verify_archive()
+ verify_archive(archive)
  return list(result.values())
 def restore_records(rows):
  t=approved();core=len(rows)==2405
@@ -36,8 +36,9 @@ def restore_records(rows):
   else:result[c['key']]=c['before']
  assert pin(list(result.values()))==t['beforeCoreSHA256'if core else 'beforeRecordsSHA256'],'Search predecessor changed'
  return list(result.values())
-def verify_archive():
- t=approved();data=(ROOT/'december-evidence.html').read_bytes()
+def verify_archive(data=None):
+ t=approved()
+ if data is None:data=(ROOT/'december-evidence.html').read_bytes()
  assert hashlib.sha256(data).hexdigest()==t['archiveSHA256'],'changed December evidence archive'
  doc=html.fromstring(data);ids=doc.xpath('//*[@id]/@id');assert len(ids)==len(set(ids))
  for c in t['changes']:
@@ -46,9 +47,9 @@ def verify_archive():
   assert {p['url']for p in r['citations']if p['label']!='December 29 evidence supplement • exact cited sources and qualifications'}<=set(el.xpath('.//a/@href'))
  return doc
 
-def historical_archive():
+def historical_archive(data=None):
  """Check final bytes first, then run old source assertions on their exact predecessor articles."""
- t=approved();doc=verify_archive()
+ t=approved();doc=verify_archive(data)
  for sid,prior in t['previousArchiveArticles'].items():
   el,=doc.xpath('//*[@id=$id]',id=sid);el.getparent().replace(el,html.fromstring(prior))
  return doc

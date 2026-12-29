@@ -1867,6 +1867,68 @@
       "verifiedDate": "2026-12-28",
       "sourceMethod": "Official sources in the December 28 provider review",
       "notes": ""
+    },
+    {
+      "id": "ORG-AZ-PPEP",
+      "name": "Portable Practical Educational Preparation, Inc.",
+      "aliases": [
+        "PPEP",
+        "PPEP, Inc."
+      ],
+      "organizationType": "Rural assistance provider",
+      "purpose": "Rental and mortgage assistance, utility assistance and navigation reported for rural Pima County. County expense postings are reported separately.",
+      "serviceArea": "Rural Pima assistance; statewide activity separately scoped.",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "service_provider",
+        "named_payee"
+      ],
+      "existingRelationships": 2,
+      "administrativeAddress": "802 E. 46th Street, Tucson, AZ 85713, United States",
+      "addressLabel": "Administration Office",
+      "addressStatus": "verified_public",
+      "phone": "520-622-3553",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://ppep.org/",
+      "contactOrIdentitySource": "https://ppep.org/contactppep/",
+      "additionalSource": "https://ppep.org/wp-content/uploads/2024/11/Notice-of-Nondiscrimination-2025.pdf#page=1",
+      "verifiedDate": "2026-12-29",
+      "sourceMethod": "Official contacts and identity sources reviewed December 29, 2026",
+      "notes": "PPEP Foundation, PMHDC and other affiliates remain separate."
+    },
+    {
+      "id": "ORG-AZ-ISDA",
+      "name": "International Sonoran Desert Alliance",
+      "aliases": [
+        "ISDA"
+      ],
+      "organizationType": "County service contractor",
+      "purpose": "One Stop navigation, assistance and home repair in Ajo. County authorizations and the organization’s annual results cover different scopes.",
+      "serviceArea": "Ajo-centered Pima contract scopes; broader Sonoran Desert regional mission does not establish grant geography.",
+      "recordRegions": [
+        "tucson"
+      ],
+      "documentedRecordRoles": [
+        "contractor"
+      ],
+      "existingRelationships": 2,
+      "administrativeAddress": "38 N. Plaza St., Ajo, AZ 85321, United States",
+      "addressLabel": "Main Office",
+      "addressStatus": "verified_public",
+      "phone": "520-387-3570",
+      "phoneLabel": "General office",
+      "phoneStatus": "verified_public",
+      "generalEmail": null,
+      "website": "https://www.isdanet.org/",
+      "contactOrIdentitySource": "https://www.isdanet.org/contact",
+      "additionalSource": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ATHJDzctEKlPzxBlBvRazGsVDYOQb2lS1Bnq9UyMt7vjgOcrZJX3s01jno%C3%81U9VCjoVwh43hTZvOa%C3%89bspxAN87rk%3D/#page=3",
+      "verifiedDate": "2026-12-29",
+      "sourceMethod": "Official contacts and identity sources reviewed December 29, 2026",
+      "notes": "Mailing address · PO Box 687, Ajo, AZ 85321, United States. Ajo is service locality, not a second entity; tribal communities and County funder remain distinct."
     }
   ]
 }

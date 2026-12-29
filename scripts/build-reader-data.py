@@ -42,6 +42,16 @@ for rel in TUCSON_PAGES:
    node.drop_tree()
  # The guest opinion is a related link, not a new research/search record.
  if rel == 'research-updates.html':
+  # In the older search index only, mirror the approved summary from the
+  # permanent archive. Preserve the dated article, its FAQ and all links.
+  rural_id='pima-rural-csbg-faq-2026-12-02'
+  lead,=main.xpath('.//article[@id=$id]/p[not(@class)][1]',id=rural_id)
+  archive=html.parse(str(ROOT/'archive-tucson.html'))
+  summary,=archive.xpath('//*[@data-update-summary=$id]//div[@class="update-disclosure"]/p[1]',id=rural_id)
+  assert len(lead)==len(summary)==0
+  assert lead.text=='Pima County’s rural Community Services Block Grant solicitation accepts proposals from eligible organizations through December 21, 2026, at 11:59 p.m. Arizona time. The County lists a separate noon deadline that day for questions.'
+  assert summary.text=='Submissions from eligible organizations for Pima County’s rural Community Services Block Grant were due December 21, 2026, at 11:59 p.m. Tucson time. Inquiries were due at noon that day. No reopening has been verified.'
+  lead.text=summary.text
   article=main.xpath('//*[@id="desert-cove-approvals-2026-11-19"]')[0]
   for node in list(article)[-4:]:
    if node.tag != 'p': raise AssertionError('Unexpected Desert Cove related-opinion placement')

@@ -68,9 +68,9 @@ index=(ROOT/'assets/unified-search-data.js').read_text()
 rows=json.JSONDecoder().raw_decode(index.split('window.HAP_UNIFIED_RECORDS=',1)[1])[0]
 passages=json.JSONDecoder().raw_decode(index.split('window.HAP_PUBLIC_PASSAGES=',1)[1])[0]['cards']
 reg=json.JSONDecoder().raw_decode((ROOT/'assets/provider-registry.js').read_text().split('window.HAP_PROVIDER_REGISTRY=',1)[1])[0]
-assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2405,128,60,325,240)
+assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2443,128,62,407,304)
 assert not any(any(item['path'] in x.get('url','') for item in FEATURES.values()) for x in rows)
 assert (ROOT/'feed.xml').read_bytes()==subprocess.check_output(['git','show','HEAD:feed.xml'],cwd=ROOT)
 sitemap=(ROOT/'sitemap.xml').read_text()
 assert all(sitemap.count('https://housingaccountabilityproject.org/'+item['path'])==1 for item in FEATURES.values())
-print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,593 identity/325-link union; historic Atom unchanged.')
+print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,633 identity/407-link union; historic Atom unchanged.')

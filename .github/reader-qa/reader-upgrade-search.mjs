@@ -14,8 +14,14 @@ import { verifyPITPrintGraphics } from './pit-print-graphics.mjs';
 const dec29Bytes=readFileSync(new URL('./dec29-search-fixture.json',import.meta.url));
 assert.equal(createHash('sha256').update(dec29Bytes).digest('hex'),'69daf341a2fc71f90a5fdbd3a55cc6bdc3bef1fb59cc501392f4446c68b88143','exact independently reviewed December 29 Search fixture');
 const dec29=JSON.parse(dec29Bytes);
-const decemberCoreCount=preDec29CoreCount+45;
-assert.equal(decemberCoreCount,dec29.core);
+assert.equal(preDec29CoreCount+45,dec29.core);
+const post212Bytes=readFileSync(new URL('./post212-search-fixture.json',import.meta.url));
+assert.equal(createHash('sha256').update(post212Bytes).digest('hex'),'521a9bce489e35858d56e175a6abd09fca887412180d72051bfb305858ea6c9a','exact post-212 Search fixture');
+const post212=JSON.parse(post212Bytes);
+const decemberCoreCount=dec29.core+38;
+assert.equal(decemberCoreCount,post212.core);
+assert.deepEqual(post212.tucsonHouseIds.filter(id=>dec29.tucsonHouseIds.includes(id)),dec29.tucsonHouseIds,
+  'retained December 29 Tucson House matches in reviewed order');
 // Verify the reviewed Q1 legacy sections before projecting the unchanged historical
 // destination fixture. These are section URLs, not six new Unified Search identities.
 function verifyQ1LegacySections(current) {
@@ -179,9 +185,9 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the reviewed December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:662, dated:547,
-   term:'Tucson House', ids:["SRC-111", "SRC-109", "tucson-house-community-services-2026-11-19", "project-pub-005", "SRC-110", "TUC-D23-HTFQ1-917-26", "TUC-PROP-ERA-TUCSON-PIMA-2021-25", "TUC-PROP-HUD-PICTURE-2025-PIMA", "TUC-PIT-REPORT", "SRC-D22-TUC-300-STRATEGY", "TUC-PROP-HCD-CY2025-ASSISTANCE", "TUC-PROP-SERI-384448-TPN-042365", "TUC-PROP-MDOT-CITY-20261029", "TUC-PROP-WATER-CHRPA-REPAIRS-2021", "TUC-PROP-R24129-FY27", "SRC-115", "TUC-PROP-YOTO-THAP-TUCSON-2026", "county-price-funding-2026", "Q-012", "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228", "TUC-A24-ANGELS-2026", "AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL", "TUC-PROP-CHRPA-WATER-REPAIRS-FY25", "TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27", "SRC-101", "TUC-PROP-CIC-ERA-2020-22", "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26", "county-price-records-2026", "county-housing-funding-2026-11-08", "TUC-A24-PC13-2025", "TUC-PROP-DIRECT-PIMA-CDBG-POSTINGS", "FUND-PUB-006", "TUC-PROP-ESPERANZA-VA-TRANSITIONAL-FY2022", "SRC-083", "TUC-PROP-DIRECT-SERI-HUD-HEALTHY-HOMES", "FUND-PUB-005", "federal-allocations-2026", "TUC-A24-ICS-FY26", "lariat-village", "limberlost-family-flats", "payments-projects-outcomes-2026-11-07", "records-clarified-2026-11-07", "verified-funding-2026-11-05", "SRC-106", "TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26", "County FY27 Q1 memo", "TUC-A24-OFS-FY25", "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE", "TUC-PROP-PCOA-OAHMP-AZLHM0077-24", "AZ-PROP-DES-PIMA-CAN-SFY26-27", "TUC-PROP-PIMA-ERAP-EELS-2023", "SRC-126", "TUC-PROP-PIMA-STCER-2026-R1-R2", "TUC-A24-OPCS-PILOT-2021", "TUC-A24-OPCS-RAND-2026", "SRC-127", "SRC-121", "SRC-120", "TUC-PROP-PIMA-OA-FY27", "county-housing-fy27-q1-2026-11-06", "pima-heat-relief-budget-2026-11-19", "SRC-D21D-PRIM-PAV", "TUC-PROP-PRIMAVERA-990-SCHI-FY25", "SRC-023", "privacy-correction-2026-11-06", "rincon-manor-phase-i", "TUC-D23-HTFQ1-920-24", "TUC-PROP-SAAF-FY25-AUDITED-HUD", "AZ-A24-PHA-20261227", "TUC-D16-SHTF-27-MAGNOTTO", "TUC-D16-HTF-568-24", "TUC-D16-HTF-503-26", "sugar-hill-on-stone", "talavera-apartments", "the-safford", "AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS", "AZ-PROP-TOKA-APR-FY2024", "TUC-PROP-TPCH-STELLA-FY25-PATHWAYS", "TUC-PROP-VALLEY-IRS-2023-25", "TUC-PROP-VALLEY-CSBG-2024-26", "Q-016", "additional-record-questions-2026", "Q-004", "county-questions-fy27-q1", "Q-003", "upcoming-housing-measures-2026-11-07"]},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1714, dated:1488,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:682, dated:567,
+   term:'Tucson House', ids:post212.tucsonHouseIds},
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1726, dated:1500,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -404,7 +410,7 @@ try {
       const shared=await index(page,'shared');
       const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id)
         .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025","AZ-SRC-SLFRF-20260930","AZ-PROP-SOLARI-FY2025-H2O",
-          "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026","AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA"]);
+          "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026","AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA",...post212.newShared]);
       assert.deepEqual(shared.map(r=>r.id).sort(),['SRC-D16-HTFQ3','SRC-D16-LIHTC2026','SRC-D16-SHTF2627',shelterId,...addedShared].sort());
       assert(shared.filter(r=>!addedShared.includes(r.id)).every(r=>r.region==='Arizona — both regions' && r.years.length));
       assert(shared.every(r=>r.years.length));
@@ -582,7 +588,7 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total+29+(await publicCards(page,scope)).length);
+      assert.equal(await count(page),total+35+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);

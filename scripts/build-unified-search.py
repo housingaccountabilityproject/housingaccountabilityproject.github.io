@@ -490,7 +490,9 @@ cray['locator']=cray['citations'][0]['label']='City of Tucson · Craycroft Tower
 # Index the published county reports, keeping their existing table and narrative
 # as the reader destinations. Do not import correspondence or table amounts.
 from dec29_evidence import historical_archive, apply_records
-county_page = historical_archive()
+import post212_evidence
+prior_archive = post212_evidence.predecessor_archive()
+county_page = historical_archive(prior_archive)
 def add_county_report(scope, sid, anchor, url, **fields):
     section, = county_page.xpath('//*[@id=$id]', id=anchor)
     assert url in section.xpath('.//a/@href'), sid
@@ -585,7 +587,8 @@ for item in reviewed_sources['additions']:
     rows.append(row)
 
 # Apply the exact approved December 29 record versions after the historical source checks.
-rows=apply_records(rows)
+rows=post212_evidence.original_notices(rows)
+rows=post212_evidence.apply_records(apply_records(rows, prior_archive))
 
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):
