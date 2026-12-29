@@ -97,7 +97,7 @@ assert.equal(digest(decemberAdditions),'86a8b7a25cc9885bc652a7f49f8f2e3f3c2b0e05
 assert.deepEqual(['Funding','Sources','Findings'].map(type=>decemberAdditions.filter(row=>row.type===type).length),[53,24,3]);
 assert.deepEqual(['tucson','phoenix','shared'].map(scope=>decemberAdditions.filter(row=>row.scope===scope).length),[30,40,10]);
 // Compatibility export used by reader QA: current reviewed inventory count.
-export const decemberCoreCount=adohCoreCount+3+49;
+export const decemberCoreCount=adohCoreCount+3+72;
 
 export function verifyDecemberInventory(rows) {
  rows=predecessorBeforeADOH(rows);

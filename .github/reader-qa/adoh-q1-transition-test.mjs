@@ -7,7 +7,7 @@ const rows=parse(readFileSync(new URL('../../assets/unified-search-data.js',impo
 assert.equal(verifyDecemberInventory(rows).length,2177);
 const before=predecessorBeforeADOH(rows);
 assert.equal(before.length,2257);
-assert.equal(rows.length+128,2444);
+assert.equal(rows.length+128,2467);
 assert.deepEqual(rows.filter(r=>r.pitReport),before.filter(r=>r.pitReport),'PIT cards unchanged in full');
 assert.equal(rows.find(r=>r.id==='PHX-D16-HTF-538-25').lead,'$55,248.53');
 const mutations=[
@@ -43,8 +43,10 @@ const mutations=[
  ['PIT card omitted in place',r=>{r[r.findIndex(x=>x.id==='PHX-PIT-REPORT')]=structuredClone(r[0]);}],
  ['PIT alias changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').recordAliases.push('UNREVIEWED');}],
  ['PIT year changed',r=>{r.find(x=>x.id==='PHX-PIT-REPORT').years=[2027];}],
+ ['P7 expense changed',r=>{r.find(x=>x.id==='TUC-PROP-EMERGE-PIMA-FY26-EXPENSES').desc+=' Cleared payment verified.';}],
+ ['P7 citation changed',r=>{r.find(x=>x.id==='TUC-PROP-EL-CAMINO-PO2500034691').citations[0].url='https://example.invalid/';}],
 ];
 for(const [label,mutate] of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');}
-const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2444,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2467,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
 console.log(JSON.stringify(result));

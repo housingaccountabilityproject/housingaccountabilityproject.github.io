@@ -259,8 +259,10 @@ coc_home = html.parse(str(ROOT / 'index.html'))
 coc_home_feature = coc_home.xpath('//main/section[@aria-labelledby="featured-coc-court-tracker-title"]')
 assert len(coc_home_feature) == 1
 coc_home_feature = coc_home_feature[0]
-assert 'city-home-hero' in coc_home_feature.getprevious().get('class', '').split()
-assert coc_home_feature.getnext().get('id') == 'research-areas'
+assert coc_home_feature.getprevious().get('id') == 'featured-pima-safr'
+assert 'city-home-hero' in coc_home_feature.getprevious().getprevious().get('class', '').split()
+assert coc_home_feature.getnext().get('id') == 'featured-pima-portfolio'
+assert coc_home_feature.getnext().getnext().get('id') == 'research-areas'
 assert coc_home_feature.xpath('.//h2/text()') == ['The $1.3 Billion Fight Over Homelessness Funding']
 assert coc_home_feature.xpath('./p[2]/text()') == ['A federal judge struck down HUD’s plan to give certain new projects first shot at $1.3 billion. See who was competing, why the rule mattered to programs that keep people housed, and what Arizona communities are watching next.']
 assert coc_home_feature.xpath('.//a/strong/text()') == ['Read the Arizona funding explainer']
@@ -888,7 +890,7 @@ for story in stories.values():
             content = ' '.join(nodes[0].text_content().split())
             for paragraph in [story['summary'][0], *story['caveats']]:
                 assert paragraph in content, ('Lost qualification', path, story['key'])
-        if story['illustration']:
+        if story['illustration'] and placement == 'lead':
             doc = html.parse(str(ROOT / (region + '.html')))
             image = doc.xpath('//figure//img')[0]
             assert image.get('alt') == story['illustration']['alt']
@@ -898,18 +900,20 @@ for story in stories.values():
 # Exercise one-entry management in memory. No synthetic story or new evidence
 # is written to any page, asset, index, feed or sitemap.
 changed = deepcopy(stories)
-changed['tucson-house']['placements']['tucson'] = 'archive'
+changed['pima-safr']['placements']['tucson'] = 'archive'
 changed['county-housing-funding']['placements']['tucson'] = 'lead'
 front = html.fromstring(api['front'](changed, 'tucson'))
 archive = html.fromstring(api['archive'](changed, 'tucson'))
 assert front.xpath('//article[@class="lead"]/@data-story') == ['county-housing-funding']
-assert not front.xpath('//*[@data-story="tucson-house"]')
+assert not front.xpath('//*[@data-story="pima-safr"]')
+assert len(archive.xpath('//*[@data-story="pima-safr"]')) == 1
 assert len(archive.xpath('//*[@data-story="tucson-house"]')) == 1
 changed['tucson-final-report']['placements']['tucson'] = 'archive'
 assert not html.fromstring(api['front'](changed, 'tucson')).xpath('//*[@data-story="tucson-final-report"]')
 assert len(html.fromstring(api['archive'](changed, 'tucson')).xpath('//*[@data-story="tucson-final-report"]')) == 1
 
-outputs = ['index.html', *api['NEW_PAGES']]
+outputs = ['index.html', 'sitemap.xml', *api['NEW_PAGES'],
+           *(item['path'] for item in api['feature_editorial'].FEATURES.values())]
 snapshots = {p: (ROOT / p).read_bytes() for p in outputs}
 api['build'](stories)
 assert all((ROOT / p).read_bytes() == snapshots[p] for p in outputs), 'Nondeterministic edition output'

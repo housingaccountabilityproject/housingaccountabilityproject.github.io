@@ -11,6 +11,7 @@ import json
 import re
 import sys
 from lxml import html
+import feature_editorial
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://housingaccountabilityproject.github.io/'
@@ -61,7 +62,17 @@ def load_stories(path=CATALOG_PATH):
         placements = entry['placements']
         assert placements and all(r in REGIONS and p in ('lead', 'reading', 'watch', 'archive') for r, p in placements.items()), key
         record = RECORDS.get(entry.get('recordKey'))
-        if 'recordKey' in entry:
+        if 'featureKey' in entry:
+            item = feature_editorial.FEATURES[entry['featureKey']]
+            assert entry['featureKey'] == key and placements == {item['region']: item['placement']}, key
+            source = item['path']
+            node = target(source)
+            assert node.get('id') == 'main' and node.xpath('.//article[@id=$id]', id='feature-'+key), key
+            story = dict(title=item['title'], summary=[item['teaser']], caveats=[item['qualifier']],
+                         label=item['label'], sources=feature_editorial.citations((ROOT / item['markdown']).read_text()),
+                         key=key, source=source, recordKey=None)
+            assert story['sources'] and all(s['url'].startswith('https://') for s in story['sources']), key
+        elif 'recordKey' in entry:
             assert record is not None, ('Unpublished or unknown record', key)
             assert not record.get('publicationPending'), key
             assert all(r in record.get('regionalScopes', [record['scope']]) for r in placements), ('Region mismatch', key)
@@ -96,8 +107,8 @@ def load_stories(path=CATALOG_PATH):
             target(story['related']['url'])
         if story['illustration']:
             allowed_illustrations = {
-                ('findings.html#f-012', 'tucson', 'lead'): 'assets/tucson-house-arizona.webp',
-                ('phoenix/housing-help.html#resource-wvhac', 'phoenix', 'lead'): 'assets/editorial/surprise-west-valley-sketch.webp',
+                ('findings.html#f-012', 'tucson', 'archive'): 'assets/tucson-house-arizona.webp',
+                ('phoenix/housing-help.html#resource-wvhac', 'phoenix', 'archive'): 'assets/editorial/surprise-west-valley-sketch.webp',
             }
             assert len(placements) == 1
             region, placement = next(iter(placements.items()))
@@ -151,11 +162,12 @@ def source_details(story):
     return '<details class="story-sources"><summary>Sources &amp; full reporting</summary><p>' + link(story['source'], story['label']) + '</p><ul>' + citations + '</ul></details>'
 
 
-def teaser(story, *, deduplicate=False):
+def teaser(story, *, deduplicate=False, stable_anchor=False):
     # Keep distinct story and record destinations, including their anchors.
     record_cta = '' if deduplicate and local(story['destination']) == local(story['source']) else link(
         story['source'], 'Read the record & qualifications', 'storylink')
-    return f'<article data-story="{story["key"]}"><p class="meta">{escape(story["label"])}</p><h3>{link(story["destination"], story["title"])}</h3><p>{escape(story["summary"][0])}</p><details class="story-sources"><summary>Full context &amp; qualifications</summary><div>{''.join('<p>'+escape(p)+'</p>' for p in story['caveats'])}</div></details>{record_cta}</article>'
+    anchor = f' id="{story["key"]}"' if stable_anchor else ''
+    return f'<article{anchor} data-story="{story["key"]}"><p class="meta">{escape(story["label"])}</p><h3>{link(story["destination"], story["title"])}</h3><p>{escape(story["summary"][0])}</p><details class="story-sources"><summary>Full context &amp; qualifications</summary><div>{''.join('<p>'+escape(p)+'</p>' for p in story['caveats'])}</div></details>{record_cta}</article>'
 
 
 def front(stories, region):
@@ -201,7 +213,11 @@ def front(stories, region):
         additional_reading = '<article><p class="meta">Goodyear · CDBG action plan</p><h3>' + link(goal, 'Goodyear plans home repairs and legal help for renters') + '</h3></article>'
     help_box = ('<aside class="landing-help"><p class="kicker">Need housing help?</p><h2>Find local help</h2>'
                 '<p>Start with local shelter, rental or eviction resources. HAP does not take housing applications.</p>'
-                + link(help_path, 'Open Housing Help', 'landing-help-link') + '</aside>')
+                + link(help_path, 'Open Housing Help', 'landing-help-link')
+                + '<p class="landing-archived-lead">' + link(
+                    'archive-' + region + '.html#' + ('tucson-house' if is_tucson else 'approved-nov19-02'),
+                    'Earlier dated story: ' + ('Tucson House' if is_tucson else 'Surprise shelter guidance'))
+                + '</p></aside>')
     if art:
         art = '<details class="landing-illustration"><summary>Story illustration or related record</summary>' + art + '</details>'
     content = intro + '<section aria-labelledby="latest"><div class="bar"><span id="latest">Lead Story</span></div><div class="storygrid">' + lead_body + '<div>' + help_box + art + '</div></div></section>'
@@ -229,11 +245,13 @@ def front(stories, region):
             visible.append(f'<article data-story="{escape(story["key"],quote=True)}"><h3>{link(url,label)}</h3><p>{escape(note)}</p><details class="story-sources"><summary>Full context</summary>{full}</details>{sources}</article>')
         else:
             visible.append(f'<article><h3>{link(url,label)}</h3><p>{escape(note)}</p></article>')
+    feature_reading = [s for s in reads if s['key'] in ('pima-portfolio', 'phoenix-rio-fresco')]
+    assert len(feature_reading) == 1, region
     legacy = ('<article class="federal-policy-update">' + coc_link + '</article>' + oversight_link + additional_reading + craycroft_followup
-              + ''.join(teaser(story,deduplicate=True) for story in reads if local(story['destination']) not in {local(u) for u in selected_urls}))
+              + ''.join(teaser(story,deduplicate=True) for story in reads if story not in feature_reading and local(story['destination']) not in {local(u) for u in selected_urls}))
     content += ('<section class="news" id="keep-reading"><header class="section-head landing-section-heading"><h2>Keep Reading</h2>'
                 + link('archive-' + region + '.html','Browse the archive','storylink')
-                + '</header><div class="landing-reading">' + ''.join(visible) + '</div>'
+                + '</header><div class="landing-reading">' + ''.join(teaser(s,deduplicate=True) for s in feature_reading) + ''.join(visible) + '</div>'
                 + '<details class="landing-earlier"><summary>More from this edition</summary>' + legacy + '</details></section>')
     content += ('<section class="following landing-watch"><header class="section-head"><h2>Things We’re Following</h2>'
                 '<p>Open questions already in the published research. These are evidence gaps, not findings of wrongdoing.</p></header>'
@@ -283,7 +301,10 @@ def tucson_archive_updates(records):
 
 
 def archive(stories, region):
-    highlights = '<div class="news">' + ''.join(teaser(s, deduplicate=True) for s in picks(stories, region, 'lead', 'reading', 'archive')) + '</div>'
+    selected = picks(stories, region, 'lead', 'reading', 'archive')
+    recent = [s for s in selected if s['key'] in ('pima-safr','pima-portfolio','phoenix-audit','phoenix-rio-fresco')]
+    historical = [s for s in selected if s not in recent]
+    highlights = '<div class="news">' + ''.join(teaser(s, deduplicate=True, stable_anchor=True) for s in recent + historical) + '</div>'
     groups = []
     categories = [('updates', 'Updates & reports'), ('funding', 'Funding records')]
     if region == 'phoenix':
@@ -430,6 +451,7 @@ def homepage():
 
 
 def build(stories):
+    feature_editorial.render_articles(shell)
     for region in REGIONS:
         page = front(stories, region)
         if region == 'phoenix':
@@ -441,12 +463,15 @@ def build(stories):
     import runpy
     runpy.run_path(str(ROOT / 'scripts/build-december-review.py'), run_name='__main__')
     homepage()
+    feature_editorial.homepage()
+    feature_editorial.sitemap()
     # Preserve the same reviewed ADOH placements for CLI and direct build() calls.
     from adoh_q1 import render_pages as render_adoh_q1
     render_adoh_q1(ROOT)
 
 
 if __name__ == '__main__':
+    feature_editorial.render_articles(shell)
     build(load_stories(Path(sys.argv[1]) if len(sys.argv) > 1 else CATALOG_PATH))
     print('Built five editorial views from canonical story references.')
 

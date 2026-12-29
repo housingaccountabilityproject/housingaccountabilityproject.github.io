@@ -8,7 +8,7 @@
       "qualificationSelector": "./div[@class=\"approved-qualification\"]",
       "labelSelector": ".//span[@class='id']",
       "placements": {
-        "tucson": "lead"
+        "tucson": "archive"
       },
       "illustration": {
         "src": "assets/tucson-house-arizona.webp",
@@ -107,7 +107,7 @@
     "approved-nov19-02": {
       "recordKey": "phoenix:resource-wvhac",
       "placements": {
-        "phoenix": "lead"
+        "phoenix": "archive"
       },
       "illustration": {
         "src": "assets/editorial/surprise-west-valley-sketch.webp",
@@ -116,6 +116,22 @@
         "alt": "Pen-and-ink sketch of the West Valley Housing Assistance Center, showing tan masonry, two angled metal canopies and a bench.",
         "caption": "AI illustration · Not a photo"
       }
+    },
+    "pima-safr": {
+      "featureKey": "pima-safr",
+      "placements": {"tucson": "lead"}
+    },
+    "pima-portfolio": {
+      "featureKey": "pima-portfolio",
+      "placements": {"tucson": "reading"}
+    },
+    "phoenix-audit": {
+      "featureKey": "phoenix-audit",
+      "placements": {"phoenix": "lead"}
+    },
+    "phoenix-rio-fresco": {
+      "featureKey": "phoenix-rio-fresco",
+      "placements": {"phoenix": "reading"}
     },
     "approved-nov19-04": {
       "recordKey": "tucson:tucson-house-community-services-2026-11-19",

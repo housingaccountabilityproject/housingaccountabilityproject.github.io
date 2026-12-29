@@ -9,11 +9,19 @@ def predecessor_before_adoh(rows):
  transition=json.loads(raw)
  # Require the reviewed source suffix and four complete records before
  # restoring only the prior descriptions for historical verification.
- assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2316
+ assert len(rows)==len({r['key'] for r in rows})==len({(r['scope'],r['id']) for r in rows})==2339
  def full_pin(value):
   return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
- assert full_pin(rows[2267:])=='7c8a7c695285d1812c4d710e82f084e9b2a07f28ef3c366d9d7dedce40fd12c2','exact 49 source cards and order'
+ assert full_pin(rows[2267:])=='49a0f74decce40f4c208b18565d1a17d58470105cb5429b9ec4d824c656a3c78','exact 72 source cards and order'
  rows=rows[:2267]
+ for key,length,citations,pin in [
+  ('tucson:tucson:evidence.html#src-023',788,1,'baf7562909d84de1eb3edb68a5c3d2d938a579d2075babf77f703060c315a41f'),
+  ('tucson:tucson:evidence.html#src-074',47,1,'065d24e8a6ab7a12398937ccb2ae1846c5c5b9f882711220528f29c68ef416be'),
+  ('tucson:tucson:evidence.html#src-108',54,1,'a6d7e5f917a6a038d7554d8e280a3f418686baa0c5276fa4c24d4be83197cce5')
+ ]:
+  i,=[n for n,row in enumerate(rows) if row['key']==key]
+  assert full_pin(rows[i])==pin,key+' exact P6 full row'
+  rows[i]=dict(rows[i],desc=rows[i]['desc'][:length],citations=rows[i]['citations'][:citations])
  for key,length,pin in [
   [
     "phoenix:PHX-FM17-HSC-CEILING",

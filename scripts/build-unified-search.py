@@ -541,10 +541,15 @@ for change in load('_data/one-pima-b1-citations.json'):
 
 # Extend four existing descriptions only. Keep their original evidence routes.
 reviewed_sources=load('_data/reviewed-source-cards.json')
+reviewed_evidence_page=html.parse(str(ROOT/'evidence.html'))
 for change in reviewed_sources['descriptions']:
     target, = [row for row in rows if row['key']==change['key']]
     assert target['desc']==change['before'] and change['after'].startswith(change['before']+' ')
     target['desc']=change['after']
+    for citation in change.get('citationsAdd',[]):
+        assert citation['url'] in reviewed_evidence_page.xpath('//*[@id=$id]//a/@href',id=target['id'].lower())
+        if citation['url'] not in {c['url'] for c in target['citations']}:
+            target['citations'].append(citation)
 
 # Single source identities. Financial figures stay in the reviewed narrative.
 for item in reviewed_sources['additions']:
@@ -583,5 +588,5 @@ end='<!-- UNIFIED SEARCH END -->'
 assert page.count(start)==page.count(end)==1, 'Missing or duplicate Search template markers'
 before,tail=page.split(start,1)
 _,after=tail.split(end,1)
-block=start+'\n<link rel="stylesheet" href="assets/unified-search.css">\n'+fragment+'\n<link rel="stylesheet" href="assets/search-options.css"><script src="assets/search-options.js"></script><script src="assets/unified-search-data.js"></script><link rel="stylesheet" href="assets/providers.css"><script src="assets/provider-registry.js"></script><script src="assets/providers.js"></script><script src="assets/unified-search.js"></script>\n'+end
+block=start+'\n<link rel="stylesheet" href="assets/unified-search.css">\n'+fragment+'\n<link rel="stylesheet" href="assets/search-options.css"><script src="assets/search-options.js"></script><script src="assets/unified-search-data.js"></script><link rel="stylesheet" href="assets/providers.css"><script src="assets/provider-registry.js"></script><script src="assets/provider-overviews.js"></script><script src="assets/providers.js"></script><script src="assets/unified-search.js"></script>\n'+end
 path.write_text(before+block+after)

@@ -123,12 +123,21 @@
 #org-projects a { display:inline-block; padding-block:5px }
 .org-roles-note { margin:10px 0 0; border-top:1px solid #c8d6d0 }
 .org-roles-note p { max-width:74ch }
+.org-facts { margin:16px 0; padding:16px; background:#fffefa; border:1px solid #becfc9; border-radius:10px; min-width:0 }
+#providers .org-facts h2 { margin:0 0 10px; font-size:1.3rem }
+.org-facts dl { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px }
+.org-facts dl>div { min-width:0 }
+.org-facts dt { font-size:.83rem; font-weight:750; color:#385457 }
+.org-facts dd { margin:2px 0 0; overflow-wrap:anywhere }
+.org-facts a { color:#125457; text-underline-offset:3px }
+#providers .org-facts-note { margin:12px 0 0; font-size:.87rem; color:#385457 }
 .org-gaps { display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
 .org-gaps section { min-width:0 }
 .org-gaps section:last-child { grid-column:1/-1; background:#f9efda; border-color:#dbc398 }
 .org-foot { margin-block:20px; gap:15px; justify-content:start }
 .org-profile :focus-visible { outline-offset:2px }
 @media (max-width:640px) {
+ .org-facts dl { grid-template-columns:minmax(0,1fr) }
  .org-quick { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
  .org-quick button { grid-column:span 2; padding-inline:4px }
  .org-quick button:nth-child(n+3) { grid-column:span 3 }
@@ -156,6 +165,9 @@
  .org-status { padding:18px }
 }
 @media print{
+ #print-sheet .org-facts { break-inside:avoid; padding:5pt 0; border:0; border-top:1px solid #879991; background:#fff }
+ #print-sheet .org-facts dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3pt 12pt }
+ #print-sheet .org-facts h2 { font-size:12pt }
  #print-sheet .org-print { font-size:10pt; line-height:1.28 }
  #print-sheet .org-print p { margin-block:.48em }
  #print-sheet .org-brief { font-size:10pt; line-height:1.24; padding:5pt 0; border:0; border-top:1px solid #879991; margin:0; border-radius:0; overflow-wrap:anywhere }

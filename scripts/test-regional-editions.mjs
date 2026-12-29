@@ -11,6 +11,7 @@ const server=process.env.EDITION_TEST_BASE_URL?null:spawn('python3',['-m','http.
 const output='/tmp/hap-regional-editions';
 mkdirSync(output,{recursive:true});
 const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url))).records;
+const overviewRows=JSON.parse(readFileSync(new URL('../_data/provider-overviews.json',import.meta.url))).profiles;
 const counts=(scope,category)=>data.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))&&r.category===category).length;
 const errors=[],results=[];
 let browser;
@@ -74,24 +75,20 @@ try{
    }
    assert.equal(await page.locator('.lead').count(),1);
    if(scope==='tucson'){
-    assert.equal(await page.locator('.lead a').first().getAttribute('href'),'findings.html#f-012');
-    assert.equal(await page.locator('figcaption').textContent(),'AI illustration · Not a photo.');
-    assert.equal(await page.locator('figure img').getAttribute('alt'),'Ink-and-watercolor illustration of Tucson House, with its rows of balconies and Arizona mountains and saguaros behind it.');
-    const caption=await page.locator('figcaption').evaluate(n=>({size:parseFloat(getComputedStyle(n).fontSize),transform:getComputedStyle(n).textTransform}));
-    assert.equal(caption.size,13);assert.equal(caption.transform,'none');
+    assert.equal(await page.locator('.lead a').first().getAttribute('href'),'2026-12-28-pima-safr-contract.html');
+    assert.equal(await page.locator('.landing-reading article').first().locator('h3 a').getAttribute('href'),'2026-12-28-pima-affordable-portfolio.html');
+    assert.match(await page.locator('.lead').textContent(),/discharge referrals, not confirmed placements/);
    }else {
-    const figure=page.locator('.storygrid figure.story-illustration');
-    assert.equal(await figure.count(),1);
-    assert.equal(await figure.locator('img').getAttribute('src'),'assets/editorial/surprise-west-valley-sketch.webp');
-    assert.equal(await figure.locator('img').getAttribute('alt'),'Pen-and-ink sketch of the West Valley Housing Assistance Center, showing tan masonry, two angled metal canopies and a bench.');
-    assert.equal(await figure.locator('figcaption').textContent(),'AI illustration · Not a photo');
-    const rendered=await figure.evaluate(async n=>{
-     const img=n.querySelector('img'), cap=getComputedStyle(n.querySelector('figcaption'));
-     await img.decode();
-     return {width:img.naturalWidth,height:img.naturalHeight,size:parseFloat(cap.fontSize),transform:cap.textTransform};
-    });
-    assert.deepEqual(rendered,{width:1450,height:725,size:13,transform:'none'});
+    assert.equal(await page.locator('.lead a').first().getAttribute('href'),'2026-12-28-maricopa-cdbg-audit.html');
+    assert.equal(await page.locator('.landing-reading article').first().locator('h3 a').getAttribute('href'),'2026-12-28-phoenix-rio-fresco.html');
+    assert.match(await page.locator('.lead').textContent(),/target, not verified completion/);
    }
+   const old=scope==='tucson'?'tucson-house':'approved-nov19-02';
+   await page.getByRole('link',{name:/Earlier dated story/}).click();
+   assert.equal(new URL(page.url()).pathname,'/archive-'+scope+'.html');
+   assert.equal(new URL(page.url()).hash,'#'+old);
+   assert.equal(await page.locator('#'+old).count(),1);
+   await page.goBack();
    await page.screenshot({path:`${output}/${scope}-edition-${width}.png`,fullPage:true});
    const questions=page.locator('.landing-watch article');
    assert.equal(await questions.count(),3);
@@ -103,6 +100,29 @@ try{
    await page.goto(base+'/archive-'+scope+'.html');await overflow(page);
    await checkBrand(page,standard,'archive-'+scope+'.html',width);mastheads.push('archive-'+scope+'.html');
    assert.equal(await page.locator('[data-record-key]').count(),data.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))).length);
+   const featurePaths=scope==='tucson'
+    ? ['2026-12-28-pima-safr-contract.html','2026-12-28-pima-affordable-portfolio.html']
+    : ['2026-12-28-maricopa-cdbg-audit.html','2026-12-28-phoenix-rio-fresco.html'];
+   for(const featurePath of featurePaths){
+    await page.goto(base+'/'+featurePath);await overflow(page);
+    assert.equal(await page.locator('main h1').count(),1);
+    assert(await page.locator('main article a[href^="https://"]').count()>=2);
+    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');
+    await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
+    assert.equal(await page.locator('main .feature-return a').getAttribute('href'),scope+'.html');
+    if(featurePath.includes('portfolio')){
+     assert.equal(await page.locator('article table').count(),2);
+     assert.equal(await page.locator('.feature-table-scroll').count(),2);
+    }
+    if(width===1280){
+     const path=`${output}/${featurePath}.pdf`;await page.pdf({path,format:'Letter',tagged:true,timeout:90000});
+     const pdfText=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024});
+     assert(pdfText.includes('Research reviewed December 28, 2026'));
+     assert(pdfText.includes('Return to regional edition'));
+     const urls=execPDF('pdfinfo',['-url',path],{encoding:'utf8',maxBuffer:8*1024*1024});
+     assert(urls.includes('https://')&&!urls.includes(base));
+    }
+   }
    await page.goto(base+'/library.html#'+scope);await overflow(page);
    await checkBrand(page,standard,'library.html',width);if(!mastheads.includes('library.html'))mastheads.push('library.html');
    const path=scope==='tucson'?'search.html':'phoenix/search.html';
@@ -153,6 +173,42 @@ try{
   assert.equal(await page.locator('#q').inputValue(),before.query);assert.equal(await page.locator('#count').textContent(),before.count);assert.equal(await page.locator('#page-count').textContent(),before.range);
  }
  await page.close();
+ for(const width of [320,390,1280]){
+  const profilePage=await open(width,'search.html');
+  for(const row of overviewRows){
+   await profilePage.goto(base+'/search.html#provider='+encodeURIComponent(row.id));
+   const facts=profilePage.locator('#providers .org-facts');await facts.waitFor();
+   assert.equal(await profilePage.locator('#org-title').textContent(),row.name);
+   assert.equal(await facts.locator('dt').count(),row.additionalSource?9:8);
+   const body=await facts.textContent();
+   for(const value of [row.organizationType,row.purpose,row.serviceArea,'Verified 2026-12-28'])assert(body.includes(value),row.id+' '+value);
+   assert.equal(await facts.getByRole('link',{name:'Open official source'}).getAttribute('href'),row.contactOrIdentitySource);
+   if(row.addressStatus==='safety_withheld')assert(body.includes('Withheld for location safety'));
+   if(row.addressStatus==='partial')assert(body.includes('Partial address'));
+   if(row.addressStatus==='affiliate_contact')assert(body.includes('Affiliate contact'));
+   if(row.administrativeAddress)assert(body.includes(row.administrativeAddress));
+   await overflow(profilePage);
+   assert.equal(await profilePage.locator('[data-category]').count(),6);
+  }
+  await profilePage.close();
+ }
+ const representative=['ORG-AZ-CBI','ORG-AZ-UMOM','ORG-AZ-ARM','ORG-AZ-SOLARI','ORG-AZ-BRINSHORE-AZ'];
+ const providerPrint=await open(1280,'search.html');
+ for(const id of representative){
+  await providerPrint.goto(base+'/search.html#provider='+id);
+  await providerPrint.locator('#org-print-options summary').click();
+  for(const [button,label] of [['#org-short','Compact'],['#org-full','Full evidence']]){
+   await providerPrint.locator(button).click();
+   const pdf=`${output}/overview-${id}-${label.replaceAll(' ','-')}.pdf`;
+   await providerPrint.pdf({path:pdf,format:'Letter',tagged:true,timeout:90000});
+   const txt=execPDF('pdftotext',[pdf,'-'],{encoding:'utf8',maxBuffer:8*1024*1024});
+   assert(txt.includes('Organization overview')&&txt.includes(id));
+   const urls=execPDF('pdfinfo',['-url',pdf],{encoding:'utf8',maxBuffer:8*1024*1024});
+   assert(urls.includes('https://')&&!urls.includes(base));
+   await providerPrint.locator('#close-print').click();
+  }
+ }
+ await providerPrint.close();
  const help=await open(1280,'housing-help.html');
  const housingHelpPrint=await checkHousingHelpFullPrint(help,`${output}/housing-help-full.pdf`);
  await help.close();assert.deepEqual(errors,[]);
