@@ -341,14 +341,18 @@ window.addEventListener('popstate',restore);restore();
 
 function printRecord(r, full) {
  const sources=(r.citations||[{url:r.url,label:r.locator}]).concat((r.extraSources||[]).map(s=>({url:s.url,label:s.id+' · '+s.locator})));
- const links=sourceGroups(sources).map(group=>'<li><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></li>').join('');
+ const groups=sourceGroups(sources);
+ const links=groups.map(group=>'<li><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></li>').join('');
  const periodInfo=(r.periodExplanation?'<p>'+escape(r.periodExplanation)+'</p>':'')+((r.knownDates||[]).length?'<h3>Known source / event dates</h3>'+r.knownDates.map(d=>'<p>'+escape(d)+'</p>').join(''):'');
- const notes=(r.evidenceNotes||[]).map(n=>'<p>'+escape(n)+'</p>').join('');
+ const noteItems=(r.evidenceNotes||[]).map(n=>'<p>'+escape(n)+'</p>');
  const related=full&&r.related.length?'<p><strong>Related IDs:</strong> '+escape(r.related.join(' · '))+'</p>':'';
  const history=(r.historicalLinks||[]).map(u=>'<p>Historical URL, retained as text only: '+escape(u)+'</p>').join('');
  const published=r.live&&(!r.passage||!sources.some(source=>source.url===r.live))?'<p><a href="'+escape(r.live)+'">Published HAP record</a></p>':'';
- const earlyContext=!full&&r.type==='Sources'&&!history&&published;
- return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+(earlyContext?published:'')+'<h3>Sources and locators</h3><ul>'+links+'</ul>'+(full?publishedSections(r):'')+history+(earlyContext?'':published)+'</article>';
+ const keepTail=!full&&r.type==='Sources'&&!history&&Boolean(published)&&groups.length===1&&noteItems.length>0;
+ const notes=noteItems.slice(0,keepTail?-1:undefined).join('');
+ const sourceBlock='<h3>Sources and locators</h3><ul>'+links+'</ul>';
+ const tail=keepTail?'<div style="break-inside:avoid;page-break-inside:avoid">'+noteItems.at(-1)+sourceBlock+published+'</div>':sourceBlock;
+ return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+tail+(full?publishedSections(r):'')+history+(keepTail?'':published)+'</article>';
 }
 function preparePrint(full) {
  const sheet=$('print-sheet');
