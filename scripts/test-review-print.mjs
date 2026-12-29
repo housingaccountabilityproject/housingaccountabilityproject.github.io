@@ -6,7 +6,7 @@ import {selectSearchRegion} from './browser-navigation.mjs';
 import {execFileSync} from 'node:child_process';
 import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {basename,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
@@ -25,7 +25,13 @@ function checkPDF(path,ids,texts,links){
  const a=audit(path),all=a.pages.map(p=>p.text).join('\n');
  assert.deepEqual([...all.matchAll(/Record ID:\s*([\w-]+)/g)].map(m=>m[1]),ids,'All selected records appear once and in order');
  assert(!all.includes('Six-entry Lists and Printing Review'),'Outer review controls are excluded');
- assert(a.pages.every(p=>p.text.trim().length>25),'No blank/border-only sheets');
+ const blank=a.pages.map((p,i)=>({page:i+1,textLength:p.text.trim().length,links:p.links.length})).filter(p=>p.textLength<=25);
+ if(blank.length){
+  const dir='/tmp/hap-category-search';mkdirSync(dir,{recursive:true});
+  copyFileSync(path,join(dir,'review-print-failed-'+basename(path)));
+  writeFileSync(join(dir,'review-print-failure.json'),JSON.stringify({pdf:basename(path),blank,pages:a.pages.length,ids},null,2)+'\n');
+ }
+ assert(!blank.length,'No blank/border-only sheets');
  for(const text of texts)assert(norm(all).includes(norm(text)),'Evidence/qualification retained: '+text.slice(0,90));
  const urls=a.pages.flatMap(p=>p.links).map(l=>l.uri).filter(Boolean);
  for(const p of a.pages)for(const l of p.links){assert(!l.file,'No local file action');if(l.uri)assert(/^(https:|mailto:)/.test(l.uri),'Portable annotation '+l.uri);}
