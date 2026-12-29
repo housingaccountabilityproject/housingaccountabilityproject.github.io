@@ -16,6 +16,7 @@ body.printing-preview > a.skip:not(#print-sheet){display:block!important}
 body.category-search-page > main#main { width: 100%; max-width: none; margin: 0; padding: 0; }
 body.category-search-page main#main .shell.work{width:100%;max-width:1180px;margin-inline:auto;padding:24px clamp(15px,4vw,54px) 45px;grid-template-columns:minmax(0,1fr)}
 @media print {
+  #print-sheet .print-record { padding: 12px 0; }
   .print-record > p:last-child { break-before: avoid; }
 }
 
