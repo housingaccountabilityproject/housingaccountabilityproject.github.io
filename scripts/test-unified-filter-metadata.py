@@ -40,8 +40,19 @@ verify_projection(rows,candidate)
 nine=json.loads((root/'data/unified-nine-findings-review.json').read_text())
 nine_ids={r['id'] for r in nine}
 assert len(nine_ids)==9
+# Only the two reviewed Centerline records have successor evidence. Verify
+# the full successor and apply the historic row checks to their pinned originals.
+from post212_evidence import restore_records
+predecessor=restore_records(candidate)
 for finding in nine:
- assert [r for r in candidate if r['scope']=='phoenix' and r['id']==finding['id']]==[finding]
+ current,=[r for r in candidate if r['scope']=='phoenix' and r['id']==finding['id']]
+ if finding['id'] in {'PHX-WEB-047','PHX-WEB-048'}:
+  assert current['desc'].startswith(finding['desc']) and current['desc']!=finding['desc']
+  assert current['citations'][:len(finding['citations'])]==finding['citations']
+  assert {**current,'desc':finding['desc'],'citations':finding['citations']}==finding
+  assert [r for r in predecessor if r['key']==current['key']]==[finding]
+ else:
+  assert current==finding
 # Verify the new rows and linked source placements independently of previous snapshots.
 expansion=set()
 for scope in ('tucson','phoenix'):

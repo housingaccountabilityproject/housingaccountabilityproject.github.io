@@ -6,7 +6,7 @@ import {selectSearchRegion} from './browser-navigation.mjs';
 import {execFileSync} from 'node:child_process';
 import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {basename,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
@@ -25,7 +25,13 @@ function checkPDF(path,ids,texts,links){
  const a=audit(path),all=a.pages.map(p=>p.text).join('\n');
  assert.deepEqual([...all.matchAll(/Record ID:\s*([\w-]+)/g)].map(m=>m[1]),ids,'All selected records appear once and in order');
  assert(!all.includes('Six-entry Lists and Printing Review'),'Outer review controls are excluded');
- assert(a.pages.every(p=>p.text.trim().length>25),'No blank/border-only sheets');
+ const blank=a.pages.map((p,i)=>({page:i+1,textLength:p.text.trim().length,links:p.links.length})).filter(p=>p.textLength<=25);
+ if(blank.length){
+  const dir='/tmp/hap-category-search';mkdirSync(dir,{recursive:true});
+  copyFileSync(path,join(dir,'review-print-failed-'+basename(path)));
+  writeFileSync(join(dir,'review-print-failure.json'),JSON.stringify({pdf:basename(path),blank,pages:a.pages.length,ids},null,2)+'\n');
+ }
+ assert(!blank.length,'No blank/border-only sheets');
  for(const text of texts)assert(norm(all).includes(norm(text)),'Evidence/qualification retained: '+text.slice(0,90));
  const urls=a.pages.flatMap(p=>p.links).map(l=>l.uri).filter(Boolean);
  for(const p of a.pages)for(const l of p.links){assert(!l.file,'No local file action');if(l.uri)assert(/^(https:|mailto:)/.test(l.uri),'Portable annotation '+l.uri);}
@@ -142,7 +148,7 @@ try{
    'IDIS-CDBG-PIMA2010','IDIS-CDBG-PIMA2011','IDIS-CDBG-PIMA2012','IDIS-CDBG-PIMA2013','IDIS-CDBG-PIMA2014','IDIS-CDBG-PIMA2015','IDIS-CDBG-PIMA2017','IDIS-CDBG-PIMA2018','IDIS-CDBG-PIMA2019',
    'IDIS-CDBG-TUCS2014','IDIS-CDBG-TUCS2015','IDIS-CDBG-TUCS2018','IDIS-CDBG-TUCS2019',
    'CPD-AAP-1610','CPD-AAP-7516','CPD-AAP-8195','CPD-AAP-10676','CPD-AAP-1611','CPD-AAP-8196','CPD-AAP-7090',
-   'SRC-036','SRC-027','SRC-105','TUC-PROP-PIMA-CAPER-PY2025','TUC-PROP-PIMA-CAPER-PY2024','SRC-D21D-PRIM-PAV','SRC-026','SRC-023','SRC-075'
+   'SRC-036','SRC-027','SRC-105','SRC-297','SRC-298','TUC-PROP-PIMA-CAPER-PY2025','TUC-PROP-PIMA-CAPER-PY2024','SRC-D21D-PRIM-PAV','SRC-026','SRC-023','SRC-075'
   ]);
   else assert.equal(expected.ids.length,23);
   const name=region+'-category-all-'+detail,pdf=join(privateDir,name+'.pdf');

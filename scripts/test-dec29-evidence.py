@@ -17,6 +17,19 @@ assert js('provider-registry.js','HAP_PROVIDER_REGISTRY')==p.project(reg,rows),'
 old_asset=subprocess.check_output(['git','show',t['baseTree']+':assets/unified-search-data.js'],cwd=ROOT).decode()
 old_passages=json.JSONDecoder().raw_decode(old_asset.split('window.HAP_PUBLIC_PASSAGES=')[1])[0]
 assert js('unified-search-data.js','HAP_PUBLIC_PASSAGES')==old_passages,'public passage metadata changed'
+# Verify the successor first. Exercise every prior mutation against the
+# precise #212 data and preserve the original 551 rejection checks.
+import post212_evidence as successor
+transition=successor.approved()
+def frozen(file):
+ return subprocess.check_output(['git','show',transition['baseTree']+':'+file],cwd=ROOT)
+assert successor.predecessor_archive()==frozen('december-evidence.html')
+assert transition['registryBefore']==json.loads(frozen('_data/providers.json'))
+assert successor.render_archive(frozen('december-evidence.html').decode())==(ROOT/'december-evidence.html').read_text()
+reg=transition['registryBefore']
+rows=successor.restore_records(rows)
+assert p.validate(reg,rows)==reg
+assert p.project(reg,rows)==json.JSONDecoder().raw_decode(frozen('assets/provider-registry.js').decode().split('window.HAP_PROVIDER_REGISTRY=')[1])[0]
 prior=d.restore_records(rows);assert p.validate(t['registryBefore'],prior)==t['registryBefore']
 assert len(rows)==2533 and len(prior)==2488
 for i,e in enumerate(reg['links']):
@@ -35,19 +48,20 @@ mutated=copy.deepcopy(rows);untouched=next(r for r in mutated if r['key']not in 
 rejects('unrelated Search record',lambda:p.validate(reg,mutated))
 for marker in ['input','archive']:
  with tempfile.TemporaryDirectory()as tmp:
-  root=Path(tmp);(root/'_data').mkdir();(root/'_data/dec29-reviewed-evidence.json').write_bytes((ROOT/'_data/dec29-reviewed-evidence.json').read_bytes());(root/'december-evidence.html').write_bytes((ROOT/'december-evidence.html').read_bytes())
+  root=Path(tmp);(root/'_data').mkdir();(root/'_data/dec29-reviewed-evidence.json').write_bytes((ROOT/'_data/dec29-reviewed-evidence.json').read_bytes());(root/'december-evidence.html').write_bytes(frozen('december-evidence.html'))
   path=root/('_data/dec29-reviewed-evidence.json'if marker=='input'else 'december-evidence.html');path.write_bytes(path.read_bytes()+b'\n<!-- unrelated change -->')
   old=d.ROOT;d.ROOT=root
   try:rejects('unrelated '+marker,lambda:d.verify_archive())
   finally:d.ROOT=old
 old_archive=subprocess.check_output(['git','show',t['baseTree']+':december-evidence.html'],cwd=ROOT).decode()
-assert d.render_archive(old_archive)==(ROOT/'december-evidence.html').read_text()
+assert d.render_archive(old_archive)==frozen('december-evidence.html').decode()
 rejects('archive predecessor paragraph',lambda:d.render_archive(old_archive.replace('Funding decisions','Unapproved content',1)))
 # Coverage changes only. Preserve the complete pre-existing provider contact objects.
-original=json.loads(subprocess.check_output(['git','show',t['baseTree']+':_data/provider-overviews.json'],cwd=ROOT));current=load('_data/provider-overviews.json')
+original=json.loads(subprocess.check_output(['git','show',t['baseTree']+':_data/provider-overviews.json'],cwd=ROOT));current=json.loads(frozen('_data/provider-overviews.json'))
 assert dict(current,reviewedThrough='2026-12-28')==original
 assert all(x['verifiedDate']=='2026-12-28'for x in current['profiles'])
 assert not any(x['provider']=='ORG-AZ-OPCS'and 'AMPHI-CPF'in x['record']for x in reg['links'])
 assert not any(x['provider']=='ORG-AZ-HABITAT-TUC'and x['record']=='tucson:TUC-PROP-HABITAT-DESERT-SPRINGS-2026'for x in reg['links'])
 assert [x for x in rows if x.get('pitReport')]==[x for x in prior if x.get('pitReport')]
+assert len(rejected)==551
 print(json.dumps(dict(legacyRegistry='PASS',approvedRegistry='PASS',beforeAfterRecords='PASS',coverageOnly='PASS',OPCSAndHabitatHolds='PASS',rejected=len(rejected),mutations=rejected),indent=2))

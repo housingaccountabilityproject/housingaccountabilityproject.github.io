@@ -9,20 +9,34 @@ from lxml import html
 
 ROOT=Path(__file__).resolve().parents[1]
 source=ROOT/'_data/provider-overviews.json'
-assert hashlib.sha256(source.read_bytes()).hexdigest()=='cddf1621cf2044b1ad265338806b44da61349879e96bf4ebf96723c742869cef'
+assert hashlib.sha256(source.read_bytes()).hexdigest()=='8d7dc2a94f18e2c2f3f6134f2fb1f6d935de4a4de4f47b8de83b0b0fe141bbe7'
 data=json.loads(source.read_text());reg=json.loads((ROOT/'_data/providers.json').read_text())
-assert len(data['profiles'])==len(reg['providers'])==60
-by={p['id']:p for p in data['profiles']};assert len(by)==60
+assert len(data['profiles'])==len(reg['providers'])==62
+by={p['id']:p for p in data['profiles']};assert len(by)==62
 assert [(p['id'],p['name'],p['aliases']) for p in data['profiles']]==[(p['id'],p['name'],p['aliases']) for p in reg['providers']]
-assert len(reg['links'])==325 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
+assert len(reg['links'])==407 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
 assert sum(bool(p['generalEmail']) for p in by.values())==20
 assert sum(p['addressStatus']=='safety_withheld' for p in by.values())==3
 assert all(p['administrativeAddress'] is None for p in by.values() if p['addressStatus']=='safety_withheld')
 assert by['ORG-AZ-SOLARI']['addressStatus']=='partial' and 'ZIP not confirmed' in by['ORG-AZ-SOLARI']['administrativeAddress']
 assert by['ORG-AZ-ARM']['addressStatus']==by['ORG-AZ-ARM']['phoneStatus']=='affiliate_contact'
 assert by['ORG-AZ-EPHD']['administrativeAddress'] is None and by['ORG-AZ-BRINSHORE-AZ']['website'] is None
-assert all(p['verifiedDate']=='2026-12-28' and p['contactOrIdentitySource'].startswith('https://') for p in by.values())
-assert len({e['record'] for e in reg['links']})==240
+# Both new legal identities have reviewed public administrative contacts.
+old=json.loads(subprocess.check_output(['git','show','442b328d1854176f98e6cc00e4e7958414b5660b:_data/provider-overviews.json'],cwd=ROOT))
+assert dict(data,profiles=data['profiles'][:60])==old
+rural={'ORG-AZ-PPEP','ORG-AZ-ISDA'}
+assert {p['id'] for p in data['profiles'][60:]}==rural
+assert {p['id'] for p in by.values() if p['verifiedDate']=='2026-12-29'}==rural
+assert all(p['verifiedDate']=='2026-12-28' for p in data['profiles'][:60])
+assert all(p['contactOrIdentitySource'].startswith('https://') for p in by.values())
+assert by['ORG-AZ-PPEP']['aliases']==['PPEP','PPEP, Inc.'] and by['ORG-AZ-ISDA']['aliases']==['ISDA']
+for pid in rural:
+    profile=by[pid]
+    assert profile['phoneStatus']==profile['addressStatus']=='verified_public' and profile['generalEmail'] is None
+    edges=[e for e in reg['links'] if e['provider']==pid]
+    assert len(edges)==profile['existingRelationships']==2
+    assert {e['role'] for e in edges}==set(profile['documentedRecordRoles'])
+assert len({e['record'] for e in reg['links']})==304
 assert by['ORG-AZ-TUCSON-IDA']['phone'] is None and by['ORG-AZ-TUCSON-IDA']['addressStatus']=='partial'
 assert all(by['ORG-AZ-'+name]['administrativeAddress'].startswith('PO Box ') for name in ('CHRPA','TOKA'))
 assert 'New York' in by['ORG-AZ-HUDSON-HOUSING']['administrativeAddress']
@@ -42,4 +56,4 @@ for wrong in ('UMOM','JUSTA','ESPERANZA'):
  assert not by['ORG-AZ-'+wrong]['administrativeAddress']
 # The existing Reader Tools entrypoint also executes the exact transition controls.
 subprocess.run(['python','-B','scripts/test-dec29-evidence.py'],cwd=ROOT,check=True)
-print('PASS 60 exact metadata IDs, source/date and safety states; 20 inboxes; generator no diff; all five tabs and print/mobile/focus styles present.')
+print('PASS 62 exact metadata IDs, source/date and safety states; 20 inboxes; generator no diff; all five tabs and print/mobile/focus styles present.')

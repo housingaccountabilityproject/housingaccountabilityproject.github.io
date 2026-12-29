@@ -1,0 +1,415 @@
+{
+  "method": "Same results at 320, 390 and 1280 px. Each URL and archive link is present. The article contains the exact labels. A single primary locator is displayed in Search and one label per distinct URL in full print.",
+  "detailGrouped": [
+    {
+      "k": "tucson:tucson:evidence.html#src-023",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf",
+      "label": "GPR pp124–125,130–135,142–143. PR26 PDF pp150–152, PR91 pp159–161.",
+      "primary": "Original source",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-023"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-032",
+      "width": 1280,
+      "url": "https://www.nationalchurchresidences.org/blog/memorial-towers-grand-reopening/",
+      "label": "August 26, 2026 release, opening paragraph, apartment mix and rehabilitation milestones. PHX-N19-08-01 context.",
+      "primary": "Operator",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-032"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "pp1,8,30,37 • Silverwood, pp54–55 TMM Housing Rehabilitation #4191 & #4289, p33 income table; repeated pp6–7 excluded",
+      "primary": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "P6 for SRC-297. P8, 30 and 40 for SRC-298.",
+      "primary": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "SRC-298 p. 8 • Amity, 4295, annual expense column",
+      "primary": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-047",
+      "width": 1280,
+      "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+      "label": "Projects (Q1 2026) rows 11589 and 11588",
+      "primary": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-047"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-048",
+      "width": 1280,
+      "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+      "label": "Projects (Q1 2026) rows 11589 and 11588",
+      "primary": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-048"
+    },
+    {
+      "k": "tucson:TUC-PROP-PPEP-COUNTY-LEDGER-FY25-27",
+      "width": 1280,
+      "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=11C98301BDA4B6CE41F828BEAC8D68BF&embed=n",
+      "label": "exact unique RECORD NUMBER96492fe3c5239001b6fea459215b0000;2025-10-02;11339CC;amount-1100;blanktransactionfields",
+      "primary": "Original export header row3; all894 data rows; FY at least2025 / vendor contains PORTABLE PRACTICAL; Dec15 data update as retained source receipt; 476 unique records /176Expense /300Liability",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-PROP-PPEP-COUNTY-LEDGER-FY25-27"
+    },
+    {
+      "k": "phoenix:PHX-S5-SCOTTSDALE-HOUSING-CY2025",
+      "width": 1280,
+      "url": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/general-plan/general-plan-updates/general-plan-annual-report-2025.pdf",
+      "label": "PDF p.46 Tenant Based Rental Assistance",
+      "primary": "PDF p.47 Housing Choice Voucher Program",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-S5-SCOTTSDALE-HOUSING-CY2025"
+    },
+    {
+      "k": "phoenix:PHX-S5-CHANDLER-HOME-PHA-PY2025",
+      "width": 1280,
+      "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report",
+      "label": "PDF p.51 Chandler PHA response and p.25 Table 14",
+      "primary": "PDF pp.42 and 49 Chandler responses",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-S5-CHANDLER-HOME-PHA-PY2025"
+    },
+    {
+      "k": "tucson:SRC-297",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper_fy2013_rev11072013.pdf",
+      "label": "SRC-297 FY2013 CAPER pp. 6 and 27 • ISDA Ajo Plaza Rental",
+      "primary": "City of Tucson FY2013 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-297"
+    },
+    {
+      "k": "tucson:TUC-P27-TOKA-APR-FY2026",
+      "width": 1280,
+      "url": "https://drive.google.com/file/d/1QTjKu9SUkjUW_YCMwRMVXgFhMndMxJcX/view?usp=sharing",
+      "label": "PDF20–21,30–32; official TOKA APR index https://tokahousing.org/aboutus/toka-annual-performance-report/",
+      "primary": "PDF14,29–30; index https://tokahousing.org/aboutus/toka-annual-performance-report/",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-P27-TOKA-APR-FY2026"
+    },
+    {
+      "k": "tucson:the-safford",
+      "width": 1280,
+      "url": "https://www.pima.gov/content/news/supervisors-advance-affordable-housing-with-funding-and-zoning-approvals",
+      "label": "County announcement Apr3 2025",
+      "primary": "Read the source →",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#the-safford"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041-PublicProcurementFile.zip",
+      "label": "07 Award, Exhibit K p1 Acceptance of Offer and dates",
+      "primary": "07 Award, letter p1 subject and award paragraph",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041-PublicProcurementFile.zip",
+      "label": "08 Determination p1 awardee paragraph",
+      "primary": "07 Award, letter p1 subject and award paragraph",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-ABC-SHA",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/AHCCCS/Downloads/HousingPrograms/AHCCCSHousingProgramGuidebook.pdf",
+      "label": "AHCCCS Housing Program Guidebook, 3rd edition, September 2025. Original printed/PDF pp. 53 Transition to LTHP, especially the final two paragraphs. Excerpt pp. 1–8 retain original pp. 1, 11–12, 51–55.",
+      "primary": "AHCCCS Housing Program Guidebook, 3rd edition, September 2025. Original printed/PDF pp. 11–12 administrator responsibilities, 51 Housing Procedures and Waitlist and Matching, 52 Orientation and Lease Up Procedures, 53 opening lines. Excerpt pp. 1–8 retain original pp. 1, 11–12, 51–55.",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-ABC-SHA"
+    }
+  ],
+  "printGrouped": [
+    {
+      "k": "tucson:tucson:evidence.html#src-023",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf",
+      "label": "GPR pp124–125,130–135,142–143. PR26 PDF pp150–152, PR91 pp159–161.",
+      "displayed": "Original source",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-023"
+    },
+    {
+      "k": "tucson:tucson:evidence.html#src-023",
+      "width": 1280,
+      "url": "https://api.usaspending.gov/api/v2/subawards/",
+      "label": "POST award_id under query. No pagination remaining. Selected subaward IDs 11246298, 11263035, 11263180, 11263198",
+      "displayed": "POST award_id under query. No pagination remaining. Selected subaward IDs 11258977, 11261562",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-023"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-032",
+      "width": 1280,
+      "url": "https://www.nationalchurchresidences.org/blog/memorial-towers-grand-reopening/",
+      "label": "August 26, 2026 release, opening paragraph, apartment mix and rehabilitation milestones. PHX-N19-08-01 context.",
+      "displayed": "Operator",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-032"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "pp1,8,30,37 • Silverwood, pp54–55 TMM Housing Rehabilitation #4191 & #4289, p33 income table; repeated pp6–7 excluded",
+      "displayed": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "P6 for SRC-297. P8, 30 and 40 for SRC-298.",
+      "displayed": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "tucson:SRC-298",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper-sallys_revision_0.pdf",
+      "label": "SRC-298 p. 8 • Amity, 4295, annual expense column",
+      "displayed": "City of Tucson FY2014 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-298"
+    },
+    {
+      "k": "tucson:el-rincon",
+      "width": 1280,
+      "url": "https://pro.tucsonaz.gov/address_search/",
+      "label": "el-rincon listed project site 2 • TC-COM-1226-02063 • exact address query suppressed",
+      "displayed": "el-rincon listed project site 1 • TC-COM-1226-02064 • exact address query suppressed",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#el-rincon"
+    },
+    {
+      "k": "tucson:talavera-apartments",
+      "width": 1280,
+      "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+      "label": "LIHTC Data Dictionary 2024.pdf pp1–3",
+      "displayed": "LIHTCPUB.xlsx first sheet row 2439 AZA20230018, BD-0103-20",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#talavera-apartments"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-047",
+      "width": 1280,
+      "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+      "label": "Projects (Q1 2026) rows 11589 and 11588",
+      "displayed": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-047"
+    },
+    {
+      "k": "phoenix:phoenix:PHX-WEB-048",
+      "width": 1280,
+      "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx",
+      "label": "Projects (Q1 2026) rows 11589 and 11588",
+      "displayed": "U.S. Treasury · State and Local Fiscal Recovery Funds reporting data through March 31, 2026",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-WEB-048"
+    },
+    {
+      "k": "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "width": 1280,
+      "url": "https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/43d2d4ad-28a6-43f1-b1c3-0b5240ac70bc?savedViewId=6f7aeac0-20e7-4708-89a8-ae03615b1853",
+      "label": "S4-L0-12/13. FY27 ADOH EX export dated Dec 5, 2026, exact payee filter CSV lines 2–4. Refreshed link may reset filters.",
+      "displayed": "controlpanel.opengov.com • Arizona OpenBooks • expense records 202691100815794, 202691100815795, 202691100844823, 202611401560826, 202611401560830, 2026112801668682, 2026112801668683, 2026112801668684, 2026112801668686, 2026112801689097, 2026112801689098, 202691100744971",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228"
+    },
+    {
+      "k": "tucson:TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26",
+      "width": 1280,
+      "url": "https://content.civicplus.com/api/assets/az-pimacounty/68f5e34a-f004-4943-ada3-92c96132fe7b?cache=1800",
+      "label": "PDF7 prior source",
+      "displayed": "pp. 1–2, 7 • August 21, 2026, Home Repair and FY26 table",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26"
+    },
+    {
+      "k": "tucson:TUC-PROP-PPEP-COUNTY-LEDGER-FY25-27",
+      "width": 1280,
+      "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=11C98301BDA4B6CE41F828BEAC8D68BF&embed=n",
+      "label": "exact unique RECORD NUMBER96492fe3c5239001b6fea459215b0000;2025-10-02;11339CC;amount-1100;blanktransactionfields",
+      "displayed": "Original export header row3; all894 data rows; FY at least2025 / vendor contains PORTABLE PRACTICAL; Dec15 data update as retained source receipt; 476 unique records /176Expense /300Liability",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-PROP-PPEP-COUNTY-LEDGER-FY25-27"
+    },
+    {
+      "k": "tucson:TUC-S5-SAAF-HOPWA-PY2018-19",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/city_of_tucson_py2019_caper_7.1.19-6.30.20.pdf#page=73",
+      "label": "PDF p. 73 · HUD-40110-D Part 1 §5b · narrative outcome qualifications",
+      "displayed": "PDF p. 73 · HUD-40110-D Part 1 §5b item 2, Permanent housing placement services",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-S5-SAAF-HOPWA-PY2018-19"
+    },
+    {
+      "k": "phoenix:PHX-S5-SCOTTSDALE-HOUSING-CY2025",
+      "width": 1280,
+      "url": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/general-plan/general-plan-updates/general-plan-annual-report-2025.pdf",
+      "label": "PDF p.46 Tenant Based Rental Assistance",
+      "displayed": "PDF p.47 Housing Choice Voucher Program",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-S5-SCOTTSDALE-HOUSING-CY2025"
+    },
+    {
+      "k": "phoenix:PHX-S5-CHANDLER-HOME-PHA-PY2025",
+      "width": 1280,
+      "url": "https://www.maricopa.gov/DocumentCenter/View/125578/Maricopa-County-2025-26-Consolidated-Annual-Performance-Evaluation-Report",
+      "label": "PDF p.51 Chandler PHA response and p.25 Table 14",
+      "displayed": "PDF pp.42 and 49 Chandler responses",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#PHX-S5-CHANDLER-HOME-PHA-PY2025"
+    },
+    {
+      "k": "tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "width": 1280,
+      "url": "https://drive.google.com/file/d/1QTjKu9SUkjUW_YCMwRMVXgFhMndMxJcX/view?usp=sharing",
+      "label": "PDF12–13 §1.8 and §1.9 prior source",
+      "displayed": "TOKA report pp. 1, 10–11, 31 • 55IH0402920, 2025.03 §§1.8–1.9, infrastructure leverage",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS"
+    },
+    {
+      "k": "tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "width": 1280,
+      "url": "https://api.usaspending.gov/api/v2/awards/67380199/",
+      "label": "prior verified award/outlay details",
+      "displayed": "Exact award detail 67380199: total_obligation, total_outlay, cfda_info, recipient and period_of_performance",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS"
+    },
+    {
+      "k": "shared:USDA-A22-515-PIMA-MARICOPA-20261217",
+      "width": 1280,
+      "url": "https://www.sc.egov.usda.gov/data/files/MFH/USDA_RD_MFH_Program_Exit-2026-09-30.xlsx",
+      "label": "mfhd_property_nopii rows 9922 and 11083 • MFIS 000004883 and 000004884",
+      "displayed": "USDA_RD_MFH_Program_Exit-2026-09-30.xlsx",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#USDA-A22-515-PIMA-MARICOPA-20261217"
+    },
+    {
+      "k": "tucson:SRC-297",
+      "width": 1280,
+      "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper_fy2013_rev11072013.pdf",
+      "label": "SRC-297 FY2013 CAPER pp. 6 and 27 • ISDA Ajo Plaza Rental",
+      "displayed": "City of Tucson FY2013 CAPER",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#SRC-297"
+    },
+    {
+      "k": "tucson:TUC-P27-TOKA-APR-FY2026",
+      "width": 1280,
+      "url": "https://drive.google.com/file/d/1QTjKu9SUkjUW_YCMwRMVXgFhMndMxJcX/view?usp=sharing",
+      "label": "PDF20–21,30–32; official TOKA APR index https://tokahousing.org/aboutus/toka-annual-performance-report/",
+      "displayed": "PDF14,29–30; index https://tokahousing.org/aboutus/toka-annual-performance-report/",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#TUC-P27-TOKA-APR-FY2026"
+    },
+    {
+      "k": "tucson:the-safford",
+      "width": 1280,
+      "url": "https://www.pima.gov/content/news/supervisors-advance-affordable-housing-with-funding-and-zoning-approvals",
+      "label": "County announcement Apr3 2025",
+      "displayed": "Read the source →",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#the-safford"
+    },
+    {
+      "k": "shared:AZ-PROP-SOLARI-FY2025-H2O",
+      "width": 1280,
+      "url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000401018",
+      "label": "PDF p14 printed 12 Housing and Health Coordination Services Revenue",
+      "displayed": "FAC 2025-09-GSAFAC-0000401018, PDF p7 printed 5 H2O column",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-PROP-SOLARI-FY2025-H2O"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041-PublicProcurementFile.zip",
+      "label": "07 Award, Exhibit K p1 Acceptance of Offer and dates",
+      "displayed": "07 Award, letter p1 subject and award paragraph",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041-PublicProcurementFile.zip",
+      "label": "08 Determination p1 awardee paragraph",
+      "displayed": "07 Award, letter p1 subject and award paragraph",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041_SolicitationAmendment1.pdf",
+      "label": "Amendment 1 p9 Q20–21",
+      "displayed": "Amendment 1 p8 Q20",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH24-0041/YH24-0041.pdf",
+      "label": "RFP PDF p31 §8.1–8.5",
+      "displayed": "RFP p13 §3.5.3",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://h2o.solari-inc.org/wp-content/uploads/2026/12/H2O-Operations-Provider-Manual_V4-Final-1.pdf",
+      "label": "V4 PDF p28 steps 7–9, p32, pp44–47 PTTS rate table and configuration",
+      "displayed": "V4 PDF pp28–30 steps 7–9 and h–k, pp44–45 outreach",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-YH240041",
+      "width": 1280,
+      "url": "https://h2o.solari-inc.org/wp-content/uploads/2026/12/H2O-Operations-Provider-Manual_V4-Final-1.pdf",
+      "label": "V4 PDF p44 funding and duplication paragraphs",
+      "displayed": "V4 PDF pp28–30 steps 7–9 and h–k, pp44–45 outreach",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-YH240041"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-FFY25",
+      "width": 1280,
+      "url": "https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/az-hccc-annual-mntrng-rprt-oct-2024-sept-2025.xlsx",
+      "label": "Implementation Updates C27 H2O and State-Specific Metrics F9:I10",
+      "displayed": "Implementation Updates C27 • H2O, paragraphs 1–3",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-FFY25"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-FFY25",
+      "width": 1280,
+      "url": "https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/az-hccc-annual-mntrng-rprt-oct-2024-sept-2025.xlsx",
+      "label": "Implementation Updates C27 H2O paragraph 3 and C35 H2O first-year paragraph",
+      "displayed": "Implementation Updates C27 • H2O, paragraphs 1–3",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-FFY25"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-FFY25",
+      "width": 1280,
+      "url": "https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/az-hccc-annual-mntrng-rprt-oct-2024-sept-2025.xlsx",
+      "label": "Implementation Updates C31, C33, C35 • H2O paragraphs",
+      "displayed": "Implementation Updates C27 • H2O, paragraphs 1–3",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-FFY25"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-NETWORK-20261217",
+      "width": 1280,
+      "url": "https://h2o.solari-inc.org/wp-content/uploads/2026/12/Combined-H2O-Provider-List-and-H2O-Banner-Searchable-Provider-Directory-Instructions_12.17.26.pdf",
+      "label": "Provider list PDF pp1–6. Per-row page and line in L3 roster. December 17 file.",
+      "displayed": "12.17.26 H2O Provider List and Banner search instructions, pp. 1–2 Outreach, 2–3 Pre-Tenancy/Tenancy, 3–6 Enhanced Shelter. Windemere p. 4. Retained file is a safe service-county extraction, keyed by original PDF page and pdftotext -layout line.",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-NETWORK-20261217"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-ABC-SHA",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/AHCCCS/Downloads/HousingPrograms/AHCCCSHousingProgramGuidebook.pdf",
+      "label": "AHCCCS Housing Program Guidebook, 3rd edition, September 2025. Original printed/PDF pp. 53 Transition to LTHP, especially the final two paragraphs. Excerpt pp. 1–8 retain original pp. 1, 11–12, 51–55.",
+      "displayed": "AHCCCS Housing Program Guidebook, 3rd edition, September 2025. Original printed/PDF pp. 11–12 administrator responsibilities, 51 Housing Procedures and Waitlist and Matching, 52 Orientation and Lease Up Procedures, 53 opening lines. Excerpt pp. 1–8 retain original pp. 1, 11–12, 51–55.",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-ABC-SHA"
+    },
+    {
+      "k": "shared:AZ-S7-H2O-ABC-SHA",
+      "width": 1280,
+      "url": "https://www.azahcccs.gov/Resources/Downloads/Solicitations/Open/RFPs/YH26-0003/YH26-0003PublicProcurementFile.zip",
+      "label": "4. Vendor Proposal and BAFO Proposal/1. Arizona Behavioral Health Corporation/Redacted_B1 Narrative Proposal Method of Approach.pdf • PDF pp15–16 / printed pp14–15 §4.3, blue sidebar printed p14. PDF 1 partnership statement.",
+      "displayed": "7. Award of Contract/YH26-0003 Award Letter and Offer and Acceptance.docx_signed.pdf • pp1–2, initial term and contract number",
+      "destination": "https://housingaccountabilityproject.org/december-evidence.html#AZ-S7-H2O-ABC-SHA"
+    }
+  ]
+}

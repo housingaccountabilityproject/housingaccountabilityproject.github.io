@@ -10,6 +10,20 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ if(rows.length===2443){
+  const data=readFileSync(new URL('../../_data/post212-evidence.json',import.meta.url));
+  assert.equal(createHash('sha256').update(data).digest('hex'),'b0168ffd61d199a3907bb6b7cb8d4b0f148001c036a1732d49642f3cbce6988f');
+  const t=JSON.parse(data);
+  const current=new Map(rows.map(r=>[r.key,r]));
+  for(const c of [...t.changes,...t.notices]){
+   assert.deepEqual(current.get(c.key),c.after,c.key);
+   if(c.before===null)current.delete(c.key);else current.set(c.key,c.before);
+  }
+  assert.equal(current.size,2405);
+  const prior=[...current.values()];
+  assert.deepEqual(rows.map(r=>r.key),prior.map(r=>r.key).concat(t.changes.filter(c=>!c.before).map(c=>c.key)));
+  rows=prior;
+ }
  if(rows.length===2405)rows=predecessorBeforeDec29(rows);
  const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
  // Check complete current rows before restoring exactly the #210 inventory.

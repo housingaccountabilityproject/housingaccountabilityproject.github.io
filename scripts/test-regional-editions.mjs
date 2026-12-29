@@ -12,6 +12,12 @@ const output='/tmp/hap-regional-editions';
 mkdirSync(output,{recursive:true});
 const data=JSON.parse(readFileSync(new URL('../data/category-search.json',import.meta.url))).records;
 const overviewRows=JSON.parse(readFileSync(new URL('../_data/provider-overviews.json',import.meta.url))).profiles;
+const ruralContacts=new Map([
+ ['ORG-AZ-PPEP',['520-622-3553','https://ppep.org/contactppep/']],
+ ['ORG-AZ-ISDA',['520-387-3570','https://www.isdanet.org/contact']],
+]);
+assert.equal(overviewRows.length,62);
+assert.deepEqual(overviewRows.slice(60).map(row=>row.id),[...ruralContacts.keys()]);
 const counts=(scope,category)=>data.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))&&r.category===category).length;
 const errors=[],results=[];
 let browser;
@@ -181,7 +187,16 @@ try{
    assert.equal(await profilePage.locator('#org-title').textContent(),row.name);
    assert.equal(await facts.locator('dt').count(),row.additionalSource?9:8);
    const body=await facts.textContent();
-   for(const value of [row.organizationType,row.purpose,row.serviceArea,'Verified 2026-12-28'])assert(body.includes(value),row.id+' '+value);
+   const expectedDate=ruralContacts.has(row.id)?'2026-12-29':'2026-12-28';
+   assert.equal(row.verifiedDate,expectedDate);
+   for(const value of [row.organizationType,row.purpose,row.serviceArea,'Verified '+expectedDate])assert(body.includes(value),row.id+' '+value);
+   if(ruralContacts.has(row.id)){
+    const [phone,url]=ruralContacts.get(row.id);
+    assert.equal(row.contactOrIdentitySource,url);
+    assert.equal(await facts.locator('a[href^="tel:"]').textContent(),phone);
+    assert.equal(await facts.getByRole('link',{name:'Open supporting source'}).getAttribute('href'),row.additionalSource);
+    assert(body.includes(row.notes));
+   }
    assert.equal(await facts.getByRole('link',{name:'Open official source'}).getAttribute('href'),row.contactOrIdentitySource);
    if(row.addressStatus==='safety_withheld')assert(body.includes('Withheld for location safety'));
    if(row.addressStatus==='partial')assert(body.includes('Partial address'));
@@ -192,7 +207,7 @@ try{
   }
   await profilePage.close();
  }
- const representative=['ORG-AZ-CBI','ORG-AZ-UMOM','ORG-AZ-ARM','ORG-AZ-SOLARI','ORG-AZ-BRINSHORE-AZ'];
+ const representative=['ORG-AZ-CBI','ORG-AZ-UMOM','ORG-AZ-ARM','ORG-AZ-SOLARI','ORG-AZ-BRINSHORE-AZ',...ruralContacts.keys()];
  const providerPrint=await open(1280,'search.html');
  for(const id of representative){
   await providerPrint.goto(base+'/search.html#provider='+id);
@@ -205,6 +220,12 @@ try{
    assert(txt.includes('Organization overview')&&txt.includes(id));
    const urls=execPDF('pdfinfo',['-url',pdf],{encoding:'utf8',maxBuffer:8*1024*1024});
    assert(urls.includes('https://')&&!urls.includes(base));
+   if(ruralContacts.has(id)){
+    const [phone,url]=ruralContacts.get(id);
+    const normalized=txt.replace(/\s+/g,'');
+    assert(normalized.includes('Verified2026-12-29')&&normalized.includes(phone),id+' '+label+' contact and date');
+    assert(urls.includes(url),id+' '+label+' official contact link');
+   }
    await providerPrint.locator('#close-print').click();
   }
  }

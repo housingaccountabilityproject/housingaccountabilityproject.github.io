@@ -7,18 +7,18 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / '_data/provider-overviews.json'
-assert hashlib.sha256(source.read_bytes()).hexdigest() == 'cddf1621cf2044b1ad265338806b44da61349879e96bf4ebf96723c742869cef'
+assert hashlib.sha256(source.read_bytes()).hexdigest() == '8d7dc2a94f18e2c2f3f6134f2fb1f6d935de4a4de4f47b8de83b0b0fe141bbe7'
 review = json.loads(source.read_text())
 registry = json.loads((ROOT / '_data/providers.json').read_text())
 assert review['version'] == 1 and review['reviewedThrough'] == registry['reviewedThrough'] == '2026-12-29'
 profiles = review['profiles']
 by_id = {p['id']: p for p in profiles}
-assert len(profiles) == len(by_id) == len(registry['providers']) == 60
+assert len(profiles) == len(by_id) == len(registry['providers']) == 62
 assert set(by_id) == {p['id'] for p in registry['providers']}
 for provider in registry['providers']:
     p = by_id[provider['id']]
     assert p['name'] == provider['name'] and p['aliases'] == provider['aliases']
-    assert p['verifiedDate'] == '2026-12-28'
+    assert p['verifiedDate'] == ('2026-12-29' if p['id'] in {'ORG-AZ-PPEP', 'ORG-AZ-ISDA'} else '2026-12-28')
     assert p['organizationType'] and p['purpose'] and p['serviceArea'] and p['contactOrIdentitySource']
     assert p['addressStatus'] in {'verified_public','safety_withheld','not_verified','affiliate_contact','partial'}
     assert p['phoneStatus'] in {'verified_public','not_verified','affiliate_contact'}

@@ -241,7 +241,13 @@ def front(stories, region):
     for label, url, note in picks_by_region:
         story = by_url.get(local(url))
         if story:
-            full = ''.join('<p>' + escape(x) + '</p>' for x in story['summary'] + story['caveats'])
+            paragraphs = story['summary'] + story['caveats']
+            if region == 'tucson' and story['key'] == 'county-housing-funding':
+                # Only the identical adjacent summary and opening qualification.
+                assert len(story['summary']) == 1 and paragraphs[0] == paragraphs[1]
+                assert hashlib.sha256(paragraphs[0].encode()).hexdigest() == '199dd1e6ed6a28f9800e6da357d87fa11f1424f3c69964f7b5cde7770d2cb2da'
+                paragraphs = paragraphs[1:]
+            full = ''.join('<p>' + escape(x) + '</p>' for x in paragraphs)
             sources = source_details(story)
             visible.append(f'<article data-story="{escape(story["key"],quote=True)}"><h3>{link(url,label)}</h3><p>{escape(note)}</p><details class="story-sources"><summary>Full context</summary>{full}</details>{sources}</article>')
         else:
