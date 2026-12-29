@@ -28,7 +28,18 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint}) {
    if(item.roles.includes(roles.reservation))return 'The State listed a reservation. Execution and payment require separate evidence.';
    return '';
  }
- const supplemental=i=>i.view?.mapped?data.roleSources[i.r.key]:data.publishedSources?.[i.r.key]||[];
+ const edgeById=new Map(data.links.map(e=>[relationshipId(e),e]));
+ const supplemental=i=>{
+   if(!i.view?.mapped)return data.publishedSources?.[i.r.key]||[];
+   const refs=i.relations.flatMap(id=>edgeById.get(id).evidence.map(pointer=>{
+     const [kind,index]=pointer.split(':');
+     if(kind!=='roleSources')throw Error('Mapped relationship requires role source pointers');
+     const ref=data.roleSources[i.r.key]?.[Number(index)];
+     if(!ref)throw Error('Missing mapped relationship source');
+     return ref;
+   }));
+   return [...new Map(refs.map(ref=>[JSON.stringify(ref),ref])).values()];
+ };
  const roleNote=i=>qualification(i)?'<p>'+esc(qualification(i))+'</p>':'';
  const supportLinks=i=>supplemental(i).map(c=>'<a href="'+esc(c.url)+'">'+esc(c.label)+'</a>').join(' · ');
  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

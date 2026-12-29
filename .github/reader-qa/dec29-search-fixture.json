@@ -1,0 +1,2788 @@
+{
+  "base": "fbd5c003bc34a9c5d772148fa459fe1cde9fc4fc",
+  "core": 2405,
+  "shared": 29,
+  "regions": {
+    "tucson": {
+      "total": 662,
+      "dated": 547
+    },
+    "phoenix": {
+      "total": 1714,
+      "dated": 1488
+    }
+  },
+  "tucsonHouseIds": [
+    "SRC-111",
+    "SRC-109",
+    "tucson-house-community-services-2026-11-19",
+    "project-pub-005",
+    "SRC-110",
+    "TUC-D23-HTFQ1-917-26",
+    "TUC-PROP-ERA-TUCSON-PIMA-2021-25",
+    "TUC-PROP-HUD-PICTURE-2025-PIMA",
+    "TUC-PIT-REPORT",
+    "SRC-D22-TUC-300-STRATEGY",
+    "TUC-PROP-HCD-CY2025-ASSISTANCE",
+    "TUC-PROP-SERI-384448-TPN-042365",
+    "TUC-PROP-MDOT-CITY-20261029",
+    "TUC-PROP-WATER-CHRPA-REPAIRS-2021",
+    "TUC-PROP-R24129-FY27",
+    "SRC-115",
+    "TUC-PROP-YOTO-THAP-TUCSON-2026",
+    "county-price-funding-2026",
+    "Q-012",
+    "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+    "TUC-A24-ANGELS-2026",
+    "AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL",
+    "TUC-PROP-CHRPA-WATER-REPAIRS-FY25",
+    "TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+    "SRC-101",
+    "TUC-PROP-CIC-ERA-2020-22",
+    "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+    "county-price-records-2026",
+    "county-housing-funding-2026-11-08",
+    "TUC-A24-PC13-2025",
+    "TUC-PROP-DIRECT-PIMA-CDBG-POSTINGS",
+    "FUND-PUB-006",
+    "TUC-PROP-ESPERANZA-VA-TRANSITIONAL-FY2022",
+    "SRC-083",
+    "TUC-PROP-DIRECT-SERI-HUD-HEALTHY-HOMES",
+    "FUND-PUB-005",
+    "federal-allocations-2026",
+    "TUC-A24-ICS-FY26",
+    "lariat-village",
+    "limberlost-family-flats",
+    "payments-projects-outcomes-2026-11-07",
+    "records-clarified-2026-11-07",
+    "verified-funding-2026-11-05",
+    "SRC-106",
+    "TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26",
+    "County FY27 Q1 memo",
+    "TUC-A24-OFS-FY25",
+    "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+    "TUC-PROP-PCOA-OAHMP-AZLHM0077-24",
+    "AZ-PROP-DES-PIMA-CAN-SFY26-27",
+    "TUC-PROP-PIMA-ERAP-EELS-2023",
+    "SRC-126",
+    "TUC-PROP-PIMA-STCER-2026-R1-R2",
+    "TUC-A24-OPCS-PILOT-2021",
+    "TUC-A24-OPCS-RAND-2026",
+    "SRC-127",
+    "SRC-121",
+    "SRC-120",
+    "TUC-PROP-PIMA-OA-FY27",
+    "county-housing-fy27-q1-2026-11-06",
+    "pima-heat-relief-budget-2026-11-19",
+    "SRC-D21D-PRIM-PAV",
+    "TUC-PROP-PRIMAVERA-990-SCHI-FY25",
+    "SRC-023",
+    "privacy-correction-2026-11-06",
+    "rincon-manor-phase-i",
+    "TUC-D23-HTFQ1-920-24",
+    "TUC-PROP-SAAF-FY25-AUDITED-HUD",
+    "AZ-A24-PHA-20261227",
+    "TUC-D16-SHTF-27-MAGNOTTO",
+    "TUC-D16-HTF-568-24",
+    "TUC-D16-HTF-503-26",
+    "sugar-hill-on-stone",
+    "talavera-apartments",
+    "the-safford",
+    "AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+    "AZ-PROP-TOKA-APR-FY2024",
+    "TUC-PROP-TPCH-STELLA-FY25-PATHWAYS",
+    "TUC-PROP-VALLEY-IRS-2023-25",
+    "TUC-PROP-VALLEY-CSBG-2024-26",
+    "Q-016",
+    "additional-record-questions-2026",
+    "Q-004",
+    "county-questions-fy27-q1",
+    "Q-003",
+    "upcoming-housing-measures-2026-11-07"
+  ],
+  "sharedTucsonHouseIds": [
+    "AZ-A24-PHA-20261227"
+  ],
+  "beforeRank": [
+    {
+      "id": "SRC-111",
+      "key": "tucson:tucson:evidence.html#src-111",
+      "title": "Tucson House 14th-floor temporary certificate",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-109",
+      "key": "tucson:tucson:evidence.html#src-109",
+      "title": "Tucson House 15th-floor temporary occupancy",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "tucson-house-community-services-2026-11-19",
+      "key": "tucson:tucson:tucson-house-community-services-2026-11-19",
+      "title": "Tucson House community services",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "id",
+          "location",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "id",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "project-pub-005",
+      "key": "tucson:project-pub-005",
+      "title": "Tucson House Renovation",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-110",
+      "key": "tucson:tucson:evidence.html#src-110",
+      "title": "Tucson House renovation permit",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "F-012",
+      "key": "tucson:passage:findings.html#f-012",
+      "title": "Tucson House: Floor-14 Temporary Certificate",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "source",
+          "terms"
+        ]
+      },
+      "passage": true
+    },
+    {
+      "id": "TUC-D23-HTFQ1-917-26",
+      "key": "tucson:TUC-D23-HTFQ1-917-26",
+      "title": "AllThrive365 Tucson PowerAZ Weatherization — HTF Q1 SFY2027",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-HUD-PICTURE-2025-PIMA",
+      "key": "tucson:TUC-PROP-HUD-PICTURE-2025-PIMA",
+      "title": "HUD 2025 Picture • Tucson, South Tucson and Pima agencies",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PIT-REPORT",
+      "key": "tucson:dec22:TUC-PIT-REPORT",
+      "title": "Point-in-Time homelessness counts — Tucson & Pima County",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-D22-TUC-300-STRATEGY",
+      "key": "tucson:dec22:SRC-D22-TUC-300-STRATEGY",
+      "title": "Tucson — direction to prepare a 300-in-300-days strategy",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-MDOT-CITY-20261029",
+      "key": "tucson:TUC-PROP-MDOT-CITY-20261029",
+      "title": "Tucson street outreach and reported moves into permanent housing",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-R24129-FY27",
+      "key": "tucson:TUC-PROP-R24129-FY27",
+      "title": "Tucson’s FY2027 Section 8 budget",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-115",
+      "key": "tucson:tucson:evidence.html#src-115",
+      "title": "Tucson/Pima PY2024 Annual Action Plan",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-price-funding-2026",
+      "key": "tucson:tucson:funding-explorer.html#county-price-funding-2026",
+      "title": "County Housing Funding and PRICE: Separate Measures",
+      "scope": "tucson",
+      "score": 5,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "period",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-012",
+      "key": "tucson:tucson:questions-records.html#q-012",
+      "title": "How Much Federal Funding Is Documented?",
+      "scope": "tucson",
+      "score": 5,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "period",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-ANGELS-2026",
+      "key": "tucson:TUC-A24-ANGELS-2026",
+      "title": "Angels Crossing • June 2026 key handovers",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "key": "tucson:TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "title": "CHRPA • signed Pima County repair agreements",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-101",
+      "key": "tucson:tucson:evidence.html#src-101",
+      "title": "City report of El Portal summer placements",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "key": "tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "title": "County FY2026 provider expense postings",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-price-records-2026",
+      "key": "tucson:tucson:questions-records.html#county-price-records-2026",
+      "title": "County Housing Funding: Records Still Needed",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-housing-funding-2026-11-08",
+      "key": "tucson:tucson:research-updates.html#county-housing-funding-2026-11-08",
+      "title": "County Housing Funding: What the Records Show",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-PC13-2025",
+      "key": "tucson:TUC-A24-PC13-2025",
+      "title": "Craycroft emergency housing • quarterly and cumulative spending",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "FUND-PUB-006",
+      "key": "tucson:tucson:funding-explorer.html#fund-pub-006",
+      "title": "ESG — Rapid-Rehousing Performance",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-083",
+      "key": "tucson:tucson:evidence.html#src-083",
+      "title": "FY2026 CoC consolidated application",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "FUND-PUB-005",
+      "key": "tucson:tucson:funding-explorer.html#fund-pub-005",
+      "title": "HOME — Recaptured Funds Carried Forward",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "federal-allocations-2026",
+      "key": "tucson:tucson:funding-explorer.html#federal-allocations-2026",
+      "title": "How Much Federal Funding Is Documented?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-ICS-FY26",
+      "key": "tucson:TUC-A24-ICS-FY26",
+      "title": "Interfaith Community Services • assistance expenses",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "lariat-village",
+      "key": "tucson:lariat-village",
+      "title": "Lariat Village",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "limberlost-family-flats",
+      "key": "tucson:limberlost-family-flats",
+      "title": "Limberlost Family Flats",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "payments-projects-outcomes-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#payments-projects-outcomes-2026-11-07",
+      "title": "More Records Clarify Payments, Project Progress and Housing Outcomes",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "records-clarified-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#records-clarified-2026-11-07",
+      "title": "New Records Clarify Housing Counts and Funding Decisions",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "verified-funding-2026-11-05",
+      "key": "tucson:tucson:research-updates.html#verified-funding-2026-11-05",
+      "title": "November 5, 2026 — Verified Allocations, County Preservation Funding, and CDBG Reporting",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-106",
+      "key": "tucson:tucson:evidence.html#src-106",
+      "title": "October 20 PHA update",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "County FY27 Q1 memo",
+      "key": "tucson:tucson:evidence.html#county-fy27-q1-source",
+      "title": "One Pima Initiative: Fiscal Year 27 First Quarter Update",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OFS-FY25",
+      "key": "tucson:TUC-A24-OFS-FY25",
+      "title": "Our Family Services • housing costs and reported exits",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "key": "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "title": "Pima Community Action Advisory Board • assistance snapshots",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "key": "tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "title": "Pima County • DES allocation-schedule bridge SFY2026–27",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-126",
+      "key": "tucson:tucson:evidence.html#src-126",
+      "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OPCS-PILOT-2021",
+      "key": "tucson:TUC-A24-OPCS-PILOT-2021",
+      "title": "Pima County Housing First • earlier pilot",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OPCS-RAND-2026",
+      "key": "tucson:TUC-A24-OPCS-RAND-2026",
+      "title": "Pima County Housing First • move-ins and follow-up",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-127",
+      "key": "tucson:tucson:evidence.html#src-127",
+      "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-121",
+      "key": "tucson:tucson:evidence.html#src-121",
+      "title": "Pima County PRICE EELS IGA packet, G-CWD-114286 / City contract 19782",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-120",
+      "key": "tucson:tucson:evidence.html#src-120",
+      "title": "Pima County PRICE Home Repair IGA packet, G-CWD-114287 / City contract 19783",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-OA-FY27",
+      "key": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "title": "Pima County’s FY2027 Outside Agency approvals",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-housing-fy27-q1-2026-11-06",
+      "key": "tucson:tucson:research-updates.html#county-housing-fy27-q1-2026-11-06",
+      "title": "Pima County’s Housing Report: Counts and Averages Need Clarification",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "pima-heat-relief-budget-2026-11-19",
+      "key": "tucson:tucson:pima-heat-relief-budget-2026-11-19",
+      "title": "Pima raises heat-relief budget line",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-D21D-PRIM-PAV",
+      "key": "tucson:dec22:SRC-D21D-PRIM-PAV",
+      "title": "Primavera — Project Action for Veterans, Pima",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "privacy-correction-2026-11-06",
+      "key": "tucson:tucson:research-updates.html#privacy-correction-2026-11-06",
+      "title": "Questions Corrected to Protect Residents’ Privacy",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "rincon-manor-phase-i",
+      "key": "tucson:rincon-manor-phase-i",
+      "title": "Rincon Manor Phase I",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D23-HTFQ1-920-24",
+      "key": "tucson:TUC-D23-HTFQ1-920-24",
+      "title": "Rodeo Addition #4 — HTF Q1 SFY2027",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "key": "tucson:TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "title": "SAAF • FY2025 audited HUD recipient expenditures",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-A24-PHA-20261227",
+      "key": "shared:AZ-A24-PHA-20261227",
+      "title": "Six Arizona housing agencies • voucher leasing and public housing",
+      "scope": "shared",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "title": "State Housing Trust Fund · FY2027 round two",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-HTF-568-24",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-htf-568-24",
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-HTF-503-26",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-htf-503-26",
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "sugar-hill-on-stone",
+      "key": "tucson:sugar-hill-on-stone",
+      "title": "Sugar Hill on Stone",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "talavera-apartments",
+      "key": "tucson:talavera-apartments",
+      "title": "Talavera Apartments",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "the-safford",
+      "key": "tucson:the-safford",
+      "title": "The Safford",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-TPCH-STELLA-FY25-PATHWAYS",
+      "key": "tucson:TUC-PROP-TPCH-STELLA-FY25-PATHWAYS",
+      "title": "TPCH • FY2025 Stella pathways and selected return cohorts",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "source",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-016",
+      "key": "tucson:tucson:questions-records.html#q-016",
+      "title": "What Assistance Is Authorized for El Portal Homes?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "additional-record-questions-2026",
+      "key": "tucson:tucson:questions-records.html#additional-record-questions-2026",
+      "title": "What Do the Additional Records Leave Open?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-004",
+      "key": "tucson:tucson:questions-records.html#q-004",
+      "title": "What Explains ESG Rapid-Rehousing Plan Versus Actual?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-questions-fy27-q1",
+      "key": "tucson:tucson:questions-records.html#county-questions-fy27-q1",
+      "title": "What Needs Clarification in the County’s Housing Report?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-003",
+      "key": "tucson:tucson:questions-records.html#q-003",
+      "title": "Why Do Homebuyer Outcome Counts Differ?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "upcoming-housing-measures-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#upcoming-housing-measures-2026-11-07",
+      "title": "Will Upcoming Housing Discussions Clarify Results?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    }
+  ],
+  "afterRank": [
+    {
+      "id": "SRC-111",
+      "key": "tucson:tucson:evidence.html#src-111",
+      "title": "Tucson House 14th-floor temporary certificate",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-109",
+      "key": "tucson:tucson:evidence.html#src-109",
+      "title": "Tucson House 15th-floor temporary occupancy",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "tucson-house-community-services-2026-11-19",
+      "key": "tucson:tucson:tucson-house-community-services-2026-11-19",
+      "title": "Tucson House community services",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "id",
+          "location",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "id",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "project-pub-005",
+      "key": "tucson:project-pub-005",
+      "title": "Tucson House Renovation",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-110",
+      "key": "tucson:tucson:evidence.html#src-110",
+      "title": "Tucson House renovation permit",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "title"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "F-012",
+      "key": "tucson:passage:findings.html#f-012",
+      "title": "Tucson House: Floor-14 Temporary Certificate",
+      "scope": "tucson",
+      "score": 18,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "title",
+          "source",
+          "terms"
+        ]
+      },
+      "passage": true
+    },
+    {
+      "id": "TUC-D23-HTFQ1-917-26",
+      "key": "tucson:TUC-D23-HTFQ1-917-26",
+      "title": "AllThrive365 Tucson PowerAZ Weatherization — HTF Q1 SFY2027",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-ERA-TUCSON-PIMA-2021-25",
+      "key": "tucson:TUC-PROP-ERA-TUCSON-PIMA-2021-25",
+      "title": "Emergency Rental Assistance • Tucson and Pima County grantee reports",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "id",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-HUD-PICTURE-2025-PIMA",
+      "key": "tucson:TUC-PROP-HUD-PICTURE-2025-PIMA",
+      "title": "HUD 2025 Picture • Tucson, South Tucson and Pima agencies",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PIT-REPORT",
+      "key": "tucson:dec22:TUC-PIT-REPORT",
+      "title": "Point-in-Time homelessness counts — Tucson & Pima County",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-D22-TUC-300-STRATEGY",
+      "key": "tucson:dec22:SRC-D22-TUC-300-STRATEGY",
+      "title": "Tucson — direction to prepare a 300-in-300-days strategy",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-HCD-CY2025-ASSISTANCE",
+      "key": "tucson:TUC-PROP-HCD-CY2025-ASSISTANCE",
+      "title": "Tucson • Housing assistance and housing transitions reported for 2025",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-SERI-384448-TPN-042365",
+      "key": "tucson:TUC-PROP-SERI-384448-TPN-042365",
+      "title": "Tucson • SERI energy retrofit costs",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-MDOT-CITY-20261029",
+      "key": "tucson:TUC-PROP-MDOT-CITY-20261029",
+      "title": "Tucson street outreach and reported moves into permanent housing",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-WATER-CHRPA-REPAIRS-2021",
+      "key": "tucson:TUC-PROP-WATER-CHRPA-REPAIRS-2021",
+      "title": "Tucson Water • emergency plumbing repairs in 2021",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-R24129-FY27",
+      "key": "tucson:TUC-PROP-R24129-FY27",
+      "title": "Tucson’s FY2027 Section 8 budget",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-115",
+      "key": "tucson:tucson:evidence.html#src-115",
+      "title": "Tucson/Pima PY2024 Annual Action Plan",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-YOTO-THAP-TUCSON-2026",
+      "key": "tucson:TUC-PROP-YOTO-THAP-TUCSON-2026",
+      "title": "Youth On Their Own • Tucson cash assistance pilot",
+      "scope": "tucson",
+      "score": 10,
+      "hitFields": {
+        "tucson": [
+          "title",
+          "id",
+          "location",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-price-funding-2026",
+      "key": "tucson:tucson:funding-explorer.html#county-price-funding-2026",
+      "title": "County Housing Funding and PRICE: Separate Measures",
+      "scope": "tucson",
+      "score": 5,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "period",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-012",
+      "key": "tucson:tucson:questions-records.html#q-012",
+      "title": "How Much Federal Funding Is Documented?",
+      "scope": "tucson",
+      "score": 5,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "period",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "key": "tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228",
+      "title": "ADOH • selected payee expense entries and funding-stage limits",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-ANGELS-2026",
+      "key": "tucson:TUC-A24-ANGELS-2026",
+      "title": "Angels Crossing • June 2026 key handovers",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL",
+      "key": "tucson:AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL",
+      "title": "Arizona housing report • FY2026 commitments and assistance in Pima and Maricopa",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-CHRPA-WATER-REPAIRS-FY25",
+      "key": "tucson:TUC-PROP-CHRPA-WATER-REPAIRS-FY25",
+      "title": "CHRPA • FY2025 home repairs and plumbing services",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "key": "tucson:TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27",
+      "title": "CHRPA • signed Pima County repair agreements",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-101",
+      "key": "tucson:tucson:evidence.html#src-101",
+      "title": "City report of El Portal summer placements",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-CIC-ERA-2020-22",
+      "key": "tucson:TUC-PROP-CIC-ERA-2020-22",
+      "title": "Community Investment Corporation • Emergency Rental Assistance spending and reach",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "key": "tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26",
+      "title": "County FY2026 provider expense postings",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-price-records-2026",
+      "key": "tucson:tucson:questions-records.html#county-price-records-2026",
+      "title": "County Housing Funding: Records Still Needed",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-housing-funding-2026-11-08",
+      "key": "tucson:tucson:research-updates.html#county-housing-funding-2026-11-08",
+      "title": "County Housing Funding: What the Records Show",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-PC13-2025",
+      "key": "tucson:TUC-A24-PC13-2025",
+      "title": "Craycroft emergency housing • quarterly and cumulative spending",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-DIRECT-PIMA-CDBG-POSTINGS",
+      "key": "tucson:TUC-PROP-DIRECT-PIMA-CDBG-POSTINGS",
+      "title": "DIRECT • Pima County repair agreements and recorded expenses",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "FUND-PUB-006",
+      "key": "tucson:tucson:funding-explorer.html#fund-pub-006",
+      "title": "ESG — Rapid-Rehousing Performance",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-ESPERANZA-VA-TRANSITIONAL-FY2022",
+      "key": "tucson:TUC-PROP-ESPERANZA-VA-TRANSITIONAL-FY2022",
+      "title": "Esperanza En Escalante • VA transitional housing departures",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-083",
+      "key": "tucson:tucson:evidence.html#src-083",
+      "title": "FY2026 CoC consolidated application",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-DIRECT-SERI-HUD-HEALTHY-HOMES",
+      "key": "tucson:TUC-PROP-DIRECT-SERI-HUD-HEALTHY-HOMES",
+      "title": "Healthy homes • DIRECT and SERI federal records",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "FUND-PUB-005",
+      "key": "tucson:tucson:funding-explorer.html#fund-pub-005",
+      "title": "HOME — Recaptured Funds Carried Forward",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "federal-allocations-2026",
+      "key": "tucson:tucson:funding-explorer.html#federal-allocations-2026",
+      "title": "How Much Federal Funding Is Documented?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "source",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-ICS-FY26",
+      "key": "tucson:TUC-A24-ICS-FY26",
+      "title": "Interfaith Community Services • assistance expenses",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "lariat-village",
+      "key": "tucson:lariat-village",
+      "title": "Lariat Village",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "limberlost-family-flats",
+      "key": "tucson:limberlost-family-flats",
+      "title": "Limberlost Family Flats",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "payments-projects-outcomes-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#payments-projects-outcomes-2026-11-07",
+      "title": "More Records Clarify Payments, Project Progress and Housing Outcomes",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "records-clarified-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#records-clarified-2026-11-07",
+      "title": "New Records Clarify Housing Counts and Funding Decisions",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "verified-funding-2026-11-05",
+      "key": "tucson:tucson:research-updates.html#verified-funding-2026-11-05",
+      "title": "November 5, 2026 — Verified Allocations, County Preservation Funding, and CDBG Reporting",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-106",
+      "key": "tucson:tucson:evidence.html#src-106",
+      "title": "October 20 PHA update",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26",
+      "key": "tucson:TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26",
+      "title": "One Pima • FY2026 repair reporting",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "County FY27 Q1 memo",
+      "key": "tucson:tucson:evidence.html#county-fy27-q1-source",
+      "title": "One Pima Initiative: Fiscal Year 27 First Quarter Update",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OFS-FY25",
+      "key": "tucson:TUC-A24-OFS-FY25",
+      "title": "Our Family Services • housing costs and reported exits",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "key": "tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE",
+      "title": "Pima Community Action Advisory Board • assistance snapshots",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PCOA-OAHMP-AZLHM0077-24",
+      "key": "tucson:TUC-PROP-PCOA-OAHMP-AZLHM0077-24",
+      "title": "Pima Council on Aging • Home safety work and a five-county HUD award",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "key": "tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27",
+      "title": "Pima County • DES allocation-schedule bridge SFY2026–27",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-ERAP-EELS-2023",
+      "key": "tucson:TUC-PROP-PIMA-ERAP-EELS-2023",
+      "title": "Pima County • Rental assistance, emergency housing and survey follow-up",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-126",
+      "key": "tucson:tucson:evidence.html#src-126",
+      "title": "Pima County Board of Supervisors, File 21039, Resolution 2026-71",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-STCER-2026-R1-R2",
+      "key": "tucson:TUC-PROP-PIMA-STCER-2026-R1-R2",
+      "title": "Pima County crisis grants • housing and utility support in 2026",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OPCS-PILOT-2021",
+      "key": "tucson:TUC-A24-OPCS-PILOT-2021",
+      "title": "Pima County Housing First • earlier pilot",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-A24-OPCS-RAND-2026",
+      "key": "tucson:TUC-A24-OPCS-RAND-2026",
+      "title": "Pima County Housing First • move-ins and follow-up",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-127",
+      "key": "tucson:tucson:evidence.html#src-127",
+      "title": "Pima County Industrial Development Authority, Series 2026A preliminary official statement, November 25, 2026",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-121",
+      "key": "tucson:tucson:evidence.html#src-121",
+      "title": "Pima County PRICE EELS IGA packet, G-CWD-114286 / City contract 19782",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-120",
+      "key": "tucson:tucson:evidence.html#src-120",
+      "title": "Pima County PRICE Home Repair IGA packet, G-CWD-114287 / City contract 19783",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PIMA-OA-FY27",
+      "key": "tucson:TUC-PROP-PIMA-OA-FY27",
+      "title": "Pima County’s FY2027 Outside Agency approvals",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-housing-fy27-q1-2026-11-06",
+      "key": "tucson:tucson:research-updates.html#county-housing-fy27-q1-2026-11-06",
+      "title": "Pima County’s Housing Report: Counts and Averages Need Clarification",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "pima-heat-relief-budget-2026-11-19",
+      "key": "tucson:tucson:pima-heat-relief-budget-2026-11-19",
+      "title": "Pima raises heat-relief budget line",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-D21D-PRIM-PAV",
+      "key": "tucson:dec22:SRC-D21D-PRIM-PAV",
+      "title": "Primavera — Project Action for Veterans, Pima",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-PRIMAVERA-990-SCHI-FY25",
+      "key": "tucson:TUC-PROP-PRIMAVERA-990-SCHI-FY25",
+      "title": "Primavera • Reported housing and utility grants, FY2025",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "SRC-023",
+      "key": "tucson:tucson:evidence.html#src-023",
+      "title": "PY2024 CAPER and corrected PR-26 / PR-91",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms",
+          "published"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "privacy-correction-2026-11-06",
+      "key": "tucson:tucson:research-updates.html#privacy-correction-2026-11-06",
+      "title": "Questions Corrected to Protect Residents’ Privacy",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "rincon-manor-phase-i",
+      "key": "tucson:rincon-manor-phase-i",
+      "title": "Rincon Manor Phase I",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D23-HTFQ1-920-24",
+      "key": "tucson:TUC-D23-HTFQ1-920-24",
+      "title": "Rodeo Addition #4 — HTF Q1 SFY2027",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "key": "tucson:TUC-PROP-SAAF-FY25-AUDITED-HUD",
+      "title": "SAAF • FY2025 audited HUD recipient expenditures",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-A24-PHA-20261227",
+      "key": "shared:AZ-A24-PHA-20261227",
+      "title": "Six Arizona housing agencies • voucher leasing and public housing",
+      "scope": "shared",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-SHTF-27-MAGNOTTO",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto",
+      "title": "State Housing Trust Fund · FY2027 round two",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-HTF-568-24",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-htf-568-24",
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-D16-HTF-503-26",
+      "key": "tucson:tucson:funding-explorer.html#tuc-d16-htf-503-26",
+      "title": "State Housing Trust Fund · Q3 SFY2026: 2026-01-01–2026-03-31 (table key)",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "sugar-hill-on-stone",
+      "key": "tucson:sugar-hill-on-stone",
+      "title": "Sugar Hill on Stone",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "talavera-apartments",
+      "key": "tucson:talavera-apartments",
+      "title": "Talavera Apartments",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "the-safford",
+      "key": "tucson:the-safford",
+      "title": "The Safford",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "key": "tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS",
+      "title": "TOKA • competitive grants and reported federal outlays",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "AZ-PROP-TOKA-APR-FY2024",
+      "key": "tucson:AZ-PROP-TOKA-APR-FY2024",
+      "title": "TOKA FY2024 performance report • spending and veteran housing measures",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-TPCH-STELLA-FY25-PATHWAYS",
+      "key": "tucson:TUC-PROP-TPCH-STELLA-FY25-PATHWAYS",
+      "title": "TPCH • FY2025 Stella pathways and selected return cohorts",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "source",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-VALLEY-IRS-2023-25",
+      "key": "tucson:TUC-PROP-VALLEY-IRS-2023-25",
+      "title": "Valley Assistance Services • mixed client assistance, 2023 to June 2025",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "TUC-PROP-VALLEY-CSBG-2024-26",
+      "key": "tucson:TUC-PROP-VALLEY-CSBG-2024-26",
+      "title": "Valley Assistance Services • Pima County community services block grants",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-016",
+      "key": "tucson:tucson:questions-records.html#q-016",
+      "title": "What Assistance Is Authorized for El Portal Homes?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "additional-record-questions-2026",
+      "key": "tucson:tucson:questions-records.html#additional-record-questions-2026",
+      "title": "What Do the Additional Records Leave Open?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-004",
+      "key": "tucson:tucson:questions-records.html#q-004",
+      "title": "What Explains ESG Rapid-Rehousing Plan Versus Actual?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "county-questions-fy27-q1",
+      "key": "tucson:tucson:questions-records.html#county-questions-fy27-q1",
+      "title": "What Needs Clarification in the County’s Housing Report?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location",
+          "status",
+          "description",
+          "terms"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "Q-003",
+      "key": "tucson:tucson:questions-records.html#q-003",
+      "title": "Why Do Homebuyer Outcome Counts Differ?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description",
+          "terms"
+        ]
+      },
+      "passage": false
+    },
+    {
+      "id": "upcoming-housing-measures-2026-11-07",
+      "key": "tucson:tucson:research-updates.html#upcoming-housing-measures-2026-11-07",
+      "title": "Will Upcoming Housing Discussions Clarify Results?",
+      "scope": "tucson",
+      "score": 2,
+      "hitFields": {
+        "tucson": [
+          "location"
+        ],
+        "house": [
+          "description"
+        ]
+      },
+      "passage": false
+    }
+  ],
+  "oracle": "Independent fixed-query token/field reference verified against all 65 baseline results. The production matcher was not called."
+}

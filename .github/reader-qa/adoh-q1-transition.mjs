@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {predecessorBeforeDec29} from './dec29-transition.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 const bytes=readFileSync(new URL('./adoh-q1-transition.json',import.meta.url));
@@ -9,6 +10,7 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ if(rows.length===2405)rows=predecessorBeforeDec29(rows);
  const fullHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
  // Check complete current rows before restoring exactly the #210 inventory.
  const raw=readFileSync(new URL('./p8-p14-transition.json',import.meta.url));

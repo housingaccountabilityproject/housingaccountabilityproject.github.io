@@ -4,6 +4,9 @@ from copy import deepcopy
 import json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 def predecessor_before_adoh(rows):
+ if len(rows)==2405:
+  from dec29_evidence import restore_records
+  rows=restore_records(rows)
  raw=(ROOT/'.github/reader-qa/adoh-q1-transition.json').read_bytes()
  assert hashlib.sha256(raw).hexdigest()=='5057ac9b3a3b9383cf865d058681e736f4960087fbdcf8657f12cc690b11efac','Exact reviewed ADOH transition fixture'
  transition=json.loads(raw)
