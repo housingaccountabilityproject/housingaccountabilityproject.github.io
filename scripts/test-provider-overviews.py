@@ -8,9 +8,12 @@ import subprocess
 from lxml import html
 
 ROOT=Path(__file__).resolve().parents[1]
+subprocess.run(['python','-B','scripts/test-reader-wording.py'],cwd=ROOT,check=True)
 source=ROOT/'_data/provider-overviews.json'
-assert hashlib.sha256(source.read_bytes()).hexdigest()=='8e6d6c3141f7bda0e6660c54e1d8e887d3d1de94ec1bcf81cf26387b46afc58f'
+assert hashlib.sha256(source.read_bytes()).hexdigest()=='4748406e565cfa9d21cff4fb60a4fec57a8c9e2c28392f7fcf6bbc62fcbc5388'
 data=json.loads(source.read_text());reg=json.loads((ROOT/'_data/providers.json').read_text())
+from reader_wording import original_overviews
+data=original_overviews(data)
 assert len(data['profiles'])==len(reg['providers'])==62
 by={p['id']:p for p in data['profiles']};assert len(by)==62
 assert [(p['id'],p['name'],p['aliases']) for p in data['profiles']]==[(p['id'],p['name'],p['aliases']) for p in reg['providers']]

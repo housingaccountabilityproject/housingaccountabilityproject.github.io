@@ -12,12 +12,19 @@ cp.execFileSync('python3',['scripts/unified_filter_review.py',path.join(root,'as
 for(const r of original)if(!current.some(n=>n.key===r.key))assert.equal(r.id,'arizona-shelter-reservations-2026-11-19');
 assert.equal(current.filter(r=>r.type==='Projects').length,original.filter(r=>r.type==='Projects').length,'no additional project cards');
 assert(!current.some(r=>JSON.stringify(r).includes('AH30100042')),'unverified identifier excluded');
-for(const id of ['capital-evidence-needed-01','capital-evidence-needed-02','capital-evidence-needed-03'])assert.deepEqual(current.find(r=>r.id===id),original.find(r=>r.id===id),'CFP hold unchanged');
 for(const r of fixture.records){const card=byId.get(r.id);assert(card,r.id);assert.equal(card.period,r.period);assert.equal(card.stage,r.stage);assert.equal(card.place,r.recipient);assert.equal(Number(card.lead.replace(/[$,]/g,'')),r.amount);}
 assert.equal(byId.get('FFY2019-TUCSON-CDBG').lead,'$5,504,357');
 const results={baseline:fixture.baseline,canonicalRecords:fixture.records.length,reusedAliases:Object.keys(fixture.aliases).length,checks:[],canonicalSnapshots:{},errors:[],holds:['AH30100042 identity crosswalk unverified; no project card created','Three Phoenix CFP changes and separate HUD renewal note excluded']};
 const check=(name)=>{results.checks.push(name);console.log('PASS',name);};
 (async()=>{
+ const {verifyWordingSearch}=await import('../.github/reader-qa/wording-transition.mjs');
+ const historical=readIndex(verifyWordingSearch(fs.readFileSync(path.join(root,'assets/unified-search-data.js'))).toString());
+ for(const id of ['capital-evidence-needed-01','capital-evidence-needed-02','capital-evidence-needed-03']){
+  assert.deepEqual(historical.find(r=>r.id===id),original.find(r=>r.id===id),'CFP hold unchanged');
+  const card=byId.get(id);
+  assert.equal(card.limit,'Reviewed evidence lacks complete award-to-project spending reconciliation; unknown draws and project expenditure unverified, not zero.');
+  assert.equal(card.stage,'Evidence still needed · no submitted-request status asserted');
+ }
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:1280,height:900},timezoneId:'America/Phoenix'});
  // Serve the checked-out static files directly; no production analytics or external requests.

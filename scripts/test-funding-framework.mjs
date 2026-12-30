@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {decemberAdditions, verifyDecemberInventory} from '../.github/reader-qa/dec22-approved-inventory.mjs';
+import {verifyWordingSearch} from '../.github/reader-qa/wording-transition.mjs';
 import {adohAdditions} from '../.github/reader-qa/adoh-q1-transition.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -123,14 +124,14 @@ async function share(page,expected){
  await page.goto(base+url.pathname+url.hash);
  await page.reload(); // An explicit shared URL must also survive a fresh document load.
 }
-async function pdf(page,name,ids,format='Letter',period=''){
+async function pdf(page,name,ids,format='Letter',period='',datedReview=reviewDate){
  const path=`${output}/${name}.pdf`;
  await page.pdf({path,format,printBackground:false,tagged:true,timeout:90000});
  const text=execPDF('pdftotext',[path,'-'],{encoding:'utf8',maxBuffer:8*1024*1024}).replace(/\s+/g,' ');
  if(period){
   assert(text.includes(period),name+' correct period and year basis in PDF');
   // PDF extraction inserts whitespace when Chromium wraps an ISO date after a hyphen.
-  assert(text.replace(/(\d-)[ ]+(?=\d)/g,'$1').includes(reviewDate),name+' dated period review in PDF');
+  assert(text.replace(/(\d-)[ ]+(?=\d)/g,'$1').includes(datedReview),name+' dated period review in PDF');
  }else{
   assert(text.includes('Funding year / period'),name+' period label in PDF');
   assert(text.includes('Period evidence checked')||text.includes('funding-period review pending'),name+' period review status in PDF');
@@ -489,6 +490,30 @@ function checkPrice(text,label){
  for(const term of terms)assert.equal(compact.split(term).length-1,1,label+' exact dated agreement term once per component');
  assert(compact.includes(wording+terms.join('')+cityPeriod.replace(/\s+/g,'')),label+' explanation immediately precedes both County terms and separate City award dates');
 }
+// Preserve the original two separately dated terms on the exact predecessor.
+// Search now binds the same interval to both scopes in a single sentence.
+const priceRaw=readFileSync(new URL('../assets/unified-search-data.js',import.meta.url));
+const readPrice=raw=>JSON.parse(raw.toString().split('window.HAP_UNIFIED_RECORDS=')[1].split(';\n')[0]).find(row=>row.id===priceId);
+const priorPrice=readPrice(verifyWordingSearch(priceRaw)),price=readPrice(priceRaw);
+checkPrice(priorPrice.desc,'#214 PRICE');
+assert(priorPrice.desc.endsWith(reviewDate));
+const priceReviewDate='Funding-period evidence checked 2026-11-13.';
+assert(price.desc.endsWith(priceReviewDate));
+assert(priorPrice.desc.includes('The September figure does not establish Pima County spending or what services were delivered.'));
+const priceScope='Two Pima County PRICE scopes: July 1, 2026–June 30, 2029 (both repair and eviction-prevention/legal-services packets), components not additional to full City federal award January 15, 2025–September 20, 2032.';
+assert(price.desc.startsWith(priceScope));
+function checkCurrentPrice(text,label,print=false,pdf=false){
+ // Chromium collapses line breaks in HTML. Only extracted PDF text can wrap inside a word.
+ const flat=s=>s.replace(/\s+/g,pdf?'':' ');
+ const actual=flat(text);
+ const once=s=>assert.equal(actual.split(flat(s)).length-1,1,label+' exact PRICE field once: '+s.slice(0,55));
+ once(price.period);
+ once(priceScope);
+ once(price.desc);
+ assert(actual.indexOf(flat(price.period))<actual.indexOf(flat(price.desc)),label+' period before full explanation');
+ assert(!actual.includes(flat(priceExplanation)),label+' no duplicate predecessor explanation');
+ if(print)for(const s of [price.limit,price.periodExplanation,...price.evidenceNotes,price.locator])once(s);
+}
 async function priceCards(width){
  const canonical=await open(width,'/funding-explorer.html');
  const annotation=canonical.locator('#county-price-funding-2026 > .funding-period');
@@ -502,10 +527,10 @@ async function priceCards(width){
  await search.locator('#year').selectOption('2025');
  const card=search.locator('#groups article.card').filter({has:search.getByText('Record ID: '+priceId,{exact:true})});
  assert.equal(await card.count(),1,'one PRICE card on the title-ordered first page');
- checkPrice(await card.innerText(),'PRICE search');
+ checkCurrentPrice(await card.innerText(),'PRICE search');
  await fits(search,'PRICE search record');
  await card.screenshot({path:`${output}/${width}-price-search-record.png`});
- note(width,'tucson-PRICE-explanation','exact wording once before periods in canonical and search records',1);
+ note(width,'tucson-PRICE-explanation','canonical terms and exact reviewed Search explanation once with both periods',1);
  await search.close();
 }
 async function pricePrint(mode){
@@ -535,13 +560,15 @@ async function pricePrint(mode){
  assert.deepEqual(current,['FUND-PUB-001','FUND-PUB-033',priceId,'FUND-PUB-006','FUND-PUB-075','TUC-D21-FSS25-AZ004'],'title-ordered 2025 page containing PRICE');
  await button.press('Enter');
  assert.deepEqual(await records.evaluateAll(ns=>ns.map(n=>n.dataset.recordKey)),current.map(searchKey),mode+' prints only the current PRICE page');
- checkPrice(await report.innerText(),mode+' preview');
+ checkCurrentPrice(await report.innerText(),mode+' preview',true);
  const name='tucson-2025-price-'+mode;
  // Match the saved Chromebook sample's A4 paper; other existing PDF cases retain Letter.
- await pdf(page,name,current,'A4','County FY2027 housing allocations');
+ await pdf(page,name,current,'A4','County FY2027 housing allocations',priceReviewDate);
  const text=execPDF('pdftotext',[`${output}/${name}.pdf`,'-'],{encoding:'utf8',maxBuffer:8*1024*1024});
  const compact=text.replace(/\s+/g,'');
- checkPrice(text,mode+' A4 PDF');
+ checkCurrentPrice(text,mode+' A4 PDF',true,true);
+ const links=execPDF('pdfinfo',['-url',`${output}/${name}.pdf`],{encoding:'utf8'}).trim().split(/\s+/);
+ for(const url of [price.url,price.live])assert(links.includes(url),mode+' exact PRICE destination '+url);
  assert.equal((compact.match(/RecordID:county-price-funding-2026/g)||[]).length,1,mode+' one primary PRICE record in PDF');
  assert(compact.includes(matches.length+'matchingrecords·'+current.length+'printed'),mode+' separates total matches from printed count');
  for(const qualification of [
@@ -549,7 +576,7 @@ async function pricePrint(mode){
   'does not prove spending or services in every included year',
   'Reporting cutoff: September 2026 (FY2026 month 12), checked November 19, 2026.',
   'November 8 article · August snapshot',
-  'The September figure does not establish Pima County spending or what services were delivered.',
+  'September not County spending or delivered services.',
   'Later spending and the current available balance remain unverified.',
   'Full execution, reimbursements and actual household outcomes remain unverified.'
  ])assert(compact.includes(qualification.replace(/\s+/g,'')),mode+' retains '+qualification);
@@ -564,15 +591,12 @@ async function unifiedPricePeriods(width){
  await page.locator('#q').fill('county-price-funding-2026');
  const card=page.locator('#groups article').filter({hasText:'county-price-funding-2026'});
  assert.equal(await card.count(),1,'one exact PRICE result');
- const required=[priceExplanation,
-  'PRICE home-repair packet agreement term: July 1, 2026–June 30, 2029',
-  'PRICE eviction-prevention/legal-services packet agreement term: July 1, 2026–June 30, 2029',
-  'City of Tucson full federal PRICE award: January 15, 2025–September 20, 2032'];
- for(const text of required)assert((await card.innerText()).includes(text),'PRICE result retains '+text);
+ checkCurrentPrice(await card.innerText(),'PRICE result');
  for(const mode of ['compact','full']){
   await page.locator(mode==='compact'?'#print-compact':'#print-full').click();
   const report=page.locator('#print-sheet');
-  for(const text of required)assert((await report.innerText()).includes(text),mode+' retains '+text);
+  checkCurrentPrice(await report.innerText(),mode+' exact lookup print',true);
+  assert.deepEqual(await report.locator('a').filter({hasText:price.locator}).evaluateAll(ns=>ns.map(n=>[n.innerText,n.href])),[[price.locator,price.url]]);
   assert.equal(await report.locator('.print-record').count(),1,'one exact PRICE record in '+mode);
   await page.locator('#close-print').click();
  }

@@ -7,8 +7,10 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / '_data/provider-overviews.json'
-assert hashlib.sha256(source.read_bytes()).hexdigest() == '8e6d6c3141f7bda0e6660c54e1d8e887d3d1de94ec1bcf81cf26387b46afc58f'
+assert hashlib.sha256(source.read_bytes()).hexdigest() == '4748406e565cfa9d21cff4fb60a4fec57a8c9e2c28392f7fcf6bbc62fcbc5388'
 review = json.loads(source.read_text())
+from reader_wording import original_overviews
+original_overviews(review)
 registry = json.loads((ROOT / '_data/providers.json').read_text())
 assert review['version'] == 1 and review['reviewedThrough'] == registry['reviewedThrough'] == '2026-12-30'
 profiles = review['profiles']

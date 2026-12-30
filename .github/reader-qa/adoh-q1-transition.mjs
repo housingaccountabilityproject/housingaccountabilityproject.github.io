@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {predecessorBeforeDec29} from './dec29-transition.mjs';
+import {predecessorBeforeWording} from './wording-transition.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 const bytes=readFileSync(new URL('./adoh-q1-transition.json',import.meta.url));
@@ -11,6 +12,7 @@ export const adohCoreCount=2257+adohAdditions.length;
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
  if(rows.length===2470){
+  rows=predecessorBeforeWording(rows);
   const raw=readFileSync(new URL('../../_data/post213-evidence.json',import.meta.url));
   assert.equal(createHash('sha256').update(raw).digest('hex'),'e788ae4194b65081de8e4a6fbc38f0112edb2234fb4444ee14a204e850d3a923','exact December 30 transition');
   const {changes}=JSON.parse(raw);

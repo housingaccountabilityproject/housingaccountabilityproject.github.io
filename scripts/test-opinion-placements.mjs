@@ -10,6 +10,15 @@ assert(existsSync(join(root, 'research-updates.html')) && existsSync(join(root, 
 assert(existsSync('/tmp/hap-release-audit/production-privacy.json'), 'Production audit must finish before browser QA');
 const base = 'http://127.0.0.1:8798';
 const url = 'https://tucson.com/opinion/column/article_23b038c4-d708-449e-bf8e-afdaec6548ba.html';
+// The signed County agreement is the sixth source, separate from the opinion.
+const evidence = [
+  ["County approval · File ID 20982, November 10, 2026", "https://pima.legistar.com/LegislationDetail.aspx?GUID=AF256A0D-00E3-45A2-99FD-1BD65A18974E&ID=8309181"],
+  ["County agreement · PDF pp. 5–6: contract PO2600030846, term and cap; p. 9: execution page", "https://pima.legistar.com/View.ashx?GUID=683179DD-6CD1-4A98-A7F4-D3B19C44438E&ID=16114451&M=F#page=5"],
+  ["City approval and agreement materials · November 17, 2026", "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/4331aa1"],
+  ["City Resolution 24215 · adopted November 17, 2026", "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/RESOLUTION%2024215.pdf?documentType=Agenda&isSection=false&itemId=80869&meetingId=1964&publishId=207511#page=1"],
+  ["City agreement · PDF pp. 1–2: the same County contract and cap; p. 5: execution page", "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/EXHIBIT%20A%20TO%20RESOLUTION%2024215.pdf?documentType=Agenda&isSection=false&itemId=80869&meetingId=1964&publishId=207512#page=1"],
+  ["Signed agreement · Enter PO2600030846 in WD No and open amendment 0. See PDF pp. 2, 7 and 9–10.", "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/etc/cq/index.html?cqid=429"],
+];
 const server = spawn('python3', ['-m', 'http.server', '8798', '--bind', '127.0.0.1'], {cwd: root, stdio: 'ignore'});
 let browser;
 try {
@@ -28,7 +37,8 @@ try {
     await page.goto(base + '/research-updates.html#desert-cove-approvals-2026-11-19');
     const article = page.locator('#desert-cove-approvals-2026-11-19');
     assert.equal(await article.count(), 1);
-    assert.equal(await article.locator('ul a').count(), 5, 'Original evidence links');
+    assert.deepEqual(await article.locator('ul a').evaluateAll(links =>
+      links.map(a => [a.innerText, a.getAttribute('href')])), evidence, 'Desert Cove evidence labels, targets and order');
     const opinion = article.getByRole('link', {name: 'Read William Connell’s guest opinion at the Arizona Daily Star'});
     assert.equal(await opinion.count(), 1);
     assert.equal(await opinion.getAttribute('href'), url);

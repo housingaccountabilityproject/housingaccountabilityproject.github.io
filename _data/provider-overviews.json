@@ -217,7 +217,7 @@
       "additionalSource": "https://www.justacenter.org/about-us/",
       "verifiedDate": "2026-12-28",
       "sourceMethod": "official page read or official record plus earlier verified source",
-      "notes": "Use official contact page; not an emergency shelter intake promise."
+      "notes": "Official contact page; no emergency shelter intake promise."
     },
     {
       "id": "ORG-AZ-COPA",
@@ -279,7 +279,7 @@
       "additionalSource": "https://sisterjose.org/impact/",
       "verifiedDate": "2026-12-28",
       "sourceMethod": "official page read or official record plus earlier verified source",
-      "notes": "Official professional correspondence address differs from guest mail; do not publish guest address."
+      "notes": "Official professional correspondence differs from guest mail; never publish guest address."
     },
     {
       "id": "ORG-AZ-KEYS",
@@ -378,7 +378,7 @@
       "additionalSource": "https://savethefamily.org/contact/",
       "verifiedDate": "2026-12-28",
       "sourceMethod": "official page read or official record plus earlier verified source",
-      "notes": "ARM separate legal entity; shared contact is labeled affiliate, not an independent verified office."
+      "notes": "Separate ARM legal entity; labeled affiliate contact, not independently verified office."
     },
     {
       "id": "ORG-AZ-SOLARI",
@@ -531,7 +531,7 @@
       "additionalSource": "https://housing.az.gov/about/arizona-department-housing-directory",
       "verifiedDate": "2026-12-28",
       "sourceMethod": "previously checked and official indexed corroboration",
-      "notes": "Official indexed contact and earlier verified address; direct contact page currently inaccessible via search fetch."
+      "notes": "Official indexed contact and previously verified address; direct contact page inaccessible via search fetch."
     },
     {
       "id": "ORG-AZ-AZCEND",
@@ -720,7 +720,7 @@
         "FHR"
       ],
       "organizationType": "Nonprofit housing development and management organization",
-      "purpose": "Affordable housing development and management. FHR reports ending HUD Housing Counseling, Housing Stability and Navigation, and CCLA support in 2025. Its published portfolio headline describes 182 Tucson homes and 48 Benson homes; the detailed Tucson property figures total 180, leaving a two-home discrepancy. These are provider-reported portfolio figures, not verified occupancy or current availability.",
+      "purpose": "Affordable housing development and management. FHR reports ending HUD Housing Counseling, Housing Stability and Navigation, and CCLA support in 2025. Its portfolio headline lists 182 Tucson and 48 Benson homes; detailed Tucson property figures total 180, a two-home discrepancy. Provider-reported portfolio, not verified occupancy or current availability.",
       "serviceArea": "Tucson and Southern Arizona",
       "recordRegions": [
         "tucson"
@@ -1296,7 +1296,7 @@
       "additionalSource": "https://www.gilariver.org/index.php/misc/contact",
       "verifiedDate": "2026-12-28",
       "sourceMethod": "official page read or official record plus earlier verified source",
-      "notes": "Official legal name Gila River Indian Community; existing HAP display name differs. Flag separate canonical spelling review, do not silently change identity."
+      "notes": "Legal name Gila River Indian Community; HAP display name differs. Flag separate canonical spelling review; do not silently rename."
     },
     {
       "id": "ORG-AZ-BRINSHORE-AZ",
@@ -1876,7 +1876,7 @@
         "PPEP, Inc."
       ],
       "organizationType": "Rural assistance provider",
-      "purpose": "Rental and mortgage assistance, utility assistance and navigation reported for rural Pima County. County expense postings are reported separately.",
+      "purpose": "Rental, mortgage and utility assistance and navigation reported for rural Pima County. County expense postings reported separately.",
       "serviceArea": "Rural Pima assistance; statewide activity separately scoped.",
       "recordRegions": [
         "tucson"
@@ -1907,8 +1907,8 @@
         "ISDA"
       ],
       "organizationType": "County service contractor",
-      "purpose": "One Stop navigation, assistance and home repair in Ajo. County authorizations and the organization’s annual results cover different scopes.",
-      "serviceArea": "Ajo-centered Pima contract scopes; broader Sonoran Desert regional mission does not establish grant geography.",
+      "purpose": "Ajo One Stop navigation, assistance and home repair. County authorizations and annual organization results differ in scope.",
+      "serviceArea": "Ajo-centered Pima contracts; broader Sonoran Desert mission does not establish grant geography.",
       "recordRegions": [
         "tucson"
       ],

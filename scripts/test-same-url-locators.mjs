@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {chromium} from 'playwright';
+import {verifyWordingSearch} from '../.github/reader-qa/wording-transition.mjs';
 const root=new URL('../',import.meta.url).pathname;
 const fixtureBytes=readFileSync(new URL('./fixtures/same-url-locators.json',import.meta.url));
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -14,7 +15,7 @@ const rows=JSON.parse(raw.toString().split('window.HAP_UNIFIED_RECORDS=')[1].spl
 const map=new Map(rows.map(r=>[r.key,r]));
 assert.equal(fixture.detailGrouped.length,16);
 assert.equal(fixture.printGrouped.length,35);
-assert.equal(digest(raw),'3c428292c31afca22a9a23afd1290d5bb7c43ec56e2f9778145ba42196c8acf3','unrelated Search input changed');
+assert.equal(digest(verifyWordingSearch(raw)),'3c428292c31afca22a9a23afd1290d5bb7c43ec56e2f9778145ba42196c8acf3','unrelated Search input changed');
 assert.equal(rows.length,2470);
 for(const item of [...fixture.detailGrouped,...fixture.printGrouped]){const row=map.get(item.k);assert(row&&row.citations.some(c=>c.url===item.url&&c.label===item.label),'unreviewed source or locator '+item.k)}
 const server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',root],{stdio:['ignore','pipe','ignore']});

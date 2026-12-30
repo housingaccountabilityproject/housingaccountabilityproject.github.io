@@ -1,3 +1,4 @@
+import assertLaVictoria from './test-unified-evidence.cjs';
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
 import {selectSearchRegion} from './browser-navigation.mjs';
@@ -88,7 +89,11 @@ try {
       assert(header.includes('Research snapshot: '+(scope==='phoenix'?'2026-11-10':'2026-11-08')+' (historical baseline)'));
       assert(header.includes('this is not a last-updated date.'));
       const pdf=await inspectPDF('privacy-'+scope+'-'+mode);assert(pdf.includes(total+' matching records'));assert(!pdf.includes('Search: “'+query+'”'));
-      if(scope==='phoenix'){for(const fact of ['Phoenix HOME financing for affordable rental developers','104 apartments','19 townhomes','109 rental units','opened and were leasing','$10 million','loan','grant'])assert(pdf.includes(fact),fact);}
+      if(scope==='phoenix'){
+        const urls=execPDF('pdfinfo',['-url',output+'/privacy-phoenix-'+mode+'.pdf'],{encoding:'utf8'});
+        await assertLaVictoria(page,pdf,urls);
+        for(const fact of ['Phoenix HOME financing for affordable rental developers','$10 million','loan','grant'])assert(pdf.includes(fact),fact);
+      }
       await page.locator('#close-print').click();assert(await page.locator(button).evaluate(n=>document.activeElement===n));
       assert.equal(await page.locator('#q').inputValue(),query);assert.equal(await page.locator('#type').inputValue(),category);assert.equal(await page.locator('#page-count').textContent(),state);assert.equal(await page.locator('a.skip').getAttribute('href'),'#main');
     }

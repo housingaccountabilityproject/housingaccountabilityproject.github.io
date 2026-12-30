@@ -1,7 +1,8 @@
 import {execPDF} from './pdf-tools.mjs';
 import assert from 'node:assert/strict';
 import {spawn, execFileSync} from 'node:child_process';
-import {existsSync, mkdirSync} from 'node:fs';
+import {verifyWordingSearch} from '../.github/reader-qa/wording-transition.mjs';
+import {existsSync, mkdirSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 
@@ -52,6 +53,14 @@ try {
     'https://www.whitehouse.gov/wp-content/uploads/2025/05/Part-4-Department-of-Housing-and-Urban-Development-HUD.pdf#page=61',
     site + '/evidence.html#q-007', site + finding, historyLink];
   const caution = 'The original section separates historical wording from later corrections.';
+  const report = '/reports/tucson-housing-funding-outcomes-2026.html#expenditure-comparison-requiring-explanation';
+  const raw = readFileSync(new URL('../assets/unified-search-data.js', import.meta.url));
+  const passage = bytes => JSON.parse(bytes.toString().split('window.HAP_PUBLIC_PASSAGES=')[1].split(';\n')[0])
+    .cards.find(r => r.key === 'tucson:passage:' + report.slice(1));
+  assert(passage(verifyWordingSearch(raw)).limit.includes(caution));
+  const currentReport = passage(raw);
+  assert.equal(currentReport.limit, 'Dated overview. See cited records for original reporting periods. Original section separates historical wording from later corrections.');
+  const reportFacts = [currentReport.limit, currentReport.desc, currentReport.period, currentReport.stage];
   const qualification = 'The earlier comparison was withdrawn. The difference does not establish missing funds.';
   const sheet = page.locator('#print-sheet');
   const printed = sheet.locator('article');
@@ -115,20 +124,21 @@ try {
   assert.equal(await printed.count(), expected);
   assert((await sheet.textContent()).includes('Search terms are omitted.'));
   assert(!(await sheet.textContent()).includes('Search: “CDBG”'));
-  for (const target of [finding, '/evidence.html#methods',
-    '/reports/tucson-housing-funding-outcomes-2026.html#expenditure-comparison-requiring-explanation']) {
+  for (const target of [finding, '/evidence.html#methods', report]) {
     const historical = sheet.locator('article[data-record-key="tucson:passage:'+target.slice(1)+'"]');
     assert.equal(await historical.count(), 1, target);
-    assert((await historical.innerText()).includes(caution), target);
+    const text = await historical.innerText();
+    for (const fact of target === report ? reportFacts : [caution]) assert(text.includes(fact), target+' '+fact);
+    if (target === report) assert(await historical.locator('a[href]').evaluateAll((a,url)=>a.some(x=>x.href===url),site+report));
   }
   assert(await page.locator('#search').isHidden());
   assert.equal(await results.count(), 6);
   const tucsonPDF = await savePDF('tucson-search-results');
   assert(tucsonPDF.includes(expected+' matching records · '+expected+' printed · Tucson & Pima County'));
-  for (const fact of [caution, qualification, historyLabel, 'Record ID: F-007', 'Search terms are omitted.']) assert(tucsonPDF.includes(fact),fact);
+  for (const fact of [...reportFacts, caution, qualification, historyLabel, 'Record ID: F-007', 'Search terms are omitted.']) assert(tucsonPDF.includes(fact),fact);
   assert(!tucsonPDF.includes('Search: “CDBG”'));
   const urls = execPDF('pdfinfo',['-url',output+'/tucson-search-results.pdf'],{encoding:'utf8'});
-  for (const target of citations) assert(urls.includes(target),target);
+  for (const target of [...citations,site+report]) assert(urls.includes(target),target);
   assert(!urls.includes(base) && !tucsonPDF.includes(base),'Print uses public references');
   await page.emulateMedia({media:'screen'});
   await closePreview();

@@ -591,6 +591,9 @@ for item in reviewed_sources['additions']:
 rows=post212_evidence.original_notices(rows)
 rows=post212_evidence.apply_records(apply_records(rows, prior_archive))
 rows=post213_evidence.apply_records(rows)
+from reader_wording import change_rows
+rows=change_rows(rows)
+passages['cards']=change_rows(passages['cards'])
 
 # Only public fields above are serialized; raw/private workbook data are never copied.
 def serialize(value):

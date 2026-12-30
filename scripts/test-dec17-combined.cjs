@@ -8,6 +8,23 @@ for(const id of ['PHX-FM17-HSC-INCREASE','PHX-FM17-GIRASOL-ISSUE']){assert(!all.
 const checks=[],errors=[],snapshots={};let browser;
 const pass=s=>{checks.push(s);console.log('PASS',s);};
 (async()=>{
+ const {verifyWordingSearch}=await import('../.github/reader-qa/wording-transition.mjs');
+ const historical=verifyWordingSearch(Buffer.from(raw)).toString();
+ const prior=JSON.parse(historical.split('window.HAP_UNIFIED_RECORDS=')[1].split(';\n')[0]);
+ const oldHSC=prior.find(r=>r.id==='PHX-FM17-HSC-CEILING');
+ assert(/not a payment/i.test(oldHSC.limit));
+ const hsc=by.get(oldHSC.id);
+ assert.equal(hsc.limit,'Authority only, not payment or expenditure; do not add to earlier ceilings or amendments. Actual payments, executed amendment and intervening authority history unverified. Partly answered — adopted authority verified; execution, cumulative bridge, payment and outcomes open.');
+ const girasol=by.get('PHX-WEB-020');
+ const issuer=spec.find(s=>s.id===girasol.id).recipient;
+ assert(prior.find(r=>r.id===girasol.id).desc.includes(issuer));
+ assert(girasol.desc.includes('Phoenix IDA issuer/Girasol3, BX260202024, $7,000,000 issue price; closing field exactly “12/112026”, not normalized.'));
+ assert(girasol.desc.includes('filed closing certificate, valid date, borrower/project-phase crosswalk unknown; no payment, expenditure, completed project or occupied unit.'));
+ function checkReviewed(r,text){
+  const clean=s=>s.replace(/\s+/g,' ');
+  for(const fact of [r.period,r.stage,r.desc,r.limit,...r.citations.map(c=>c.label)])
+   assert(clean(text).includes(clean(fact)),r.id+' '+fact);
+ }
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
  const context=await browser.newContext({timezoneId:'America/Phoenix'});
  await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='hap-private.test')return route.fulfill({status:204,body:''});const rel=decodeURIComponent(u.pathname).replace(/^\//,'')||'index.html';const f=path.resolve(root,rel);if(!f.startsWith(root+path.sep))return route.fulfill({status:403,body:''});try{return route.fulfill({status:200,contentType:({'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'})[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});}catch{return route.fulfill({status:404,body:'Missing'});}});
@@ -18,14 +35,27 @@ const pass=s=>{checks.push(s);console.log('PASS',s);};
    const r=by.get(s.id);assert(r,s.id);const scope=s.region==='Tucson/Pima'?'tucson':'phoenix';await page.goto(origin+(scope==='tucson'?'/search.html':'/phoenix/search.html'));await page.locator('#region').selectOption(r.region);await page.locator('#page-size').selectOption('50');
    const aliases=[s.id,...s.aliases];
    for(const id of aliases){await page.locator('#q').fill(id);await page.locator('#type').selectOption(r.type);assert.equal(await page.locator('#groups .card').count(),1,id+' unique canonical result');assert.equal(await page.locator('#groups [data-open]').getAttribute('data-open'),r.key);pass(width+' '+id+' canonical alias');}
-   await page.locator('#q').fill(s.id);await page.locator('#groups [data-open]').click();let text=await page.locator('#detail').innerText();assert(text.includes(s.recipient));
+   await page.locator('#q').fill(s.id);await page.locator('#groups [data-open]').click();let text=await page.locator('#detail').innerText();
+   const recipient=r===girasol?'Phoenix IDA issuer/Girasol3, BX260202024':s.recipient;
+   assert(text.includes(recipient),s.id+' issuer or recipient');
+   // The old issuer clause remains verbatim in the evidence note. Detail uses the approved issuer and unresolved crosswalk wording.
+   if(r===hsc || r===girasol)checkReviewed(r,text);
    for(const c of s.citations){assert(text.includes(c.id),s.id+' exact Source ID');assert(await page.locator('#detail a').evaluateAll((a,url)=>a.some(x=>x.href===url),c.url),s.id+' exact citation URL');}
    await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));text=await page.locator('#print-sheet').innerText();assert.equal(await page.locator('#print-sheet .print-record').count(),1);
-   if(s.id==='PHX-FM17-HSC-CEILING'){assert(text.includes('$5,375,000'));assert(text.includes('$250,000'));assert(/not a payment/i.test(text));assert.equal(Number(r.lead.replace(/[$,]/g,'')),5375000);}
+   if(s.id==='PHX-FM17-HSC-CEILING'){assert(text.includes('$5,375,000'));assert(text.includes('$250,000'));checkReviewed(r,text);assert.equal(Number(r.lead.replace(/[$,]/g,'')),5375000);}
    if(s.id==='PHX-FM17-002'){for(const n of ['66,922','7,064','2,064','service connections'])assert(text.includes(n),n);assert(/not.*move-ins/i.test(text));}
-   if(s.id==='PHX-WEB-020'){for(const n of ['12/112026','$7,000,000','unverified'])assert(text.includes(n));assert.notEqual(r.type,'Funding');}
+   if(s.id==='PHX-WEB-020'){checkReviewed(r,text);for(const n of [issuer,'12/112026','$7,000,000','unverified'])assert(text.includes(n));assert.notEqual(r.type,'Funding');}
    if(s.id==='FQ-035'){assert(text.includes('7–0'));assert(text.includes('Open'));}
    if(width===1280)await page.pdf({path:path.join(out,s.id+'-search.pdf'),format:'A4',printBackground:true});
+   if(width===1280 && (r===hsc || r===girasol)){
+    const {execPDF}=await import('./pdf-tools.mjs');
+    const pdf=path.join(out,s.id+'-search.pdf');
+    const printed=execPDF('pdftotext',[pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+    checkReviewed(r,printed);
+    if(r===girasol)assert(printed.includes(issuer));
+    const links=execPDF('pdfinfo',['-url',pdf],{encoding:'utf8'}).split('\n').map(line=>line.split(' Annotation ')[1]);
+    for(const c of r.citations)assert(links.includes(c.url),c.url);
+   }
    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.id+' overflow '+width);await page.screenshot({path:path.join(out,s.id+'-'+width+'.png'),fullPage:true});await page.locator('#back').click();
    await page.locator('#q').fill(s.id);await page.locator('#type').selectOption(r.type);assert.equal(await page.locator('#groups .card').count(),1);await page.locator('#facet').selectOption(r.filterSourceTypes[0]);assert.equal(await page.locator('#groups .card').count(),1);await page.locator('#program').selectOption(r.filterPrograms[0]);assert.equal(await page.locator('#groups .card').count(),1);
    await page.locator('#region').selectOption(scope==='tucson'?'Phoenix & Maricopa County':'Tucson & Pima County');assert.equal(await page.locator('#groups .card').count(),0);pass(width+' '+s.id+' filters and negative region control');

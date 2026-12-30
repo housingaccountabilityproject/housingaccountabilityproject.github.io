@@ -39,7 +39,8 @@ REVIEWED_ASSIGNMENTS = ('allocation_jurisdiction', 'audited_administrator', 'aud
 def validate(registry,rows):
     if len(rows)==2598:
         from post213_evidence import validate_registry
-        return validate_registry(registry,rows)
+        from reader_wording import original_rows
+        return validate_registry(registry,original_rows(rows))
     if len(rows)==2571:
         from post212_evidence import validate_registry
         return validate_registry(registry,rows)
@@ -254,6 +255,12 @@ def project(registry,rows):
     from pathlib import Path
     from urllib.parse import urlsplit
     from lxml import html
+    from reader_wording import original_rows, apply_registry
+    wording = False
+    if len(rows)==2598:
+        original=original_rows(rows)
+        wording=original is not rows
+        rows=original
     validate(registry,rows)
     recs={r['key']:r for r in rows}
     supplements={}
@@ -286,8 +293,9 @@ def project(registry,rows):
             refs=[a for a in section.xpath('.//a[@href]') if a.text_content().startswith(label)]
             require(len(refs)==1 and refs[0].get('href').startswith('https://'),'public source locator')
             supplements[key].append(dict(label=refs[0].text_content(),url=refs[0].get('href')))
-    return dict(registry,publishedSources=supplements,
+    result=dict(registry,publishedSources=supplements,
                 accountability=accountability(registry,recs,Path(__file__).resolve().parents[1]))
+    return apply_registry(result) if wording else result
 
 def accountability(registry, records, root):
     """Project only reviewed relationships. No private ledger is a build input."""
