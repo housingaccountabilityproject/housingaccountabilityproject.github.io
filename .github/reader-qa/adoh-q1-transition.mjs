@@ -11,7 +11,7 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
- if(rows.length===2470){
+ if(rows.length===2470||rows.length===2520){
   rows=predecessorBeforeWording(rows);
   const raw=readFileSync(new URL('../../_data/post213-evidence.json',import.meta.url));
   assert.equal(createHash('sha256').update(raw).digest('hex'),'e788ae4194b65081de8e4a6fbc38f0112edb2234fb4444ee14a204e850d3a923','exact December 30 transition');

@@ -7,6 +7,8 @@ import json
 import subprocess
 import tempfile
 import reader_wording as w
+from post215_evidence import restore_records
+from post215_registry import restore_registry, restore_projection
 
 ROOT=Path(__file__).resolve().parents[1]
 t=w.approved()
@@ -24,6 +26,7 @@ old_text=baseline('assets/unified-search-data.js')
 new_text=(ROOT/'assets/unified-search-data.js').read_text()
 old=js(old_text,'HAP_UNIFIED_RECORDS')+js(old_text,'HAP_PUBLIC_PASSAGES')['cards']
 new=js(new_text,'HAP_UNIFIED_RECORDS')+js(new_text,'HAP_PUBLIC_PASSAGES')['cards']
+new=restore_records(new)
 assert w.pin(old)==t['pins']['rowsBefore'] and w.pin(new)==t['pins']['rowsAfter']
 assert w.change_rows(old)==new and w.change_rows(new,reverse=True)==old
 assert [r['key']for r in old]==[r['key']for r in new]
@@ -45,6 +48,7 @@ a=js(old_text,'HAP_PUBLIC_PASSAGES');b=js(new_text,'HAP_PUBLIC_PASSAGES')
 assert dict(a,cards=[])==dict(b,cards=[]) and len(a['extensions'])==53
 assert js(old_text,'HAP_UNIFIED_META')==js(new_text,'HAP_UNIFIED_META')
 reg=json.loads((ROOT/'_data/providers.json').read_text())
+reg=restore_registry(reg)
 assert reg==json.loads(baseline('_data/providers.json'))
 assert len(reg['providers'])==62 and len(reg['links'])==431
 assert len({(v['provider'],v['record'])for v in reg['links']})==431
@@ -52,6 +56,7 @@ assert len({v['record']for v in reg['links']})==318
 assert reg['reviewedThrough']=='2026-12-30'
 old_registry=js(baseline('assets/provider-registry.js'),'HAP_PROVIDER_REGISTRY')
 new_registry=js((ROOT/'assets/provider-registry.js').read_text(),'HAP_PROVIDER_REGISTRY')
+new_registry=restore_projection(new_registry)
 assert w.apply_registry(old_registry)==new_registry
 views=old_registry['accountability']['byRelationship']
 assert sum('note'not in v for v in views.values())==43

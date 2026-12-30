@@ -79,7 +79,8 @@ for item in load('_data/reviewed-source-cards.json')['additions']:
 from dec29_evidence import render_archive as render_prior
 from post212_evidence import render_archive
 from post213_evidence import render_archive as render_dec30
-(R/'december-evidence.html').write_text(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body))))))
+from post215_evidence import render_archive as render_housing
+(R/'december-evidence.html').write_text(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body)))))))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'

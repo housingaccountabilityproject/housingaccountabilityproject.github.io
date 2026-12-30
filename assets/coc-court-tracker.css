@@ -35,6 +35,7 @@
 }
 @media print {
   .coc-court-tracker .jump { display:none; }
+  .coc-court-tracker .entries > li:nth-child(n+10)::marker { font-size:.75em; line-height:1.75rem; }
   .coc-court-tracker .reader-grid, .coc-court-tracker .cards { display:block; }
   .coc-court-tracker .reader-content section, .coc-court-tracker .reader-content [id] { scroll-margin-top:0; }
   .coc-court-tracker .card { break-inside:avoid; }

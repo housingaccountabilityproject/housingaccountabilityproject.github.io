@@ -27,7 +27,8 @@ current=latest.approved()
 prior_archive=latest.predecessor_archive()
 assert prior_archive==subprocess.check_output(['git','show',current['baseTree']+':december-evidence.html'],cwd=ROOT)
 assert current['registryBefore']==json.loads(subprocess.check_output(['git','show',current['baseTree']+':_data/providers.json'],cwd=ROOT))
-rows=latest.restore_records(rows)
+from post215_evidence import restore_records as restore_dec30
+rows=latest.restore_records(restore_dec30(rows))
 reg=current['registryBefore']
 assert p.validate(reg,rows)==reg
 import post212_evidence as successor
