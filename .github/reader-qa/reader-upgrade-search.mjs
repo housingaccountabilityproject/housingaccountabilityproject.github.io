@@ -9,6 +9,7 @@ import { chromium } from 'playwright';
 import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
 import { decemberAdditions, decemberCoreCount as preDec29CoreCount, verifyDecemberInventory } from './dec22-approved-inventory.mjs';
 import { verifyPITPrintGraphics } from './pit-print-graphics.mjs';
+import { verifyWordingSearch } from './wording-transition.mjs';
 
 
 const dec29Bytes=readFileSync(new URL('./dec29-search-fixture.json',import.meta.url));
@@ -302,6 +303,16 @@ function originalSourceFields(baseline) {
 
 const [built, output] = process.argv.slice(2);
 assert(built && output);
+// Authenticate both stages independently of the page. Only the current asset is served.
+const searchAsset=readFileSync(join(built,'assets/unified-search-data.js'));
+const byKey=raw=>new Map(JSON.parse(raw.toString().split('window.HAP_UNIFIED_RECORDS=')[1]
+  .split(';\n')[0]).map(r=>[r.key,r]));
+const prior=byKey(verifyWordingSearch(searchAsset)), approved=byKey(searchAsset);
+const emery=approved.get('tucson:emery-park-place'), oldEmery=prior.get(emery.key);
+assert.deepEqual({...emery,desc:oldEmery.desc},oldEmery,'only the Emery Park description changes');
+assert.deepEqual(oldEmery.desc.match(/\bhouse\w*/gi),['households']);
+assert.doesNotMatch(emery.desc,/\bhouse/i);
+assert.match(emery.desc,/Recorded restrictions, fourth passed final, disbursement, occupancy\/retention unestablished\./);
 mkdirSync(output, { recursive:true });
 const server = spawn('python3', ['-u','-m','http.server','0','--bind','127.0.0.1','--directory',built],
   {stdio:['ignore','pipe','inherit']});
@@ -409,6 +420,13 @@ try {
       const finding=(await publicCards(page,scope)).find(row=>row.id==='F-012');
       assert.equal(finding.live,site+'/findings.html#f-012');
       rows.splice(5,0,finding);
+      // #214 matched the prefix "house" in "occupied households". Keep the entire
+      // pinned order above, then remove exactly this incidental result at rank 46.
+      assert.equal(rows.length,112);
+      assert.equal(rows.filter(r=>r.type==='Projects').length,9);
+      assert.equal(rows.splice(45,1)[0].key,emery.key);
+      assert.equal(rows.length,111);
+      assert.equal(rows.filter(r=>r.type==='Projects').length,8);
     }
     return rows;
   }
@@ -581,6 +599,17 @@ try {
         }
         await page.locator('#more-filters summary').click();
         for (const id of ['#stagewrap','#subjectwrap']) assert(await page.locator(id).isHidden());
+        if(scope==='tucson'){
+          await page.locator('#type').selectOption('Projects');
+          for(const query of ['Emery Park Place','PO2400004774','TC-MDP-0324-00271']){
+            await search(page,query);
+            assert.equal(await page.locator('#list-title').innerText(),'Search results');
+            assert.equal(clean(await card(page,emery.key).locator('.desc').innerText()),clean(emery.desc),query);
+          }
+          assert.equal(await detail(page,emery.key),site+'/housing-projects.html#emery-park-place');
+          assert.equal(await page.locator('#record-title').innerText(),'Emery Park Place');
+          assert.equal(await page.locator('#detail .limits').innerText(),'What the record does not establish: '+emery.limit);
+        }
       });
       for (const mode of ['compact','full']) await run(scope+'-'+mode,entry,async page=>{
         const rows=await expected(page,entry);
@@ -743,6 +772,12 @@ try {
       }
     };
     await checkLinks(page.locator('#detail .sourceblock'));
+    const record=approved.get(key);
+    const detailText=clean(await page.locator('#detail').innerText());
+    for(const field of [record.desc,record.limit,record.stage,record.periodExplanation])
+      assert(detailText.includes(field),id+' exact approved detail: '+field);
+    assert.deepEqual(await page.locator('#detail .sourceblock a').evaluateAll(ns=>ns.map(a=>a.href)),
+      record.citations.map(c=>c.url),id+' ordered primary and supporting sources');
     await back(page,id);
     for(const mode of ['compact','full']) {
       await page.locator('#print-'+mode).press('Enter');
@@ -750,6 +785,10 @@ try {
       await checkLinks(card(page,key,'#print-sheet'));
       const {text,urls}=await pdf(page,id+'-'+mode);
       assert(text.includes('Record ID: '+id+' ·'));
+      for(const field of [record.desc,record.limit,record.stage,record.periodExplanation])
+        assert(text.includes(field),id+' exact '+mode+' PDF: '+field);
+      assert(urls.has(record.live));
+      for(const {label,url} of record.citations) assert(text.includes(label)&&urls.has(url),id+' PDF source '+label);
       for(const {url,locator} of evidence) {
         assert(urls.has(url),id+' clickable '+mode+' PDF citation '+url);
         assert(text.replace(/\s/g,'').includes(locator.replace(/\s/g,'')),id+' '+mode+' PDF locator '+locator);
@@ -767,7 +806,8 @@ try {
       assert(await summary.isVisible(),id+' statement is visible without opening details');
       assert.equal(await row.locator('details[open]').count(),0);
       const text=clean(await summary.innerText());
-      for(const fact of facts) assert(text.includes(fact),id+' missing visible fact: '+fact);
+      for(const fact of facts) assert(prior.get(key).desc.includes(fact),id+' missing #214 fact: '+fact);
+      assert.equal(text,clean(approved.get(key).desc),id+' complete visible approved facts and qualifications');
       const box=await summary.evaluate(el=>({h:el.scrollHeight,H:el.clientHeight,w:el.scrollWidth,W:el.clientWidth}));
       assert(box.h<=box.H+1,id+' excerpt not vertically clipped');
       assert(box.w<=box.W+1,id+' excerpt not horizontally clipped');

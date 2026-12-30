@@ -51,6 +51,8 @@ def apply_records(rows):
 
 
 def restore_records(rows):
+    from reader_wording import original_rows
+    rows = original_rows(rows)
     t = approved()
     assert len(rows) in (2470, 2598)
     scope = 'Core' if len(rows) == 2470 else 'All'

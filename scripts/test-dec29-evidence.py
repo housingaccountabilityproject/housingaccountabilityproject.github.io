@@ -16,7 +16,10 @@ assert p.validate(reg,rows)==reg
 assert js('provider-registry.js','HAP_PROVIDER_REGISTRY')==p.project(reg,rows),'generated public roles, pointers and categories differ from canonical registry'
 old_asset=subprocess.check_output(['git','show',t['baseTree']+':assets/unified-search-data.js'],cwd=ROOT).decode()
 old_passages=json.JSONDecoder().raw_decode(old_asset.split('window.HAP_PUBLIC_PASSAGES=')[1])[0]
-assert js('unified-search-data.js','HAP_PUBLIC_PASSAGES')==old_passages,'public passage metadata changed'
+from reader_wording import change_rows
+current_passages=copy.deepcopy(js('unified-search-data.js','HAP_PUBLIC_PASSAGES'))
+current_passages['cards']=change_rows(current_passages['cards'],reverse=True)
+assert current_passages==old_passages,'public passage metadata changed beyond approved wording'
 # Verify the successor first. Exercise every prior mutation against the
 # precise #212 data and preserve the original 551 rejection checks.
 import post213_evidence as latest
