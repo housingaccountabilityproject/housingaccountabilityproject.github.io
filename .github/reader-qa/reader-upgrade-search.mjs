@@ -18,10 +18,32 @@ assert.equal(preDec29CoreCount+45,dec29.core);
 const post212Bytes=readFileSync(new URL('./post212-search-fixture.json',import.meta.url));
 assert.equal(createHash('sha256').update(post212Bytes).digest('hex'),'521a9bce489e35858d56e175a6abd09fca887412180d72051bfb305858ea6c9a','exact post-212 Search fixture');
 const post212=JSON.parse(post212Bytes);
-const decemberCoreCount=dec29.core+38;
-assert.equal(decemberCoreCount,post212.core);
+assert.equal(dec29.core+38,post212.core);
+const decemberCoreCount=post212.core+27;
+assert.equal(decemberCoreCount,2470);
 assert.deepEqual(post212.tucsonHouseIds.filter(id=>dec29.tucsonHouseIds.includes(id)),dec29.tucsonHouseIds,
   'retained December 29 Tucson House matches in reviewed order');
+// Exact ranked additions from the reviewed card fields, before inserting passage F-012.
+// The pinned predecessor supplies every unchanged position, including all historical matches.
+const tucsonHouseIds=[...post212.tucsonHouseIds];
+for (const [position,id] of [
+  [7,'TUC-P33-HABITAT-PIMA-HOME-REPAIR-CDBG'],
+  [9,'S9-PH-TUCSON'],
+  [13,'TUC-PROP-CAPER-PY2022-SHELTER-5190'],
+  [17,'TUC-P33-CITY-CAPER-PY21-23-CDBG-ACTIVITY'],
+  [18,'TUC-P33-CITY-HOME-HISTORICAL-IDIS'],
+  [28,'SRC-D23-HTFQ1'],
+  [42,'AZ-S9-VMS-CY2025'],
+  [44,'emery-park-place'],
+  [49,'TUC-P33-HISTORIC-RENTAL-BOND-HOME'],
+  [56,'TUC-P33-MARIST-RIONUEVO-ACQUISITION'],
+  [63,'TUC-PROP-OPCS-VETERANS-PERMITS-2026'],
+  [75,'TUC-P29-PIMA-HOUSING-FUNDS-FY26-DRAFT'],
+  [77,'TUC-P33-NSP2-ACQUISITION-REHAB-LANDBANK'],
+]) tucsonHouseIds.splice(position,0,id);
+assert.deepEqual(tucsonHouseIds.filter(id=>post212.tucsonHouseIds.includes(id)),post212.tucsonHouseIds);
+assert.equal(createHash('sha256').update(JSON.stringify(tucsonHouseIds)).digest('hex'),
+  '10b7f44701d962b2b93207d0ba6b0faa7026e3e8c70abd75c54f3b61e34d2e70','exact post-213 Tucson House order');
 // Verify the reviewed Q1 legacy sections before projecting the unchanged historical
 // destination fixture. These are section URLs, not six new Unified Search identities.
 function verifyQ1LegacySections(current) {
@@ -185,9 +207,9 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the reviewed December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:682, dated:567,
-   term:'Tucson House', ids:post212.tucsonHouseIds},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1726, dated:1500,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:698, dated:583,
+   term:'Tucson House', ids:tucsonHouseIds},
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1735, dated:1509,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -370,13 +392,15 @@ try {
   }
   async function expected(page,{scope,ids,term}) {
     const byId=new Map((await index(page,scope)).map(r=>[r.id,r]));
-    // Exactly one cross-region dashboard matches this query. Check its
-    // scope before adding it to the otherwise Tucson-only expected map.
+    // Both the dashboard and the CY2025 voucher source must be shared.
     if(term==='Tucson House'){
-      const dashboard=(await index(page,'shared')).filter(row=>row.id==='AZ-A24-PHA-20261227');
-      assert.equal(dashboard.length,1);
-      assert(!byId.has(dashboard[0].id));
-      byId.set(dashboard[0].id,dashboard[0]);
+      const shared=await index(page,'shared');
+      for(const id of ['AZ-A24-PHA-20261227','AZ-S9-VMS-CY2025']){
+        const matches=shared.filter(row=>row.id===id);
+        assert.equal(matches.length,1);
+        assert(!byId.has(id));
+        byId.set(id,matches[0]);
+      }
     }
     const rows=ids.map(id=>{assert(byId.has(id),scope+' missing '+id);return byId.get(id);});
     if(term==='Tucson House'){
@@ -410,7 +434,8 @@ try {
       const shared=await index(page,'shared');
       const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id)
         .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025","AZ-SRC-SLFRF-20260930","AZ-PROP-SOLARI-FY2025-H2O",
-          "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026","AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA",...post212.newShared]);
+          "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026","AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA",...post212.newShared,
+          'AZ-S9-HCV-202609','AZ-S9-VMS-CY2025']);
       assert.deepEqual(shared.map(r=>r.id).sort(),['SRC-D16-HTFQ3','SRC-D16-LIHTC2026','SRC-D16-SHTF2627',shelterId,...addedShared].sort());
       assert(shared.filter(r=>!addedShared.includes(r.id)).every(r=>r.region==='Arizona — both regions' && r.years.length));
       assert(shared.every(r=>r.years.length));
@@ -588,7 +613,7 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total+35+(await publicCards(page,scope)).length);
+      assert.equal(await count(page),total+37+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);

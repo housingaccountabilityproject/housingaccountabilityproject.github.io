@@ -19,13 +19,21 @@ old_passages=json.JSONDecoder().raw_decode(old_asset.split('window.HAP_PUBLIC_PA
 assert js('unified-search-data.js','HAP_PUBLIC_PASSAGES')==old_passages,'public passage metadata changed'
 # Verify the successor first. Exercise every prior mutation against the
 # precise #212 data and preserve the original 551 rejection checks.
+import post213_evidence as latest
+current=latest.approved()
+prior_archive=latest.predecessor_archive()
+assert prior_archive==subprocess.check_output(['git','show',current['baseTree']+':december-evidence.html'],cwd=ROOT)
+assert current['registryBefore']==json.loads(subprocess.check_output(['git','show',current['baseTree']+':_data/providers.json'],cwd=ROOT))
+rows=latest.restore_records(rows)
+reg=current['registryBefore']
+assert p.validate(reg,rows)==reg
 import post212_evidence as successor
 transition=successor.approved()
 def frozen(file):
  return subprocess.check_output(['git','show',transition['baseTree']+':'+file],cwd=ROOT)
-assert successor.predecessor_archive()==frozen('december-evidence.html')
+assert successor.predecessor_archive(prior_archive)==frozen('december-evidence.html')
 assert transition['registryBefore']==json.loads(frozen('_data/providers.json'))
-assert successor.render_archive(frozen('december-evidence.html').decode())==(ROOT/'december-evidence.html').read_text()
+assert successor.render_archive(frozen('december-evidence.html').decode())==prior_archive.decode()
 reg=transition['registryBefore']
 rows=successor.restore_records(rows)
 assert p.validate(reg,rows)==reg

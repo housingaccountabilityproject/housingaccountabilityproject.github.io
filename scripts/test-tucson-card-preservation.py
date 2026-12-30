@@ -65,7 +65,8 @@ def main():
             craycroft_before, json.dumps(bad_pin, ensure_ascii=False).encode()),
             'unrelated Craycroft search pin edit')
 
-        verify_lariat_pr122_successor(ROOT)
+        expected_tree = git('rev-parse', 'HEAD^{tree}').decode().strip()
+        verify_lariat_pr122_successor(ROOT, expected_tree=expected_tree)
         with tempfile.TemporaryDirectory(prefix='hap-lariat-preservation-negative-') as directory:
             protected = Path(directory) / 'protected'
             unrelated = Path(directory) / 'unrelated'
@@ -75,7 +76,7 @@ def main():
             try:
                 page = protected / 'housing-projects.html'
                 page.write_bytes(page.read_bytes() + b'<!-- unrelated protected edit -->\n')
-                rejected(lambda: verify_lariat_pr122_successor(protected),
+                rejected(lambda: verify_lariat_pr122_successor(protected, expected_tree=expected_tree),
                          'protected public card edit')
 
                 extra = unrelated / 'phoenix' / 'records.html'
@@ -85,7 +86,7 @@ def main():
                                 'user.email=hap-private-test@example.invalid', 'commit', '-m',
                                 'test unrelated preservation rejection'], cwd=unrelated, check=True,
                                stdout=subprocess.DEVNULL)
-                rejected(lambda: verify_lariat_pr122_successor(unrelated),
+                rejected(lambda: verify_lariat_pr122_successor(unrelated, expected_tree=expected_tree),
                          'unrelated Phoenix path edit')
             finally:
                 for worktree in (protected, unrelated):

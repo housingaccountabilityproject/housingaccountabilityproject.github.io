@@ -364,10 +364,10 @@ function preparePrint(full) {
  sheet.hidden=false;options?.showPrint(sheet);document.body.classList.add('printing-preview');
  $('print-now').onclick=()=>window.print();$('close-print').onclick=closePrint;
 }
-function openPrint(full){printReturnFocus=document.activeElement;printScroll=scrollY;preparePrint(full);window.scrollTo({top:0,behavior:'instant'});$('print-now').focus()}
+function openPrint(full){printReturnFocus=document.activeElement;printScroll=scrollY;preparePrint(full);$('print-now').focus({preventScroll:true});window.scrollTo({top:0,left:0,behavior:'instant'})}
 function closePrint(){options?.leavePrint();document.body.classList.remove('printing-preview');$('print-sheet').hidden=true;$('print-sheet').replaceChildren();printReturnFocus?.focus({preventScroll:true});window.scrollTo({top:printScroll,behavior:'instant'})}
 $('print-compact').onclick=()=>openPrint(false);$('print-full').onclick=()=>openPrint(true);
-function movePage(nextPage){history.replaceState({...history.state,hapFilters:historyFilters()},'',location.href);pageNo=nextPage;history.pushState({...history.state,hapFilters:historyFilters()},'',location.href);render();$('list-title').focus()}
+function movePage(nextPage){history.replaceState({...history.state,hapFilters:historyFilters()},'',location.href);pageNo=nextPage;history.pushState({...history.state,hapFilters:historyFilters()},'',location.href);render();$('list-title').focus({preventScroll:true});$('list-title').scrollIntoView({block:'start',behavior:'instant'})}
 $('next').onclick=()=>movePage(pageNo+1);$('previous').onclick=()=>movePage(pageNo-1);
 let directPrint=false;window.addEventListener('beforeprint',()=>{if($('print-sheet').hidden){printReturnFocus=document.activeElement;printScroll=scrollY;directPrint=true;preparePrint(true)}});window.addEventListener('afterprint',()=>{if(directPrint){directPrint=false;closePrint()}});
 

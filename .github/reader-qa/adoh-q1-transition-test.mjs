@@ -7,10 +7,13 @@ const rows=parse(readFileSync(new URL('../../assets/unified-search-data.js',impo
 assert.equal(verifyDecemberInventory(rows).length,2177);
 const before=predecessorBeforeADOH(rows);
 assert.equal(before.length,2257);
-assert.equal(rows.length+128,2571);
+assert.equal(rows.length+128,2598);
 assert.deepEqual(rows.filter(r=>r.pitReport),before.filter(r=>r.pitReport),'PIT cards unchanged in full');
 assert.equal(rows.find(r=>r.id==='PHX-D16-HTF-538-25').lead,'$55,248.53');
 const mutations=[
+ ['Dec30 El Camino correction changed',r=>{r.find(x=>x.id==='TUC-PROP-EL-CAMINO-PO2500034691').desc+=' signed covenant';}],
+ ['Dec30 repeated URL locator removed',r=>{r.find(x=>x.id==='AZ-S9-HCV-202609').citations.pop();}],
+ ['Dec30 unrelated mutation',r=>{r[0].title+=' drift';}],
  ['new source missing',r=>{r.splice(2339,1);}],
  ['new source order',r=>{[r[2339],r[2340]]=[r[2340],r[2339]];}],
  ['new award as payment',r=>{r[2339].stage='Cleared payment';}],
@@ -53,6 +56,6 @@ const mutations=[
  ['P7 citation changed',r=>{r.find(x=>x.id==='TUC-PROP-EL-CAMINO-PO2500034691').citations[0].url='https://example.invalid/';}],
 ];
 for(const [label,mutate] of mutations){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');}
-const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2571,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,unchanged_PIT_cards:2,total_entries:2598,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
 console.log(JSON.stringify(result));

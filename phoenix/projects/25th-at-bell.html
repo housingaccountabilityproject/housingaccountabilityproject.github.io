@@ -46,6 +46,12 @@
  .brief-sheet .brief-note{margin:6pt 0;padding-left:6pt}
  .brief-sheet a::after,.brief-evidence a::after {content:none!important}
  #city-brief-print-output .city-story-publication{display:none}
+ /* Expanded evidence must fragment across sheets instead of moving a whole
+    disclosure into an otherwise empty fragmentainer. */
+ .brief-evidence details,.brief-evidence details::details-content,
+ .brief-evidence .city-story-source,.brief-evidence .claim {break-inside:auto!important}
+ .brief-evidence .record-id,.brief-evidence .evidence-id {break-before:avoid}
+
  .brief-gaps {margin:4pt 0}.brief-gaps li {margin:3pt 0}
  .brief-evidence {break-before:page}
 }

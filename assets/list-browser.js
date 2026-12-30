@@ -33,7 +33,7 @@
       previous.disabled = page === 1; next.disabled = page === pages;
       if (count) count.textContent = `${matches.length} of ${total?total():allEntries().length} ${listLabel}${matches.length ? ` · Showing ${start + 1}–${start + visible.length}` : ' · No matches'}`;
       if (empty) empty.hidden = matches.length > 0;
-      if (focus && focusTarget) { focusTarget.focus({preventScroll:true}); focusTarget.scrollIntoView({block:'start'}); }
+      if (focus && focusTarget) { focusTarget.focus({preventScroll:true}); focusTarget.scrollIntoView({block:'start',behavior:'instant'}); }
     }
     previous.addEventListener('click', () => { page--; render(true); onPage(); });
     next.addEventListener('click', () => { page++; render(true); onPage(); });
@@ -62,7 +62,7 @@
     window.addEventListener('popstate', event => {
       const value = event.state?.[property];
       if (!value) return;
-      restoring = true; restore(value); afterRestore(); const target=document.getElementById(value.__focus)||document.querySelector('main');target?.focus({preventScroll:true});if(Number.isFinite(value.__scroll))window.scrollTo(0,value.__scroll);restoring = false; lastKind = '';
+      restoring = true; restore(value); afterRestore(); const target=document.getElementById(value.__focus)||document.querySelector('main');target?.focus({preventScroll:true});if(Number.isFinite(value.__scroll))window.scrollTo({top:value.__scroll,left:0,behavior:'instant'});restoring = false; lastKind = '';
     });
     return {
       commit(kind = 'action') { if (!ready || restoring) return; write(kind === 'typing' && lastKind === 'typing'); lastKind = kind; },
@@ -77,7 +77,7 @@
   function reveal(target) {
     if (!target.textContent.trim()) target = target.closest('tr,[data-catalog-entry],.record-card,[data-connection-entry]') || target;
     for (let parent = target.parentElement; parent; parent = parent.parentElement) if (parent.tagName === 'DETAILS') parent.open = true;
-    target.tabIndex = -1; target.focus({preventScroll:true}); target.scrollIntoView({block:'start'});
+    target.tabIndex = -1; target.focus({preventScroll:true}); target.scrollIntoView({block:'start',behavior:'instant'});
     // Native fragment navigation can clear focus after deferred scripts run.
     requestAnimationFrame(() => {
       if (document.activeElement === document.body || document.activeElement === target) target.focus({preventScroll:true});

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedThrough": "2026-12-29",
+  "reviewedThrough": "2026-12-30",
   "providers": [
     {
       "id": "ORG-AZ-CBI",
@@ -840,16 +840,34 @@
     {
       "provider": "ORG-AZ-LEAF",
       "record": "phoenix:phoenix:PHX-WEB-031",
-      "role": "selected_partner",
+      "role": "project_partner",
       "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11"
+      ],
       "period": "record",
       "event": "PHX-WEB-031",
-      "evidence": [
-        "citations:0",
-        "citations:1",
-        "citations:2"
-      ],
-      "reviewedHash": "aecc6c6e8d61e04ecd070f531e41902c33ad8a174e6ef01c722d3400eab46ff0"
+      "reviewedHash": "8cc31a1fd2505372d9285d77e2d62c3da9ba73db1845367c2e4f212236f35440",
+      "assignment": {
+        "roleLabel": "Master leasing and participant support",
+        "note": "Phoenix identifies A New Leaf as its leasing and support partner. The City reports the six transitions. Signed scope, actual payments and ongoing residence remain unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "October–December 2026",
+        "categories": [
+          "projects"
+        ]
+      }
     },
     {
       "provider": "ORG-AZ-LEAF",
@@ -1288,7 +1306,7 @@
       ],
       "period": "record",
       "event": "EV-5de981bfa4f83c82",
-      "reviewedHash": "435787638614b89193a7cfb1ce5d7fcc5d910d61cbe4fdc619d474f5439360bd",
+      "reviewedHash": "0e8667b5cc7f273f1a4066100000c4470ccdfa6ed86a07d2661f16236805f592",
       "assignment": {
         "roleLabel": "Emery Park Place listed partner only",
         "note": "No ownership or grant allocation.",
@@ -1309,7 +1327,7 @@
       ],
       "period": "record",
       "event": "EV-5de981bfa4f83c82",
-      "reviewedHash": "435787638614b89193a7cfb1ce5d7fcc5d910d61cbe4fdc619d474f5439360bd",
+      "reviewedHash": "0e8667b5cc7f273f1a4066100000c4470ccdfa6ed86a07d2661f16236805f592",
       "assignment": {
         "roleLabel": "Emery Park Place listed partner only",
         "note": "Separate from Pima County Community Land Trust.",
@@ -1991,7 +2009,7 @@
       ],
       "period": "record",
       "event": "SRC-023",
-      "reviewedHash": "93515fb3caa2ba0e16bad02d244d6375a6a67a7e0b1545a97742911c0695eb73",
+      "reviewedHash": "bc852c9442b16bf3d4518548baff7d7312d9337fa8fecf7195c03f7f750e0524",
       "assignment": {
         "roleLabel": "CDBG activity 5263 named organization",
         "note": "One reported draw. Cash and beneficiary counts unknown.",
@@ -2013,7 +2031,7 @@
       ],
       "period": "record",
       "event": "SRC-023",
-      "reviewedHash": "93515fb3caa2ba0e16bad02d244d6375a6a67a7e0b1545a97742911c0695eb73",
+      "reviewedHash": "bc852c9442b16bf3d4518548baff7d7312d9337fa8fecf7195c03f7f750e0524",
       "assignment": {
         "roleLabel": "Reporting city for activity 5263",
         "note": "Funded and drawn amounts describe the same activity.",
@@ -2366,7 +2384,7 @@
       ],
       "period": "record",
       "event": "PIMA:2026:SHASTA",
-      "reviewedHash": "0d420dc1a9556852aa82fccc903d522f15b63f3e50d292147c139c9382afc902",
+      "reviewedHash": "5b536cf1947014a83adf59026a749ace2464f21d9e292277ba99be4b9a2fa48c",
       "assignment": {
         "roleLabel": "County-listed developer",
         "note": "Shasta planning only. Operator, completion and payment are unverified.",
@@ -2388,7 +2406,7 @@
       ],
       "period": "record",
       "event": "PIMA:2026:EL-RINCON",
-      "reviewedHash": "1ab1235da6a57d47f5c54ecbec5df94405157c727acfb4fc0379de60078bf75d",
+      "reviewedHash": "f95a3b828e82829be294fe0e6ae61449bc0bf9b10fc1aab46d33e18bb27fe5a5",
       "assignment": {
         "roleLabel": "County-listed developer",
         "note": "County project role only. No ownership share, tax credit proceeds or completion established.",
@@ -2431,7 +2449,7 @@
       ],
       "period": "record",
       "event": "EPHD:MILAGRO:2026",
-      "reviewedHash": "019c732c87baec666e8db74ddc3f62844cddd6ac2823e8e63741529ca9198dfb",
+      "reviewedHash": "009a81651ac5af8398b8cf817d5c85d6031a17849853caa64192c1c6ae818cf7",
       "assignment": {
         "roleLabel": "Project briefing author",
         "note": "The City reports different apartment counts. Final count and current occupancy are unverified.",
@@ -3210,7 +3228,7 @@
       ],
       "period": "record",
       "event": "limberlost-family-flats",
-      "reviewedHash": "6ddc820bdb979f9744e353b98574ee46b690fc3d6f5c243d5aacaba16b39c6e0",
+      "reviewedHash": "562b6ed99f83fffbc6aa9f145c118099b0df97d18ddeef5b0ae5407a14bce355",
       "assignment": {
         "roleLabel": "Developer listed by Pima County",
         "note": "The parcel and final unit count remain unresolved. This listing establishes neither ownership nor construction.",
@@ -3518,7 +3536,7 @@
       ],
       "period": "record",
       "event": "belvedere-terrace",
-      "reviewedHash": "74a351523a1802d13bc873623ec45f1971d1f0918641d22c59ab94ea3a244bff",
+      "reviewedHash": "947d2d3fd6b23cc142f647ecba42592b31ccf72df155a4e3f83b470a9ad3974f",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Gap support is only part of the project budget. Payment and occupancy are unverified.",
@@ -3540,7 +3558,7 @@
       ],
       "period": "record",
       "event": "rincon-manor-phase-i",
-      "reviewedHash": "7ea76cfba79a34737049d6095da0f87f0e77b0cfe3201651b5423bd126612aa6",
+      "reviewedHash": "1093d8021c5078267a634ccf554bd42e66e8b2649c6675cb0f5418910e1d533f",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Rincon Manor is separate from El Rincón. Approval is not payment or occupancy.",
@@ -3562,7 +3580,7 @@
       ],
       "period": "record",
       "event": "rio-azul-phase-ii",
-      "reviewedHash": "499114f2b44bf62c5f2a03a70d3e3736e884ab2ef6e46eb2cd23b1c7fabe109b",
+      "reviewedHash": "dc7d777be02214084ad0ab7cc1d90f53521a409e7b2a14c990e5da0ac95f2b27",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Phase II only. The original phase and payments are separate questions.",
@@ -3584,7 +3602,7 @@
       ],
       "period": "record",
       "event": "rio-mercado",
-      "reviewedHash": "ffea90c4c1cf8540323a9733d6da3d3dad27ed6b71e0eb332580c398ca887dc4",
+      "reviewedHash": "84334992d8399689134fd849ebed4a713cd1e306a601e64f829c0a1ef452da04",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "The Board allowed negotiations for new development. This vote does not establish payment.",
@@ -3606,7 +3624,7 @@
       ],
       "period": "record",
       "event": "talavera-apartments",
-      "reviewedHash": "328eab022f9e75220e139fd084e5c0da12c5200374a29dc1f46463689dabde63",
+      "reviewedHash": "e4ab4ce4f756d8e9dce120fd4553d7cb668ab28c16e81c04df77589f6b68a581",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Negotiations for preservation of existing apartments. No new construction or payment is inferred.",
@@ -3628,7 +3646,7 @@
       ],
       "period": "record",
       "event": "drexel-commons",
-      "reviewedHash": "110405b22cc9d5fbfb9241b60ce2bb9fe0c1ab481803eb860a91a4d2d7c8804d",
+      "reviewedHash": "856932c4b791b2ff2c280756358de043d02e0b5e5227ebcfd65e2a77f91517da",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "County support is separate from state tax credits. No disbursement is established.",
@@ -3651,7 +3669,7 @@
       ],
       "period": "record",
       "event": "PIMA:2026:EL-RINCON",
-      "reviewedHash": "1ab1235da6a57d47f5c54ecbec5df94405157c727acfb4fc0379de60078bf75d",
+      "reviewedHash": "f95a3b828e82829be294fe0e6ae61449bc0bf9b10fc1aab46d33e18bb27fe5a5",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "One approval across two sites. State credits are separate from the County role.",
@@ -3674,7 +3692,7 @@
       ],
       "period": "record",
       "event": "PIMA:2026:SHASTA",
-      "reviewedHash": "0d420dc1a9556852aa82fccc903d522f15b63f3e50d292147c139c9382afc902",
+      "reviewedHash": "5b536cf1947014a83adf59026a749ace2464f21d9e292277ba99be4b9a2fa48c",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Planning-stage funding only. Neither disbursement nor occupied apartments are established.",
@@ -3697,7 +3715,7 @@
       ],
       "period": "record",
       "event": "limberlost-family-flats",
-      "reviewedHash": "6ddc820bdb979f9744e353b98574ee46b690fc3d6f5c243d5aacaba16b39c6e0",
+      "reviewedHash": "562b6ed99f83fffbc6aa9f145c118099b0df97d18ddeef5b0ae5407a14bce355",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Gap funding approval only. Parcel and unit counts differ between sources.",
@@ -3719,7 +3737,7 @@
       ],
       "period": "record",
       "event": "EV-5de981bfa4f83c82",
-      "reviewedHash": "435787638614b89193a7cfb1ce5d7fcc5d910d61cbe4fdc619d474f5439360bd",
+      "reviewedHash": "0e8667b5cc7f273f1a4066100000c4470ccdfa6ed86a07d2661f16236805f592",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "The County lists a completed development. That listing does not establish payment or occupancy.",
@@ -3741,7 +3759,7 @@
       ],
       "period": "record",
       "event": "lariat-village",
-      "reviewedHash": "413d1fc8b01fb5c227c90fb521c7ed3deabc46db82d8860bc1f5840d9cbf0787",
+      "reviewedHash": "3d7ce20ad74013063ce5dc1c67112532157de20491b726bae0665f8c9ef463dd",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "County gap support only. Completed construction does not establish occupancy.",
@@ -3763,7 +3781,7 @@
       ],
       "period": "record",
       "event": "west-point-apartments-ii",
-      "reviewedHash": "d129907c8a1137d29b630f97e380f07ec18316c6a6d2d13e651b61118617321f",
+      "reviewedHash": "420c4618de06f235c59c35765f6b3bef4b86bd8caa96610181904cba4362327f",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "The listing names La Frontera Partners. No link to La Frontera Center or tenant outcomes is inferred.",
@@ -3807,7 +3825,7 @@
       ],
       "period": "record",
       "event": "desert-dove-apartments",
-      "reviewedHash": "257a10dd270fc19153cf29e06a57d52efd47fe4d2b18b8652b14bceefb6cd082",
+      "reviewedHash": "d80aec124fbf5bed330f5c49dabd5622885fae1512da2b6899114ee0c6c72d6e",
       "assignment": {
         "roleLabel": "County gap funding approval",
         "note": "Funding approval only. The one-unit discrepancy remains unresolved.",
@@ -3851,7 +3869,7 @@
       ],
       "period": "record",
       "event": "talavera-apartments",
-      "reviewedHash": "328eab022f9e75220e139fd084e5c0da12c5200374a29dc1f46463689dabde63",
+      "reviewedHash": "e4ab4ce4f756d8e9dce120fd4553d7cb668ab28c16e81c04df77589f6b68a581",
       "assignment": {
         "roleLabel": "Named rehabilitation partner",
         "note": "Preservation of existing apartments only. No paid amount or resident outcome is established.",
@@ -4358,7 +4376,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PCCLT-PO2500011202",
-      "reviewedHash": "8f4671450309fbaad9f835294943c51cbe2c1cdb462d562add71a378fbccf932",
+      "reviewedHash": "7aefc261eb397b9e6ae67d548dc3eca36afbef374b58760f3333d223e4555aa8",
       "assignment": {
         "roleLabel": "Named owner and contractor",
         "note": "$234,316 ceiling for six planned homes. The earlier eight-unit design was revised. No completion, sale or occupancy established.",
@@ -4380,7 +4398,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PCCLT-PO2500014201",
-      "reviewedHash": "f005bcd25c4ad1c697de8ca37704c37acec068729e0cc0c24f4828e85d7a25be",
+      "reviewedHash": "2f2052e4e3c2b6f47978a9216935d3c77a814ff3bd141af23306e5ef35988115",
       "assignment": {
         "roleLabel": "Named owner and contractor",
         "note": "$250,375 ceiling for two planned homes. Final reimbursement requires supporting invoices and City certificates of occupancy. No completed homes or sales established.",
@@ -4403,7 +4421,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PCCLT-PO2500011202",
-      "reviewedHash": "8f4671450309fbaad9f835294943c51cbe2c1cdb462d562add71a378fbccf932",
+      "reviewedHash": "7aefc261eb397b9e6ae67d548dc3eca36afbef374b58760f3333d223e4555aa8",
       "assignment": {
         "roleLabel": "Contracting funder",
         "note": "$234,316 ceiling for six planned homes. The earlier eight-unit design was revised. No completion, sale or occupancy established.",
@@ -4425,7 +4443,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PCCLT-PO2500014201",
-      "reviewedHash": "f005bcd25c4ad1c697de8ca37704c37acec068729e0cc0c24f4828e85d7a25be",
+      "reviewedHash": "2f2052e4e3c2b6f47978a9216935d3c77a814ff3bd141af23306e5ef35988115",
       "assignment": {
         "roleLabel": "Contracting funder",
         "note": "$250,375 ceiling for two planned homes. Final reimbursement requires supporting invoices and City certificates of occupancy. No completed homes or sales established.",
@@ -4700,7 +4718,7 @@
       ],
       "period": "record",
       "event": "belvedere-terrace",
-      "reviewedHash": "74a351523a1802d13bc873623ec45f1971d1f0918641d22c59ab94ea3a244bff",
+      "reviewedHash": "947d2d3fd6b23cc142f647ecba42592b31ccf72df155a4e3f83b470a9ad3974f",
       "assignment": {
         "roleLabel": "Named planned supportive-services partner",
         "note": "Primavera is the planned supportive-services partner named for Belvedere Terrace. The 22 are within the 72 total. County funding is for the development; it does not establish a Primavera award, payment, enrollment, service delivery or placement.",
@@ -4922,7 +4940,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-OPCS-VETERANS-PERMITS-2026",
-      "reviewedHash": "e38e5f612179435bb550a8bd9c9729b28c1d4a25b1ffdb6f193e7f089e2a5726",
+      "reviewedHash": "69b41848146e2483e1197ee3fd81c68e7cfde570aafebf7fab63565f363228e3",
       "assignment": {
         "roleLabel": "Named Veterans Center permit/project party",
         "note": "Specific BLDG9/BLDG2 marked complete with listed inspections. Certificate PDFs not inspected; no site-wide occupancy, VA spend or outcomes.",
@@ -5483,7 +5501,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
-      "reviewedHash": "41cb5bcb13e796c35bf40cc223893ef9532212121bbc5546897938cc93e0f901",
+      "reviewedHash": "d68c0f3b8ac34a6de0143229ff66c626b2e40fded4681884d48b723b1f5c29a0",
       "assignment": {
         "roleLabel": "Named signed development/reimbursement counterparty",
         "note": "",
@@ -5657,7 +5675,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS",
-      "reviewedHash": "41cb5bcb13e796c35bf40cc223893ef9532212121bbc5546897938cc93e0f901",
+      "reviewedHash": "d68c0f3b8ac34a6de0143229ff66c626b2e40fded4681884d48b723b1f5c29a0",
       "assignment": {
         "roleLabel": "County funding agreement counterparty",
         "note": "",
@@ -5757,7 +5775,7 @@
       ],
       "period": "record",
       "event": "SRC-112",
-      "reviewedHash": "5d658623ca36db721b690b8f4817c6d4d46751ee1fd67666aa538943f755031d",
+      "reviewedHash": "cc0d9f05f45fb045b04986ed6463e5c31828728c2ed987d1a2e8e44be770e0ad",
       "assignment": {
         "roleLabel": "County signed gap-financing IGA funder",
         "note": "",
@@ -5820,7 +5838,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PRIMAVERA-HISTORICAL-CITY-AUDIT",
-      "reviewedHash": "7071c1de7f19d91ba0cb9686ff4686659a89ad35f76765825ca66907ced612e5",
+      "reviewedHash": "da1dfe1f6abb48f5f2433c82fd5bca98ba5c91c80d865dd66b1d5dffc6e0080a",
       "assignment": {
         "roleLabel": "Audited City CDBG nonloan cost and separate loan-accounting context",
         "note": "Audited City CoC recipient cost, separate FY24/FY25",
@@ -5932,7 +5950,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-TMM-FY25-HOME-LOANS",
-      "reviewedHash": "92270a70da4deec41cd1ababcf76cb8a4e027828ccaaa61ebc4b9b1efa0f42a8",
+      "reviewedHash": "2daf06fcde6ba6fa2c345eb59d6c8eee1d7fa640961af7a1b89d5a800e7deea1",
       "assignment": {
         "roleLabel": "Audited City CoC nonloan pass-through recipient expense",
         "note": "Audited HOME continuing loan accounting, not operating expense or new disbursement",
@@ -6075,7 +6093,7 @@
       ],
       "period": "record",
       "event": "SRC-112",
-      "reviewedHash": "5d658623ca36db721b690b8f4817c6d4d46751ee1fd67666aa538943f755031d",
+      "reviewedHash": "cc0d9f05f45fb045b04986ed6463e5c31828728c2ed987d1a2e8e44be770e0ad",
       "assignment": {
         "roleLabel": "City IGA counterparty and project jurisdiction",
         "note": "",
@@ -6123,7 +6141,7 @@
       ],
       "period": "record",
       "event": "SRC-D21D-ADOH-IB5726",
-      "reviewedHash": "0eb147eedc74130c5c67b04a1e36a7434d51d00997184bb58daaf744ff342ab2",
+      "reviewedHash": "37ba9b13fa7b7dd1d97210c56d2a780603d0e20f9042a0581b38284b62d036df",
       "assignment": {
         "roleLabel": "Rule issuer and application reviewer only.",
         "note": "ADOH state rule issuer and allocation/application reviewer; separate referral condition, no requirement proof at specific property, payment or placed household. Description and replacement limitation must compose together.",
@@ -6527,7 +6545,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26",
-      "reviewedHash": "8435f4d278ffff6d3f2f2742cf109d2112800c5bee4262cd084a71d5629702fb",
+      "reviewedHash": "b3a2c4e5d7e5a5347006c2b68da11a668e999267bc48ae03f7bcb73d328b59fd",
       "assignment": {
         "roleLabel": "County reports costs across agencies. No individual contractor attribution.",
         "note": "County program cost reporter, not named individual contractor. Cumulative count and cost measures; overlapping households and fourth-quarter cash unresolved.",
@@ -6898,7 +6916,7 @@
       ],
       "period": "record",
       "event": "SRC-108",
-      "reviewedHash": "5ba432595336fa82aae867f6ef56f81f36854bc9729a5302252fdb14c7725b54",
+      "reviewedHash": "945c273496df70b12fdff446aec1230e1b6c897e08a61cd19f3ce95556d5e95d",
       "assignment": {
         "roleLabel": "Federal grantee. Federal outlay only.",
         "note": "City of Tucson federal grant AZLHD0515-24; federal outlays through Sep 2026 not recipient cash or City SEFA; no award double count.",
@@ -6920,7 +6938,7 @@
       ],
       "period": "record",
       "event": "lariat-village",
-      "reviewedHash": "413d1fc8b01fb5c227c90fb521c7ed3deabc46db82d8860bc1f5840d9cbf0787",
+      "reviewedHash": "3d7ce20ad74013063ce5dc1c67112532157de20491b726bae0665f8c9ef463dd",
       "assignment": {
         "roleLabel": "Named Lariat bond issuer only. No developer, manager or paid-beneficiary attribution.",
         "note": "Tucson IDA distinct from Pima IDA; issuer only on exact Lariat Village key. Live official publisher paragraph matched retained excerpt and claim on Dec 29. No developer status, draws, construction payment, or occupancy; final owner recheck of mutable citation.",
@@ -7114,7 +7132,7 @@
       ],
       "period": "record",
       "event": "TUC-PROP-HABITAT-CPF-PREDEV-2024",
-      "reviewedHash": "d3ffde6c35ec8136be94abd56af5760af01e97596f8c2252b978e87d9b875798",
+      "reviewedHash": "64130a93606bac19eb556d73f6a3864baaf3c6b6b225040bd147e27836f2e688",
       "assignment": {
         "roleLabel": "Exact federal award recipient, predevelopment",
         "note": "Habitat for Humanity Tucson, Inc., UEI EQGRJJRTK8J6, GAO 2024_5757, $975,000 obligation; outlay null. No inferred allocation to Casitas, Angels Crossing or Rodeo; no expenditure/delivery/occupancy.",
@@ -8731,7 +8749,7 @@
       ],
       "period": "record",
       "event": "SRC-298",
-      "reviewedHash": "1a2339427ee6926cf74a32ddeea768f648c6dc005f673ba68388222a070ff3d6",
+      "reviewedHash": "e2ebf43b1d08a416550da5115e12db4c1abd86b0441e2f20c6bcddbd3efe2e4d",
       "assignment": {
         "roleLabel": "CDBG activity • TMM Family Services – HRC",
         "note": "Separate carry-inclusive column totals $182,230.15. Exclude it from annual spending. Aggregate counts align, individual matches and unique homes are unverified. No cleared cash, HOME loan repayment, move-in or retention.",
@@ -8756,7 +8774,7 @@
       ],
       "period": "record",
       "event": "SRC-023",
-      "reviewedHash": "93515fb3caa2ba0e16bad02d244d6375a6a67a7e0b1545a97742911c0695eb73",
+      "reviewedHash": "bc852c9442b16bf3d4518548baff7d7312d9337fa8fecf7195c03f7f750e0524",
       "assignment": {
         "roleLabel": "Named CDBG activity",
         "note": "IDIS draw only. No cleared payment, unique client count, permanent placement or proof of retention. Report lists 65 people served against 175 proposed. The arithmetic difference does not establish available funds or nonpayment. Separate from County contracts.",
@@ -8780,7 +8798,7 @@
       ],
       "period": "record",
       "event": "SRC-023",
-      "reviewedHash": "93515fb3caa2ba0e16bad02d244d6375a6a67a7e0b1545a97742911c0695eb73",
+      "reviewedHash": "bc852c9442b16bf3d4518548baff7d7312d9337fa8fecf7195c03f7f750e0524",
       "assignment": {
         "roleLabel": "Named CDBG activity",
         "note": "IDIS draw only. No cleared payment, unique client count, permanent placement or proof of retention. The target uses people. The quarterly narrative reports 30 households in Q1 and zero in Q2–4. Do not compute a placement or target rate. PR26 lists B24MC040505 on both lines. GPR leaves the program income grant field blank.",
@@ -8806,7 +8824,7 @@
       ],
       "period": "record",
       "event": "SRC-023",
-      "reviewedHash": "93515fb3caa2ba0e16bad02d244d6375a6a67a7e0b1545a97742911c0695eb73",
+      "reviewedHash": "bc852c9442b16bf3d4518548baff7d7312d9337fa8fecf7195c03f7f750e0524",
       "assignment": {
         "roleLabel": "Named in ESG shelter activity",
         "note": "The $36,343 difference compares distinct periods and measures. No assertion of a balance due. No cleared payment or allocation of reported household outcomes.",
@@ -8821,20 +8839,23 @@
     {
       "provider": "ORG-AZ-ARM",
       "record": "phoenix:PHX-S6-ARM-SCHOLAR",
-      "role": "developer",
+      "role": "listed_developer",
       "status": "verified",
       "evidence": [
         "roleSources:0",
-        "roleSources:1"
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
       ],
       "period": "record",
       "event": "PHX-S6-ARM-SCHOLAR",
-      "reviewedHash": "47342bd18d42878a304f0f0f05efd704d5452337919b2ce259b13ce5e0dedb5e",
+      "reviewedHash": "d0c2e918ad934e5ec4e4fd64550fcc67b4154e542d6582c0fda5e2d9b3d8b190",
       "assignment": {
-        "roleLabel": "Developer",
-        "note": "The note does not identify the funding stream, payer, cleared transaction or total fee. Do not attribute the fee to the state trust fund or treat it as an occupancy measure. ARM pledged the fees as construction loan collateral. No unrestricted proceeds inferred.",
-        "region": "Maricopa",
-        "period": "August 2024 event disclosed March 26 2025",
+        "roleLabel": "Co-developer • separate historical fee",
+        "note": "Retain the approved developer fee scope only for Payments. Save the Family reports property occupancy. Do not infer A.R.M. operated the housing.",
+        "region": "Phoenix & Maricopa County",
+        "period": "August 2024 fee and March–August 2026 milestones",
         "categories": [
           "projects",
           "payments"
@@ -8931,7 +8952,7 @@
       ],
       "period": "record",
       "event": "SRC-298",
-      "reviewedHash": "1a2339427ee6926cf74a32ddeea768f648c6dc005f673ba68388222a070ff3d6",
+      "reviewedHash": "e2ebf43b1d08a416550da5115e12db4c1abd86b0441e2f20c6bcddbd3efe2e4d",
       "assignment": {
         "roleLabel": "Named organization • historical project",
         "note": "One match entry shown again as total. No basis to add it to the HOME loan or separate NSP2 activity. The five-unit field is not a development census. Completion does not verify a dated payment, note 13-603 or present occupancy.",
@@ -9284,6 +9305,592 @@
         "period": "2025 disclosure and separate July 2026 AHP term",
         "categories": [
           "projects"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:phoenix:PHX-WEB-031",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6",
+        "roleSources:7",
+        "roleSources:8",
+        "roleSources:9",
+        "roleSources:10",
+        "roleSources:11"
+      ],
+      "period": "record",
+      "event": "PHX-WEB-031",
+      "reviewedHash": "8cc31a1fd2505372d9285d77e2d62c3da9ba73db1845367c2e4f212236f35440",
+      "assignment": {
+        "roleLabel": "City shelter transitions",
+        "note": "OHS reports moving six participants into the initial leased units by the December 17 update. Total participants referred and later housing status are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "October–December 2026",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TCAA",
+      "record": "phoenix:PHX-S8-TCAA-RRH-20261201",
+      "role": "service_provider",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "PHX-S8-TCAA-RRH-20261201",
+      "reviewedHash": "4bf662f55bee34ba6c4cee12aae77b368c14ad763bd5acf74facdf0a8efa616b",
+      "assignment": {
+        "roleLabel": "Rapid rehousing program",
+        "note": "Maricopa HMIS reports move-in dates and exit destinations. The county capital award, emergency shelter and prevention programs are separate.",
+        "region": "Phoenix & Maricopa County",
+        "period": "December 1, 2025–December 1, 2026",
+        "categories": [
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "phoenix:PHX-S8-AZ031-VMS-FY25",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "PHX-S8-AZ031-VMS-FY25",
+      "reviewedHash": "7979819e020020f3a686c4f89a4173a9093d003c20e36d327b4b99ea6975d3fc",
+      "assignment": {
+        "roleLabel": "Tempe Housing Authority • AZ031",
+        "note": "Agency-reported voucher expenses and actual lease status. Keep the annual audit separate and preserve H20-11.",
+        "region": "Phoenix & Maricopa County",
+        "period": "July 2024–June 2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-KEYS",
+      "record": "phoenix:PHX-S8-KEYS-202506",
+      "role": "service_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PHX-S8-KEYS-202506",
+      "reviewedHash": "e77a4c64496e18cc00a895aea536db6fb6cc43d54e4af5385189383d8aa2d112",
+      "assignment": {
+        "roleLabel": "Prevention and diversion reporter",
+        "note": "Use the reported 181 and 503 separately. The 2,188 moves are campus-wide. No provider-only housing placement or retention count.",
+        "region": "Phoenix & Maricopa County",
+        "period": "July 2024–June 2025",
+        "categories": [
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-NAC",
+      "record": "phoenix:PHX-S8-NAC-HOMEBASE-PY22",
+      "role": "service_provider",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "PHX-S8-NAC-HOMEBASE-PY22",
+      "reviewedHash": "36181140dccf86507ef54ee252159e27f80340ba0216d5036310ef872f8f5ba5",
+      "assignment": {
+        "roleLabel": "HomeBase navigation support",
+        "note": "Phoenix reports 36 positive housing outcomes among 101 youth. Permanent placement, retention and grant attribution are unverified.",
+        "region": "Phoenix & Maricopa County",
+        "period": "Phoenix 2022–23 CAPER",
+        "categories": [
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MAG",
+      "record": "phoenix:PHX-S8-MAG-COC-FY24-FY25",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4"
+      ],
+      "period": "record",
+      "event": "PHX-S8-MAG-COC-FY24-FY25",
+      "reviewedHash": "c5d165276f3ebc9a8ae50b27389c8653f2c193b7099261be0f23c1f99f33881a",
+      "assignment": {
+        "roleLabel": "Direct HUD recipient • 14.267",
+        "note": "Match expenditures by award. The federal outlay and recipient schedule describe different accounting stages. Exclude the disputed youth listing.",
+        "region": "Phoenix & Maricopa County",
+        "period": "Fiscal years ending June 2024 and June 2025",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-UMOM",
+      "record": "phoenix:PHX-S8-UMOM-FY24-FY25",
+      "role": "audited_recipient",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5"
+      ],
+      "period": "record",
+      "event": "PHX-S8-UMOM-FY24-FY25",
+      "reviewedHash": "2b3f3d3ce0d630c4976b41b496e9f03b51ebf48032ee9fb8b8febe512a6c034e",
+      "assignment": {
+        "roleLabel": "Audited recipient and consolidated program reporter",
+        "note": "Phoenix ESG 145546 is distinct from 161600. The direct CoC and Halle figures must stay separate from each other and from the County draw.",
+        "region": "Phoenix & Maricopa County",
+        "period": "Fiscal years ending June 2024 and June 2025",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PIMA",
+      "record": "tucson:TUC-P29-PIMA-HOUSING-FUNDS-FY26-DRAFT",
+      "role": "budget_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3",
+        "roleSources:4",
+        "roleSources:5",
+        "roleSources:6"
+      ],
+      "period": "record",
+      "event": "TUC-P29-PIMA-HOUSING-FUNDS-FY26-DRAFT",
+      "reviewedHash": "f36612679d0ced4a9c20aace822b842ac79cff5d16001bbd579c310901ea83c9",
+      "assignment": {
+        "roleLabel": "County budget and draft expense reporting",
+        "note": "The $8,705,229 total describes funding authority. It must not be added to downstream expenses as another external payment.",
+        "region": "Tucson & Pima County",
+        "period": "FY2026 draft expenses and FY2027 budget authority",
+        "categories": [
+          "funding",
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "shared:AZ-S9-HCV-202609",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0"
+      ],
+      "period": "record",
+      "event": "AZ-S9-HCV-202609",
+      "reviewedHash": "c30e0e8680d10e29b8d94c75302859a76278d7f2eaf7a354e4901cb06301376b",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ003",
+        "note": "Only the figures for AZ003 apply here. Reported assistance and lease counts do not establish settled payments, new move-ins or retention. Reserves are an earlier balance.",
+        "region": "City of Glendale Housing Authority",
+        "period": "Jan–Sep2026 spending • Sep2026 leases • Dec2025 reserves",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "shared:AZ-S9-HCV-202609",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "AZ-S9-HCV-202609",
+      "reviewedHash": "c30e0e8680d10e29b8d94c75302859a76278d7f2eaf7a354e4901cb06301376b",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ005",
+        "note": "Only the figures for AZ005 apply here. Reported assistance and lease counts do not establish settled payments, new move-ins or retention. Reserves are an earlier balance.",
+        "region": "City of Mesa Housing Authority",
+        "period": "Jan–Sep2026 spending • Sep2026 leases • Dec2025 reserves",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "shared:AZ-S9-HCV-202609",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:2"
+      ],
+      "period": "record",
+      "event": "AZ-S9-HCV-202609",
+      "reviewedHash": "c30e0e8680d10e29b8d94c75302859a76278d7f2eaf7a354e4901cb06301376b",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ001",
+        "note": "Only the figures for AZ001 apply here. Reported assistance and lease counts do not establish settled payments, new move-ins or retention. Reserves are an earlier balance.",
+        "region": "City of Phoenix Housing Department",
+        "period": "Jan–Sep2026 spending • Sep2026 leases • Dec2025 reserves",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "shared:AZ-S9-HCV-202609",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-HCV-202609",
+      "reviewedHash": "c30e0e8680d10e29b8d94c75302859a76278d7f2eaf7a354e4901cb06301376b",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ004",
+        "note": "Only the figures for AZ004 apply here. Reported assistance and lease counts do not establish settled payments, new move-ins or retention. Reserves are an earlier balance.",
+        "region": "Housing and Community Development Tucson",
+        "period": "Jan–Sep2026 spending • Sep2026 leases • Dec2025 reserves",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-CHANDLER",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ028",
+        "note": "Only AZ028 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "Chandler Housing & Redevelopment Division",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-GLENDALE",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ003",
+        "note": "Only AZ003 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "City of Glendale Housing Authority",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-MESA",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ005",
+        "note": "Only AZ005 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "City of Mesa Housing Authority",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ001",
+        "note": "Only AZ001 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "City of Phoenix Housing Department",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SCOTTSDALE",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ032",
+        "note": "Only AZ032 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "Scottsdale Housing Agency",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SOUTH-TUCSON",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ025",
+        "note": "Only AZ025 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention.",
+        "region": "South Tucson Housing Authority",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TEMPE",
+      "record": "shared:AZ-S9-VMS-CY2025",
+      "role": "voucher_agency",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "AZ-S9-VMS-CY2025",
+      "reviewedHash": "e3beef23501fe10fa9f79760131691f40e2ec4ad56edec3294adae14619c6888",
+      "assignment": {
+        "roleLabel": "Voucher agency • AZ031",
+        "note": "Only AZ031 applies here. These calendar-year lease observations are unit-months. They do not establish unique households, new move-ins or retention. The fiscal-year figures overlap and must be kept separate.",
+        "region": "Tempe Housing Authority",
+        "period": "CY2025 and Dec2025",
+        "categories": [
+          "payments",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-TUCSON",
+      "record": "tucson:S9-PH-TUCSON",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "S9-PH-TUCSON",
+      "reviewedHash": "bd189127c6f27088246929ad08afd81adbfa4c6ef54fa72779c30151eae37cb8",
+      "assignment": {
+        "roleLabel": "Public housing project reporting • AZ004",
+        "note": "HUD reports project inventory for AZ004. The update date does not establish when occupancy was measured. Current vacancies and housing retention remain unverified.",
+        "region": "Housing and Community Development Tucson",
+        "period": "Record update October 6 2026; layer edited October 23 2026; retrieved December 29 2026",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:S9-PH-PHOENIX",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "S9-PH-PHOENIX",
+      "reviewedHash": "63bfc43bb5be0248732e8d02a7e1bc59ae6187579f14d30fb79fc02858a6c5a4",
+      "assignment": {
+        "roleLabel": "Public housing project reporting • AZ001",
+        "note": "HUD reports project inventory for AZ001. The update date does not establish when occupancy was measured. Current vacancies and housing retention remain unverified.",
+        "region": "City of Phoenix Housing Department",
+        "period": "Record update October 6 2026; layer edited October 23 2026; retrieved December 29 2026",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-SOUTH-TUCSON",
+      "record": "tucson:S9-PH-SOUTH-TUCSON",
+      "role": "project_reporter",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1"
+      ],
+      "period": "record",
+      "event": "S9-PH-SOUTH-TUCSON",
+      "reviewedHash": "de90598f55077860c1428dbdc3ce65a38723aa597f58cf9d697f4954dd25ea23",
+      "assignment": {
+        "roleLabel": "Public housing project reporting • AZ025",
+        "note": "HUD reports project inventory for AZ025. The update date does not establish when occupancy was measured. Current vacancies and housing retention remain unverified.",
+        "region": "South Tucson Housing Authority",
+        "period": "Record update October 6 2026; layer edited October 23 2026; retrieved December 29 2026",
+        "categories": [
+          "projects",
+          "outcomes"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:PHX-S9-ACFR-HOUSING-FY25",
+      "role": "audited_jurisdiction",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "PHX-S9-ACFR-HOUSING-FY25",
+      "reviewedHash": "1fb16429eb4a3c5e892347a16be02707b370d47ac4aad71ba333f3f1d9c9dbbd",
+      "assignment": {
+        "roleLabel": "Audited jurisdiction • Phoenix",
+        "note": "The City reports its housing finances on different accounting bases. Expenditures and encumbrances do not establish cleared payments to a particular payee.",
+        "region": "Phoenix",
+        "period": "FY ended June 30, 2025",
+        "categories": [
+          "payments"
+        ]
+      }
+    },
+    {
+      "provider": "ORG-AZ-PHOENIX",
+      "record": "phoenix:PHX-S9-HOUSING-ACCESS-2021-26",
+      "role": "reporting_city",
+      "status": "verified",
+      "evidence": [
+        "roleSources:0",
+        "roleSources:1",
+        "roleSources:2",
+        "roleSources:3"
+      ],
+      "period": "record",
+      "event": "PHX-S9-HOUSING-ACCESS-2021-26",
+      "reviewedHash": "af10cde96bc2a0cee74e11121cbdbf7965e2144fc6907db408ed340fd59f112b",
+      "assignment": {
+        "roleLabel": "City reporting on housing access",
+        "note": "Phoenix reports voucher transitions and Family Self-Sufficiency results separately. Applications are not admissions. The report does not establish housing retention.",
+        "region": "Phoenix",
+        "period": "2023 opening, reported in 2021–2026 summary | Transition effective 2025-11-01 • five-year report 2021–2026 | Five-year summary 2021–2026 | 2021–2026",
+        "categories": [
+          "outcomes"
         ]
       }
     }
@@ -12215,6 +12822,18 @@
       {
         "url": "https://housing.az.gov/sites/default/files/2026-04/LIHTCandBond-Projects.xlsx",
         "label": "ADOH-register • Total Bonds to Date 714 / 718 and 946. STC to Date 21 / 22. 9% LIHTC Projects 554 and 583."
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf",
+        "label": "Phoenix 2025–26 CAPER draft · PDF p50 Phoenix Scholar House paragraph"
+      },
+      {
+        "url": "https://www.phoenix.gov/administration/departments/nsd/maps-reports/annual-action-plan-reports.html",
+        "label": "City annual reports index · CAPER link labels"
+      },
+      {
+        "url": "https://savethefamily.org/parsons-foundation-grant/",
+        "label": "Save the Family · August 3, 2026 grant release · first-residents paragraph"
       }
     ],
     "phoenix:PHX-S6-MAG-202512": [
@@ -12437,6 +13056,296 @@
       {
         "url": "https://azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFS_Chap29H2OServices.pdf#page=7",
         "label": "AHCCCS FFS Chapter 29 • July 14, 2026 • PDF pp7–8, H0044 landlord payment, tenant confirmation and reimbursement"
+      }
+    ],
+    "phoenix:phoenix:PHX-WEB-031": [
+      {
+        "url": "https://phoenix.legistar.com/View.ashx?M=A&ID=1468210&GUID=C1C3A194-3DFD-4500-B7A7-9F570E09351F#page=6",
+        "label": "November 24 City packet, PDF page 6"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/10-29-26_General_Information_Packet.pdf#page=8",
+        "label": "City implementation memo, p. 8"
+      },
+      {
+        "url": "https://phoenix.legistar.com/LegislationDetail.aspx?GUID=E856AF50-4F66-49C4-A333-4ED78B0798C4&ID=8215397",
+        "label": "City vendor roster"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/10-29-26_General_Information_Packet.pdf#page=8",
+        "label": "Oct 29, 2026 General Information Packet, PDF p8 Homeless Housing Services, selection and initial units"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/11-24-26_General_Information_Packet.pdf#page=6",
+        "label": "Nov 24, 2026 General Information Packet, PDF p6 Master Leasing status update, second paragraph"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/12-17-26%20General%20Info%20Packet-FINAL.pdf#page=146",
+        "label": "Dec 17, 2026 General Information Packet p146, continuation of item 2 status update, paras. 1–2"
+      },
+      {
+        "url": "https://www.phoenix.gov/newsroom/district-8-news/vice-mayor--city-of-phoenix-celebrate-first-tenants-of-master-le.html",
+        "label": "December 18, 2026 City of Phoenix release • paragraphs beginning The Master Leasing Pilot Program, Through the program and This model. Public program passages only."
+      },
+      {
+        "url": "https://www.phoenix.gov/newsroom/homeless-solutions-news/city-of-phoenix-celebrates-first-tenants-of-housing-opportunity-.html",
+        "label": "December 22, 2026 City of Phoenix release • paragraphs beginning The Master Leasing Pilot Program, Through the program and This model. Public program passages only."
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/12-17-26%20General%20Info%20Packet-FINAL.pdf#page=145",
+        "label": "Dec 17, 2026 General Information Packet p145, item 2 Homeless Housing Services FY2026–27 Total"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/9-23-26%20Formal%20Agenda-FINAL.pdf#page=124",
+        "label": "Sept 23, 2026 formal agenda item 46, S-53221 • PDF p124 request and project scope"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/9-23-26%20Formal%20Agenda-FINAL.pdf#page=125",
+        "label": "Same item PDF p125 • project contract paragraph and RFQu-26-0341"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2026/9-23-26%20Formal%20Agenda-FINAL.pdf#page=126",
+        "label": "Same item PDF p126 • service category, term and aggregate financial impact"
+      }
+    ],
+    "phoenix:PHX-S8-TCAA-RRH-20261201": [
+      {
+        "url": "https://public.tableau.com/app/profile/crisis.network/viz/HMIS-ProviderPerformanceMonitoringReport-Maricopa/Story1",
+        "label": "Solari • HMIS Provider Performance Monitoring Report Maricopa • Main Report • TCAA and NAC only, program All, Maricopa • ninth row TCAA • captured 2026-12-29"
+      },
+      {
+        "url": "https://public.tableau.com/app/profile/crisis.network/viz/HMIS-ProviderPerformanceMonitoringReport-Maricopa/Story1",
+        "label": "Solari • HMIS Provider Performance Monitoring Report Maricopa • Measure Acronyms • Housed, Leaver, Exits, Returns, Time Between Entry and Housing • captured 2026-12-29"
+      },
+      {
+        "url": "https://public.tableau.com/app/profile/crisis.network/viz/HMIS-ProviderPerformanceMonitoringReport-Maricopa/Story1",
+        "label": "Solari • HMIS Provider Performance Monitoring Report Maricopa • TCAA – Rapid Rehousing – RRH • Exits to Permanent Housing • visible tooltip transcription • captured 2026-12-29"
+      },
+      {
+        "url": "https://public.tableau.com/app/profile/crisis.network/viz/HMIS-ProviderPerformanceMonitoringReport-Maricopa/Story1",
+        "label": "Solari • HMIS Provider Performance Monitoring Report Maricopa • TCAA – Rapid Rehousing – RRH • move-in interval • visible tooltip transcription • captured 2026-12-29"
+      }
+    ],
+    "phoenix:PHX-S8-AZ031-VMS-FY25": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSApr-Jun2025.xlsx",
+        "label": "HUD-VMS-Apr-Jun2025 • Vms1 and Vms2 rows 377–379 AZ031 • Vms1 BK, BL, BN, CB, CC and CX • see field-map.csv"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSJan-Mar2025.xlsx",
+        "label": "HUD-VMS-Jan-Mar2025 • Vms1 and Vms2 rows 377–379 AZ031 • Vms1 BK, BL, BN, CB, CC and CX • see field-map.csv"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSJul-Sep2024.xlsx",
+        "label": "HUD-VMS-Jul-Sep2024 • Vms1 and Vms2 rows 377–379 AZ031 • Vms1 BK, BL, BN, CB, CC and CS • see field-map.csv"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSOct-Dec2024.xlsx",
+        "label": "HUD-VMS-Oct-Dec2024 • Vms1 and Vms2 rows 377–379 AZ031 • Vms1 BK, BL, BN, CB, CC and CS • see field-map.csv"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000390071",
+        "label": "Prior Sprint Five Tempe FAC PDF 169 and 172 • Housing Voucher Cluster and Note 2"
+      }
+    ],
+    "phoenix:PHX-S8-KEYS-202506": [
+      {
+        "url": "https://keystochangeaz.org/wp-content/uploads/2025/10/Keys-to-Change-Annual-Impact-Report-2024-2025.pdf",
+        "label": "Keys to Change Annual Impact Report FY2025 · PDF p3 Key Metrics · Prevention, Intervention, Access to Housing and data footer"
+      },
+      {
+        "url": "https://keystochangeaz.org/our-work/programs/",
+        "label": "Programs · Respiro, undated"
+      }
+    ],
+    "phoenix:PHX-S8-NAC-HOMEBASE-PY22": [
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/approved%20fy2022-23%20caper.pdf",
+        "label": "Phoenix 2022–2023 CAPER · PDF p22 NAC HomeBase paragraph"
+      },
+      {
+        "url": "https://www.phoenix.gov/administration/departments/nsd/maps-reports/annual-action-plan-reports.html",
+        "label": "City annual reports index · CAPER link labels"
+      }
+    ],
+    "phoenix:PHX-S8-MAG-COC-FY24-FY25": [
+      {
+        "url": "https://azmag.gov/Portals/0/Documents/MagContent/MAG-SARP-2024.pdf?ver=4fT0Lex3OUBkFUzD4YxD2g%3D%3D",
+        "label": "MAG Single Audit FY2024 PDF 8, 10 (printed 6, 8, excerpt 2–3) SEFA HUD 14.267 and Significant Accounting Policies."
+      },
+      {
+        "url": "https://azmag.gov/Portals/0/Documents/MagContent/Maricopa-Association-of-Governments-SA-25.pdf?ver=qKaphGda2TgBCtdpoD29Gg%3D%3D",
+        "label": "MAG Single Audit FY2025 PDF 8, 10 (printed 6, 8, excerpt 2–3) SEFA HUD 14.267 and Significant Accounting Policies."
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0250L9T022200_086/",
+        "label": "USAspending award AZ0250L9T022200 • recipient, place_of_performance, period_of_performance, cfda_info[0], total_obligation, total_outlay. Selected federal fields inspected Dec 29 2026. Last modified is metadata, not a payment date."
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0234L9T022100_086/",
+        "label": "USAspending award AZ0234L9T022100 • recipient, place_of_performance, period_of_performance, cfda_info[0], total_obligation, total_outlay. Selected federal fields inspected Dec 29 2026. Last modified is metadata, not a payment date."
+      },
+      {
+        "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0257L9T022300_086/",
+        "label": "USAspending award AZ0257L9T022300 • recipient, place_of_performance, period_of_performance, cfda_info[0], total_obligation, total_outlay. Selected federal fields inspected Dec 29 2026. Last modified is metadata, not a payment date."
+      }
+    ],
+    "phoenix:PHX-S8-UMOM-FY24-FY25": [
+      {
+        "url": "https://www.umom.org/s/FY24-UMOM-Financial-Statements.pdf",
+        "label": "UMOM FY24 PDF 34–35 printed 30–31 excerpt 3–4 SEFA 14.231 and notes 1, 3, 5"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000387504",
+        "label": "FAC 2025-06-GSAFAC-0000387504 PDF 38–39 printed 6–7 excerpt 4–5 SEFA 14.231 and notes 1, 3, 5"
+      },
+      {
+        "url": "https://www.umom.org/s/FY24-UMOM-Financial-Statements.pdf",
+        "label": "UMOM FY24 PDF 34–35 printed 30–31 excerpt 3–4 SEFA 14.267 and notes 1, 3, 5"
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000387504",
+        "label": "FAC 2025-06-GSAFAC-0000387504 PDF 38–39 printed 6–7 excerpt 4–5 SEFA 14.267 and notes 1, 3, 5"
+      },
+      {
+        "url": "https://www.umom.org/s/FY24-UMOM-Financial-Statements.pdf",
+        "label": "FY24 PDF 8 printed 6 excerpt 2. Consolidated functional expenses, Halle Women’s Center, client housing assistance and total expenses."
+      },
+      {
+        "url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000387504",
+        "label": "FAC 2025-06-GSAFAC-0000387504 PDF 8–9 printed 6–7 excerpt 2–3. Functional expenses, Halle Women’s Center, client assistance and total expenses, FY24 comparator."
+      }
+    ],
+    "tucson:TUC-P29-PIMA-HOUSING-FUNDS-FY26-DRAFT": [
+      {
+        "url": "https://content.civicplus.com/api/assets/1c36356b-ec75-4df1-be86-1e702052d6ec",
+        "label": "Report Data rows1036–1038,1041–1090 cols H–K"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/afff978d-8ffa-4f25-86be-4b316489acc2",
+        "label": "PDF118,121,128,139,174,182,189,476"
+      },
+      {
+        "url": "https://content.civicplus.com/api/assets/49c53d6d-dc95-4baf-9b46-6ecf8f67517c",
+        "label": "PDF16,19,26,37"
+      },
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=386837BF401A8FB0600EE00E39E0852F&embed=n",
+        "label": "Exact original City vendor / cost center 11145CC / FY26 export downloaded Dec29; 321 rows; dataset update Dec15"
+      },
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=7CDA81E1E2933C8A4FE989161024E217&embed=n",
+        "label": "Dec29 original exact FY2026 / 11145CC / Tucson Electric Power 767 rows"
+      },
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=FB66A9F79B9542513B4B9027DD7BD40F&embed=n",
+        "label": "Dec29 original exact FY2026 / 11145CC / Southwest Gas 157 rows"
+      },
+      {
+        "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=A9E0CD26A7BD3D30AB6525BDE16D8A5B&embed=n",
+        "label": "Dec29 original exact FY26/11145CC/Trico Electric; 34 rows"
+      }
+    ],
+    "shared:AZ-S9-HCV-202609": [
+      {
+        "url": "https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard",
+        "label": "Summary • State AZ • AZ003 only • September 2026 • captured Dec29 • rendered accessible text"
+      },
+      {
+        "url": "https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard",
+        "label": "Summary • State AZ • AZ005 only • September 2026 • captured Dec29 • rendered accessible text"
+      },
+      {
+        "url": "https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard",
+        "label": "Summary • State AZ • AZ001 only • September 2026 • captured Dec29 • rendered accessible text"
+      },
+      {
+        "url": "https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard",
+        "label": "Summary • State AZ • AZ004 only • September 2026 • captured Dec29 • rendered accessible text"
+      }
+    ],
+    "shared:AZ-S9-VMS-CY2025": [
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSApr-Jun2025.xlsx",
+        "label": "HUD-VMS-Apr-Jun2025.xlsx • Vms1 • exact rows in source-rows.json • A–D identity, BK HAP, BL leased, BN issued without HAP, CB/CC PBV • full header map in column-metadata.json"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSJan-Mar2025.xlsx",
+        "label": "HUD-VMS-Jan-Mar2025.xlsx • Vms1 • exact rows in source-rows.json • A–D identity, BK HAP, BL leased, BN issued without HAP, CB/CC PBV • full header map in column-metadata.json"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSJul-Sep2025.xlsx",
+        "label": "VMS-Jul-Sep2025.xlsx • Vms1 • exact rows in source-rows.json • A–D identity, BK HAP, BL leased, BN issued without HAP, CB/CC PBV • full header map in column-metadata.json"
+      },
+      {
+        "url": "https://www.hud.gov/sites/default/files/PIH/documents/VMSOct-Dec2025.xlsx",
+        "label": "VMS-Oct-Dec2025.xlsx • Vms1 • exact rows in source-rows.json • A–D identity, BK HAP, BL leased, BN issued without HAP, CB/CC PBV • full header map in column-metadata.json"
+      }
+    ],
+    "tucson:S9-PH-TUCSON": [
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=PARTICIPANT_CODE+IN+%28%27AZ001%27%2C%27AZ004%27%2C%27AZ025%27%2C%27AZ009%27%29&outFields=OBJECTID%2CPARTICIPANT_CODE%2CFORMAL_PARTICIPANT_NAME%2CDEVELOPMENT_CODE%2CPROJECT_NAME%2CPD_STATUS_TYPE_CODE%2CTOTAL_DWELLING_UNITS%2CACC_UNITS%2CTOTAL_OCCUPIED%2CREGULAR_VACANT%2CTOTAL_UNITS%2CPCT_OCCUPIED%2CLAST_UPDT_DTTM%2CPHA_TOTAL_UNITS%2CMONTHS_SINCE_REPORT%2CNUMBER_REPORTED%2CPCT_REPORTED&returnGeometry=false&f=pjson&orderByFields=PARTICIPANT_CODE%2CDEVELOPMENT_CODE",
+        "label": "Official HUD hosted Public_Housing_Developments layer 0. Query four PARTICIPANT_CODE values, 23 features ordered by code and DEVELOPMENT_CODE. No geometry or address fields."
+      },
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0?f=pjson",
+        "label": "Layer schema and editingInfo. dataLastEditDate 1792776612528, October 23 2026 17:30:12.528 UTC."
+      }
+    ],
+    "phoenix:S9-PH-PHOENIX": [
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=PARTICIPANT_CODE+IN+%28%27AZ001%27%2C%27AZ004%27%2C%27AZ025%27%2C%27AZ009%27%29&outFields=OBJECTID%2CPARTICIPANT_CODE%2CFORMAL_PARTICIPANT_NAME%2CDEVELOPMENT_CODE%2CPROJECT_NAME%2CPD_STATUS_TYPE_CODE%2CTOTAL_DWELLING_UNITS%2CACC_UNITS%2CTOTAL_OCCUPIED%2CREGULAR_VACANT%2CTOTAL_UNITS%2CPCT_OCCUPIED%2CLAST_UPDT_DTTM%2CPHA_TOTAL_UNITS%2CMONTHS_SINCE_REPORT%2CNUMBER_REPORTED%2CPCT_REPORTED&returnGeometry=false&f=pjson&orderByFields=PARTICIPANT_CODE%2CDEVELOPMENT_CODE",
+        "label": "Official HUD hosted Public_Housing_Developments layer 0. Query four PARTICIPANT_CODE values, 23 features ordered by code and DEVELOPMENT_CODE. No geometry or address fields."
+      },
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0?f=pjson",
+        "label": "Layer schema and editingInfo. dataLastEditDate 1792776612528, October 23 2026 17:30:12.528 UTC."
+      }
+    ],
+    "tucson:S9-PH-SOUTH-TUCSON": [
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=PARTICIPANT_CODE+IN+%28%27AZ001%27%2C%27AZ004%27%2C%27AZ025%27%2C%27AZ009%27%29&outFields=OBJECTID%2CPARTICIPANT_CODE%2CFORMAL_PARTICIPANT_NAME%2CDEVELOPMENT_CODE%2CPROJECT_NAME%2CPD_STATUS_TYPE_CODE%2CTOTAL_DWELLING_UNITS%2CACC_UNITS%2CTOTAL_OCCUPIED%2CREGULAR_VACANT%2CTOTAL_UNITS%2CPCT_OCCUPIED%2CLAST_UPDT_DTTM%2CPHA_TOTAL_UNITS%2CMONTHS_SINCE_REPORT%2CNUMBER_REPORTED%2CPCT_REPORTED&returnGeometry=false&f=pjson&orderByFields=PARTICIPANT_CODE%2CDEVELOPMENT_CODE",
+        "label": "Official HUD hosted Public_Housing_Developments layer 0. Query four PARTICIPANT_CODE values, 23 features ordered by code and DEVELOPMENT_CODE. No geometry or address fields."
+      },
+      {
+        "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0?f=pjson",
+        "label": "Layer schema and editingInfo. dataLastEditDate 1792776612528, October 23 2026 17:30:12.528 UTC."
+      }
+    ],
+    "phoenix:PHX-S9-ACFR-HOUSING-FY25": [
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/acfr/2025PHXACFRFinalOnlineRS.pdf",
+        "label": "PDF p186 printed160 • Exhibit C-2 Public Housing column. Fund description p180 printed154."
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/acfr/2025PHXACFRFinalOnlineRS.pdf",
+        "label": "PDF p202 printed176 Exhibit D-10; p84 printed58 Budget Basis of Accounting"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/acfr/2025PHXACFRFinalOnlineRS.pdf",
+        "label": "PDF p203 printed177 • Exhibit D-11. Basis p84 printed58"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/acfr/2025PHXACFRFinalOnlineRS.pdf",
+        "label": "PDF p98 printed72 • Notes Receivable"
+      }
+    ],
+    "phoenix:PHX-S9-HOUSING-ACCESS-2021-26": [
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/housing-dept-5yr-accomplishments-report.pdf",
+        "label": "5-Year Summary of Accomplishments 2021–2026 • PDF p13, printed12 • Housing Choice Voucher & Specialized Voucher Programs"
+      },
+      {
+        "url": "https://web-prod.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2027_Annual_Agency_Plan_final.pdf",
+        "label": "2026–2027 Annual Agency Plan final • PDF p4 printed2 • EHV transition"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/housing-dept-5yr-accomplishments-report.pdf",
+        "label": "PDF p11 printed10 • Family Self-Sufficiency, opening three measures"
+      },
+      {
+        "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/housing-dept-5yr-accomplishments-report.pdf",
+        "label": "PDF p12 printed11 • FSS paragraph only, excluding personal story"
       }
     ]
   }
