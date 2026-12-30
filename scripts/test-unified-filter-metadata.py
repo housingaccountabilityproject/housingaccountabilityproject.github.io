@@ -43,7 +43,8 @@ assert len(nine_ids)==9
 # Only the two reviewed Centerline records have successor evidence. Verify
 # the full successor and apply the historic row checks to their pinned originals.
 from post212_evidence import restore_records
-predecessor=restore_records(candidate)
+from post213_evidence import restore_records as restore_post213
+predecessor=restore_records(restore_post213(candidate))
 for finding in nine:
  current,=[r for r in candidate if r['scope']=='phoenix' and r['id']==finding['id']]
  if finding['id'] in {'PHX-WEB-047','PHX-WEB-048'}:

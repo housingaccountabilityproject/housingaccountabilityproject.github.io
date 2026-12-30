@@ -9,12 +9,12 @@ from lxml import html
 
 ROOT=Path(__file__).resolve().parents[1]
 source=ROOT/'_data/provider-overviews.json'
-assert hashlib.sha256(source.read_bytes()).hexdigest()=='8d7dc2a94f18e2c2f3f6134f2fb1f6d935de4a4de4f47b8de83b0b0fe141bbe7'
+assert hashlib.sha256(source.read_bytes()).hexdigest()=='8e6d6c3141f7bda0e6660c54e1d8e887d3d1de94ec1bcf81cf26387b46afc58f'
 data=json.loads(source.read_text());reg=json.loads((ROOT/'_data/providers.json').read_text())
 assert len(data['profiles'])==len(reg['providers'])==62
 by={p['id']:p for p in data['profiles']};assert len(by)==62
 assert [(p['id'],p['name'],p['aliases']) for p in data['profiles']]==[(p['id'],p['name'],p['aliases']) for p in reg['providers']]
-assert len(reg['links'])==407 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
+assert len(reg['links'])==431 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
 assert sum(bool(p['generalEmail']) for p in by.values())==20
 assert sum(p['addressStatus']=='safety_withheld' for p in by.values())==3
 assert all(p['administrativeAddress'] is None for p in by.values() if p['addressStatus']=='safety_withheld')
@@ -23,7 +23,9 @@ assert by['ORG-AZ-ARM']['addressStatus']==by['ORG-AZ-ARM']['phoneStatus']=='affi
 assert by['ORG-AZ-EPHD']['administrativeAddress'] is None and by['ORG-AZ-BRINSHORE-AZ']['website'] is None
 # Both new legal identities have reviewed public administrative contacts.
 old=json.loads(subprocess.check_output(['git','show','442b328d1854176f98e6cc00e4e7958414b5660b:_data/provider-overviews.json'],cwd=ROOT))
-assert dict(data,profiles=data['profiles'][:60])==old
+published=json.loads(subprocess.check_output(['git','show','686b9b66318a33b3e84f4b0f821104ad5c1fa911:_data/provider-overviews.json'],cwd=ROOT))
+assert dict(published,profiles=published['profiles'][:60])==old
+assert data==dict(published,reviewedThrough='2026-12-30')
 rural={'ORG-AZ-PPEP','ORG-AZ-ISDA'}
 assert {p['id'] for p in data['profiles'][60:]}==rural
 assert {p['id'] for p in by.values() if p['verifiedDate']=='2026-12-29'}==rural
@@ -36,7 +38,7 @@ for pid in rural:
     edges=[e for e in reg['links'] if e['provider']==pid]
     assert len(edges)==profile['existingRelationships']==2
     assert {e['role'] for e in edges}==set(profile['documentedRecordRoles'])
-assert len({e['record'] for e in reg['links']})==304
+assert len({e['record'] for e in reg['links']})==318
 assert by['ORG-AZ-TUCSON-IDA']['phone'] is None and by['ORG-AZ-TUCSON-IDA']['addressStatus']=='partial'
 assert all(by['ORG-AZ-'+name]['administrativeAddress'].startswith('PO Box ') for name in ('CHRPA','TOKA'))
 assert 'New York' in by['ORG-AZ-HUDSON-HOUSING']['administrativeAddress']

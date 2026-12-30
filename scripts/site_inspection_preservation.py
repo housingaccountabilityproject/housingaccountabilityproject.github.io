@@ -2499,10 +2499,13 @@ LARIAT_PR122_BLOBS = {
 }
 
 
-@lru_cache(maxsize=1)
-def verify_lariat_pr122_successor(root):
+def verify_lariat_pr122_successor(root, *, expected_tree=None):
     """Admit only the exact reviewed Lariat card and generated search tree."""
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
+    if expected_tree is not None:
+        assert git('rev-parse', 'HEAD^{tree}').decode().strip() == expected_tree, 'Unreviewed committed tree'
+        assert not git('status', '--porcelain', '--untracked-files=all'), 'Unreviewed working tree'
+
     if subprocess.run(['git', 'merge-base', '--is-ancestor', LARIAT_PR122_BASE, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         return set()

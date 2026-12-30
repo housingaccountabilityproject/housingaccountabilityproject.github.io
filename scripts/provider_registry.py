@@ -37,6 +37,9 @@ def pin(row):
 REVIEWED_ASSIGNMENTS = ('allocation_jurisdiction', 'audited_administrator', 'audited_jurisdiction', 'audited_recipient', 'audited_reporter', 'budget_reporter', 'cdbg_activity', 'ceiling_party', 'contractor', 'contributing_city', 'cost_reporter', 'council_authorizer', 'county_expense', 'evaluation_jurisdiction', 'expenditure_reporter', 'expense_reporter', 'home_participant', 'home_reporter', 'listed_developer', 'named_hud_agency', 'named_organization', 'pilot_payer', 'pilot_services', 'program_operator', 'project_jurisdiction', 'project_partner', 'project_reporter', 'purchasing_county', 'reporting_city', 'reporting_county', 'reporting_division', 'reporting_jurisdiction', 'service_provider', 'service_reporter', 'shelter_operator', 'state_pass_through', 'tribal_reporter', 'voucher_agency')
 
 def validate(registry,rows):
+    if len(rows)==2598:
+        from post213_evidence import validate_registry
+        return validate_registry(registry,rows)
     if len(rows)==2571:
         from post212_evidence import validate_registry
         return validate_registry(registry,rows)
@@ -369,6 +372,9 @@ def accountability(registry, records, root):
                       note='Contract '+contract+'. ADOH reports the expenditure. The record does not establish who paid or received cash.'+caution)
         require(categories or context or questions,'no reviewed category decision')
         result[relationship_id(edge)]=dict(categories=categories,spendingContext=context,questions=questions,**view)
+    if len(records)==2598:
+        from post213_evidence import question_projection
+        return question_projection(result,records)
     if len(records)==2571:
         from post212_evidence import question_projection
         return question_projection(result,records)

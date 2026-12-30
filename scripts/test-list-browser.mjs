@@ -187,7 +187,10 @@ try{
  await page.goto(base+'/evidence.html');await page.reload();await page.locator('#sources-next').press('Enter');await page.locator('#questions-next').press('Enter');
  await page.goBack();assert.match(await page.locator('#sources-page').textContent(),/^Page 2 /);assert.match(await page.locator('#questions-page').textContent(),/^Page 1 /);
  await page.goForward();assert.match(await page.locator('#questions-page').textContent(),/^Page 2 /);
- await page.locator('#search').fill('no-record-49494');await page.goto(base+'/evidence.html#src-073');assert(await page.locator('#src-024').isVisible());assert(await page.locator('.list-link-notice').isVisible());
+ await page.locator('#search').fill('no-record-49494');await page.goto(base+'/evidence.html#src-073');
+ // Same-document goto commits before the hashchange handler reveals its alias.
+ // Synchronize with the required focus handoff, then retain both assertions.
+ await page.waitForFunction(()=>document.activeElement.id==='src-024');assert(await page.locator('#src-024').isVisible());assert(await page.locator('.list-link-notice').isVisible());
  for(const [alias,canonical] of [['project-cost-table-2026','q-018'],['housing-first-reallocation-2026','q-019'],['unnamed-coc-decisions-2026','q-020']]){await page.goto(base+'/questions-records.html#'+alias);assert(await page.locator('#'+canonical).isVisible());await page.waitForFunction(id=>document.activeElement.id===id,canonical);assert.equal(await page.evaluate(()=>document.activeElement.id),canonical,'Empty aliases focus the real record');}
  for(const [alias,canonical] of [['PHX-WEB-001','PHX-WEB-002'],['PHX-WEB-022','PHX-WEB-020'],['PHX-CFP-011','source-PHX-CFP-011']]){await page.goto(base+'/phoenix/records.html#'+alias);assert(await page.locator('#'+canonical).isVisible());assert((await page.locator('.list-link-notice').textContent()).includes(alias));}
  for(const width of [390,1280]){

@@ -17,6 +17,13 @@ body.category-search-page > main#main { width: 100%; max-width: none; margin: 0;
 body.category-search-page main#main .shell.work{width:100%;max-width:1180px;margin-inline:auto;padding:24px clamp(15px,4vw,54px) 45px;grid-template-columns:minmax(0,1fr)}
 @media print {
   .print-record > p:last-child { break-before: avoid; }
+  /* Long bibliographies can leave the context link alone on a new sheet.
+     Reserve its space with the last citation, without adding a visible gap. */
+  #print-sheet .print-record > ul:has(> li:nth-child(61)):has(+ p:last-child) > li:last-child {
+    break-inside: avoid;
+    padding-bottom: 3em;
+    margin-bottom: -3em;
+  }
 }
 
 /* Keep the default filter labels readable at phone widths. */
