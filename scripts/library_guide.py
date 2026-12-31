@@ -13,7 +13,8 @@ def asset(name):
 def decorate(text, *, archive=False):
     styles = '<link rel="stylesheet" href="' + asset('assets/guide.css') + '">'
     if archive:
-        styles += '<script src="' + asset('assets/archive-navigation.js') + '" defer></script>'
+        # The evidence transition verifies these historical bytes before updating the asset.
+        styles += '<script src="assets/archive-navigation.js?v=94e99e71b655" defer></script>'
     return text.replace('</head>', styles + '</head>', 1)
 
 

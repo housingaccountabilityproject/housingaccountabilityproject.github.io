@@ -46,16 +46,19 @@ try {
     ['Understand the research','Tucson glossary','/glossary.html'],
     ['Understand the research','Phoenix glossary','/phoenix/glossary.html'],
   ];
-  const extraLabels = {
-    tucson: ['Research Updates','Findings','Earlier Regional Overview'],
-    phoenix: ['Capital Fund Guide','Comparisons','Earlier Regional Overview'],
+  const contextPaths = {
+    tucson:['research-updates.html','findings.html','tucson/index.html'],
+    phoenix:['phoenix/capital-fund.html','phoenix/comparisons.html','phoenix/index.html'],
   };
   const decemberReports = [
     ['Point-in-Time homelessness counts — historical charts and original reports','point-in-time.html'],
     ['Funding decisions, service reports and policy records','december-evidence.html'],
   ];
   const officialRecords = [
-    ['City Clerk Public Records Search','https://publicrecordssearch.phoenix.gov/'],
+    ['Search city records','https://publicrecordssearch.phoenix.gov/'],
+    ['Request city records','https://cityofphoenixaz.govqa.us/WEBAPP/_rs/supporthome.aspx'],
+    ['Search board documents','https://www.maricopa.gov/324/Board-of-Supervisors-Meeting-Information'],
+    ['Request county records','https://www.maricopa.gov/4214/Public-Records'],
     ['department records directory','https://www.phoenix.gov/administration/departments/communications/programs/public-records.html'],
     ['City Clerk search tips','https://www.phoenix.gov/administration/departments/cityclerk/programs-services/search-public-records/tips.html'],
     ['City financial reports','https://www.phoenix.gov/administration/departments/finance/financial-reporting.html'],
@@ -90,22 +93,32 @@ try {
         assert.equal(duplicateCount,0,'Duplicated destination in Library body');
         assert.deepEqual(await page.locator('.hap-choice a:not(.hap-action)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
           ["search.html#hap-search=%7B%22version%22%3A1%2C%22surface%22%3A%22unified-search%22%2C%22state%22%3A%7B%22q%22%3A%22EFSP%22%2C%22region%22%3A%22%22%2C%22type%22%3A%22%22%2C%22year%22%3A%22%22%2C%22program%22%3A%22%22%2C%22stage%22%3A%22%22%2C%22facet%22%3A%22%22%2C%22subject%22%3A%22%22%2C%22page%22%3A1%2C%22size%22%3A6%7D%7D", "search.html#hap-search=%7B%22version%22%3A1%2C%22surface%22%3A%22unified-search%22%2C%22state%22%3A%7B%22q%22%3A%22%5C%22Operating%20Fund%5C%22%22%2C%22region%22%3A%22%22%2C%22type%22%3A%22%22%2C%22year%22%3A%22%22%2C%22program%22%3A%22%22%2C%22stage%22%3A%22%22%2C%22facet%22%3A%22%22%2C%22subject%22%3A%22%22%2C%22page%22%3A1%2C%22size%22%3A6%7D%7D", "december-evidence.html#archive"], 'two exact Search filters and archive');
-        assert.equal(await page.locator('main a:not(.hap-choice a:not(.hap-action)):not(#official-phoenix-records a):not([href="https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf"]):not([href="funding-explorer.html#adoh-q1-2027-tucson"]):not([href="phoenix/records.html#adoh-q1-2027-phoenix"])').count(),25,
-          'Preserve all original Library destinations');
+        assert.equal(await page.locator('main a:not(.hap-choice a:not(.hap-action)):not(#official-phoenix-records a):not(#official-tucson-records a):not([href="https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf"]):not([href="funding-explorer.html#adoh-q1-2027-tucson"]):not([href="phoenix/records.html#adoh-q1-2027-phoenix"])').count(),26,
+          'Library navigation, evidence and reference destinations');
         assert.deepEqual(await page.locator('main a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).filter(href=>href==='https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf'||href==='funding-explorer.html#adoh-q1-2027-tucson'||href==='phoenix/records.html#adoh-q1-2027-phoenix')),
           ['https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf','funding-explorer.html#adoh-q1-2027-tucson','phoenix/records.html#adoh-q1-2027-phoenix'], 'exact three reviewed ADOH Library destinations');
+        await page.locator('details:has(> #official-phoenix-records) > summary').press('Enter');
         const guide=page.locator('#official-phoenix-records');
+        assert(await guide.isVisible());
         assert.deepEqual(await guide.locator('a').evaluateAll(nodes=>nodes.map(a=>[a.textContent,a.getAttribute('href')])),officialRecords);
         assert.equal(await guide.locator('iframe').count(),0,'External database stays outside HAP');
         assert.match(await guide.innerText(),/RES22411 becomes 22411/);
         assert.match(await guide.innerText(),/does not establish a closing or payment/);
+        await page.locator('details:has(> #official-tucson-records) > summary').press('Enter');
+        const local=page.locator('#official-tucson-records');
+        assert(await local.isVisible());
+        assert.match(await local.innerText(),/posting date of the signed contract/);
+        assert.deepEqual(await local.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+          ['https://tucsonaz.hylandcloud.com/221agendaonline','https://www.tucsonaz.gov/Departments/Clerks/Public-Records',
+           'https://www.pima.gov/contracts','https://pimacountyaz.mycusthelp.com/WEBAPP/_rs/supporthome.aspx']);
+        await fits();
         const rent = page.locator('#rent-affordability-data');
         assert.deepEqual(await rent.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
           ['phoenix/records.html#PHX-WEB-026','phoenix/records.html#source-PHX-CITY-007']);
         assert.deepEqual(await page.locator('#selected-tucson-findings a').evaluateAll(a=>a.map(n=>n.getAttribute('href'))),
           ['findings.html#f-001','findings.html#f-007','findings.html#f-003','findings.html#f-005']);
         assert.deepEqual(await page.locator('main > section > h2').evaluateAll(nodes=>nodes.map(n=>n.id)),
-          ['library-by-region','official-phoenix-records-title','library-reports','library-reference','']);
+          ['library-by-region','library-reports','library-reference','']);
         const recent=page.getByRole('region',{name:'Historical counts and recent evidence',exact:true});
         assert.equal(await recent.getByRole('heading',{level:2}).innerText(),'Historical counts and recent evidence');
         assert.deepEqual(await page.locator('section[aria-label="Historical counts and recent evidence"] a, .hap-choice .hap-action').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('href')])),
@@ -120,10 +133,12 @@ try {
           await fits();
           await open('/library.html#'+region);
         }
-        const extras=card.getByText(`More ${region === 'tucson' ? 'Tucson' : 'Phoenix'} research`,{exact:true});
-        await extras.focus();
-        await extras.press('Enter');
-        assert.deepEqual(await card.locator('details[open] a').allTextContents(),extraLabels[region]);
+        assert.equal(await card.locator('details').count(),0);
+        const regional=card.getByRole('link',{name:'Search this region',exact:true});
+        await regional.press('Enter');
+        await page.locator('#groups article.card').first().waitFor();
+        assert.equal(await page.locator('#region').inputValue(),browse.slice(7));
+        await open('/library.html#'+region);
         assert.equal(await page.locator('.library-shared:not(#official-phoenix-records) a:visible').count(),sharedLinks.length);
         for (const [section,name,target] of sharedLinks) {
           const link=page.getByRole('region',{name:section,exact:true}).getByRole('link',{name,exact:true});
@@ -149,8 +164,11 @@ try {
         assert.equal(await page.locator('#type').inputValue(),'');
         // All four collections remain reachable via the earlier overview.
         await open('/library.html#'+region);
-        await extras.press('Enter');
-        await enter(card.getByRole('link',{name:'Earlier Regional Overview',exact:true}),'/'+region+'/index.html');
+        await card.getByRole('link',{name:'Research Archive',exact:true}).press('Enter');
+        await page.waitForURL(origin+'/archive-'+region+'.html');
+        const context=page.getByRole('navigation',{name:'Sources and context'});
+        assert.deepEqual(await context.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),contextPaths[region]);
+        await enter(context.getByRole('link',{name:'Historical methods and regional context'}),'/'+region+'/index.html');
         const hero=page.locator('.mockhero nav');
         await hero.waitFor();
         const paths=region==='tucson'
@@ -169,6 +187,67 @@ try {
       }
     });
   }
+  await run('overview-bookmarks', async () => {
+    for(const [region,id] of [['tucson','methodology'],['phoenix','PHX-WEB-002']]) {
+      await open('/'+region+'/index.html#'+id);
+      await page.waitForFunction(id=>document.activeElement.id===id,id);
+      assert(await page.locator('#'+id).isVisible());
+      await page.keyboard.press('Tab');
+      assert(await page.evaluate(id=>{
+        const start=document.getElementById(id), next=document.activeElement;
+        return start.contains(next) || !!(start.compareDocumentPosition(next)&Node.DOCUMENT_POSITION_FOLLOWING);
+      },id));
+    }
+  });
+  await run('december-collections', async () => {
+    await page.setViewportSize({width:390,height:850});
+    const all = new Set();
+    for(const [day, count, areas] of [
+      ['original',171,['archive','tucson','phoenix','shared']],
+      ['2026-12-29',100,['dec29-evidence','dec29-additional-sources']],
+      ['2026-12-30',91,['dec30-evidence','dec30-housing-evidence']],
+    ]) {
+      await open('/december-evidence.html');
+      const ids = await page.evaluate(areas => areas.flatMap(id =>
+        Array.from(document.getElementById(id).querySelectorAll(
+          id==='archive' ? ':scope > article' : 'article:not([id^="update-"])'), a=>a.id)), areas);
+      assert.equal(ids.length,count);
+      ids.forEach(id => all.add(id));
+      await page.locator('a[data-filter="'+day+'"]').press('Enter');
+      await page.locator('#groups .card').first().waitFor();
+      assert.equal(await page.locator('#active-filters [data-collection]').getAttribute('data-collection'),day);
+      assert.equal(await page.locator('#added').count(),0);
+      assert.equal(await page.inputValue('#year'),'');
+      const expected = await page.evaluate(ids => window.HAP_UNIFIED_RECORDS
+        .filter(row=>ids.includes(row.id)).map(row=>row.key), ids);
+      assert.equal(expected.length,count);
+      await page.selectOption('#page-size','50');
+      const seen = [];
+      while(seen.length<count){
+        seen.push(...await page.locator('#groups .card').evaluateAll(cards=>cards.map(c=>c.dataset.recordKey)));
+        if(await page.isDisabled('#next')) break;
+        await page.locator('#next').press('Enter');
+      }
+      assert.deepEqual(seen.sort(),expected.sort());
+      assert(await page.isDisabled('#next'));
+      const card = page.locator('#groups [data-open]').first();
+      const key = await card.getAttribute('data-open');
+      await card.press('Enter');
+      await page.locator('#record-title').waitFor();
+      await page.goBack();
+      await page.waitForFunction(key=>document.activeElement.dataset.open===key,key);
+      assert.equal(await page.locator('#active-filters [data-collection]').getAttribute('data-collection'),day);
+      assert.equal(await page.locator('#added').count(),0);
+      await fits();
+    }
+    assert.equal(all.size,362);
+    await open('/december-evidence.html');
+    await page.locator('a[data-filter="december"]').press('Enter');
+    await page.waitForSelector('[data-collection="december"]');
+    assert.equal(parseInt(await page.innerText('#count')),362);
+    await page.locator('[data-collection]').press('Enter');
+    assert.equal(parseInt(await page.innerText('#count')),2648);
+  });
   await run('javascript-disabled', async () => {
     const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
     await noJs.route('**/*', route => new URL(route.request().url()).origin === origin

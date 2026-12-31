@@ -80,11 +80,12 @@ from dec29_evidence import render_archive as render_prior
 from post212_evidence import render_archive
 from post213_evidence import render_archive as render_dec30
 from post215_evidence import render_archive as render_housing
-(R/'december-evidence.html').write_text(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body)))))))
+from december_guide import present
+(R/'december-evidence.html').write_text(present(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body))))))))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'
- fragment=start+'<section class="wrap" aria-label="Historical counts and recent evidence"><h2>Historical counts and recent evidence</h2><p><a href="point-in-time.html'+anchor+'">Point-in-Time homelessness counts — historical charts and original reports</a></p><p><a href="december-evidence.html'+('#tucson' if anchor=='#tucson-pima' else '#phoenix' if anchor else '')+'">Funding decisions, service reports and policy records</a></p></section>'+end
+ fragment=start+'<section class="wrap" aria-label="Historical counts and recent evidence"><h2>Historical counts and recent evidence</h2><p><a href="point-in-time.html'+anchor+'">Point-in-Time homelessness counts — historical charts and original reports</a></p><p><a href="december-evidence.html">Funding decisions, service reports and policy records</a></p></section>'+end
  if name=='library.html':fragment=fragment.replace('<p><a href="december-evidence.html">Funding decisions, service reports and policy records</a></p>','')
  if start in s:s=re.sub(re.escape(start)+r'.*?'+re.escape(end),lambda _:fragment,s,flags=re.S)
  else:s=s.replace('</main>',fragment+'</main>')

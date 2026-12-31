@@ -1,0 +1,38 @@
+{
+  "tucson": [
+    {
+      "name": "City of Tucson",
+      "hint": "Open Meetings and choose a date to see council agendas, supporting documents and action summaries.",
+      "search": "https://tucsonaz.hylandcloud.com/221agendaonline",
+      "searchLabel": "Search council documents",
+      "request": "https://www.tucsonaz.gov/Departments/Clerks/Public-Records",
+      "requestLabel": "Request city records"
+    },
+    {
+      "name": "Pima County",
+      "hint": "Choose the archive by the posting date of the signed contract. The cutoff is July 1, 2024. Check both archives for postings on that date. Search by vendor or contract number.",
+      "search": "https://www.pima.gov/contracts",
+      "searchLabel": "Search county contracts",
+      "request": "https://pimacountyaz.mycusthelp.com/WEBAPP/_rs/supporthome.aspx",
+      "requestLabel": "Request county records"
+    }
+  ],
+  "phoenix": [
+    {
+      "name": "City of Phoenix",
+      "hint": "Select a document type. For council actions from January 2017 onward, use City Council Reports (CCR). Requests for Council Action (RCA) covers earlier actions.",
+      "search": "https://publicrecordssearch.phoenix.gov/",
+      "searchLabel": "Search city records",
+      "request": "https://cityofphoenixaz.govqa.us/WEBAPP/_rs/supporthome.aspx",
+      "requestLabel": "Request city records"
+    },
+    {
+      "name": "Maricopa County",
+      "hint": "Open an agenda item’s title to see attachments. These are not fully executed documents. Request signed copies after the Board acts.",
+      "search": "https://www.maricopa.gov/324/Board-of-Supervisors-Meeting-Information",
+      "searchLabel": "Search board documents",
+      "request": "https://www.maricopa.gov/4214/Public-Records",
+      "requestLabel": "Request county records"
+    }
+  ]
+}

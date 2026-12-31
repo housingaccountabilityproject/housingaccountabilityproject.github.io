@@ -40,11 +40,17 @@ export async function followLibraryRoute(page, region, topic) {
     await selectSearchRegion(page,region);
     return;
   }
-  const overview=page.locator('#'+region+' a[href="'+region+'/index.html"]');
-  assert.equal(await overview.count(),1,region+' has one Library overview');
-  const disclosure=overview.locator('xpath=ancestor::details[1]');
-  if(await disclosure.count()&&await disclosure.getAttribute('open')===null)await disclosure.locator(':scope > summary').click();
+  const archive=page.locator('#'+region).getByRole('link',{name:'Research Archive',exact:true});
+  assert.equal(await archive.count(),1,region+' has one Library archive');
+  assert.equal(await archive.getAttribute('href'),'archive-'+region+'.html');
+  await archive.click();
+  await page.waitForURL(url=>url.pathname==='/archive-'+region+'.html');
+  const overview=page.getByRole('navigation',{name:'Sources and context',exact:true})
+    .getByRole('link',{name:'Historical methods and regional context',exact:true});
+  assert.equal(await overview.count(),1,region+' has one overview in the archive');
+  assert.equal(await overview.getAttribute('href'),region+'/index.html');
   await overview.click();
+  await page.waitForURL(url=>url.pathname==='/'+region+'/index.html');
   if(topic==='Overview')return;
   const routes = region==='phoenix'
     ? {Projects:'projects.html',Funding:'records.html#view-funding',Questions:'questions.html',Sources:'records.html#view-source'}

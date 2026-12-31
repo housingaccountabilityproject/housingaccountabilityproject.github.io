@@ -18,21 +18,52 @@ const baselineSHA='3c428292c31afca22a9a23afd1290d5bb7c43ec56e2f9778145ba42196c8a
 const evidenceInput=readFileSync(new URL('../../_data/post215-evidence.json',import.meta.url));
 assert.equal(sha(evidenceInput),'44d88d8e7eebda57d39fcb99e49c8ffed251ab5d77f8fd94b6570cc877702bb8','exact P36/P37 evidence transition');
 const evidence=JSON.parse(evidenceInput);
-const candidateSHA='e882130d2f50e8245becfe769cdd8fdbdcdb568df80abbb950ff3a8ccf8f86a3';
+const candidateSHA='f0612f97f4b96b4f4e9d9622495cc5cfe9fa58aa76ae0963ac94e42fe248f9be';
+const publishedSHA='e882130d2f50e8245becfe769cdd8fdbdcdb568df80abbb950ff3a8ccf8f86a3';
 const serialize=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+
+// Three PY2019 plans changed download ID only. Check the entire current set
+// before comparing its 21 approved fields with the exact P36/P37 predecessor.
+const currentPins={
+  core:'cd86d76854e20a217b2667264ec032e3aa16685047a9ccc6a729ec8c0fdbf6a3',
+  all:'0559f79f6efa547071920da64da76beed2cdf7dd15981fbf7313deb61f42384b'
+};
+function planPredecessor(rows){
+  const scope=rows.length===2520?'core':'all';
+  assert.equal(pin(rows),currentPins[scope],'exact current fields, HUD citations, keys and order');
+  const prior=rows.slice(), prefix='https://cpd.hud.gov/cpd-public/api/con-plans/downloads/';
+  for(const [before,after,keys] of [
+    [10327,10331,['phoenix:CPD-AAP-10327','phoenix:FFY2019-MARICOPA-COUNTY-ESG','phoenix:FFY2019-MARICOPA-COUNTY-HOME']],
+    [16474,16479,['phoenix:CPD-AAP-16474','phoenix:FFY2019-PHOENIX-ESG','phoenix:FFY2019-PHOENIX-HOME','phoenix:FFY2019-PHOENIX-HOPWA']],
+    [10676,10681,['tucson:CPD-AAP-10676','tucson:tucson:funding-explorer.html#ffy2019-pima-county-esg']]
+  ]){
+    const url=rows.find(r=>r.key===keys[0]).url;
+    assert(url.startsWith(prefix+after+'?fileName='));
+    const old=prefix+before+url.slice((prefix+after).length);
+    for(const key of keys){
+      const i=rows.findIndex(r=>r.key===key), r=structuredClone(rows[i]);
+      assert.equal(r.url,url);assert.equal(r.citations[0].url,url);
+      r.url=r.citations[0].url=old;
+      if(key===keys[0]){assert.equal(r.live,url);r.live=old;}
+      prior[i]=r;
+    }
+  }
+  return prior;
+}
 
 // Restore #215 only after proving every new row and each allowed replacement.
 // Keep the original citation arrays and compare all protected fields and positions.
 function predecessorBeforeEvidence(rows) {
   const {changes}=evidence;
   const scope=rows.length===2520?'core':'all';
-  assert.equal(pin(rows),evidence[scope].after,'all approved P36/P37 fields, keys and order');
+  const published=planPredecessor(rows);
+  assert.equal(pin(published),evidence[scope].after,'all approved P36/P37 fields, keys and order');
   assert.equal(changes.length,76);
   assert.equal(new Set(changes.map(c=>c.key)).size,76);
   const additions=changes.filter(c=>c.before===null);
   assert.equal(additions.length,50);
   assert.deepEqual(rows.slice(2470,2520).map(r=>r.key),additions.map(c=>c.key),'approved additions in exact order');
-  const prior=new Map(rows.map(r=>[r.key,r]));
+  const prior=new Map(published.map(r=>[r.key,r]));
   assert.equal(prior.size,rows.length,'unique record keys');
   for(const {key,before,after} of changes) {
     assert.equal(key,after.key);
@@ -52,11 +83,14 @@ function predecessorBeforeEvidence(rows) {
 }
 
 export function verifyEvidenceSearch(raw) {
-  assert.equal(sha(raw),candidateSHA,'exact P36/P37 Search asset bytes');
+  assert.equal(sha(raw),candidateSHA,'exact Search asset with the three corrected HUD plans');
   const text=raw.toString();
   const read=name=>JSON.parse(text.split('window.'+name+'=')[1].split(';\n')[0]);
   const core=read('HAP_UNIFIED_RECORDS'), supplemental=read('HAP_EVIDENCE_CITATIONS');
   assert.equal(core.length,2520);
+  const published=text.replace('window.HAP_UNIFIED_RECORDS='+serialize(core)+';\n',
+    ()=>'window.HAP_UNIFIED_RECORDS='+serialize(planPredecessor(core))+';\n');
+  assert.equal(sha(published),publishedSHA,'exact P36/P37 Search asset bytes');
   const prior=predecessorBeforeEvidence(core);
   assert.deepEqual(Object.keys(supplemental).sort(),evidence.changes.filter(c=>c.before!==null).map(c=>c.key).sort());
   assert.deepEqual(supplemental,evidence.supplemental,'all additional source URLs, locator labels and order');

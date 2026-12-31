@@ -509,7 +509,7 @@
     },
     "CPD-AAP-10676": {
       "title": "Pima County PY2019 Annual Action Plan · 2023-05-03 HUD registry version",
-      "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10676?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+      "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10681?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
     },
     "IDIS-CDBG-TUCS2019": {
       "title": "HUD IDIS · Tucson CDBG performance report · PY2019 · 2021-01-21",
@@ -5826,7 +5826,7 @@
         {
           "source": "CPD-AAP-10676",
           "locator": "HUD CPD 10676 · Pima County PY2019 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
-          "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10676?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+          "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10681?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
         }
       ],
       "reviewBatch": "funding-20261215"

@@ -589,10 +589,12 @@ for item in reviewed_sources['additions']:
 
 # Apply the exact approved December 29 record versions after the historical source checks.
 rows=post212_evidence.original_notices(rows)
-rows=post212_evidence.apply_records(apply_records(rows, prior_archive))
+import post215_evidence
+# Recover the exact #212 input before replaying the reviewed historical steps.
+rows=post215_evidence.plan_urls(apply_records(rows, prior_archive), reverse=True)
+rows=post212_evidence.apply_records(rows)
 rows=post213_evidence.apply_records(rows)
 from reader_wording import change_rows
-import post215_evidence
 rows=post215_evidence.apply_records(change_rows(rows))
 passages['cards']=change_rows(passages['cards'])
 
@@ -605,6 +607,38 @@ providers=project_providers(load('_data/providers.json'), rows+passages['cards']
 counts=Counter((r['scope'],r['type']) for r in rows)
 print('Rows:',len(rows));print('\n'.join(f'{s} {t}: {n}' for (s,t),n in sorted(counts.items())));print('Excluded:',omitted)
 fragment=(ROOT/'assets/unified-search-fragment.txt').read_text()
+# Batch membership comes from archive provenance, never from record dates.
+from december_guide import batch_keys
+batches = batch_keys((ROOT/'december-evidence.html').read_text(), rows)
+fragment += '<script id="date-added-keys" type="application/json">' + serialize(batches) + '</script>\n'
+# Mirror three approved descriptions only when the exact same relationship
+# still uses the historical full text. The assignment source stays unchanged.
+mirror = {}
+by_key = {row['key']: row for row in rows}
+prose = {e['key']:e for e in load('_data/reader-wording.json')['recordFields'] if e['field']=='desc'}
+for relationship in (
+    'ORG-AZ-SAAF|tucson:TUC-S5-SAAF-HOPWA-PY2018-19|service_provider',
+    'ORG-AZ-GILA-RIVER|phoenix:PHX-S5-GRIC-IHBG-OPERATIONS-FY26|tribal_reporter',
+    'ORG-AZ-ABC|phoenix:PHX-S5-ABC-SEFA-OUTLAYS-2025|audited_recipient',
+):
+    org, key, role = relationship.split('|')
+    assert providers['accountability']['byRelationship'][relationship]['note'] == prose[key]['before']
+    assert by_key[key]['desc'] == prose[key]['after']
+    note = by_key[key]['desc']
+    if org == 'ORG-AZ-SAAF':
+        earlier = 'counts include assistance such as fees/deposits.'
+        assert note.count(earlier) == 1
+        note = note.replace(earlier, 'the 2019–20 count includes assistance such as fees and deposits.')
+        followup = 'Neither reports six or twelve months after move-in.'
+        assert note.count(followup) == 1
+        note = note.replace(followup, 'Neither reports six- or twelve-month follow-up after move-in.')
+    mirror[relationship] = note
+fragment += '<script id="relationship-text" type="application/json">' + serialize(mirror) + '</script>\n'
+import search_display
+display = search_display.records(rows + passages['cards'])
+directory = search_display.directory(providers, load('_data/provider-overviews.json')['profiles'], mirror)
+for name, content in [('record-display', display), ('directory-display', directory)]:
+    fragment += f'<script id="{name}" type="application/json">' + serialize(content) + '</script>\n'
 # The Phoenix compatibility page forwards supported fragments to this single UI.
 path=ROOT/'search.html'
 page=path.read_text()

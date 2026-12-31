@@ -10610,7 +10610,7 @@
         "evidence": [
           {
             "locator": "HUD CPD 10676 · Pima County PY2019 Annual Action Plan · AP-15 Expected Resources, ESG public federal row, Annual Allocation column.",
-            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10676?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
+            "url": "https://cpd.hud.gov/cpd-public/api/con-plans/downloads/10681?fileName=20192019202305031254AAPCPCNSRT000000000012971000000000012971033738662XXXXPIMA+COUNTYAZ.docx"
           }
         ]
       },
@@ -11382,7 +11382,7 @@
       "id": "HAP-FUNDING-TUCSON-20261215",
       "checked_on": "2026-12-15",
       "records": 64,
-      "handoff_sha256": "1f2324af74276e1d2c204d5e5c2e254eaf587389ab28f2966de88855eef7c13f",
+      "handoff_sha256": "9ae6d8b8608d9aff025eb585239f4434e3c12efe83c1c1a10498b0a5a6f46aa1",
       "scope": "tucson",
       "digest_basis": "Canonical JSON of reviewed records in register order"
     },

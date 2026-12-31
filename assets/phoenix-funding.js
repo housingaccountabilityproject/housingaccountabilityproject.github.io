@@ -277,7 +277,10 @@
   document.addEventListener('hapfilterschange',()=>{
     root.hidden=!active();
     if(root.hidden && current) {
-      returning=null;closeRecord();history.replaceState(history.state,'',location.pathname+location.search);
+      // Revealing a different bookmark also changes filters. Only clear our own hash.
+      const leavingFunding=location.hash==='#'+current.id;
+      returning=null;closeRecord();
+      if(leavingFunding) history.replaceState(history.state,'',location.pathname+location.search);
     }
   });
   window.addEventListener('hashchange',route);

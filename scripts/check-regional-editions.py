@@ -849,13 +849,51 @@ for row in json.loads(mst_pdf_preserved_bytes('data/category-search.json'))['rec
             expected = json.loads(encoded.replace(previous, historical))
         assert row == expected, ('Unreviewed record change', row['key'])
 
+# Verify the old curated index on its original tree and each current destination
+# independently. Two previously excluded survey sources stay in the Library.
+from december_guide import BASE as ARCHIVE_BASE, batch_keys, predecessor
+historical_archives = {r: html.fromstring(subprocess.check_output(
+    ['git','show',ARCHIVE_BASE + ':archive-' + r + '.html'], cwd=ROOT)) for r in api['REGIONS']}
+search = html.parse(str(ROOT/'search.html'))
+library = html.parse(str(ROOT/'library.html'))
+data = (ROOT/'assets/unified-search-data.js').read_text()
+def payload(name):
+    return json.JSONDecoder().raw_decode(data.split('window.'+name+'=', 1)[1])[0]
+core = payload('HAP_UNIFIED_RECORDS')
+entries = core + payload('HAP_PUBLIC_PASSAGES')['cards']
+def route(href):
+    u = urlsplit(href)
+    return u.path.lstrip('/'), unquote(u.fragment)
+targets = Counter((r['scope'],route(r['live'])) for r in entries)
+archive = (ROOT/'december-evidence.html').read_text()
+expected = batch_keys(predecessor(archive), core)
+assert expected == batch_keys(archive, core) == json.loads(search.xpath('//*[@id="date-added-keys"]/text()')[0])
+exceptions = {'phoenix:PHX-WEB-026','phoenix:source-PHX-CITY-007'}
+coverage = Counter()
+for region, old in historical_archives.items():
+    current = html.parse(str(ROOT / f'archive-{region}.html'))
+    assert not current.xpath('//*[@class="archive-group"]')
+    assert set(old.xpath('//@id')) <= set(current.xpath('//@id'))
+    assert Counter(old.xpath('//article/@data-story')) == Counter(current.xpath('//article/@data-story'))
+    assert current.xpath('//*[@data-record-key]/@data-record-key') == old.xpath('//*[@aria-labelledby="archived-updates"]//*[@data-record-key]/@data-record-key')
 for record in api['CATALOG']:
     destination('index.html', record['url'])
     inventory['records'].append({k: record.get(k) for k in ('key', 'id', 'scope', 'category', 'url', 'label', 'years', 'yearBasis', 'yearNote')})
     for region in record.get('regionalScopes', [record['scope']]):
-        doc = html.parse(str(ROOT / ('archive-' + region + '.html')))
+        doc = historical_archives[region]
+        url = route(record['url'])
+        matches = targets[region, url] + targets['shared', url]
+        if record['key'] in exceptions:
+            assert matches == 0
+            assert sum(route(h) == url for h in library.xpath('//*[@id="rent-affordability-data"]//a/@href')) == 1
+            coverage['library'] += 1
+        else:
+            assert matches == 1, (region, record['key'], matches)
+            coverage['search'] += 1
         assert len(doc.xpath('//*[@data-record-key=$key]', key=record['key'])) == 1, record['key']
 
+assert coverage == {'search':509,'library':2}
+print('PASS exact regional destinations, 509 Search placements and two Library survey exceptions.')
 # All six featured questions now live directly on the editions. Compare their
 # dates, text, qualifications and destinations with the last published Watchlists.
 for region in api['REGIONS']:
@@ -884,7 +922,8 @@ for story in stories.values():
         if placement != 'watch':
             paths.append('archive-' + region + '.html')
         else:
-            archive = html.parse(str(ROOT / ('archive-' + region + '.html')))
+            archive = historical_archives[region]
+            assert targets[region,route(story['source'])] == 1
             assert archive.xpath('//*[@data-record-key=$key]/a/@href', key=story['recordKey']) == [story['source']]
         for path in paths:
             nodes = html.parse(str(ROOT / path)).xpath('//*[@data-story=$key]', key=story['key'])

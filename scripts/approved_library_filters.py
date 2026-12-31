@@ -57,11 +57,27 @@ STATES = {
         "program": "ROSS for Education • Project SOAR"
     }
 }
+REGIONS = {'tucson': 'Tucson & Pima County', 'phoenix': 'Phoenix & Maricopa County'}
+TOPICS = ('Funding', 'Sources', 'Questions', 'Updates')
+BATCHES = ('original', '2026-12-29', '2026-12-30')
+STATES['december'] = {'added': 'december'}
+for batch in BATCHES:
+    STATES[batch] = {'added': batch}
+for scope, region in REGIONS.items():
+    STATES[scope] = {'region': region}
+    for topic in TOPICS:
+        STATES[scope + '-' + topic] = {'region': region, 'type': topic}
+
 PLACEMENTS = {
-    'library.html': ('efsp', 'operating'),
-    'december-evidence.html': ('ep', 'em', 'es', 'efsp', 'opd', 'ops', 'operating',
+    'library.html': ('efsp', 'operating', 'tucson', 'phoenix'),
+    'december-evidence.html': BATCHES + ('december', 'ep', 'em', 'es', 'efsp', 'opd', 'ops', 'operating',
                                'sp', 'sm', 'vash', 'fss', 'ross', 'soar'),
 }
+
+
+for scope in REGIONS:
+    for prefix in ('', 'archive-'):
+        PLACEMENTS[prefix + scope + '.html'] = (scope, *(scope + '-' + t for t in TOPICS))
 
 
 def expected_search_url(key):
@@ -83,7 +99,7 @@ def verify_library_filters(root):
         links = doc.xpath('//a[@data-filter or contains(@href, "#hap-search=")]')
         assert [(a.get('data-filter'), a.get('href')) for a in links] == [
             (key, expected_search_url(key)) for key in keys], ('Unexpected search filter', path)
-    assert len(STATES) == len(set(map(expected_search_url, STATES))) == 13
+    assert len(STATES) == len(set(map(expected_search_url, STATES))) == 27
     search = html.parse(str(root / 'search.html'))
     assert search.xpath('//*[@id="count"]') and search.xpath('//*[@id="q"]')
     for asset in ('assets/unified-search.js', 'assets/search-options.js'):

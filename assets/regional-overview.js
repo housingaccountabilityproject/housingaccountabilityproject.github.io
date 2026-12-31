@@ -100,6 +100,14 @@ const hapOverviewCopy = {
     for (let p = target.parentElement; p && p !== root; p = p.parentElement) {
       if (p.tagName === 'DETAILS') p.open = true;
     }
+    // Rebuilding these overviews moves the source sections. Restore the
+    // keyboard starting point as well as the scroll position for a deep link.
+    if (!target.matches('[tabindex],a[href],button,input,select,textarea,summary')) {
+      // The last Tucson source section has no interactive children.
+      // A regular tab stop lets Chromium leave the disclosure in reading order.
+      target.tabIndex = city === 'tucson' && id === 'methodology' ? 0 : -1;
+    }
+    target.focus({preventScroll:true});
     requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
   }
   addEventListener('hashchange', reveal);
