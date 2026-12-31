@@ -20,8 +20,9 @@ const post212Bytes=readFileSync(new URL('./post212-search-fixture.json',import.m
 assert.equal(createHash('sha256').update(post212Bytes).digest('hex'),'521a9bce489e35858d56e175a6abd09fca887412180d72051bfb305858ea6c9a','exact post-212 Search fixture');
 const post212=JSON.parse(post212Bytes);
 assert.equal(dec29.core+38,post212.core);
-const decemberCoreCount=post212.core+27;
-assert.equal(decemberCoreCount,2470);
+assert.equal(post212.core+27,2470);
+const decemberCoreCount=post212.core+27+50;
+assert.equal(decemberCoreCount,2520);
 assert.deepEqual(post212.tucsonHouseIds.filter(id=>dec29.tucsonHouseIds.includes(id)),dec29.tucsonHouseIds,
   'retained December 29 Tucson House matches in reviewed order');
 // Exact ranked additions from the reviewed card fields, before inserting passage F-012.
@@ -208,9 +209,9 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the reviewed December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:698, dated:583,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:698+29, dated:583+29,
    term:'Tucson House', ids:tucsonHouseIds},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1735, dated:1509,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1735+17, dated:1509+17,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -427,6 +428,30 @@ try {
       assert.equal(rows.splice(45,1)[0].key,emery.key);
       assert.equal(rows.length,111);
       assert.equal(rows.filter(r=>r.type==='Projects').length,8);
+      // P36/P37 adds eleven new and two enhanced Sources to this query.
+      // Positions include F-012 and follow the #215 removal above.
+      const priorIds=rows.map(r=>r.id);
+      for(const [position,id] of [
+        [7,'TUC-P35-COVENANT-I'],
+        [8,'TUC-P35-COVENANT-II'],
+        [14,'TUC-S10-SENIOR-PBRA-2025'],
+        [37,'TUC-P34-BELLA-VISTA-HUD-ASSISTED'],
+        [39,'TUC-P33-CENTER-OF-HOPE-SMI-HOME'],
+        [58,'TUC-P35-ICS-ESN-TANF-PO2500023401'],
+        [67,'TUC-S12-OPCS-RENT-CY25'],
+        [99,'TUC-P36-SERI-990-CY23-24'],
+        [102,'TUC-P34-SONRISA-HUD-ASSISTED'],
+        [106,'TUC-P34-STEPHENSON-HUD-ASSISTED'],
+        [107,'TUC-P34-SUENO-NUEVO-HUD-ASSISTED'],
+        [114,'SRC-081'],
+        [117,'TUC-S10-WESTERN-WINDS-2025'],
+      ]){
+        assert.equal(byId.get(id)?.type,'Sources',id+' approved source match');
+        rows.splice(position,0,byId.get(id));
+      }
+      assert.equal(rows.length,124);
+      assert.equal(new Set(rows.map(r=>r.key)).size,124);
+      assert.deepEqual(rows.map(r=>r.id).filter(id=>priorIds.includes(id)),priorIds);
     }
     return rows;
   }
@@ -453,7 +478,9 @@ try {
       const addedShared=decemberAdditions.filter(row=>row.scope==='shared').map(row=>row.id)
         .concat(["VA-A22-GPD-PIMA-MARICOPA-FY27","USDA-A22-515-PIMA-MARICOPA-20261217","AZ-SRC-DES-SA-2023-105-2024-104","AZ-SRC-DDD-PRA-2022-2026","AZ-SRC-811-STATE-SEFA-AWARDS","AZ-A24-PHA-20261227","AZ-A24-SRPMIC-SEGOI-2026","AZ-A24-SRPMIC-TRANSITION-2025","AZ-SRC-SLFRF-20260930","AZ-PROP-SOLARI-FY2025-H2O",
           "AZ-SRC-DES-CSBG-OVERSIGHT-SFY27","AZ-SRC-CSBG-HOUSING-REPORTING-FY22-23","AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26","AZ-PROP-DES-CONTRACTOR-GRIEVANCE-ELIGIBILITY-2026","AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA",...post212.newShared,
-          'AZ-S9-HCV-202609','AZ-S9-VMS-CY2025']);
+          'AZ-S9-HCV-202609','AZ-S9-VMS-CY2025',
+          'AZ-P36-DES-AGING-HOUSING-SFY24-26','AZ-P36-AFR-HOUSING-FY20-26',
+          'AZ-P36-DES-DV-SFY25','AZ-P36-OVC-VOCA-FFY23-24']);
       assert.deepEqual(shared.map(r=>r.id).sort(),['SRC-D16-HTFQ3','SRC-D16-LIHTC2026','SRC-D16-SHTF2627',shelterId,...addedShared].sort());
       assert(shared.filter(r=>!addedShared.includes(r.id)).every(r=>r.region==='Arizona — both regions' && r.years.length));
       assert(shared.every(r=>r.years.length));
@@ -642,7 +669,7 @@ try {
       await page.locator('#clear').press('Enter');
       assert.equal(await page.locator('#q').inputValue(),'');
       assert.equal(await page.locator('#region').inputValue(),region);
-      assert.equal(await count(page),total+37+(await publicCards(page,scope)).length);
+      assert.equal(await count(page),total+37+4+(await publicCards(page,scope)).length);
       for(const width of [320,390]) {
         await page.setViewportSize({width,height:850});
         await fits(page);

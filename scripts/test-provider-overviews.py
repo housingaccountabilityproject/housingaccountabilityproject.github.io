@@ -8,6 +8,7 @@ import subprocess
 from lxml import html
 
 ROOT=Path(__file__).resolve().parents[1]
+subprocess.run(['python','-B','scripts/test-post215-evidence.py'],cwd=ROOT,check=True)
 subprocess.run(['python','-B','scripts/test-reader-wording.py'],cwd=ROOT,check=True)
 source=ROOT/'_data/provider-overviews.json'
 assert hashlib.sha256(source.read_bytes()).hexdigest()=='4748406e565cfa9d21cff4fb60a4fec57a8c9e2c28392f7fcf6bbc62fcbc5388'
@@ -17,7 +18,7 @@ data=original_overviews(data)
 assert len(data['profiles'])==len(reg['providers'])==62
 by={p['id']:p for p in data['profiles']};assert len(by)==62
 assert [(p['id'],p['name'],p['aliases']) for p in data['profiles']]==[(p['id'],p['name'],p['aliases']) for p in reg['providers']]
-assert len(reg['links'])==431 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
+assert len(reg['links'])==447 and len({(e['provider'],e['record']) for e in reg['links']})==len(reg['links'])
 assert sum(bool(p['generalEmail']) for p in by.values())==20
 assert sum(p['addressStatus']=='safety_withheld' for p in by.values())==3
 assert all(p['administrativeAddress'] is None for p in by.values() if p['addressStatus']=='safety_withheld')
@@ -41,7 +42,7 @@ for pid in rural:
     edges=[e for e in reg['links'] if e['provider']==pid]
     assert len(edges)==profile['existingRelationships']==2
     assert {e['role'] for e in edges}==set(profile['documentedRecordRoles'])
-assert len({e['record'] for e in reg['links']})==318
+assert len({e['record'] for e in reg['links']})==333
 assert by['ORG-AZ-TUCSON-IDA']['phone'] is None and by['ORG-AZ-TUCSON-IDA']['addressStatus']=='partial'
 assert all(by['ORG-AZ-'+name]['administrativeAddress'].startswith('PO Box ') for name in ('CHRPA','TOKA'))
 assert 'New York' in by['ORG-AZ-HUDSON-HOUSING']['administrativeAddress']

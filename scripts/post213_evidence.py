@@ -139,7 +139,8 @@ def render_archive(prior):
 
 def predecessor_archive():
     t = approved()
-    data = (ROOT / 'december-evidence.html').read_bytes()
+    from post215_evidence import predecessor_archive as prior_archive
+    data = prior_archive()
     assert sha256(data).hexdigest() == t['archiveAfter']
     doc = html.fromstring(data.decode())
     ids = doc.xpath('//*[@id]/@id')

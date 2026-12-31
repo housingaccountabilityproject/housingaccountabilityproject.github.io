@@ -1,4 +1,4 @@
-// Test-only reconstruction of immutable #214 after the exact approved prose stage.
+// Test-only reconstruction of immutable #215 and #214 under the approved evidence and wording stages.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -12,10 +12,63 @@ const pin=value=>sha(canonical(value));
 const input=readFileSync(new URL('../../_data/reader-wording.json',import.meta.url));
 assert.equal(sha(input),'e06427a714958940212a998dc2474ad108ca179e05d92541348690a2cc3b4c24','exact reviewed wording transition');
 const transition=JSON.parse(input);
-const candidateSHA='8414cd90ef761227e6a0f449153619d551138115b4e39c3176e5ae1cf8538b6d';
+const wordingSHA='8414cd90ef761227e6a0f449153619d551138115b4e39c3176e5ae1cf8538b6d';
 const baselineSHA='3c428292c31afca22a9a23afd1290d5bb7c43ec56e2f9778145ba42196c8acf3';
 
+const evidenceInput=readFileSync(new URL('../../_data/post215-evidence.json',import.meta.url));
+assert.equal(sha(evidenceInput),'44d88d8e7eebda57d39fcb99e49c8ffed251ab5d77f8fd94b6570cc877702bb8','exact P36/P37 evidence transition');
+const evidence=JSON.parse(evidenceInput);
+const candidateSHA='e882130d2f50e8245becfe769cdd8fdbdcdb568df80abbb950ff3a8ccf8f86a3';
+const serialize=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+
+// Restore #215 only after proving every new row and each allowed replacement.
+// Keep the original citation arrays and compare all protected fields and positions.
+function predecessorBeforeEvidence(rows) {
+  const {changes}=evidence;
+  const scope=rows.length===2520?'core':'all';
+  assert.equal(pin(rows),evidence[scope].after,'all approved P36/P37 fields, keys and order');
+  assert.equal(changes.length,76);
+  assert.equal(new Set(changes.map(c=>c.key)).size,76);
+  const additions=changes.filter(c=>c.before===null);
+  assert.equal(additions.length,50);
+  assert.deepEqual(rows.slice(2470,2520).map(r=>r.key),additions.map(c=>c.key),'approved additions in exact order');
+  const prior=new Map(rows.map(r=>[r.key,r]));
+  assert.equal(prior.size,rows.length,'unique record keys');
+  for(const {key,before,after} of changes) {
+    assert.equal(key,after.key);
+    assert.deepEqual(prior.get(key),after,key+' exact reviewed candidate');
+    if(before===null) {
+      assert.equal(after.type,'Sources');
+      prior.delete(key);
+    } else {
+      const restored={...prior.get(key),desc:before.desc,limit:before.limit};
+      assert.deepEqual(restored,before,key+' protected fields');
+      prior.set(key,restored);
+    }
+  }
+  const result=[...prior.values()];
+  assert.equal(pin(result),rows.length===2520?transition.pins.coreAfter:transition.pins.rowsAfter,'complete #215 content and order');
+  return result;
+}
+
+export function verifyEvidenceSearch(raw) {
+  assert.equal(sha(raw),candidateSHA,'exact P36/P37 Search asset bytes');
+  const text=raw.toString();
+  const read=name=>JSON.parse(text.split('window.'+name+'=')[1].split(';\n')[0]);
+  const core=read('HAP_UNIFIED_RECORDS'), supplemental=read('HAP_EVIDENCE_CITATIONS');
+  assert.equal(core.length,2520);
+  const prior=predecessorBeforeEvidence(core);
+  assert.deepEqual(Object.keys(supplemental).sort(),evidence.changes.filter(c=>c.before!==null).map(c=>c.key).sort());
+  assert.deepEqual(supplemental,evidence.supplemental,'all additional source URLs, locator labels and order');
+  const restored=text.replace('window.HAP_UNIFIED_RECORDS='+serialize(core)+';\n',
+    ()=>'window.HAP_UNIFIED_RECORDS='+serialize(prior)+';\n').replace(
+    'window.HAP_EVIDENCE_CITATIONS='+serialize(supplemental)+';\n','');
+  assert.equal(sha(restored),wordingSHA,'byte-exact #215 Search, metadata and passages');
+  return Buffer.from(restored);
+}
+
 export function predecessorBeforeWording(rows) {
+  if(rows.length===2520||rows.length===2648)rows=predecessorBeforeEvidence(rows);
   const scope={2470:'core',128:'cards',2598:'rows'}[rows.length];
   assert(scope,'unexpected wording record set');
   const digest=pin(rows);
@@ -50,7 +103,8 @@ export function predecessorBeforeWording(rows) {
 }
 
 export function verifyWordingSearch(raw) {
-  assert.equal(sha(raw),candidateSHA,'exact candidate Search asset bytes');
+  raw=verifyEvidenceSearch(raw);
+  assert.equal(sha(raw),wordingSHA,'exact #215 Search asset bytes');
   const text=raw.toString();
   const read=name=>JSON.parse(text.split('window.'+name+'=')[1].split(';\n')[0]);
   const core=read('HAP_UNIFIED_RECORDS'), passages=read('HAP_PUBLIC_PASSAGES');
@@ -60,7 +114,6 @@ export function verifyWordingSearch(raw) {
   const priorPassages={...passages,cards:predecessorBeforeWording(passages.cards)};
   assert.equal(pin(priorPassages),transition.pins.passagesBefore);
   assert.equal(pin([...priorCore,...priorPassages.cards]),transition.pins.rowsBefore);
-  const serialize=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   const restored=text.replace('window.HAP_UNIFIED_RECORDS='+serialize(core)+';\n',
     'window.HAP_UNIFIED_RECORDS='+serialize(priorCore)+';\n').replace(
     'window.HAP_PUBLIC_PASSAGES='+serialize(passages)+';\n',
@@ -74,7 +127,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const raw=readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url));
   const original=verifyWordingSearch(raw);
   const read=b=>JSON.parse(b.toString().split('window.HAP_UNIFIED_RECORDS=')[1].split(';\n')[0]);
-  const rows=read(raw), prior=read(original);
+  const rows=read(raw), wording=read(verifyEvidenceSearch(raw)), prior=read(original);
+  assert.deepEqual(predecessorBeforeEvidence(rows),wording);
+  assert.deepEqual(predecessorBeforeWording(wording),prior);
   assert.deepEqual(predecessorBeforeWording(rows),prior);
   assert.deepEqual(predecessorBeforeWording(prior),prior);
   assert.equal(sha(raw),candidateSHA,'candidate bytes never modified');
@@ -93,9 +148,24 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     ['missing record',r=>r.pop()],
     ['extra field',r=>{r[0].unapproved=true;}],
   ];
-  for(const [name,mutate]of changes){const copy=structuredClone(rows);mutate(copy);assert.throws(()=>predecessorBeforeWording(copy),assert.AssertionError,name);}
+  for(const stage of [wording,rows])for(const [name,mutate]of changes){
+    const copy=structuredClone(stage);mutate(copy);assert.notDeepEqual(copy,stage,name);
+    assert.throws(()=>predecessorBeforeWording(copy),assert.AssertionError,name);
+  }
+  const enhanced=evidence.changes.find(c=>c.before!==null).key;
+  const controls=[
+    ['enhanced qualification',r=>{r.find(x=>x.key===enhanced).limit+=' Paid.';}],
+    ['new source URL',r=>{r.at(-1).citations[0].url='https://example.invalid/';}],
+    ['new locator',r=>{r.at(-1).citations[0].label+=' altered';}],
+    ['new amount',r=>{r[2470].desc=r[2470].desc.replace('$1,106','$1,107');}],
+    ['new row order',r=>{[r[2470],r[2471]]=[r[2471],r[2470]];}],
+  ];
+  for(const [name,mutate]of controls){
+    const copy=structuredClone(rows);mutate(copy);assert.notDeepEqual(copy,rows,name);
+    assert.throws(()=>predecessorBeforeWording(copy),assert.AssertionError,name);
+  }
   for(const suffix of [' ','\n/* unapproved */'])assert.throws(()=>verifyWordingSearch(Buffer.concat([raw,Buffer.from(suffix)])),assert.AssertionError);
   const altered=structuredClone(prior);altered[0].title+=' altered';
   assert.throws(()=>predecessorBeforeWording(altered),assert.AssertionError,'altered historical baseline');
-  console.log(JSON.stringify({status:'PASS',candidateSHA,restoredBaselineSHA:sha(original),exactResearchProposals:2346,positiveStages:3,negativeControls:changes.map(([name])=>name).concat(['asset whitespace','asset injected content','baseline mutation'])}));
+  console.log(JSON.stringify({status:'PASS',candidateSHA,restoredBaselineSHA:sha(original),exactResearchProposals:2346,restoredWordingSHA:wordingSHA,positiveStages:4,evidenceControls:controls.map(([name])=>name),negativeControls:changes.map(([name])=>name).concat(['asset whitespace','asset injected content','baseline mutation'])}));
 }

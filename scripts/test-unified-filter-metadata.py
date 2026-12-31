@@ -34,7 +34,8 @@ import hashlib,json
 root=Path(__file__).resolve().parents[1]
 candidate=json.loads((root/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0])
 from reader_wording import change_rows
-candidate=change_rows(candidate,reverse=True)
+from post215_evidence import restore_records as restore_dec30
+candidate=change_rows(restore_dec30(candidate),reverse=True)
 # Run the immutable historical checks on the pinned projection only after
 # proving each candidate row equal to it plus the exact reviewed changes.
 rows=pinned_index(root)

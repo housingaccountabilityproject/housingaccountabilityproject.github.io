@@ -16,7 +16,10 @@ const map=new Map(rows.map(r=>[r.key,r]));
 assert.equal(fixture.detailGrouped.length,16);
 assert.equal(fixture.printGrouped.length,35);
 assert.equal(digest(verifyWordingSearch(raw)),'3c428292c31afca22a9a23afd1290d5bb7c43ec56e2f9778145ba42196c8acf3','unrelated Search input changed');
-assert.equal(rows.length,2470);
+assert.equal(rows.length,2470+50);
+const {changes,supplemental}=JSON.parse(readFileSync(root+'_data/post215-evidence.json'));
+const affected=new Set(changes.map(c=>c.key));
+assert.equal(affected.size,76);
 for(const item of [...fixture.detailGrouped,...fixture.printGrouped]){const row=map.get(item.k);assert(row&&row.citations.some(c=>c.url===item.url&&c.label===item.label),'unreviewed source or locator '+item.k)}
 const server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',root],{stdio:['ignore','pipe','ignore']});
 const [line]=await once(server.stdout,'data');
@@ -32,7 +35,8 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
   await page.goto(origin+'/search.html');
-  const keys=[...new Set([...fixture.detailGrouped,...fixture.printGrouped].map(x=>x.k))];
+  const keys=[...new Set([...fixture.detailGrouped,...fixture.printGrouped].map(x=>x.k).concat([...affected]))];
+  const reviewed=[];
   let detail=0,printed=0;
   for(const key of keys){
    const row=map.get(key);assert(row,key);
@@ -41,7 +45,7 @@ try{
    const snap=await page.evaluate(()=>({focus:document.activeElement.id,html:document.querySelector('#detail .sourceblock').innerHTML,links:[...document.querySelectorAll('#detail .sourceblock a')].map(a=>[a.getAttribute('href'),a.textContent]),text:document.querySelector('#detail .sourceblock').textContent,overflow:document.documentElement.scrollWidth-innerWidth}));
    assert.equal(snap.focus,'record-title');assert(snap.overflow<=1);
    const primary=row.url||row.live;
-   const sources=[...row.citations,...(row.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator}))];
+   const sources=[...row.citations,...(row.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator})),...(supplemental[key]||[])];
    const labels=new Map();for(const s of sources){if(!labels.has(s.url))labels.set(s.url,[]);if(!labels.get(s.url).includes(s.label))labels.get(s.url).push(s.label)}
    for(const [url,names] of labels){
     assert.equal(snap.links.filter(([u])=>u===url).length,1,key+' detail single destination '+url);
@@ -57,6 +61,17 @@ try{
     assert.equal(print.links.filter(([u])=>u===url).length,1,key+' print single destination '+url);
     const labelText=print.links.find(([u])=>u===url)[1];
     for(const name of names)assert(labelText.includes(name),key+' printed '+name);
+   }
+   if(affected.has(key)){
+    const detailText=await page.locator('#detail').innerText();
+    assert.deepEqual(snap.links.map(([url])=>url),[...new Set([primary,...labels.keys()])],key+' detail destination order');
+    assert.deepEqual(print.links,[...labels].map(([url,names])=>[url,names.join(' · ')]),key+' exact print destination and label order');
+    for(const {label} of sources)assert(norm(detailText).includes(norm(label)),key+' visible locator '+label);
+    for(const field of ['desc','limit'])if(row[field]){
+      assert(norm(detailText).includes(norm(row[field])),key+' visible '+field);
+      assert(print.text.includes(row[field]),key+' exact printed '+field);
+    }
+    reviewed.push({key,labels:sources.length,destinations:labels.size});
    }
    for(const item of fixture.printGrouped.filter(x=>x.k===key)){
     assert(print.links.find(([u])=>u===item.url)[1].includes(item.displayed));
@@ -80,9 +95,10 @@ try{
   assert(!altered.citations.some(c=>c.url===rowForMutation.citations[0].url&&c.label===rowForMutation.citations[0].label));
   report.negativeControls.push('unrelated destination retained and altered reviewed label rejected at '+width);
   assert.deepEqual(errors,[]);assert.equal(detail,16);assert.equal(printed,35);
-  report.widths[width]={keys:keys.length,detail,printed,errors:0};report.negativeControls.push('duplicate label collapsed and distinct locators retained at '+width);
+  assert.equal(reviewed.length,76);
+  report.widths[width]={keys:keys.length,detail,printed,reviewed,errors:0};report.negativeControls.push('duplicate label collapsed and distinct locators retained at '+width);
   await page.close();
  }
  writeFileSync('/tmp/hap-same-url-locators-results.json',JSON.stringify(report,null,2)+'\n');
- console.log('PASS 16 detail and 35 print locator cases at 320, 390 and 1280; single destination, keyboard focus, deduplication and distinct labels');
+ console.log('PASS 16 historical detail and 35 print locator cases plus all 76 evidence records at 320, 390 and 1280; single destination, keyboard focus, deduplication and distinct labels');
 }finally{await browser.close();server.kill()}
