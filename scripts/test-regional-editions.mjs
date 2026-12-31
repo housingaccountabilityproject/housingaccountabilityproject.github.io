@@ -105,7 +105,21 @@ try{
    assert.equal((await page.request.get(base+'/watch-'+scope+'.html')).status(),404);
    await page.goto(base+'/archive-'+scope+'.html');await overflow(page);
    await checkBrand(page,standard,'archive-'+scope+'.html',width);mastheads.push('archive-'+scope+'.html');
-   assert.equal(await page.locator('[data-record-key]').count(),data.filter(r=>(r.scope===scope||r.regionalScopes?.includes(scope))).length);
+   const catalog=data.filter(r=>r.scope===scope||r.regionalScopes?.includes(scope));
+   assert.equal(catalog.length,scope==='tucson'?390:121);
+   assert.equal(await page.locator('.archive-group').count(),0);
+   assert.equal(await page.locator('[data-record-key]').count(),scope==='tucson'?34:0);
+   await page.locator('[data-filter="'+scope+'"]').press('Enter');
+   await page.locator('#groups article.card').first().waitFor();
+   assert.equal(await page.locator('#region').inputValue(),scope==='tucson'?'Tucson & Pima County':'Phoenix & Maricopa County');
+   const available=await page.evaluate(scope=>window.HAP_UNIFIED_RECORDS.concat(window.HAP_PUBLIC_PASSAGES.cards)
+    .filter(r=>[scope,'shared'].includes(r.scope)).map(r=>new URL(r.live).pathname+new URL(r.live).hash),scope);
+   for (const r of catalog) {
+    const url=new URL(r.url);
+    const count=available.filter(path=>path===url.pathname+url.hash).length;
+    assert.equal(count,['phoenix:PHX-WEB-026','phoenix:source-PHX-CITY-007'].includes(r.key)?0:1,r.key);
+   }
+   await page.goBack();
    const featurePaths=scope==='tucson'
     ? ['2026-12-28-pima-safr-contract.html','2026-12-28-pima-affordable-portfolio.html']
     : ['2026-12-28-maricopa-cdbg-audit.html','2026-12-28-phoenix-rio-fresco.html'];
@@ -134,6 +148,7 @@ try{
    const path=scope==='tucson'?'search.html':'phoenix/search.html';
    await page.goto(base+'/'+path);await page.locator('#groups article.card').first().waitFor();
    await selectSearchRegion(page,scope);
+   await page.locator('#more-filters summary').press('Enter');
    geometry[scope]={};
    for(const category of ['Sources','Funding','Questions','Updates','Projects']){
     await page.locator('#type').selectOption(category);

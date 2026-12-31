@@ -52,15 +52,23 @@ try {
   const citations = [site + correction, caper + '#page=13', caper + '#page=149',
     'https://www.whitehouse.gov/wp-content/uploads/2025/05/Part-4-Department-of-Housing-and-Urban-Development-HUD.pdf#page=61',
     site + '/evidence.html#q-007', site + finding, historyLink];
-  const caution = 'The original section separates historical wording from later corrections.';
+  const indexedCaution = 'The original section separates historical wording from later corrections.';
+  const caution = 'Original section distinguishes historical wording from later corrections.';
   const report = '/reports/tucson-housing-funding-outcomes-2026.html#expenditure-comparison-requiring-explanation';
   const raw = readFileSync(new URL('../assets/unified-search-data.js', import.meta.url));
   const passage = bytes => JSON.parse(bytes.toString().split('window.HAP_PUBLIC_PASSAGES=')[1].split(';\n')[0])
     .cards.find(r => r.key === 'tucson:passage:' + report.slice(1));
-  assert(passage(verifyWordingSearch(raw)).limit.includes(caution));
+  assert(passage(verifyWordingSearch(raw)).limit.includes(indexedCaution));
+  // Verify the unchanged search text independently of the exact display limits below.
+  const passages = JSON.parse(raw.toString().split('window.HAP_PUBLIC_PASSAGES=')[1].split(';\n')[0]).cards;
+  for (const path of [finding, '/evidence.html#methods']) {
+    const key = 'tucson:passage:' + path.slice(1);
+    assert.deepEqual(passages.filter(r => r.key === key).map(r => r.limit), [indexedCaution], key);
+  }
   const currentReport = passage(raw);
   assert.equal(currentReport.limit, 'Dated overview. See cited records for original reporting periods. Original section separates historical wording from later corrections.');
-  const reportFacts = [currentReport.limit, currentReport.desc, currentReport.period, currentReport.stage];
+  const reportLimit = 'Dated overview. See cited records for reporting periods. Original section separates historical wording from later corrections.';
+  const reportFacts = [reportLimit, currentReport.desc, currentReport.period, currentReport.stage];
   const qualification = 'The earlier comparison was withdrawn. The difference does not establish missing funds.';
   const sheet = page.locator('#print-sheet');
   const printed = sheet.locator('article');

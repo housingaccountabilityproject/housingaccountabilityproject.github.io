@@ -118,7 +118,7 @@ try {
   await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);
   assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),scope+' overflow '+width);
-  for(const id of ['region','type','facet','program'])assert(await page.locator('#'+id).isVisible(),id+' visible');assert(await page.locator('#more-filters summary').isVisible());await page.locator('#more-filters summary').click();assert(await page.locator('#year').isVisible());assert(await page.locator('#stagewrap').isHidden());
+  for(const id of ['region','program','type','year'])assert(await page.locator('#'+id).isVisible(),id+' visible');assert(await page.locator('#more-filters summary').isVisible());await page.locator('#more-filters summary').click();assert.deepEqual(await page.locator('#more-filters select:visible').evaluateAll(ns=>ns.map(n=>n.id)),['facet','stage','subject']);
   const initialRequests=requests.length;const input=page.locator('#q'),type=page.locator('#type');
   await selectSearchRegion(page,scope);
   for(const category of categories){

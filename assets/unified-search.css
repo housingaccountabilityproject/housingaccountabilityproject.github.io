@@ -71,3 +71,16 @@ body.category-search-page #main :is(#groups,#detail) .card-id {
 @media print {
   :is(#groups, #detail) mark { background: transparent; color: inherit; }
 }
+
+@media screen and (min-width: 980px) {
+  #search > .filters { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #more-filters .filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+#more-filters summary { padding-block:.6rem; min-height:44px; cursor:pointer; }
+#active-filters { display:flex; gap:.5rem; flex-wrap:wrap; }
+#active-filters:not(:empty) { margin-top:.65rem; }
+#active-filters button { padding:.5rem .8rem; min-height:44px; border-radius:8px; font:inherit; text-align:left; background:#ebf4f1; color:#164942; border:1px solid #92b8aa; overflow-wrap:anywhere }
+#active-filters button:hover { background:#d8ebe5; }
+#active-filters button[data-collection] { background:#174e46; color:white; }
+#active-filters button:focus-visible { outline:3px solid #a34806; outline-offset:3px; }
+#detail .claim { border-left:3px solid #97b5aa; padding-inline-start:1rem; margin:1.3rem 0; }

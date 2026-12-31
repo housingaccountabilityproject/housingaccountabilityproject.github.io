@@ -18,6 +18,39 @@ const rows=core.concat(passages?.cards||[]).map(r=>{
  return {...r,published,sections,sourceAliases:extra.sourceAliases,notice:extra.notice};
 });
 const types=[...type.options].map(o=>o.value).filter(Boolean), byKey=new Map(rows.flatMap(r=>[r.key,...(r.aliasKeys||[])].map(key=>[key,r])));
+// The archive supplies exact memberships. Never infer them from publication years.
+const batches=JSON.parse($('date-added-keys').textContent);
+const batchByKey=new Map(Object.entries(batches).flatMap(([batch,keys])=>keys.map(key=>[key,batch])));
+const collections={original:'Original December archive','2026-12-29':'December 29 collection',
+ '2026-12-30':'December 30 collection',december:'All December records'};
+let collection='',linked=null;
+const inBatch=r=>(!linked||linked.keys.has(r.key))&&(!collection||(collection==='december'?batchByKey.has(r.key):batchByKey.get(r.key)===collection));
+const collectionLabel=()=>collections[collection]||'';
+const controls=[region,program,type,year,facet,stage,subject];
+function showSelections(){
+ const container=$('active-filters');
+ container.replaceChildren();
+ function add(label,control,provider=false){
+  const button=document.createElement('button');
+  button.type='button';
+  if(provider)button.dataset.providerId=linked.id;else if(control)button.dataset.filterId=control.id;else button.dataset.collection=collection;
+  button.textContent=label+' · Remove\u00a0×';
+  button.setAttribute('aria-label','Remove '+label);
+  button.onclick=()=>{
+   if(control){
+    control.value='';
+    if(control===type){stage.value='';subject.value=''}
+   }else if(provider)linked=null;else collection='';
+   updateFilters(true);pageNo=1;render();
+   if(control?.closest('details'))control.closest('details').open=true;
+   (control||q).focus();
+  };
+  container.append(button);
+ }
+ if(collection)add(collectionLabel());
+ if(linked)add('Linked records · '+linked.name,null,true);
+ for(const el of controls)if(el.value)add(el.labels[0].textContent+' · '+el.selectedOptions[0].textContent,el);
+}
 const inSelectedRegion=r=>!region.value||r.scope==='shared'||r.region===region.value;
 const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(?=\d)/g,'$1').replace(/fy\s*(\d{4})/g,'$1').replace(/py\s*(\d{4})/g,'$1')
@@ -35,7 +68,7 @@ const sourceTypes=['Audits','Plans & performance reports','Board & council recor
 function replaceOptions(el,label,values,previous){el.replaceChildren(new Option(label,''));for(const v of values)el.add(new Option(v,v));el.value=values.includes(previous)?previous:'';return Boolean(previous&&!el.value)}
 function updateFilters(announce=false,requested=null){
  const old=requested||{facet:facet.value,program:program.value,year:year.value,stage:stage.value,subject:subject.value};
- const inRegion=rows.filter(inSelectedRegion);
+ const inRegion=rows.filter(r=>inSelectedRegion(r)&&inBatch(r));
  const typesAvailable=sourceTypes.filter(t=>inRegion.some(r=>(r.filterSourceTypes||[]).includes(t)));
  const cleared=[];if(replaceOptions(facet,'All source types',typesAvailable,old.facet))cleared.push('Source type');
  const options=[...new Set(inRegion.flatMap(r=>facet.value?(r.filterPairs||[]).filter(p=>p[0]===facet.value).map(p=>p[1]):(r.filterPrograms||[])))].sort((a,b)=>a.localeCompare(b));
@@ -47,11 +80,11 @@ function updateFilters(announce=false,requested=null){
  if(eligible.some(r=>r.notApplicable))years.push('__not_applicable');
  if(replaceOptions(year,'All years',years,old.year))cleared.push('Year');
  for(const o of year.options)if(o.value==='__unindexed')o.textContent='Unknown / not established';else if(o.value==='__not_applicable')o.textContent='Not applicable';
- const funding=type.value==='Funding';$('stagewrap').hidden=!funding;
+ const funding=!type.value||type.value==='Funding';$('stagewrap').hidden=!funding;
  const fundingRows=eligible.filter(r=>r.type==='Funding'&&(!year.value||(year.value==='__unindexed'?r.unknownPeriod:year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value))));
  const stages=[...new Set(fundingRows.map(r=>r.stage).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  if(replaceOptions(stage,'All stages',funding?stages:[],old.stage))cleared.push('Funding stage');
- const questions=type.value==='Questions';$('subjectwrap').hidden=!questions;
+ const questions=!type.value||type.value==='Questions';$('subjectwrap').hidden=!questions;
  const topics=[...new Set(eligible.filter(r=>r.type==='Questions').flatMap(r=>r.facetValues||[]))].sort((a,b)=>a.localeCompare(b));
  if(replaceOptions(subject,'All subjects',questions?topics:[],old.subject))cleared.push('Question subject');
  if(announce)$('filter-notice').textContent=cleared.length?'Cleared incompatible selection'+(cleared.length===1?'':'s')+': '+cleared.join(', ')+'.':'Selections retained.';
@@ -115,7 +148,7 @@ function match(x,tokens,raw,approx=false,wanted){
  const heading=x.passage&&norm(x.title)===norm(raw)?1000:x.sections?.some(s=>norm(s.label)===norm(raw))?500:0;
  const why=[...new Set(hits.flat())];return {x,score:heading+hits.reduce((s,h)=>s+(h.includes('Title')?8:0)+(h.includes('Program')?4:0)+(h.includes('Period')?3:0)+1,0),why};
 }
-function filterSnapshot(){return {q:q.value,region:region.value,type:type.value,year:year.value,program:program.value,stage:stage.value,facet:facet.value,subject:subject.value,page:pageNo,size:Number(pageSize.value)}}
+function filterSnapshot(){return {q:q.value,region:region.value,type:type.value,...(collection?{added:collection}:{}),...(linked?{linked:linked.id}:{}),year:year.value,program:program.value,stage:stage.value,facet:facet.value,subject:subject.value,page:pageNo,size:Number(pageSize.value)}}
 // Restore the status line's height after a trip to a source without sharing the notice.
 function historyFilters(){return {...filterSnapshot(),notice:$('filter-notice').textContent}}
 function hash(){const p=new URLSearchParams(location.hash.slice(1));return p}
@@ -129,8 +162,10 @@ const programAliases=new Map([
 function applyFilters(f){
  if(!f)return;
  pageSize.value=[6,12,25,50].includes(f.size)?String(f.size):'6';
+ linked=directory?.linked(f.linked);
+ collection=typeof f.added==='string'&&Object.hasOwn(collections,f.added)?f.added:'';
  for(const el of [q,region,type])if(typeof f[el.id]==='string'&&f[el.id].length<=4096)el.value=f[el.id];updateFilters(false,{facet:f.facet||'',program:programAliases.get(f.program)||f.program||'',year:f.year||'',stage:f.stage||'',subject:f.subject||''});pageNo=Number.isSafeInteger(f.page)&&f.page>0?f.page:1;}
-function reset(){for(const el of [q,type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='';options?.reset()}
+function reset(){collection='';linked=null;for(const el of [q,...controls])if(el!==region)el.value='';updateFilters();$('filter-notice').textContent='';options?.reset()}
 // Use the verified card address in print and link names. Keep the original place otherwise.
 function referencePlace(r){
  return facts(r).place || r.place;
@@ -163,7 +198,7 @@ function cardFields(r,detail=false) {
  const f=facts(r);
  const rows=[['Place',f.place],['Program',f.program],['Record date',f.recordDate],
   ...(f.recordDate&&!detail?[]:[['Period / context',f.period]])].filter(([,v])=>v);
- return rows.length?'<p class="meta">'+rows.map(([k,v])=>'<span><strong>'+k+':</strong> '+escape(v)+'</span>').join('')+'</p>':'';
+ return rows.length?'<p class="meta">'+rows.map(([k,v])=>'<span>'+(k==='Period / context'&&v.startsWith('Period:')?'':'<strong>'+k+':</strong> ')+escape(v)+'</span>').join('')+'</p>':'';
 }
 function cardAmount(r) {
  const f=facts(r);
@@ -173,8 +208,31 @@ function cardAmount(r) {
 function hasDescription(r,shownAmount){
  return r.desc&&r.desc!==shownAmount;
 }
-const directory=window.HAPProviderDirectory?.({rows,escape,link,openPrint});
+// Apply reviewed prose only to the rendered copy. Search, roles and citations
+// continue to use the original rows, including dates omitted as duplicate text.
+const display=JSON.parse($('record-display').textContent);
+function presentation(r){
+ const values=display.entries[r.key]||{}, flags=display.layout[r.key]||[];
+ // A cached page or a later data refresh can have a newer field under the same key.
+ // Show it unchanged, even if other fields on that record still match.
+ const shown={...r};
+ for(const [field,text] of Object.entries(values)){
+  if(r[field]===display.expected?.[r.key]?.[field])shown[field]=text;
+ }
+ if(flags.includes('id')&&shown.desc.startsWith(r.id+' · '))shown.desc=shown.desc.slice(r.id.length+3);
+ if(shown.period && (shown.period===shown.desc ||
+     (shown.title.includes(shown.period)&&(flags.includes('period')||values.period))))shown.period='';
+ shown.groupClaim=flags.includes('long');
+ return shown;
+}
+function claim(x){
+ const body=(x.desc!==x.limit&&hasDescription(x,facts(x).amount)?'<p>'+escape(x.desc)+'</p>':'')+
+   (x.limit?'<p class="limits">'+(x.passage||x.limit.startsWith('Limit:')?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'');
+ return x.groupClaim?'<section class="claim" aria-label="Evidence and qualifications">'+body+'</section>':body;
+}
+const directory=window.HAPProviderDirectory?.({rows,escape,link,openPrint,presentation});
 function card({x,why}){
+ x=presentation(x);
  return '<article class="card" data-record-key="'+escape(x.key)+'"><div class="row"><span class="badge">'+escape(x.type==='Sources'?'Source':x.type==='Projects'?'Project':x.type==='Questions'?'Question':x.type==='Updates'?'Update':x.type==='Findings'?'Finding':x.type==='Reports'?'Report':x.type==='Guides'?'Guide':x.type)+'</span><span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span></div><h3>'+escape(x.title)+'</h3>'+cardFields(x)+cardAmount(x)+(hasDescription(x,facts(x).amount)?'<p class="desc">'+escape(x.desc)+'</p>':'')+(why.length?'<p class="why"><strong>Matched:</strong> '+escape(why.slice(0,3).join(', '))+'</p>':'')+(x.id?'<p class="meta card-id">Record ID: '+escape(x.id)+'</p>':'<p class="meta card-id">Published section · no separate record ID</p>')+(x.pitReport?'<a class="link regional-report" href="'+escape(new URL(x.live,location.href).pathname+new URL(x.live,location.href).hash)+'">View regional report <span aria-hidden="true">→</span></a> ':'')+'<a class="link" data-open="'+escape(x.key)+'" href="'+escape(link(x.key))+'">Read the record <span aria-hidden="true">→</span><span class="sr">: '+escape(x.title)+' · '+escape(referencePlace(x))+'</span></a>'+(directory?.backlinks(x)||'')+'</article>'
 }
 // Decorate only rendered card text. Keep the index, links and print data untouched.
@@ -237,7 +295,7 @@ function render(){
  // PIT-specific intent opens the two consolidated report cards. Mixed records
  // remain indexed and available to ordinary queries and their existing URLs.
  const pitIntent=/(?:\bpit\b|\bpoint[\s-]+in[\s-]+time\b|\bhomeless(?:ness)?\s+counts?\b)/i.test(searchRaw);
- const searchRows=sets.filter(r=>(!pitIntent||r.pitReport)&&(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
+ const searchRows=sets.filter(r=>inBatch(r)&&(!pitIntent||r.pitReport)&&(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
  const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:10000,why:['exact ID']}:null):sourceId?sourceIdMatch(r):match(r,tokens,raw,approx,wanted)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
  let found=collect(), close=false;
  if(!found.length&&!isId&&!sourceId&&!caperRange&&!fundingBrowse){found=collect(true);close=found.length>0}
@@ -254,11 +312,12 @@ function render(){
  $('pagination').hidden=!found.length;
  $('print-compact').disabled=$('print-full').disabled=!found.length;
  $('list-title').textContent=fundingBrowse?'Browse funding records':close?'Close matches':raw?'Search results':'Browse records';
- $('count').textContent=found.length+' of '+rows.length+' indexed records · '+(region.value||'All regions')+(raw?' · “'+raw+'”':'')+(fundingBrowse?' · Funding records only':'');
+ $('count').textContent=found.length+' of '+rows.length+' indexed records · '+(region.value||'All regions')+(collection?' · '+collectionLabel():'')+(raw?' · “'+raw+'”':'')+(fundingBrowse?' · Funding records only':'');
  $('groups').innerHTML=found.length?types.map(t=>{const v=visible.filter(r=>r.x.type===t);visibleMatches.push(...v);return v.length?'<section class="group"><h2>'+t+' · '+v.length+' on this page</h2><div class="cards">'+v.map(x=>card(x)).join('')+'</div></section>':''}).join(''):'<div class="empty"><p>No indexed records match'+(region.value?' in '+escape(region.value):'')+' with these filters. A missing result does not establish whether a final report exists.</p><button class="plain" id="widen">Clear filters in this region</button></div>';
  $('groups').querySelectorAll('.card').forEach(highlight);
- directory?.suggest(raw,region.value,[type,year,program,stage,facet,subject].some(el=>el.value));
- const w=$('widen'); if(w)w.onclick=()=>{for(const el of [type,year,program,stage,facet,subject])el.value='';updateFilters();$('filter-notice').textContent='Filters cleared; search and region retained.';pageNo=1;render()};
+ showSelections();
+ directory?.suggest(raw,region.value,Boolean(collection||linked)||controls.some(el=>el!==region&&el.value));
+ const w=$('widen'); if(w)w.onclick=()=>{collection='';linked=null;for(const el of controls)if(el!==region)el.value='';updateFilters();$('filter-notice').textContent='Filters cleared; search and region retained.';pageNo=1;render()};
 }
 function publishedSections(r){
  const sections=(r.sections||[]).filter(s=>s.url&&s.url!==r.live&&s.url!==r.url);
@@ -287,11 +346,25 @@ function sourceGroups(sources) {
  return groups;
 }
 function sourceLabels(labels) {return labels.map(escape).join(' · ')}
+// Funding-register sources can carry the source URL in both url and live.
+// Only a HAP destination belongs under a HAP label. SRC-297 and SRC-298
+// already link to their December articles in the citation groups.
+function publicationUrl(r) {
+ const site='https://housingaccountabilityproject.org/';
+ if(r.live?.startsWith(site))return r.live;
+ if(r.key==='tucson:SRC-295' && r.title==='City of Tucson FY2011 CAPER' &&
+    r.live===r.url && r.url==='https://www.tucsonaz.gov/files/sharedassets/public/v/1/living-and-working/housing-community-development/documents/caper_yr1_final_rev.pdf'){
+   return site+'december-evidence.html#SRC-295';
+ }
+ return '';
+}
 function showRecord(x){
+ x=presentation(x);
+ showSelections();
  $('list').hidden=true; $('detail').hidden=false;
- const primary=x.url||x.live;
+ const primary=x.url||x.live, publication=publicationUrl(x);
  const relatives=rows.filter(y=>y.scope===x.scope && y.key!==x.key && (y.id&&x.related.includes(y.id)||x.id&&y.related.includes(x.id))).slice(0,40);
- $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+(hasDescription(x,facts(x).amount)?'<p>'+escape(x.desc)+'</p>':'')+(x.limit?'<p class="limits">'+(x.passage?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'')+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+sourceGroups([...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator})),...additionalEvidence(x)]).map(group=>group.url===primary?(group.labels.some(label=>label!==x.locator)?'<p>'+sourceLabels(group.labels.filter(label=>label!==x.locator))+'</p>':''):'<p><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(x.live&&(!x.passage||x.live!==primary)?'<p class="block"><a href="'+escape(x.live)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
+ $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+claim(x)+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+sourceGroups([...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator})),...additionalEvidence(x)]).map(group=>group.url===primary?(group.labels.some(label=>label!==x.locator)?'<p>'+sourceLabels(group.labels.filter(label=>label!==x.locator))+'</p>':''):'<p><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(publication&&(!x.passage||publication!==primary)?'<p class="block"><a href="'+escape(publication)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
  $('detail').querySelector('.record').insertAdjacentHTML('beforeend',directory?.backlinks(x)||'');
  highlight($('detail').querySelector('.record'));
  $('back').onclick=()=>{if(cameFromList)history.back();else {history.replaceState({...history.state,hapFilters:historyFilters()},'',location.pathname+location.search);showList()}};
@@ -305,6 +378,7 @@ function showList(){
  cameFromList=false;
 }
 function incomingSearch(){
+ if(hash().has('linked'))return {linked:hash().get('linked')};
  const shared=window.HAPSearchOptions?.incoming('unified-search');
  if(shared)return shared;
  // Older links, including Funding Explorer's shortcut, used regional categories.
@@ -325,7 +399,7 @@ function restore(event){
  const saved=entry?.hapFilters;
  const f=saved||incomingSearch();
  $('filter-notice').textContent=saved?.notice||'';
- for(const el of [q,region,type,year,program,stage,facet,subject])el.value='';
+ collection='';linked=null;for(const el of [q,...controls])el.value='';
  pageSize.value='6';
  if(f)applyFilters(f);else {updateFilters();pageNo=1}
  savedScroll=entry?.hapScroll||0;returnKey=entry?.hapReturnKey||'';cameFromList=Boolean(entry?.hapFromList);
@@ -334,26 +408,38 @@ function restore(event){
 pageSize.onchange=()=>{pageNo=1;render()};
 $('search').onsubmit=e=>{e.preventDefault();pageNo=1;render()};
 q.addEventListener('input',()=>{pageNo=1;if(norm(q.value)==='funding'&&type.value!=='Funding'){type.value='Funding';updateFilters(true);}render()});
-for(const el of [region,type,year,program,stage,facet,subject])el.onchange=()=>{if([region,type,facet,program,year].includes(el))updateFilters(true);pageNo=1;render()};
+for(const el of controls)el.onchange=()=>{
+ if(el===stage&&stage.value)type.value='Funding';
+ if(el===subject&&subject.value)type.value='Questions';
+ if(el===type&&!type.value){stage.value='';subject.value=''}
+ updateFilters(true);pageNo=1;render();
+};
 $('clear').onclick=()=>{reset();pageNo=1;render();q.focus()};
 document.querySelectorAll('.eg').forEach(b=>b.onclick=()=>{if(norm(b.textContent)==='funding'){type.value='Funding';q.value='';updateFilters(true)}else q.value=b.textContent;pageNo=1;render();q.focus()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-open],a[data-related]');if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;e.preventDefault();const key=a.dataset.open||a.dataset.related;if(a.dataset.open){savedScroll=window.scrollY;returnKey=key;history.replaceState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:false},'',location.pathname+location.search);history.pushState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:true},'',link(key));cameFromList=true}else history.replaceState(history.state,'',link(key));showRecord(byKey.get(key))});
 window.addEventListener('popstate',restore);restore();
 
 function printRecord(r, full) {
+ r=presentation(r);
  const sources=(r.citations||[{url:r.url,label:r.locator}]).concat((r.extraSources||[]).map(s=>({url:s.url,label:s.id+' · '+s.locator})),additionalEvidence(r));
+ // A register citation can give only a document title. Keep the exact page
+ // locator on that same link, including when the report is printed compactly.
+ if(r.live===r.url && r.locator && !r.live?.startsWith('https://housingaccountabilityproject.org/')){
+   sources.push({url:r.url,label:r.locator});
+ }
  const groups=sourceGroups(sources);
  const links=groups.map(group=>'<li><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></li>').join('');
  const periodInfo=(r.periodExplanation?'<p>'+escape(r.periodExplanation)+'</p>':'')+((r.knownDates||[]).length?'<h3>Known source / event dates</h3>'+r.knownDates.map(d=>'<p>'+escape(d)+'</p>').join(''):'');
  const noteItems=(r.evidenceNotes||[]).map(n=>'<p>'+escape(n)+'</p>');
  const related=full&&r.related.length?'<p><strong>Related IDs:</strong> '+escape(r.related.join(' · '))+'</p>':'';
  const history=(r.historicalLinks||[]).map(u=>'<p>Historical URL, retained as text only: '+escape(u)+'</p>').join('');
- const published=r.live&&(!r.passage||!sources.some(source=>source.url===r.live))?'<p><a href="'+escape(r.live)+'">Published HAP record</a></p>':'';
+ const publication=publicationUrl(r);
+ const published=publication&&(!r.passage||!sources.some(source=>source.url===publication))?'<p><a href="'+escape(publication)+'">Published HAP record</a></p>':'';
  const keepTail=!full&&r.type==='Sources'&&!history&&Boolean(published)&&groups.length===1&&noteItems.length>0;
  const notes=noteItems.slice(0,keepTail?-1:undefined).join('');
  const sourceBlock='<h3>Sources and locators</h3><ul>'+links+'</ul>';
  const tail=keepTail?'<div style="break-inside:avoid;page-break-inside:avoid">'+noteItems.at(-1)+sourceBlock+published+'</div>':sourceBlock;
- return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p><strong>Qualification:</strong> '+escape(r.limit)+'</p>':'')+related+periodInfo+notes+tail+(full?publishedSections(r):'')+history+(keepTail?'':published)+'</article>';
+ return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(r.desc!==r.limit&&hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p>'+(r.limit.startsWith('Limit:')?'':'<strong>Qualification:</strong> ')+escape(r.limit)+'</p>':'')+related+periodInfo+notes+tail+(full?publishedSections(r):'')+history+(keepTail?'':published)+'</article>';
 }
 function preparePrint(full) {
  const sheet=$('print-sheet');
@@ -361,7 +447,7 @@ function preparePrint(full) {
  const chosen=record?[{x:record}]:$('print-scope').value==='current'?visibleMatches:foundMatches;
  const summary=record?'1 record printed · '+escape(record.region):foundMatches.length+' matching records · '+chosen.length+' printed · '+escape(region.value||'All regions');
  const providerPrint=directory?.print(full,printRecord);
- sheet.innerHTML='<div class="print-controls"><button id="print-now" type="button">Print / Save PDF</button> <button id="close-print" type="button">Return to results</button></div><h1>Housing Accountability Project</h1>'+(providerPrint||('<h2>'+(full?'Full evidence':'Compact')+(record?' · Open record':' results')+'</h2><p>'+summary+'</p><p>Filters: '+[facet.value,program.value,type.value,year.value,stage.value,subject.value].filter(Boolean).map(escape).join(' · ')+'</p>'+(options?.includeTerms()?'<p>Search: “'+escape(q.value)+'”</p>':'')+'<p>Print prepared: '+escape(window.HAPSearchOptions?.preparedAt?.()||'')+'</p>'+((region.value&&window.HAP_UNIFIED_META?.researchSnapshots)?'<p>Research snapshot: '+escape(window.HAP_UNIFIED_META.researchSnapshots[region.value.startsWith('Phoenix')?'phoenix':'tucson']||'Not established')+' (historical baseline); this is not a last-updated date.</p>':'')+'<p>Public records with their periods and qualifications. '+(options?.includeTerms()?'Search terms included by choice.':'Search terms are omitted.')+' PDF text is not indexed.</p>'+chosen.map(m=>printRecord(m.x,full)).join('')));
+ sheet.innerHTML='<div class="print-controls"><button id="print-now" type="button">Print / Save PDF</button> <button id="close-print" type="button">Return to results</button></div><h1>Housing Accountability Project</h1>'+(providerPrint||('<h2>'+(full?'Full evidence':'Compact')+(record?' · Open record':' results')+'</h2><p>'+summary+'</p><p>Filters: '+[collectionLabel(),linked?.name,facet.value,program.value,type.value,year.value,stage.value,subject.value].filter(Boolean).map(escape).join(' · ')+'</p>'+(options?.includeTerms()?'<p>Search: “'+escape(q.value)+'”</p>':'')+'<p>Print prepared: '+escape(window.HAPSearchOptions?.preparedAt?.()||'')+'</p>'+((region.value&&window.HAP_UNIFIED_META?.researchSnapshots)?'<p>Research snapshot: '+escape(window.HAP_UNIFIED_META.researchSnapshots[region.value.startsWith('Phoenix')?'phoenix':'tucson']||'Not established')+' (historical baseline); this is not a last-updated date.</p>':'')+'<p>Public records with their periods and qualifications. '+(options?.includeTerms()?'Search terms included by choice.':'Search terms are omitted.')+' PDF text is not indexed.</p>'+chosen.map(m=>printRecord(m.x,full)).join('')));
  sheet.hidden=false;options?.showPrint(sheet);document.body.classList.add('printing-preview');
  $('print-now').onclick=()=>window.print();$('close-print').onclick=closePrint;
 }

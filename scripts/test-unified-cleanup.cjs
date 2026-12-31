@@ -10,6 +10,7 @@ const fs = require('node:fs');
     await tucson.goto('http://127.0.0.1:8876/search.html');
     assert.equal(await tucson.locator('#region').inputValue(), '');
     await tucson.locator('#type').selectOption('Sources');
+    await tucson.locator('#more-filters summary').click();
     await tucson.locator('#facet').selectOption('Award tables & datasets');
     // The same Source ID is registered in both regions. Verify both scoped
     // keys before applying the Tucson-only checks to the Tucson record.

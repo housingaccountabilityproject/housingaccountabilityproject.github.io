@@ -132,6 +132,7 @@ try{
   await selectSearchRegion(f,region);
   if(region==='tucson'){
    await f.locator('#type').selectOption('Sources');await f.locator('#q').fill('HUD');
+   await f.locator('#more-filters summary').click();
    await f.locator('#facet').selectOption('Plans & performance reports');
   }else{
    await f.getByRole('button',{name:'Funding',exact:true}).click();await f.locator('#q').fill('year:unknown');

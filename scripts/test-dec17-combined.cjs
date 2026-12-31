@@ -20,9 +20,13 @@ const pass=s=>{checks.push(s);console.log('PASS',s);};
  assert(prior.find(r=>r.id===girasol.id).desc.includes(issuer));
  assert(girasol.desc.includes('Phoenix IDA issuer/Girasol3, BX260202024, $7,000,000 issue price; closing field exactly “12/112026”, not normalized.'));
  assert(girasol.desc.includes('filed closing certificate, valid date, borrower/project-phase crosswalk unknown; no payment, expenditure, completed project or occupied unit.'));
+ // Pin the unchanged indexed period independently of the reviewed display text.
+ assert.equal(girasol.key,'phoenix:phoenix:PHX-WEB-020');
+ assert.equal(require('node:crypto').createHash('sha256').update(girasol.period).digest('hex'),'f4009b042f75f2c320b89ad39baf524921513f7cd1a92e0d3af93e8014a87db2');
+ const girasolPeriod="Girasol status card revised October 26, 2026. Its 2027 and 2028 entries are forecasts, not current status or completed outcomes. The separately dated FY2026-27 plan and October card give conflicting Phase III start forecasts; neither reconciliation nor completion established.";
  function checkReviewed(r,text){
   const clean=s=>s.replace(/\s+/g,' ');
-  for(const fact of [r.period,r.stage,r.desc,r.limit,...r.citations.map(c=>c.label)])
+  for(const fact of [r===girasol?girasolPeriod:r.period,r.stage,r.desc,r.limit,...r.citations.map(c=>c.label)])
    assert(clean(text).includes(clean(fact)),r.id+' '+fact);
  }
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
@@ -57,7 +61,7 @@ const pass=s=>{checks.push(s);console.log('PASS',s);};
     for(const c of r.citations)assert(links.includes(c.url),c.url);
    }
    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.id+' overflow '+width);await page.screenshot({path:path.join(out,s.id+'-'+width+'.png'),fullPage:true});await page.locator('#back').click();
-   await page.locator('#q').fill(s.id);await page.locator('#type').selectOption(r.type);assert.equal(await page.locator('#groups .card').count(),1);await page.locator('#facet').selectOption(r.filterSourceTypes[0]);assert.equal(await page.locator('#groups .card').count(),1);await page.locator('#program').selectOption(r.filterPrograms[0]);assert.equal(await page.locator('#groups .card').count(),1);
+   await page.locator('#q').fill(s.id);await page.locator('#type').selectOption(r.type);assert.equal(await page.locator('#groups .card').count(),1);if(!(await page.locator('#facet').isVisible()))await page.locator('#more-filters summary').click();await page.locator('#facet').selectOption(r.filterSourceTypes[0]);assert.equal(await page.locator('#groups .card').count(),1);await page.locator('#program').selectOption(r.filterPrograms[0]);assert.equal(await page.locator('#groups .card').count(),1);
    await page.locator('#region').selectOption(scope==='tucson'?'Phoenix & Maricopa County':'Tucson & Pima County');assert.equal(await page.locator('#groups .card').count(),0);pass(width+' '+s.id+' filters and negative region control');
    // Open the real canonical page from this exact candidate.
    const u=new URL(r.live);await page.goto(origin+u.pathname+u.hash);const target=page.locator('[id="'+decodeURIComponent(u.hash.slice(1))+'"]');await target.waitFor({state:'visible'});const canonical=await target.innerText();assert(canonical.includes(s.id));

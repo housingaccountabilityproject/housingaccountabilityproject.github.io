@@ -1,0 +1,3480 @@
+{
+ "profiles": {
+  "ORG-AZ-CBI": {
+   "intro": "Provides behavioral-health care, recovery support, outreach, shelter and connections to services.",
+   "area": "Arizona, including Pima and Maricopa counties.",
+   "detail": "Shelter and sobering contracts show funding and referrals, not permanent placements.",
+   "source": "baf89d729390fae9a51ed30c3a3bf408916e4de1db098b634e426fb67d62de94"
+  },
+  "ORG-AZ-ABC": {
+   "intro": "Administers supportive-housing subsidies for people with behavioral-health needs.",
+   "area": "Statewide in Arizona.",
+   "detail": "Administers vouchers and grants, not necessarily every funded service. Separate from HOM, Inc.",
+   "source": "ca8de6e504c6bc4b207dfaedd7342607d524a6e14347faf9b3b177cef71eeaaa"
+  },
+  "ORG-AZ-UMOM": {
+   "intro": "Provides shelter, housing and employment services for families and single women.",
+   "area": "Phoenix and Maricopa County.",
+   "detail": "Development, shelter contracts, funding reservations and draws do not establish housing placements.",
+   "source": "204a7722a86b92f51e867780040951deccd358d19953c5725c28580e20c60920"
+  },
+  "ORG-AZ-NAC": {
+   "intro": "Provides affordable housing, behavioral-health services and community support.",
+   "area": "Phoenix and surrounding communities.",
+   "detail": "Records cover navigation centers, federal renewals and housing development.",
+   "source": "cbe6d81d7d41439b6c00dddca75d322fb453ff285d10c93d5c70ff988099c7da"
+  },
+  "ORG-AZ-LEAF": {
+   "intro": "Provides shelter, housing, financial assistance and family services.",
+   "area": "Maricopa County and other Arizona program areas.",
+   "detail": "Shelter funding, master leases and rapid rehousing are separate programs.",
+   "source": "5c1e7134c6f8528596a19589b8e9220f36c4c65073abfcc530d38382ce8d1c91"
+  },
+  "ORG-AZ-JUSTA": {
+   "intro": "Offers day services, housing navigation and support for older adults experiencing homelessness.",
+   "area": "Phoenix.",
+   "detail": "Expenses, placements and state funding do not show current intake availability.",
+   "source": "23239b576e2fb6b063e8cf7687043cb5df48560db7328485d3ff90c121c25689"
+  },
+  "ORG-AZ-COPA": {
+   "intro": "Provides behavioral-health services and housing-related support.",
+   "area": "Arizona; locations vary by program.",
+   "detail": "Records show a state funding reservation, supportive services and an H2O network listing.",
+   "source": "bd3fef6064fecadd3e4f3a2e536df6ac86a3c076978a09783f6a40d412fc5240"
+  },
+  "ORG-AZ-SISTER-JOSE": {
+   "intro": "Provides day services, shelter and housing navigation for women experiencing homelessness.",
+   "area": "Tucson and Southern Arizona.",
+   "detail": "Heat relief awards, expenses, shelter capacity and visits do not establish housing placements.",
+   "source": "dac0011e37a1c7e609ffeff1176c9d7e458512c2c1654f4c07e499bd60f0b323"
+  },
+  "ORG-AZ-KEYS": {
+   "intro": "Coordinates Key Campus services, outreach, service referrals and housing navigation.",
+   "area": "Phoenix and Maricopa County.",
+   "detail": "The operating contract cap is separate from costs and reported prevention and service results.",
+   "source": "76e011b86d393ba3a8a88fc16f11923388c4d5e149ecc96c5ac2c8b52443e917"
+  },
+  "ORG-AZ-CASS": {
+   "intro": "Provides emergency shelter, housing navigation and related homelessness support.",
+   "area": "Phoenix and Maricopa County.",
+   "detail": "Shelter awards, audited spending and rapid rehousing services measure different things.",
+   "source": "b217f91929454b870e4171fdd21ae458b978686e2c3eb258553b0f98c671eb32"
+  },
+  "ORG-AZ-ARM": {
+   "intro": "Develops affordable rental housing and supports eligible households.",
+   "area": "East Valley, Maricopa County.",
+   "detail": "A separate Save the Family affiliate. Reservations, HOME participation and developer fees do not establish operation of Scholar House.",
+   "source": "f7739a5dcb22260603df21e9f5d1c11e956b991ac197fdca5744ba75fdce3bdc"
+  },
+  "ORG-AZ-SOLARI": {
+   "intro": "Coordinates crisis lines, eligibility services and housing systems, including H2O and HMIS.",
+   "area": "Arizona statewide; roles and program access vary.",
+   "detail": "H2O administration and invoice processing do not show how many households Solari housed.",
+   "source": "f453deabc7808e02ed3280bd16787f013a27c34c882279108f43e5ba92876d70"
+  },
+  "ORG-AZ-CPLC": {
+   "intro": "Works in affordable housing, community development, economic opportunity and supportive services.",
+   "area": "Arizona statewide; operations in other states are separate.",
+   "detail": "Records cover development, shelter grants and H2O network participation.",
+   "source": "2af21812b235a98f82e9a657aab5efaf09b449f6207cf3097e0fa9f0d0d6605e"
+  },
+  "ORG-AZ-FRONTERA-CENTER": {
+   "intro": "Provides integrated behavioral-health treatment and housing-related services.",
+   "area": "Tucson and Pima County; affiliates are separate entities.",
+   "detail": "Audited outreach costs and past exit destinations do not establish current housing stability.",
+   "source": "f3d5ad061c1ad7946a78be530ec2e4598786a4884b648c91dcca0db92fdbaff7"
+  },
+  "ORG-AZ-PRIMAVERA": {
+   "intro": "Provides outreach, homelessness prevention, housing, workforce and homeownership support.",
+   "area": "Tucson and Pima County; other programs vary by region.",
+   "detail": "County reimbursement limits and expense entries alone cannot confirm services or housing outcomes.",
+   "source": "af14b1dc59bdf6933dd514b880110983078cc385e7f4879776938fd358204107"
+  },
+  "ORG-AZ-ADOH": {
+   "intro": "Administers state and federal housing funding, development programs and housing assistance.",
+   "area": "Statewide in Arizona.",
+   "detail": "Tax credit reservations and quarterly expenses do not prove completion or occupancy.",
+   "source": "1450c83bb264d4c197535c3446b2fc0f6ef12b60fdcfd2fee63571152ca6bf4a"
+  },
+  "ORG-AZ-AZCEND": {
+   "intro": "Provides food, family resources, emergency financial assistance and homelessness services.",
+   "area": "East Valley, including Chandler and Gilbert; coverage varies by program.",
+   "detail": "Distinguish audited expenses and an earlier facility loan from Gilbert’s reported rent and utility aid.",
+   "source": "313f2bd27fd307529bc6636c01dfbb0d3b74b540cdcda3f0257c149f28d2cb95"
+  },
+  "ORG-AZ-CHANDLER": {
+   "intro": "Administers municipal housing programs, community development and related public funding.",
+   "area": "City of Chandler.",
+   "detail": "Rental aid, vouchers and Family Self-Sufficiency funding are separate from housing outcomes.",
+   "source": "45b0ff5c7bccb51aa08a2e671afa2b56ca539e8b5a101e949468cb7e1db24e70"
+  },
+  "ORG-AZ-COMPASS": {
+   "intro": "Provides affordable and supportive housing and services for tenants.",
+   "area": "Tucson and Pima County; coverage varies by program.",
+   "detail": "Audited awards and rental aid costs cover different scopes. Neither proves continued housing.",
+   "source": "860c397cba77d1a9425e0827b370e643da61ae927e2ebc58e8783a49ac87651a"
+  },
+  "ORG-AZ-DES": {
+   "intro": "Administers benefits, human services and housing-support funding.",
+   "area": "Statewide in Arizona.",
+   "detail": "Reports cover pass-through funding, audited payment samples, housing referrals and program access.",
+   "source": "cc9e6c962ac9013bcc58d1a9d8d951ab83ca422a4f0178295f9c0b86b2a69d96"
+  },
+  "ORG-AZ-EMERGE": {
+   "intro": "Provides domestic-violence services, emergency shelter and related survivor support.",
+   "area": "Tucson and Pima County.",
+   "detail": "Federal costs and county expenses differ from shelter use. Keep conflicting fiscal-year counts separate.",
+   "source": "72e4443838a2dbdee0613c63923cb1f9617f947346269983a3d65a647ec2a58a"
+  },
+  "ORG-AZ-ESPERANZA": {
+   "intro": "Provides transitional and permanent housing support for veterans and their families.",
+   "area": "Tucson and Pima County.",
+   "detail": "VA grant expenses and past transitional housing exits do not prove current placement or retention.",
+   "source": "017858a8431f6873059d33b0692cb606a4ea1158ed99ccf7ee1cd0e7a99a068e"
+  },
+  "ORG-AZ-FHR": {
+   "intro": "Develops and manages affordable housing.",
+   "area": "Tucson and Southern Arizona.",
+   "detail": "Reports ending HUD Housing Counseling, Housing Stability and Navigation, and CCLA support in 2025. Its summary lists 182 Tucson and 48 Benson homes. Tucson details total 180, an unresolved two-home difference. Occupancy and availability are unknown.",
+   "source": "6f28dc1dfffb9c8071edec331e563271cac6ae63131c5718fc6e36fab2dc934c"
+  },
+  "ORG-AZ-GLENDALE": {
+   "intro": "Administers municipal housing, community development and related public funding.",
+   "area": "City of Glendale.",
+   "detail": "Voucher and HOME funding are separate from Glendale Works services and reported placements.",
+   "source": "dfcda9f5ed3b28fbd3f17e25f239af2794ad575652ee256f419fe02cff12a518"
+  },
+  "ORG-AZ-HABITAT-TUC": {
+   "intro": "Builds affordable homeownership opportunities and helps repair existing homes.",
+   "area": "Tucson and Southern Arizona; eligibility and program coverage vary.",
+   "detail": "Past sales, current notices, signed agreements and federal awards mark different stages.",
+   "source": "44730e753be4d2573d7de377d68b891b94c3e8db3a5b1241349b14474d54dcae"
+  },
+  "ORG-AZ-ICS": {
+   "intro": "Offers emergency financial assistance, food, workforce and senior support.",
+   "area": "Pima County.",
+   "detail": "Assistance costs do not show how many households stayed housed.",
+   "source": "74fd2f8cb221f1446c562b27834b9f4dcb97ccf08c0b862c2e1b2d677fdcbc14"
+  },
+  "ORG-AZ-MARICOPA": {
+   "intro": "Administers county housing, human services and related public funding.",
+   "area": "Maricopa County; eligibility and participating jurisdictions vary by program.",
+   "detail": "County audits, funding and project reports may cover only part of the county.",
+   "source": "1c301c896b09e7ec99acbcce2c2a3eed783c79996c2685780f00bce514db0130"
+  },
+  "ORG-AZ-OFS": {
+   "intro": "Provides youth and family homelessness services, shelter, prevention and housing support.",
+   "area": "Tucson and Pima County.",
+   "detail": "Costs, crisis funding, service counts and reported exits do not confirm who stayed housed.",
+   "source": "4cdd1e254ac257fb14fb411ea635aed3c9065629b106c40e2e662ba38c41afa6"
+  },
+  "ORG-AZ-OPCS": {
+   "intro": "Provides outreach, supportive housing, veteran services and housing navigation.",
+   "area": "Tucson and Pima County.",
+   "detail": "Housing First move-ins and follow-up are separate from rent assistance costs, VA funding and permits.",
+   "source": "4a7407a6a9d581108e43dc1ab227cd4f68bc1ba99b56cbd278cabc27a5caca73"
+  },
+  "ORG-AZ-PHOENIX": {
+   "intro": "Administers city housing, homelessness services, development and public funding.",
+   "area": "City of Phoenix.",
+   "detail": "Council approvals and voucher reports are not proof of payment or lasting housing.",
+   "source": "24d42496e521521d365836e4b77c169df1c8713d3c18b88eadb341c9a909780c"
+  },
+  "ORG-AZ-PIMA": {
+   "intro": "Manages housing assistance, development, preservation and public funding.",
+   "area": "Pima County. Eligibility and coverage vary by program.",
+   "detail": "Some budgets, expenses, approvals and evaluations exclude Tucson, list separate grantees or cover only certain districts.",
+   "source": "0924be5680a5660b33ed12dd91ea7a2ce712f435a50376db67bbe3f7e22e3b69"
+  },
+  "ORG-AZ-PRM": {
+   "intro": "Offers outreach, shelter, recovery services and housing navigation.",
+   "area": "Phoenix, Maricopa County; local program coverage varies.",
+   "detail": "Records cover shelter operations, audited federal spending and Glendale Works participation and placements.",
+   "source": "abdcb98bcb1d032dd81735bb6fd81b786a9df791cbe70b763ff152661a6139c1"
+  },
+  "ORG-AZ-SAAF": {
+   "intro": "Provides HIV/AIDS services, housing support and related assistance.",
+   "area": "Southern Arizona; see each program’s eligibility and service area.",
+   "detail": "Audited expenses, federal grants and reported housing services are separate measures.",
+   "source": "4c56b7e52a4dfc51026ac2b85ad87395aff8905a7a43ea4df5ba1b1424452dab"
+  },
+  "ORG-AZ-SALT": {
+   "intro": "Develops and stewards affordable rental housing and land.",
+   "area": "Tucson, Pima County and Southern Arizona; project scope varies.",
+   "detail": "Emery Park Place roles and county expense entries do not establish current availability.",
+   "source": "728e0e83e37abfed87f226ff0d07a0114501e333507f68d8faed434a33f7a4f6"
+  },
+  "ORG-AZ-SALT-RIVER": {
+   "intro": "Administers housing and community services within its sovereign tribal jurisdiction.",
+   "area": "Salt River Pima-Maricopa Indian Community.",
+   "detail": "Tribal allocations, transitional housing reports and federal outlays are separate from Phoenix funding.",
+   "jurisdiction": "Salt River Pima-Maricopa Indian Community",
+   "source": "e08eb7fdba7623b02c61aeaab024c129c4cf26f90db52759e46fa79c216aaa1a"
+  },
+  "ORG-AZ-SOJOURNER": {
+   "intro": "Provides domestic-violence support, transitional housing and related services.",
+   "area": "Phoenix and Maricopa County.",
+   "detail": "Shelter and transitional service counts do not prove continued housing. Locations are private.",
+   "source": "3c48e8e6c7a70aee92b5509066a1d85f86c4c4f5434f5d539974d61ef0032c85"
+  },
+  "ORG-AZ-TCAA": {
+   "intro": "Provides food, shelter, financial assistance and other essential services.",
+   "area": "Tempe and nearby communities; coverage varies by program.",
+   "detail": "Audited costs and rapid rehousing participation have not been matched to a grant.",
+   "source": "971987ff77ecdc1b94e7e429135a7c2bf4f221086b705aa68f7089b9e4e48a77"
+  },
+  "ORG-AZ-TUCSON": {
+   "intro": "Administers municipal housing, vouchers, community development and homelessness programs.",
+   "area": "City of Tucson; linked programs may have different jurisdictions.",
+   "detail": "Each record identifies the scope of city funding, budgets and reported services.",
+   "source": "a0c4eb20fe7844a743afa167c74955b6afd11aa4e1df4679fa6ee17b42ba24df"
+  },
+  "ORG-AZ-COPE": {
+   "intro": "Provides behavioral health and other health services, including housing-related programs.",
+   "area": "Tucson and the Green Valley/Sahuarita communities.",
+   "detail": "Shasta development and Sequoia transitional programs are distinct. Expenses do not show vacancies.",
+   "source": "f103ea10571bdd65637a2d2498c63b147171990265b55ca90f679c2077ae6539"
+  },
+  "ORG-AZ-EPHD": {
+   "intro": "Develops, rehabilitates, owns and preserves affordable housing as a City-controlled nonprofit.",
+   "area": "Tucson and Pima County.",
+   "detail": "Project plans, existing homes, openings and costs represent different stages.",
+   "source": "c16d5afd535b7aef9a9a51bf92783c119c6271707f60298ed1462aa9f0a4fc17"
+  },
+  "ORG-AZ-GILA-RIVER": {
+   "intro": "Administers housing and community services within a sovereign tribal jurisdiction.",
+   "area": "Gila River Indian Community, in parts of Pinal and Maricopa counties.",
+   "detail": "Tribal assistance reports do not establish county shares or continued housing.",
+   "jurisdiction": "Gila River Indian Community",
+   "source": "e24e773f28b8f45b8d57903dd757de3c1dcfb5422bd1667bb894c2dc7e0ab002"
+  },
+  "ORG-AZ-BRINSHORE-AZ": {
+   "intro": "Appears in Arizona affordable-housing development records.",
+   "area": "Arizona project records; the affiliate’s full service area is unverified.",
+   "detail": "The Moreland Phase II record does not establish broader operations or completed homes.",
+   "source": "eb1d397fe5db0a1fa72fbf27de7342b15f2c7af4b4402611ad5d37fb9d97e218"
+  },
+  "ORG-AZ-MESA": {
+   "intro": "Administers housing, community development and municipal funding.",
+   "area": "City of Mesa, Maricopa County.",
+   "detail": "Records cover vouchers, rent aid, municipal spending and shelter exits.",
+   "source": "d2c28d3382ac944bcced1f196799e52924ab8698bed1e6c8e2fe1806020a43ee"
+  },
+  "ORG-AZ-SCOTTSDALE": {
+   "intro": "Administers municipal housing, community development and local services.",
+   "area": "City of Scottsdale, Maricopa County.",
+   "detail": "Records cover federal voucher funding, audited costs and reported housing results.",
+   "source": "1f0da3ea270e338658b25c5bd9eff03f67144d9a71bcca1a691d1c8c471b7949"
+  },
+  "ORG-AZ-TEMPE": {
+   "intro": "Administers municipal housing, community-development funding and local housing services.",
+   "area": "City of Tempe, Maricopa County.",
+   "detail": "Voucher and outreach reports distinguish housing moves from temporary shelter.",
+   "source": "c03152eea7ee7a072537940360cf51ca32649d4ea6246747908cf291accd4e6b"
+  },
+  "ORG-AZ-GILBERT": {
+   "intro": "Administers local funding for housing and community services.",
+   "area": "Town of Gilbert, Maricopa County.",
+   "detail": "AZCEND assistance records distinguish awards, expenses and outstanding loans.",
+   "source": "aaaac94d749dac987420c89b75c2b5e7c796fc6cc5cd7219564d9e97a1f1f01a"
+  },
+  "ORG-AZ-GORMAN": {
+   "intro": "Develops and manages affordable housing.",
+   "area": "National operations; HAP’s records cover specific Arizona projects.",
+   "detail": "Sugar Hill on Stone and Centerline on Glendale opening notices do not establish vacancies.",
+   "source": "9d6d1074c3dad099ef6590365889e57732fdb2d4341a6ff67e6a504a1cb8bf5d"
+  },
+  "ORG-AZ-MAG": {
+   "intro": "Coordinates regional planning and reports on the homelessness response system.",
+   "area": "Maricopa Association of Governments planning region.",
+   "detail": "Counts, exits and audited costs do not make MAG a direct service provider.",
+   "source": "af32a41a4bc89452e6e4508bb769d0a588811f0a4599fdc9b02fa6279b3fdc72"
+  },
+  "ORG-AZ-MERCY-MP": {
+   "intro": "Develops affordable rental housing and provides resident services as part of Mercy Housing.",
+   "area": "Mountain Plains region, including Arizona.",
+   "detail": "The Cascalote and Limberlost Family Flats are at different development and leasing stages.",
+   "source": "29c95268a8baa42c4acd8f0582f89a34b4692e9d1d4dffe40096bedc087142b5"
+  },
+  "ORG-AZ-NCR": {
+   "intro": "Develops and preserves affordable senior housing and provides related services.",
+   "area": "National organization; HAP links specific Arizona project records.",
+   "detail": "Memorial Towers financing approvals do not confirm payment or available homes.",
+   "source": "67d4ac84dcc6a03235f42cf902ecb2a6169ac0a39309200745e0402a7f4ebf61"
+  },
+  "ORG-AZ-PCCLT": {
+   "intro": "Develops permanently affordable housing and provides housing counseling as a nonprofit land trust.",
+   "area": "Tucson and Pima County.",
+   "detail": "Development agreements, counseling contracts and county costs do not establish occupancy.",
+   "source": "5aba9821030308d0148517b154e59a3b4c4827d17286b4ded05e0e2b71a99050"
+  },
+  "ORG-AZ-CCS": {
+   "intro": "Provides family services, housing-related help, food, disability support and community services.",
+   "area": "Southern Arizona; coverage is program-specific.",
+   "detail": "Respite services, aid targets, audited expenses and posted costs are separate measures.",
+   "source": "b2f22fbd3f3c51fc1482f3fe5ac9bb8d4db46a3016b576a003c9636ca904cb8b"
+  },
+  "ORG-AZ-CHRPA": {
+   "intro": "Provides home repairs and accessibility modifications.",
+   "area": "Tucson and Pima County; contract-specific service boundaries apply.",
+   "detail": "Repair agreements, county expenses and reported plumbing or repair work are distinct.",
+   "source": "40b0182b3eb475bf9bb28c76df9c870cc931ae60dbfb2cd7b65a0b333530b81c"
+  },
+  "ORG-AZ-SALA": {
+   "intro": "Offers independent civil legal aid. Does not run shelters or rent housing.",
+   "area": "Nine southern and eastern Arizona counties and separately documented tribal service areas. One office covers Pima and Santa Cruz.",
+   "detail": "Pima EELS covers one program. Audited costs and service records are separate.",
+   "source": "2f4ccf1393fc3029f8694ab3b9851ca94c4ebdfab20bb7684e73ad965e6ce020"
+  },
+  "ORG-AZ-VALLEY": {
+   "intro": "An independent nonprofit offering benefits navigation and MAP A Plan rent or mortgage assistance.",
+   "area": "Green Valley/Pima County; separate Tubac/Santa Cruz office; coverage follows each agreement.",
+   "detail": "County contracts, vendor expenses and assistance reports do not confirm continued housing.",
+   "source": "fef9e36a23da34012dba7c1dd96211b29e8d35b88105b045eb41b16efa612465"
+  },
+  "ORG-AZ-SOUTH-TUCSON": {
+   "intro": "Administers public housing and Housing Choice Vouchers through its separate HUD housing agency.",
+   "area": "City of South Tucson, Pima County.",
+   "detail": "HUD agency AZ025 reports separately from Tucson (AZ004) and Pima County (AZ033). Keep their inventory, audited costs and vouchers separate.",
+   "source": "be2d7e1169576fc60b8eeb69d2e28988b32fc83bf48f31216dd26c32eb1b2c6e"
+  },
+  "ORG-AZ-TMM": {
+   "intro": "Provides affordable housing and related services.",
+   "area": "Tucson and Pima County; funding varies by program.",
+   "detail": "FY25 HOME loan balances remain distinct from City Continuum of Care nonloan expenses. Some spending falls outside Pima County.",
+   "source": "eb3164bb4677e13ca1d8c8ae3ae66a9db84df4d0614b13cc1b3d77795366f962"
+  },
+  "ORG-AZ-TOKA": {
+   "intro": "Administers tribal housing as a tribally designated housing entity, separate from the sovereign Nation.",
+   "area": "Tribal-wide/multi-county; federal award location: Sells, Pima County.",
+   "detail": "Federal outlays and housing results are separate. County shares are unknown.",
+   "jurisdiction": "Tohono O’odham Nation",
+   "source": "b7e4ef0271211e516bc68f1b7b2532f90412066bd9c49fbc425343583ed77623"
+  },
+  "ORG-AZ-TUCSON-IDA": {
+   "intro": "Supports housing financing through bond issuance; it does not directly operate housing.",
+   "area": "Tucson projects and City financing jurisdiction.",
+   "detail": "Tucson House and Lariat Village financing involve this issuer, not the City or Pima IDA as issuer.",
+   "source": "081cf6f1a925e7b669b6e37c1a41073065f31326cb04a2832ac9dd06de2625b7"
+  },
+  "ORG-AZ-HUDSON-HOUSING": {
+   "intro": "Provides affordable-housing financing and investment.",
+   "area": "National firm based in New York. Its Tucson House investment role does not establish a local intake office.",
+   "detail": "The firm reports Tucson House financing involvement. Its investment affiliate and instrument remain unverified.",
+   "source": "003cd6b8b3cf3119bea4f6a59dc9654056cd139920c8d976b47f53036f548a00"
+  },
+  "ORG-AZ-PPEP": {
+   "intro": "Helps residents navigate rent, mortgage and utility assistance.",
+   "area": "Rural Pima County; statewide activity is reported separately.",
+   "detail": "Historical assistance counts cannot be matched to individual county payments.",
+   "source": "129e0d1ceeb24d4f7bc612602649f576a5c3f82cfadf3598e614fe74e93e6cac"
+  },
+  "ORG-AZ-ISDA": {
+   "intro": "Provides Ajo One Stop navigation, assistance and home repair under County contracts.",
+   "area": "Ajo-centered Pima contracts; broader mission is not the same as grant geography.",
+   "detail": "County approvals and costs differ in scope from organization-wide annual results.",
+   "source": "e135951eff177aa98357e417a506e47b4cde718b076f42a04b10739639e2ec26"
+  }
+ },
+ "roles": {
+  "renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "limit": "",
+   "original": "HUD renewal recipient"
+  },
+  "esg_named": {
+   "group": "funding",
+   "label": "ESG subrecipient or contractor",
+   "limit": "The ESG form does not distinguish subrecipients from contractors.",
+   "original": "Named ESG subrecipient or contractor"
+  },
+  "site_operator": {
+   "group": "programs",
+   "label": "Site operator",
+   "limit": "",
+   "original": "Site operator"
+  },
+  "plan_proponent": {
+   "group": "oversight",
+   "label": "Plan revision proponent",
+   "limit": "Proposal only; no waitlist opening established.",
+   "original": "Plan revision proponent"
+  },
+  "reservation": {
+   "group": "funding",
+   "label": "Funding reservation party",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation"
+  },
+  "developer": {
+   "group": "programs",
+   "label": "Project developer",
+   "limit": "",
+   "original": "Project developer"
+  },
+  "county_draw": {
+   "group": "payments",
+   "label": "County CDBG draw association",
+   "limit": "The draw does not establish payment to this organization.",
+   "original": "Named in a County draw"
+  },
+  "center_operator": {
+   "group": "programs",
+   "label": "Assistance center operator",
+   "limit": "Native American Connections runs the assistance center. Phoenix Rescue Mission operates the shelter units separately.",
+   "original": "Assistance center operator"
+  },
+  "project_partner": {
+   "group": "programs",
+   "label": "Project partner",
+   "limit": "",
+   "original": "Emery Park Place listed partner only"
+  },
+  "annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "limit": "",
+   "original": "State reporter of annual federal credits"
+  },
+  "quarterly_spending_reporter": {
+   "group": "oversight",
+   "label": "Quarterly HTF spending reporting",
+   "limit": "",
+   "original": "State reporter of quarterly HTF spending"
+  },
+  "state_pass_through": {
+   "group": "funding",
+   "label": "State pass-through agency",
+   "limit": "",
+   "original": "State pass-through for DI23-002395 only"
+  },
+  "county_expense": {
+   "group": "payments",
+   "label": "County expenditure reporting",
+   "limit": "",
+   "original": "County expenditure reporter for DI23-002395"
+  },
+  "allocation_jurisdiction": {
+   "group": "funding",
+   "label": "Allocation jurisdiction",
+   "limit": "",
+   "original": "Named FY26 IHBG allocation jurisdiction"
+  },
+  "shelter_operator": {
+   "group": "programs",
+   "label": "Shelter operator",
+   "limit": "",
+   "original": "Family shelter operations only"
+  },
+  "contractor": {
+   "group": "contracts",
+   "label": "Contracting party",
+   "limit": "",
+   "original": "Named contractor"
+  },
+  "council_authorizer": {
+   "group": "contracts",
+   "label": "Council authorization",
+   "limit": "",
+   "original": "Council authority for 157666"
+  },
+  "ceiling_party": {
+   "group": "contracts",
+   "label": "Agreement ceiling party",
+   "limit": "",
+   "original": "Human Services Campus dba Keys to Change"
+  },
+  "audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "limit": "",
+   "original": "Audited jurisdiction"
+  },
+  "audited_administrator": {
+   "group": "oversight",
+   "label": "Audited program administrator",
+   "limit": "",
+   "original": "Audited program administrator"
+  },
+  "reporting_division": {
+   "group": "oversight",
+   "label": "Reporting division",
+   "limit": "",
+   "original": "DDD reporting division"
+  },
+  "purchasing_county": {
+   "group": "contracts",
+   "label": "County purchasing agency",
+   "limit": "",
+   "original": "Contracting funder"
+  },
+  "voucher_agency": {
+   "group": "programs",
+   "label": "Housing voucher agency",
+   "limit": "",
+   "original": "Voucher agency • AZ003"
+  },
+  "reporting_jurisdiction": {
+   "group": "oversight",
+   "label": "Reporting jurisdiction",
+   "limit": "",
+   "original": "AZ033 reporting jurisdiction"
+  },
+  "reporting_county": {
+   "group": "oversight",
+   "label": "County reporting",
+   "limit": "",
+   "original": "Reporting county"
+  },
+  "home_participant": {
+   "group": "programs",
+   "label": "HOME participant",
+   "limit": "",
+   "original": "Chandler HOME acquisition and rehabilitation participant"
+  },
+  "home_reporter": {
+   "group": "oversight",
+   "label": "HOME reporting",
+   "limit": "",
+   "original": "Glendale HOME rental assistance reporter"
+  },
+  "budget_reporter": {
+   "group": "oversight",
+   "label": "Budget reporting",
+   "limit": "",
+   "original": "PC13 budget and reported expenditures"
+  },
+  "evaluation_jurisdiction": {
+   "group": "oversight",
+   "label": "Evaluation jurisdiction",
+   "limit": "",
+   "original": "Jurisdiction of Housing First evaluation"
+  },
+  "pilot_services": {
+   "group": "programs",
+   "label": "Historical pilot service provider",
+   "limit": "",
+   "original": "Historical pilot service organization"
+  },
+  "pilot_payer": {
+   "group": "payments",
+   "label": "Historical pilot payer",
+   "limit": "",
+   "original": "Historical pilot payer reporting a monthly average"
+  },
+  "named_organization": {
+   "group": "oversight",
+   "label": "Organization identified in record",
+   "limit": "",
+   "original": "Listed H2O provider"
+  },
+  "cdbg_activity": {
+   "group": "programs",
+   "label": "CDBG activity participant",
+   "limit": "",
+   "original": "Named CDBG activity"
+  },
+  "reporting_city": {
+   "group": "oversight",
+   "label": "City reporting",
+   "limit": "",
+   "original": "Reporting city"
+  },
+  "audited_reporter": {
+   "group": "oversight",
+   "label": "Audited reporting organization",
+   "limit": "",
+   "original": "Audited reporting organization"
+  },
+  "audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient",
+   "limit": "",
+   "original": "Audited recipient"
+  },
+  "program_operator": {
+   "group": "programs",
+   "label": "Program operator",
+   "limit": "",
+   "original": "Glendale Works operator"
+  },
+  "contributing_city": {
+   "group": "funding",
+   "label": "City funding contribution",
+   "limit": "",
+   "original": "Reporting city and contributor for Glendale Works"
+  },
+  "expenditure_reporter": {
+   "group": "payments",
+   "label": "Expenditure reporting",
+   "limit": "",
+   "original": "VA GPD awardee reporting accrued expenditures"
+  },
+  "expense_reporter": {
+   "group": "payments",
+   "label": "Expense reporting",
+   "limit": "",
+   "original": "Expense reporter"
+  },
+  "cost_reporter": {
+   "group": "payments",
+   "label": "Cost reporting",
+   "limit": "",
+   "original": "Consolidated cost reporter"
+  },
+  "project_reporter": {
+   "group": "oversight",
+   "label": "Project reporting",
+   "limit": "",
+   "original": "Project briefing author"
+  },
+  "project_jurisdiction": {
+   "group": "contracts",
+   "label": "Project jurisdiction",
+   "limit": "",
+   "original": "County gap funding approval"
+  },
+  "service_provider": {
+   "group": "programs",
+   "label": "Service provider",
+   "limit": "",
+   "original": "Service provider"
+  },
+  "service_reporter": {
+   "group": "oversight",
+   "label": "Service reporting",
+   "limit": "",
+   "original": "Service reporter"
+  },
+  "tribal_reporter": {
+   "group": "oversight",
+   "label": "Tribal reporting",
+   "limit": "",
+   "original": "Sovereign opening and initial move-in reporter"
+  },
+  "listed_developer": {
+   "group": "programs",
+   "label": "Listed developer",
+   "limit": "",
+   "original": "County-listed developer"
+  },
+  "named_hud_agency": {
+   "group": "funding",
+   "label": "HUD funding agency or recipient",
+   "limit": "",
+   "original": "HUD-VASH budget authority"
+  },
+  "rule_issuer": {
+   "group": "oversight",
+   "label": "Rule issuer",
+   "limit": "",
+   "original": "Rule issuer and application reviewer only."
+  },
+  "named_payee": {
+   "group": "payments",
+   "label": "Payee identified in record",
+   "limit": "",
+   "original": "Named vendor • signed Expense entries only"
+  },
+  "award_recipient": {
+   "group": "funding",
+   "label": "Award recipient",
+   "limit": "",
+   "original": "Named subrecipient 2026-G25 only. Separate from STCER and local contract funding."
+  },
+  "bond_issuer": {
+   "group": "funding",
+   "label": "Bond issuer",
+   "limit": "",
+   "original": "Named Lariat bond issuer only. No developer, manager or paid-beneficiary attribution."
+  },
+  "environmental_review_entity": {
+   "group": "oversight",
+   "label": "Environmental review entity",
+   "limit": "",
+   "original": "County responsible environmental entity / release-request notice only. Direct federal recipient is Epidaurus; no County funding or payments attributed."
+  },
+  "enacted_recipient": {
+   "group": "funding",
+   "label": "Recipient in enacted appropriation",
+   "limit": "",
+   "original": "Named recipient on enacted line for South Tucson only."
+  }
+ },
+ "relationships": {
+  "ORG-AZ-CBI|phoenix:PHX-FUND-1027|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-CBI|phoenix:PHX-FUND-1038|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-CBI|phoenix:PHX-FUND-1039|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-CBI|phoenix:PHX-FUND-0220|esg_named": {
+   "group": "funding",
+   "label": "ESG subrecipient or contractor",
+   "limit": "The ESG form does not distinguish subrecipients from contractors.",
+   "original": "Named ESG subrecipient or contractor",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-CBI|tucson:tucson:desert-cove-approvals-2026-11-19|site_operator": {
+   "group": "programs",
+   "label": "Site operator",
+   "original": "Site operator",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:phoenix:abc-mainstream-plan-public-comment|plan_proponent": {
+   "group": "oversight",
+   "label": "Plan revision proponent",
+   "limit": "Proposal only; no waitlist opening established.",
+   "original": "Plan revision proponent",
+   "source": "ade9ed89e702c7909f39059d2f547fd7600d0b1a1a97a86e5671a34ce8efa839"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1024|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1025|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1026|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1028|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1029|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1032|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1033|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1034|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1041|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1042|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1043|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-FUND-1044|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-FUND-1030|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-FUND-1031|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-FUND-1046|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-FUND-0222|esg_named": {
+   "group": "funding",
+   "label": "ESG subrecipient or contractor",
+   "limit": "The ESG form does not distinguish subrecipients from contractors.",
+   "original": "Named ESG subrecipient or contractor",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-D16-SHTF-26-UMOM|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-D16-SHTF-27-HALLE|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-UMOM|phoenix:project-la-esperanza-terrace|developer": {
+   "group": "programs",
+   "label": "Project developer",
+   "limit": "UMOM developed the apartments. The HOME certificate names UMOM Housing 9, LLC separately.",
+   "original": "Project developer",
+   "source": "ceeb9efaa0c57ed2094f7880f1b495cbc0f811c5367f477e3be76c463035474a"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-SRC-MC-CAPER-PY2025|county_draw": {
+   "group": "payments",
+   "label": "A County draw",
+   "limit": "County CDBG activity 3764 is included in reported County spending. The draw does not establish a payment to this organization.",
+   "original": "Named in a County draw",
+   "source": "b1e53a4fbd19aaa2dc303fcb67cb120c744731bc91022ee163c39db47b726251"
+  },
+  "ORG-AZ-NAC|phoenix:phoenix:resource-wvhac|center_operator": {
+   "group": "programs",
+   "label": "Assistance center operator",
+   "limit": "Native American Connections runs the assistance center. Phoenix Rescue Mission operates the shelter units separately.",
+   "original": "Assistance center operator",
+   "source": "ade9ed89e702c7909f39059d2f547fd7600d0b1a1a97a86e5671a34ce8efa839"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-FUND-1035|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-FUND-1040|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-FUND-1048|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-FUND-1049|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-FUND-0221|esg_named": {
+   "group": "funding",
+   "label": "ESG subrecipient or contractor",
+   "limit": "The ESG form does not distinguish subrecipients from contractors.",
+   "original": "Named ESG subrecipient or contractor",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-NAC|phoenix:project-cross-winds-three-star-pointe|developer": {
+   "group": "programs",
+   "label": "Project developer",
+   "limit": "Native American Connections describes development and announced a supporting grant. Opening and operating results remain unverified.",
+   "original": "Project developer",
+   "source": "ceeb9efaa0c57ed2094f7880f1b495cbc0f811c5367f477e3be76c463035474a"
+  },
+  "ORG-AZ-LEAF|phoenix:phoenix:PHX-WEB-031|project_partner": {
+   "group": "programs",
+   "label": "Master leasing and participant support",
+   "original": "Master leasing and participant support",
+   "source": "4c87173dfedbd36b1eecb09990f9e40f1eca6ff8a63564840bf899a3e989090d"
+  },
+  "ORG-AZ-LEAF|phoenix:PHX-FUND-1036|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-LEAF|phoenix:PHX-D16-SHTF-26-ANEW|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-LEAF|phoenix:PHX-SRC-MC-CAPER-PY2025|county_draw": {
+   "group": "payments",
+   "label": "A County draw",
+   "limit": "County CDBG activity 3763 is included in reported County spending. The draw does not establish a payment to this organization.",
+   "original": "Named in a County draw",
+   "source": "b1e53a4fbd19aaa2dc303fcb67cb120c744731bc91022ee163c39db47b726251"
+  },
+  "ORG-AZ-JUSTA|phoenix:PHX-D16-SHTF-26-JUSTA|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-COPA|phoenix:PHX-D16-SHTF-26-COPA|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-sister|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-KEYS|phoenix:PHX-FUND-1045|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-KEYS|phoenix:PHX-D16-SHTF-27-RESPIRO|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-CASS|phoenix:PHX-FUND-1037|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD renewal recipient",
+   "original": "HUD renewal recipient",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-ARM|phoenix:PHX-D16-SHTF-26-ARM|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "limit": "The State listed a reservation; execution and payment require separate evidence.",
+   "original": "Named in a funding reservation",
+   "source": "6396c8e63ae4ebd7cd8b39eb7eafcd537d399ebecf04522896cf8b475db80c09"
+  },
+  "ORG-AZ-SOLARI|phoenix:PHX-FUND-1047|renewal_recipient": {
+   "group": "funding",
+   "label": "HUD CoC renewal recipient for HMIS",
+   "original": "HUD CoC renewal recipient for HMIS",
+   "source": "575ebe752b4fa15c0216eec0515dec39aeec9d3214dc25bd1045c87959f55bae"
+  },
+  "ORG-AZ-CPLC|phoenix:PHX-FUND-0219|esg_named": {
+   "group": "funding",
+   "label": "Reported ESG subrecipient or contractor",
+   "original": "Reported ESG subrecipient or contractor",
+   "source": "7c1b5b53a71e7e6b8b10f1e4ae59bb81c0eb43eced62bd20aceeb9b516c5333b"
+  },
+  "ORG-AZ-FRONTERA-CENTER|tucson:tucson:funding-explorer.html#tuc-d16-shtf-27-magnotto|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "original": "Named state reservation party",
+   "source": "fd904a287715f7476cc559ecca0507597464a0bb74ab0b617956f20e47be5cbd"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:tucson:funding-explorer.html#tuc-d16-shtf-26-prim|reservation": {
+   "group": "funding",
+   "label": "Named in a funding reservation",
+   "original": "Named state reservation party",
+   "source": "633b8b8a37640e2b9beffa930e986cdd8cba6a1c483eca2ba295eaa7700ffb33"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-ARHS|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "ec061c96107637af6a1930c42cd710a52e85ceb3b89c2e141a0b7375cba307bd"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-BROADWAY2|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "1797c33d27445db04620df96e02d89af112181ee14b16b609a821e7eb4c16bf0"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-CHOLLA|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "60f1de0b7c07043df899aa98fb26dfba2c4bf40d5776381e75397e2582dd4658"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-DORSEY|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "031a6a9f0955983c12fec649692bfea3cd3f97b749aaee12d4e90324afd0f6c9"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-ESTRELLA|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "be6cc7456908f1da296762f093fd41a42cb3bbf57b4f2843be853d678d14fcf0"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-FELIX|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "25e9a16db43cdcc74ce94ceab4638490eb33e4611f17b10f425a2bbdfaa43e46"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-MARBELLA|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "878403df69b5fffc9270524976947ab505ff5c4c7b99a5d214cc5facd4239a7a"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-MORELAND|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "a8765407a3ca894a4ed9bde8476e7dc0a17166ce8ded0232d8c5c29b4519280b"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-RECKER|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "642405f92636c0f7cbb56c84fe007210e9fb5ec8738b7b6fd018c0b1a1d62247"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-SALTRIVER2|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "c4f14223bf935f7a9b0bd409eb10741b1fdfa582f2823bb23496a37c5158bfa1"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D16-LIHTC-WILDROSE|annual_credit_reporter": {
+   "group": "oversight",
+   "label": "Annual federal credit reporting",
+   "original": "State reporter of annual federal credits",
+   "source": "7a2649e8665ae3a1e53980419c2a39952b2a50ee2038d80406e9703283cb8759"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D23-HTFQ1-412-24|quarterly_spending_reporter": {
+   "group": "payments",
+   "label": "Quarterly HTF expenditure reporting",
+   "original": "State reporter of quarterly HTF spending",
+   "source": "3bc9c231f29bdd5b7bdf1c97982d67d8aa5cd8100fa3c99df2602ec7790f171c"
+  },
+  "ORG-AZ-ADOH|phoenix:PHX-D23-HTFQ1-912-26|quarterly_spending_reporter": {
+   "group": "payments",
+   "label": "Quarterly HTF expenditure reporting",
+   "original": "State reporter of quarterly HTF spending",
+   "source": "5f718c786ffa88a137d6104796115236f4d6729f5a1b87de5ad96e93e3f81f78"
+  },
+  "ORG-AZ-ADOH|tucson:TUC-D23-HTFQ1-917-26|quarterly_spending_reporter": {
+   "group": "payments",
+   "label": "Quarterly HTF expenditure reporting",
+   "original": "State reporter of quarterly HTF spending",
+   "source": "cd5beea77efa4b071af99d48ffbe42e9d11e6583635ef295cd925e1c2f0fbada"
+  },
+  "ORG-AZ-ADOH|tucson:TUC-D23-HTFQ1-920-24|quarterly_spending_reporter": {
+   "group": "payments",
+   "label": "Quarterly HTF expenditure reporting",
+   "original": "State reporter of quarterly HTF spending",
+   "source": "132f27ed0f51a13c08cf112cfc9acebf9344c70c94dfd6105f42c9b35c2e0907"
+  },
+  "ORG-AZ-ADOH|tucson:TUC-D23-HTFQ1-925-24|quarterly_spending_reporter": {
+   "group": "payments",
+   "label": "Quarterly HTF expenditure reporting",
+   "original": "State reporter of quarterly HTF spending",
+   "source": "8373135d827705e06d84c731f6f647c3d111d37f731247eb90f7fad9e7d45764"
+  },
+  "ORG-AZ-DES|phoenix:PHX-FUND-0638|state_pass_through": {
+   "group": "funding",
+   "label": "State pass-through for DI23-002395 only",
+   "original": "State pass-through for DI23-002395 only",
+   "source": "4e847cda90a60e30a804989efc0d018fe96418dc06230113028ef131609c59f0"
+  },
+  "ORG-AZ-MARICOPA|phoenix:PHX-FUND-0638|county_expense": {
+   "group": "payments",
+   "label": "County expenditure reporter for DI23-002395",
+   "original": "County expenditure reporter for DI23-002395",
+   "source": "69ac48bd567d64d9d8d55570d0fb5c41ae7750969fb1d019c88a1fb0b5f101d3"
+  },
+  "ORG-AZ-SALT-RIVER|phoenix:PHX-FUND-1051|allocation_jurisdiction": {
+   "group": "funding",
+   "label": "FY26 IHBG allocation jurisdiction",
+   "original": "Named FY26 IHBG allocation jurisdiction",
+   "source": "1e3b2f56241b434f19f9a757ec9f50d12bc62d1bceac0edee39962cec3b1fb88"
+  },
+  "ORG-AZ-FHR|tucson:emery-park-place|project_partner": {
+   "group": "programs",
+   "label": "Emery Park Place: listed partner",
+   "limit": "Listed partnership only. No ownership or grant allocation.",
+   "original": "Emery Park Place listed partner only",
+   "source": "b07b9cade66f16c5739a57670622268ff37c681e2a50a9d7a3f7fdf9c4deed73"
+  },
+  "ORG-AZ-SALT|tucson:emery-park-place|project_partner": {
+   "group": "programs",
+   "label": "Emery Park Place: listed partner",
+   "limit": "Listed partnership only. Separate from Pima County Community Land Trust.",
+   "original": "Emery Park Place listed partner only",
+   "source": "edc4cfae15a901541abca51ef16699297ffee8dc1f2bfe9a663f6ba448370dc1"
+  },
+  "ORG-AZ-PRM|phoenix:phoenix:resource-wvhac|shelter_operator": {
+   "group": "programs",
+   "label": "Family shelter operator",
+   "limit": "Family shelter operations only. NAC remains the center operator. No availability claim.",
+   "original": "Family shelter operations only",
+   "source": "29fc9689110c295f422f64a3d48e977603c44ba6b2bb5e561261e282d2864e3a"
+  },
+  "ORG-AZ-CBI|phoenix:PHX-A21-RIO-157666|contractor": {
+   "group": "contracts",
+   "label": "Rio Fresco contractor",
+   "original": "Rio Fresco contractor",
+   "source": "d8c6f6d541aebd8d492191c9eea085235c23cbfffb5e593295381a2554fa6b01"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-A21-RIO-157666|council_authorizer": {
+   "group": "contracts",
+   "label": "Council authority for 157666",
+   "original": "Council authority for 157666",
+   "source": "4a3408b8099ba40a2f95f75c6628939a4ad85e645856aa9ebf015d7908e461de"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-A21-UMOM-161600|contractor": {
+   "group": "contracts",
+   "label": "Contractor 161600",
+   "original": "Named contractor 161600",
+   "source": "bae70939bbb7858686eec32f7323db8e7ccaf74bbf3aa3ce2ca436f550751198"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-A21-UMOM-161600|council_authorizer": {
+   "group": "contracts",
+   "label": "Council authorizer of 161600",
+   "original": "Council authorizer of 161600",
+   "source": "fe14ecda30b02eb9cc64a7266975179e0b353df774948123b9150c975c08608e"
+  },
+  "ORG-AZ-KEYS|phoenix:PHX-FM17-HSC-CEILING|ceiling_party": {
+   "group": "contracts",
+   "label": "Human Services Campus dba Keys to Change: agreement ceiling party",
+   "original": "Human Services Campus dba Keys to Change",
+   "source": "7c89223c9e286c769fb8c50d6b521e163fa591f3c921c89eb616540f1ca3736f"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FM17-HSC-CEILING|council_authorizer": {
+   "group": "contracts",
+   "label": "Council authorizer of 160325",
+   "limit": "The difference remains unexplained.",
+   "original": "Council authorizer of 160325",
+   "source": "66cbefea3790d114debd619259aa37e261b272bb17f57cbc1722cbc75bc2bf81"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-SRC-PIMA-SA-2024-104-2025-102|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited reporting jurisdiction",
+   "original": "Audited reporting jurisdiction",
+   "source": "f7bf2a1e8ff911db3b0464c71499b9bec8485be0b12a2663b5c917b2e6e31347"
+  },
+  "ORG-AZ-MARICOPA|phoenix:PHX-SRC-034|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited CDBG reporting jurisdiction",
+   "original": "Audited CDBG reporting jurisdiction",
+   "source": "7d1d11a546034876183d832c3e3c5023df68981516c3ea20488101f69e94a83f"
+  },
+  "ORG-AZ-DES|shared:AZ-SRC-DES-SA-2023-105-2024-104|audited_administrator": {
+   "group": "oversight",
+   "label": "Audited program administrator",
+   "original": "Audited program administrator",
+   "source": "00f5f3bb41bab9c5ddef248fd5cd4590e29a189c1fb62a83a70263901028460c"
+  },
+  "ORG-AZ-DES|shared:AZ-SRC-DDD-PRA-2022-2026|reporting_division": {
+   "group": "oversight",
+   "label": "DDD reporting division",
+   "original": "DDD reporting division",
+   "source": "1bf67807bd9dc8ddff65c2521f6f508eb6dd5f16dfb296a66b0d543ec0e7ad82"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-SAFR-PO2500035010|purchasing_county": {
+   "group": "contracts",
+   "label": "Purchasing county for SAFR",
+   "original": "Purchasing county for SAFR",
+   "source": "e6edbdf456f885cbf9d6a86db6c9c09c0baafe3752d807bcf431fcc4f103eab1"
+  },
+  "ORG-AZ-CBI|tucson:TUC-A24-SAFR-PO2500035010|contractor": {
+   "group": "contracts",
+   "label": "SAFR contractor",
+   "original": "SAFR contractor",
+   "source": "dd72d0d7a439192e2fa4d26065dff54f743f5a608492eaea7159db7032864589"
+  },
+  "ORG-AZ-TUCSON|shared:AZ-A24-PHA-20261227|voucher_agency": {
+   "group": "programs",
+   "label": "AZ004 housing agency",
+   "original": "AZ004 housing agency",
+   "source": "e29c3e19d66ef5835024f39ba8a8e77655f3e22b5201b8839bac1da3f23cde87"
+  },
+  "ORG-AZ-PIMA|shared:AZ-A24-PHA-20261227|reporting_jurisdiction": {
+   "group": "oversight",
+   "label": "AZ033 reporting jurisdiction",
+   "original": "AZ033 reporting jurisdiction",
+   "source": "f94d2efe921a96b28356db74e09dfddaf6f1544ec8cefcaa0d8f97c310fd6d38"
+  },
+  "ORG-AZ-PHOENIX|shared:AZ-A24-PHA-20261227|voucher_agency": {
+   "group": "programs",
+   "label": "AZ001 agency for lease and occupancy measures",
+   "original": "AZ001 agency for lease and occupancy measures",
+   "source": "b40dc4ac5ae322929a118a32b73b93cda66274da9a181f12261418caa6a7a80d"
+  },
+  "ORG-AZ-ABC|shared:AZ-A24-PHA-20261227|voucher_agency": {
+   "group": "programs",
+   "label": "AZ880 voucher agency only",
+   "original": "AZ880 voucher agency only",
+   "source": "9b337f7afc230ecd70ab78f5eb2ff13e36f97a5839cddf5978958169aae90424"
+  },
+  "ORG-AZ-MARICOPA|phoenix:PHX-SRC-MC-CAPER-PY2025|reporting_county": {
+   "group": "oversight",
+   "label": "County reporting jurisdiction",
+   "limit": "Separate ESG from CDBG and HOME. The reported 31 uses incompatible units.",
+   "original": "County reporting jurisdiction",
+   "source": "1dae2270efa61b80b64c92a808d413803f8c3404dbc75e090d1c1c4b7e37ba6b"
+  },
+  "ORG-AZ-CHANDLER|phoenix:PHX-SRC-MC-CAPER-PY2025|home_participant": {
+   "group": "programs",
+   "label": "Chandler HOME acquisition and rehabilitation participant",
+   "original": "Chandler HOME acquisition and rehabilitation participant",
+   "source": "f876c8c8376915774f02aaba72aca7a88f8ea434173fa1c9cd5f18b2796d768b"
+  },
+  "ORG-AZ-ARM|phoenix:PHX-SRC-MC-CAPER-PY2025|home_participant": {
+   "group": "programs",
+   "label": "ARM HOME participant with Chandler",
+   "original": "Named ARM HOME participant with Chandler",
+   "source": "939f80f6898afbc01ff6f9fa16cf7eafb8a6fa6d70af557a9f115ef91894512e"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-SRC-MC-CAPER-PY2025|home_reporter": {
+   "group": "oversight",
+   "label": "Glendale HOME rental assistance reporter",
+   "original": "Glendale HOME rental assistance reporter",
+   "source": "6b36f59b99ba524f7ba0cc91c13fd0b878322ce86948b1dd26264c94f1b7d780"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-PC13-2025|budget_reporter": {
+   "group": "oversight",
+   "label": "PC13 budget and reported expenditures",
+   "original": "PC13 budget and reported expenditures",
+   "source": "1a5fc762be6c68666c90ac41b888a8da43e5124cf68fff7247e024524fea41f2"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-OPCS-RAND-2026|evaluation_jurisdiction": {
+   "group": "oversight",
+   "label": "Housing First evaluation jurisdiction",
+   "original": "Jurisdiction of Housing First evaluation",
+   "source": "d1c015113cad6fbfc8c96749c9027bd94d4aaea5a1d243e69d0aaf72dc3d54ac"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-A24-OPCS-PILOT-2021|pilot_services": {
+   "group": "programs",
+   "label": "Historical pilot service organization",
+   "original": "Historical pilot service organization",
+   "source": "8a47c8c8bb73b7da7bd759dc2c521cd0f3bc1e56a88db10350cbba3dae0fd514"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-OPCS-PILOT-2021|pilot_payer": {
+   "group": "payments",
+   "label": "Historical pilot payer’s reported monthly average",
+   "original": "Historical pilot payer reporting a monthly average",
+   "source": "70573f791e681d5665f2584900bf9436567c45bd08b521dd83aaf480b92d02b6"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-A24-ERA2-22-134|named_organization": {
+   "group": "payments",
+   "label": "Organization identified in ERA2 expenditure report",
+   "original": "Named organization in ERA2 expenditure report",
+   "source": "f1eed2ad842d6fb396b94e9ff2099fbd064be88737c1f314a512b53db6dd9f42"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-ERA2-22-134|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county for ERA2",
+   "original": "Reporting county for ERA2",
+   "source": "4b59cbee02303573f13afac7e7418d7c2177556ae7b1871495dfef9007258f8b"
+  },
+  "ORG-AZ-EMERGE|tucson:tucson:evidence.html#src-023|cdbg_activity": {
+   "group": "programs",
+   "label": "CDBG activity 5263 listed organization",
+   "original": "CDBG activity 5263 named organization",
+   "source": "18aa2dce76b732965fb063cbbf5105c710b25c61557fc2d18e1208a63f372a15"
+  },
+  "ORG-AZ-TUCSON|tucson:tucson:evidence.html#src-023|reporting_city": {
+   "group": "oversight",
+   "label": "Reporting city for activity 5263",
+   "original": "Reporting city for activity 5263",
+   "source": "a673dd68b80bb3d7509b279c6b932e8d9a0aec4ee5329ca49eee6f1c2378d592"
+  },
+  "ORG-AZ-PRM|phoenix:PHX-A24-PRM-SEFA-FY25|audited_reporter": {
+   "group": "oversight",
+   "label": "Audited reporting organization",
+   "original": "Audited reporting organization",
+   "source": "146261050253c437ee99e8b5d71c92b8a54754681c6102504720b76dcc1f5c0b"
+  },
+  "ORG-AZ-TCAA|phoenix:PHX-A24-TCAA-22HDARP503|audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient for 22HDARP503",
+   "original": "Audited recipient for 22HDARP503",
+   "source": "9b3efc50cd098ad66f36528825ae13cab76941f30c40c149617a86439f7dd45f"
+  },
+  "ORG-AZ-PRM|phoenix:PHX-A24-GLENDALE-WORKS-2024|program_operator": {
+   "group": "programs",
+   "label": "Glendale Works operator",
+   "original": "Glendale Works operator",
+   "source": "4c487b16b4d9da9625279b608f97fbe7c18d6d58a328e13114eab9b65d72161d"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-A24-GLENDALE-WORKS-2024|contributing_city": {
+   "group": "funding",
+   "label": "Reporting city and contributor for Glendale Works",
+   "original": "Reporting city and contributor for Glendale Works",
+   "source": "b5c798df47425588998929ad876646f7775c9e548b3f6a274c40423d4c176e48"
+  },
+  "ORG-AZ-AZCEND|phoenix:PHX-A24-AZCEND-SEFA-FY25|audited_reporter": {
+   "group": "oversight",
+   "label": "Audited reporting entity",
+   "limit": "Gilbert expense and prior Chandler loan balance are separate. The ALN discrepancy remains unresolved.",
+   "original": "Audited reporting entity",
+   "source": "d46cff1dfa6f2215258dfbe58329300fa512c6db493ff14c94cd20a43c2fe33e"
+  },
+  "ORG-AZ-ESPERANZA|tucson:TUC-A24-EEE-GPD-FY25|expenditure_reporter": {
+   "group": "payments",
+   "label": "VA GPD awardee: accrued expenditure reporting",
+   "original": "VA GPD awardee reporting accrued expenditures",
+   "source": "8b7acf921779d7a1c0892aed0bbcfce684062faf52ecf814f4baf2ba5dee7a78"
+  },
+  "ORG-AZ-ICS|tucson:TUC-A24-ICS-FY26|expense_reporter": {
+   "group": "payments",
+   "label": "Audited shelter and utility expense reporter",
+   "original": "Audited shelter and utility expense reporter",
+   "source": "224175a82479dbf1a4cfdb0e30623c3c28586f60dd31d4f50f36964f015085b9"
+  },
+  "ORG-AZ-OFS|tucson:TUC-A24-OFS-FY25|cost_reporter": {
+   "group": "payments",
+   "label": "Consolidated cost reporter",
+   "original": "Consolidated cost reporter",
+   "source": "01658f91ac18ff3ee4f4eef9b0ecfd8f9d212bc850151af2c8662b68ea4bd842"
+  },
+  "ORG-AZ-SAAF|tucson:TUC-A24-SAAF-FY24|expense_reporter": {
+   "group": "payments",
+   "label": "Consolidated client housing assistance expense reporter",
+   "original": "Consolidated client housing assistance expense reporter",
+   "source": "4dea18a76567bfaef0e223a0b100e7608863884a11bde30d78244ebb1994045c"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:TUC-A24-HABITAT-NSP2-2014|project_reporter": {
+   "group": "oversight",
+   "label": "NSP2 project reporter",
+   "original": "NSP2 project reporter",
+   "source": "229b876cdb3fb3627e1ae5cc4e910b8587c88d3d2cc7bff89804640d9caa44f9"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-A24-HABITAT-NSP2-2014|project_jurisdiction": {
+   "group": "programs",
+   "label": "County NSP2 project jurisdiction",
+   "original": "County NSP2 project jurisdiction",
+   "source": "61f434d6aef482ee6ff0407620a620624eb6bb84cd989b8f23bb9360aaa39902"
+  },
+  "ORG-AZ-COPA|phoenix:PHX-A24-COPA-PSH-2025|service_provider": {
+   "group": "programs",
+   "label": "HOPE service provider",
+   "original": "HOPE service provider",
+   "source": "1086ec8a87ed48dfeec52fe8451c55b42a73c2259becf51d30223dcbd78d2419"
+  },
+  "ORG-AZ-KEYS|phoenix:PHX-A24-KEYS-FY24|expense_reporter": {
+   "group": "payments",
+   "label": "Organizational expense reporter",
+   "original": "Organizational expense reporter",
+   "source": "e578b97a2bc811cba8e73efdca00afb503557a1375439752d4d64e6d4e184c51"
+  },
+  "ORG-AZ-SOJOURNER|phoenix:PHX-A24-SOJOURNER-FY25|service_reporter": {
+   "group": "oversight",
+   "label": "Program expense and service reporter",
+   "original": "Program expense and service reporter",
+   "source": "2bf8644c7c26fa2b60c9b1423076d24a7faf8a11a621c7b1c9786e590481cca8"
+  },
+  "ORG-AZ-SALT-RIVER|shared:AZ-A24-SRPMIC-TRANSITION-2025|tribal_reporter": {
+   "group": "outcomes",
+   "label": "Tribal opening and initial move-in reporting",
+   "original": "Sovereign opening and initial move-in reporter",
+   "source": "525162b997e2c315b5f9ead51436cce25d06722c3866cc1ac6211088cb521fa3"
+  },
+  "ORG-AZ-COPE|tucson:shasta-apartments|listed_developer": {
+   "group": "programs",
+   "label": "County-listed developer",
+   "original": "County-listed developer",
+   "source": "ac2931858106c53989446427522aa06c21178c64583ca52c6afb87b4ee69a87a"
+  },
+  "ORG-AZ-EPHD|tucson:el-rincon|listed_developer": {
+   "group": "programs",
+   "label": "County-listed developer",
+   "original": "County-listed developer",
+   "source": "89b9bb59f9dcd1dcba729aa4a34f779e9344296bb1f288a5e100be6355a4c1e3"
+  },
+  "ORG-AZ-EPHD|tucson:project-pub-002|listed_developer": {
+   "group": "programs",
+   "label": "County-listed developer",
+   "original": "County-listed developer",
+   "source": "6ed6a6259426704fa92112eda866c7ced81673891c2680bc1e101760aea8ee78"
+  },
+  "ORG-AZ-EPHD|tucson:project-pub-003|project_reporter": {
+   "group": "oversight",
+   "label": "Project briefing author",
+   "original": "Project briefing author",
+   "source": "297cd26aacb0afb2b2f44a6ee0a0aca22b8884c06f48f55e402bf7c4c9b6dd54"
+  },
+  "ORG-AZ-EPHD|tucson:sugar-hill-on-stone|project_reporter": {
+   "group": "oversight",
+   "label": "Project briefing author",
+   "original": "Project briefing author",
+   "source": "70030bfd20344e8e4ddcd2b649c850e8393f8fb3057d147a1bdcc1a8ce322c58"
+  },
+  "ORG-AZ-GILA-RIVER|phoenix:GRIC-IHBG-2026-03|tribal_reporter": {
+   "group": "funding",
+   "label": "IHBG recipient and reporting entity",
+   "original": "Named IHBG recipient and reporter",
+   "source": "4e92e55d5658ea7d1444df858dcd12137098194c554693a1af2940cff4551b24"
+  },
+  "ORG-AZ-BRINSHORE-AZ|phoenix:phoenix:PHX-WEB-007|named_organization": {
+   "group": "programs",
+   "label": "Organization listed in state project record",
+   "original": "Named in the state project list",
+   "source": "a52c36c1212d4d233ab254f77044135e6be8cb717293d8e938f986fb49fb3126"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-FUND-0161|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "ce4aca044ad63cceebb0e4c60b12f51765114f044955862bc1a9e435d37c44ce"
+  },
+  "ORG-AZ-MESA|phoenix:dec22:PHX-D21-FSS26-AZ005|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "fe2f6d3b1151b54e1d18582b0f17d9815dd38292213a90e5f123e282cf288079"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-FUND-0162|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "278f49ddefd24b3cefa0072f1499a24865fdcf112f6d0abccadf29961cba9fce"
+  },
+  "ORG-AZ-MESA|phoenix:dec22:PHX-D21-VFEES-25-AZ005|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "5afc6948e2cfe1ff42ba31b0c88fb8732563257572a86a0a9c1264fa5f8bc680"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:PHX-FUND-0413|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "96ce03cab7220baadb1d4ab23759d1f7cbf5a45dee7be0572733f42b57618163"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:dec22:PHX-D21-FSS26-AZ032|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "06403fb7957eac2b1393f49a56f54e79e6dccaa63ecb6e8b5495b28cdd586b81"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:PHX-FUND-1125|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "4e1f3b24406d228d623f4cd87a7d3cff075d05abab5366bee6a767e0c50788c0"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:dec22:PHX-D21-VFEES-25-AZ032|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "a79d030d05d4c435348afb4101d1c5786abbaffc55c53e7a73d09589af7d9f6c"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-FUND-0414|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "87cf8dc329df743b20916e7f8568365f16204478f61cdd627aa910509aa6a0bf"
+  },
+  "ORG-AZ-TEMPE|phoenix:dec22:PHX-D21-FSS26-AZ031|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "8f09bcadaa6a77b9e16fb0030c96b20e9022143d97c607c41080d95aa1de1070"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-FUND-1224|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "ac2621d922c997c4d78855c2dc83ad25f623dd1f4d66d63bf9680095ef34efe9"
+  },
+  "ORG-AZ-TEMPE|phoenix:dec22:PHX-D21-VFEES-25-AZ031|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "4390ad9fb39625555a9ec9d31cd7cfcb941053543fb9c056f7725f54c93e4fd9"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0385|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "392dedf409ed9281f415db01b3f01d40b5289ac0c6d4ca9c405892218c845d32"
+  },
+  "ORG-AZ-PHOENIX|phoenix:dec22:PHX-D21-FSS26-AZ001|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "c38883fe021a3ff6f4cdedec9cfcd7e7e55b1f9ea40231c75a7d310734dd8034"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0386|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "3e0101c9fe5301583e6f80860ba96bda101eeb28d7ced806e72de585f27d90fa"
+  },
+  "ORG-AZ-PHOENIX|phoenix:dec22:PHX-D21-VFEES-25-AZ001|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "5259af58dceef76965fa8d470797e4a9105185cf3f209bac209dd4ccf1919123"
+  },
+  "ORG-AZ-TUCSON|tucson:dec22:TUC-D21-FSS25-AZ004|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "33b97dc5b9a0f66769c4f141b4526795d3c8189ff0cdad4359beb048bb95d260"
+  },
+  "ORG-AZ-TUCSON|tucson:dec22:TUC-D21-FSS26-AZ004|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "9457cbef5bb301ccd2fdfc138277504c6ec7ffaed0d4c2ab680d9e4b7a69ef4b"
+  },
+  "ORG-AZ-TUCSON|tucson:dec22:TUC-D21-VASH-24-AZ004|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "f540ea8226f71b405dca92a390ee6f97c3e77db61d49e51e0ae6614aff196468"
+  },
+  "ORG-AZ-TUCSON|tucson:dec22:TUC-D21-VASH-25-AZ004|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "c79aa0c0672a86948c9237178d725905e56cb400640803481d5c39a0253c9d45"
+  },
+  "ORG-AZ-TUCSON|tucson:dec22:TUC-D21-VFEES-25-AZ004|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "6f4eb99d5899bdb7af90d8f7016d440680bb523a0982b9c8775808224f95c60f"
+  },
+  "ORG-AZ-CHANDLER|phoenix:PHX-FUND-0132|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "0cd13ea9582688013e889fd3f25f15db0350cdc13c003db70ac3416d5c2a7d30"
+  },
+  "ORG-AZ-CHANDLER|phoenix:dec22:PHX-D21-FSS26-AZ028|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "3d7b64d3d6c1e5c421d14a023cdb343fc9969158d77bf720be285658cb6986dd"
+  },
+  "ORG-AZ-CHANDLER|phoenix:PHX-FUND-0133|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "d5ef58e408519d358ba6259de14300ebc4514d3bc00d41bbca0813de355f8ffe"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-FUND-0571|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS coordinator funding",
+   "original": "FSS coordinator funding",
+   "source": "c00ab95e0b3f65fefb20e3cdac61e953162388e44e22c6707f943894f47f05d3"
+  },
+  "ORG-AZ-GLENDALE|phoenix:dec22:PHX-D21-FSS26-AZ003|named_hud_agency": {
+   "group": "funding",
+   "label": "FSS renewal after offset",
+   "original": "FSS renewal after offset",
+   "source": "e1bd38107346483676a4c8babe9e32db1c7c90e720012af15ec1a3f5df4f3164"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-FUND-0572|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "24777cc6dab36a8e17029ba749607246a1f7294be09eb03b8bb131a0bbcbdede"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-FUND-0573|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH budget authority",
+   "original": "HUD-VASH budget authority",
+   "source": "b3d6a61fdbe83223134d3109e01a8c30b8cb60a0dea7a5942e61a5045a8dbe82"
+  },
+  "ORG-AZ-GLENDALE|phoenix:dec22:PHX-D21-VFEES-25-AZ003|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD-VASH administrative fees",
+   "original": "HUD-VASH administrative fees",
+   "source": "eb8ee52a278de82c48233c430165e334c0828ca809c1622adcd8f83e2d820062"
+  },
+  "ORG-AZ-GORMAN|tucson:sugar-hill-on-stone|listed_developer": {
+   "group": "programs",
+   "label": "Listed co-developer",
+   "original": "Named co-developer",
+   "source": "80045836e1c0c68633db062e8283f224395147ea86e7b0f40a24cb3feb2d4b14"
+  },
+  "ORG-AZ-GORMAN|phoenix:project-centerline-on-glendale|listed_developer": {
+   "group": "programs",
+   "label": "Listed development partner",
+   "original": "Named development partner",
+   "source": "f95bac000250681c722779e7cfc080ec8c079edccfef6e76d56b72e27aba6f53"
+  },
+  "ORG-AZ-MERCY-MP|phoenix:project-the-cascalote|listed_developer": {
+   "group": "outcomes",
+   "label": "Regional developer: self-reported lease-up",
+   "original": "Regional developer, provider-reported lease-up",
+   "source": "9044dce2c322546c1ac1ef5942ad8294bb9f5e5e0bb4ea1766bdaedce58c9f2a"
+  },
+  "ORG-AZ-MERCY-MP|tucson:limberlost-family-flats|listed_developer": {
+   "group": "programs",
+   "label": "Developer listed by Pima County",
+   "original": "Developer listed by Pima County",
+   "source": "b836d29cac150145e0de8324340e41c0990f1d2ac968fe2094a7304f457bf9fe"
+  },
+  "ORG-AZ-NCR|phoenix:phoenix:PHX-WEB-032|project_reporter": {
+   "group": "oversight",
+   "label": "Project application and reopening reporting",
+   "original": "Project applicant and reopening reporter",
+   "source": "0bd758d91dc3ca667d225a3c177607a8833b5e7d27433758e09756296f86978b"
+  },
+  "ORG-AZ-MAG|phoenix:dec22:PHX-PIT-REPORT|project_reporter": {
+   "group": "oversight",
+   "label": "Regional report preparer",
+   "original": "Regional report preparer",
+   "source": "7cb0309a1cac9f34eea3ac9d2a674b2905bf10e3faf66075c65a7b8fc3ff1539"
+  },
+  "ORG-AZ-GILBERT|phoenix:PHX-A24-AZCEND-SEFA-FY25|named_organization": {
+   "group": "funding",
+   "label": "CDBG pass-through town",
+   "original": "CDBG pass-through town",
+   "source": "7b986616490464d523d1dce924b6cd92b306a92e27c9722247be5808ac80b15a"
+  },
+  "ORG-AZ-CHANDLER|phoenix:PHX-A24-AZCEND-SEFA-FY25|named_organization": {
+   "group": "funding",
+   "label": "Facility loan pass-through city",
+   "original": "Facility loan pass-through city",
+   "source": "12fe74f5dc16247ddeac908a16a171a40b76b61f0195371b6d970dedbbf5c69f"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-A24-PRM-SEFA-FY25|named_organization": {
+   "group": "funding",
+   "label": "HOME pass-through city",
+   "original": "HOME pass-through city",
+   "source": "bb51ab02526c6bcf050e1e8723805368a1c76c7baf94d5c6ef9cb28daabaf603"
+  },
+  "ORG-AZ-GLENDALE|phoenix:PHX-A25-GLENDALE-RRH-FY26|reporting_city": {
+   "group": "oversight",
+   "label": "Rapid rehousing report issuer",
+   "original": "Rapid rehousing report issuer",
+   "source": "87fe34fd2d87fdc1a8799c01d891fce53f776ffd8347e4427e210ea7e012dd73"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-A25-MESA-CDBG-CASS-FY25|reporting_city": {
+   "group": "oversight",
+   "label": "CDBG reporting city",
+   "original": "CDBG reporting city",
+   "source": "2abeb753e8b4b3b40e6edc495609c74a6c489091563293fa1fdd7c0eea41cdb2"
+  },
+  "ORG-AZ-CASS|phoenix:PHX-A25-MESA-CDBG-CASS-FY25|named_organization": {
+   "group": "contracts",
+   "label": "Party to cancelled contracts",
+   "original": "Named party to cancelled contracts",
+   "source": "64e3218a576c9764def2ee721862aece6e9207139194cc44d50dccec1a2a524b"
+  },
+  "ORG-AZ-MARICOPA|phoenix:project-alta-vista-ranch|project_jurisdiction": {
+   "group": "funding",
+   "label": "County ARPA funding partner",
+   "original": "County ARPA funding partner",
+   "source": "c48221bb6d36a4273a589eeaa7ef1a4a0b65051ca1890400875b606138cfae86"
+  },
+  "ORG-AZ-MARICOPA|phoenix:project-solana-villas|project_jurisdiction": {
+   "group": "funding",
+   "label": "County ARPA funding partner",
+   "original": "County ARPA funding partner",
+   "source": "cb9376df2901ee564f0beb1a3e37fbd45d78f532024313c63439acc0d2e7f9db"
+  },
+  "ORG-AZ-MARICOPA|phoenix:project-the-cascalote|project_jurisdiction": {
+   "group": "funding",
+   "label": "County ARPA funding partner",
+   "original": "County ARPA funding partner",
+   "source": "74ff5a3d6f4a53069313ab5420ee9d43ba828358328f0bfcf1d3a6e11e892abe"
+  },
+  "ORG-AZ-MARICOPA|phoenix:project-centerline-on-glendale|project_jurisdiction": {
+   "group": "funding",
+   "label": "County ARPA funding partner",
+   "original": "County ARPA funding partner",
+   "source": "f60088a7155939c16c005af2adb414ac81faf8e7ad9692df8c4b43c335ffe052"
+  },
+  "ORG-AZ-PIMA|tucson:the-safford|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "cb7652d8a1635fd7a112cd8a3af01c1478e14c87b0546e8796de267ec5f501c7"
+  },
+  "ORG-AZ-PIMA|tucson:belvedere-terrace|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "9d55bba89795bdeb32f91fd0fcdf04d21af0120ee1f9836f4960cd8fcd37ed7c"
+  },
+  "ORG-AZ-PIMA|tucson:rincon-manor-phase-i|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "4032040f5f782bc64e20fc7643f3f4df80ca21f9bace772c0ca6f83582fdba41"
+  },
+  "ORG-AZ-PIMA|tucson:rio-azul-phase-ii|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "2e2bd134a06a636204be8ed7b7c055912bb9029b18903d6050c66977ae36259b"
+  },
+  "ORG-AZ-PIMA|tucson:rio-mercado|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "20fcf83f8202e6b9bb83ea2a6f122c333d28050a5a2962e35d98df216d6a9074"
+  },
+  "ORG-AZ-PIMA|tucson:talavera-apartments|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "7b595243b6c86ee790800d0bf5252b601d5917e0458432908837a31b4aaaefe5"
+  },
+  "ORG-AZ-PIMA|tucson:drexel-commons|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "8bda6d2d39080a6f3c51ebac9358d34e6bb0fa3d4c11441e95c7a4f5d8778cbd"
+  },
+  "ORG-AZ-PIMA|tucson:el-rincon|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "1909285a055ea1e1fbc7e7ebf43f94bc9e6da0a2bff7ff2163be6738016af9e6"
+  },
+  "ORG-AZ-PIMA|tucson:shasta-apartments|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "764f9bafb1af1a1aee9b9770c0812c48bffcdf3cbc5d709d09057249323177f7"
+  },
+  "ORG-AZ-PIMA|tucson:limberlost-family-flats|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "0523cefcfa04724c278d86bb7387ffaf7ca19720340e8d759439d1ddbf4ea691"
+  },
+  "ORG-AZ-PIMA|tucson:emery-park-place|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "1976f0f0914a73689eb024b07128c68767b23f979fb7ccd67ace44eb0896dad8"
+  },
+  "ORG-AZ-PIMA|tucson:lariat-village|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "59ddc9d28f0e1cb3e63a601927ab14f1b2ce75d6a33e507dd8b31a708c033e90"
+  },
+  "ORG-AZ-PIMA|tucson:west-point-apartments-ii|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "326e6b63918ed64926ac28774a8a4d95891396400434a81d38a6f47dfc887d1a"
+  },
+  "ORG-AZ-PIMA|tucson:rio-azul-phase-i|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "35e0c2dc88a354e1d269dbefd5afd53971e9fc81cec9942eb2e4be2cc57f93bf"
+  },
+  "ORG-AZ-PIMA|tucson:desert-dove-apartments|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County gap funding approval",
+   "original": "County gap funding approval",
+   "source": "9fac973dcb7d2d8839b491388dea16a5f825bba6011d2accf9bc659c3f9f4852"
+  },
+  "ORG-AZ-PIMA|tucson:project-pub-002|project_jurisdiction": {
+   "group": "oversight",
+   "label": "County preservation listing",
+   "original": "County preservation listing",
+   "source": "348e1b7a7327946687d9f6c3b98b900f4e9dedc43a66ea48dcdd706cd9f055b6"
+  },
+  "ORG-AZ-FHR|tucson:talavera-apartments|project_partner": {
+   "group": "programs",
+   "label": "Listed rehabilitation partner",
+   "original": "Named rehabilitation partner",
+   "source": "128b281d9ce31238a3afee17a2e653978a98dcbb983690b0c08879531776660e"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-A24-OPCS-RAND-2026|service_provider": {
+   "group": "programs",
+   "label": "Housing First service organization",
+   "original": "Housing First service organization",
+   "source": "68ba6e6b1613fc8096faf9bbe237ee3ce9e8970298b8dc61a991dcc574d60ea8"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-OA-FY27|allocation_jurisdiction": {
+   "group": "contracts",
+   "label": "County approval authority",
+   "original": "County approving body",
+   "source": "f5e9cb45d06ae8d2c004df67f56fb065ebd8e525d2aca6b1542e9ce1e8e53ff3"
+  },
+  "ORG-AZ-OFS|tucson:TUC-PROP-PIMA-OA-FY27|named_organization": {
+   "group": "funding",
+   "label": "Listed allocation party",
+   "original": "Named allocation party",
+   "source": "9f376f9942dfb84b606d1b8f22ac9cb297e141622b6f5c6a27e6db6910f994f3"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PRIMAVERA-PO2600022785|purchasing_county": {
+   "group": "contracts",
+   "label": "Contracting public agency",
+   "original": "Contracting public agency",
+   "source": "5333bbbc49f533fab01830736468740f4bd7702975c6947759355dc76b600a1e"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-PRIMAVERA-PO2600022785|contractor": {
+   "group": "contracts",
+   "label": "Contractor",
+   "original": "Named contractor",
+   "source": "3286903b37b592a205a50c03b473eab8fcfcb184fc0432749e69396a0ae112e2"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PRIMAVERA-OA-FY26-LEDGER|expense_reporter": {
+   "group": "payments",
+   "label": "County expenses reported by jurisdiction",
+   "original": "County expense • Reporting jurisdiction",
+   "source": "2cd9c54a5ea8b7efef08076606d410613d8d77cb5cd8d79abbb64737f7329b35"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-PRIMAVERA-OA-FY26-LEDGER|named_organization": {
+   "group": "payments",
+   "label": "Vendor in County expense ledger",
+   "original": "County expense • Named ledger vendor",
+   "source": "d5d99e1a8ef8c2b99d5e2ae77921190a39b1dff2224bb605f9e25b0cd3af6df4"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-OA-FY23-24|expense_reporter": {
+   "group": "payments",
+   "label": "Reporting jurisdiction",
+   "original": "Reporting jurisdiction",
+   "source": "f3d6bc407de40e0662428572ff6e65c05b3500bf55205b79cc7905d69d2a489e"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-PROP-PIMA-OA-FY23-24|program_operator": {
+   "group": "programs",
+   "label": "Program organization — County report",
+   "original": "Named program organization • County report",
+   "source": "67050dd372f0c3adfce100477d21a5c810486ed6a57a1bcd7775340fdb2c4b7a"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-OPCS-HWP-FY24-25|contributing_city": {
+   "group": "funding",
+   "label": "City funder",
+   "original": "City funder",
+   "source": "fd9d0f859739870e73177b4b2cfb280a79f2598fb242e38d6fa94c2c31faad3a"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-PROP-OPCS-HWP-FY24-25|program_operator": {
+   "group": "programs",
+   "label": "Homeless Work Program operator",
+   "original": "Homeless Work Program operator",
+   "source": "243f8ce2def350d0775f427d6d0e7fe4b892ffe1bf8f37bf29e5b850a91082e0"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-MDOT-CITY-20261029|reporting_city": {
+   "group": "oversight",
+   "label": "City outreach reporter",
+   "original": "City outreach reporter",
+   "source": "b2ef6652cc7a005854ffdf49c468d84df4098ab926c46cfe86cbcdb462e1764e"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-HEAT-2026|reporting_county": {
+   "group": "oversight",
+   "label": "County plan reporting",
+   "original": "County plan reporter",
+   "source": "389edf59b2dd44296173db3bfca9db3619133089cf16549eedce24e8f0af7244"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-PIMA-HEAT-2026|named_organization": {
+   "group": "funding",
+   "label": "Listed pass-through award party",
+   "original": "Named pass-through award party",
+   "source": "10c874599b1df7ba4f2a7cfdc853ee97fbd1bd3f44e12cf75032830fbc048c2d"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:TUC-PROP-PIMA-HEAT-2026|named_organization": {
+   "group": "funding",
+   "label": "Listed pass-through award party",
+   "original": "Named pass-through award party",
+   "source": "5f784f73a68126990c6ae2210c6bfab42cf2d97ea4ba560f941c74a873135f18"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-PIMA-HEAT-2026|named_organization": {
+   "group": "funding",
+   "label": "Listed pass-through award party",
+   "original": "Named pass-through award party",
+   "source": "43b614c9659f9346d0d07499fa0e66ff12d1b1a3d3d5221ad2696d19393b6aca"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-R24129-FY27|budget_reporter": {
+   "group": "oversight",
+   "label": "Municipal budget issuer",
+   "original": "Municipal budget issuer",
+   "source": "48fb6afa642b37b348700f93c852bbdc1c6225c8302fbf97d83485257cf171de"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-AM-RAPID-EXIT-S52757|reporting_city": {
+   "group": "funding",
+   "label": "Municipal grant recipient",
+   "original": "Municipal grant recipient",
+   "source": "1c175392a7eea4f88194e6d43fc40d469f6e676685739b8a3d0844905dc8cc8d"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-AM-MESA-OTS-2025|reporting_city": {
+   "group": "oversight",
+   "label": "Municipal program reporter",
+   "original": "Municipal program reporter",
+   "source": "138e8307c11d31818cc04f2719f491ea6ab3a0df88b20bf0fd4da78ac49ec726"
+  },
+  "ORG-AZ-PCCLT|tucson:TUC-PROP-PIMA-OA-FY27|contractor": {
+   "group": "contracts",
+   "label": "Contractor for housing counseling",
+   "original": "Named contractor for housing counseling",
+   "source": "b0185032d5122f9e658790f995803fe26efb18acbccbfb1bd8c0c0e0da014db4"
+  },
+  "ORG-AZ-PCCLT|tucson:TUC-PROP-PCCLT-PO2500011202|contractor": {
+   "group": "contracts",
+   "label": "Owner and contractor",
+   "original": "Named owner and contractor",
+   "source": "216806e7064f3c141715cd0a2be9bc74e6c68ceff325b860011f344d425fae1e"
+  },
+  "ORG-AZ-PCCLT|tucson:TUC-PROP-PCCLT-PO2500014201|contractor": {
+   "group": "contracts",
+   "label": "Owner and contractor",
+   "original": "Named owner and contractor",
+   "source": "e96f6c5965bd8ba7de487156f2691077e3681fe33a6ad95d5ea8e329a8d9086a"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PCCLT-PO2500011202|purchasing_county": {
+   "group": "contracts",
+   "label": "Contracting funder",
+   "original": "Contracting funder",
+   "source": "069aa97bb7344a7ce5372a00adf4eb3a463cd70db3aec2af2de81c63d9ebea6d"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PCCLT-PO2500014201|purchasing_county": {
+   "group": "contracts",
+   "label": "Contracting funder",
+   "original": "Contracting funder",
+   "source": "5c51cef13a61cb4194c3a98398ea7e3704725275c2b0b94131b48e6fd4922707"
+  },
+  "ORG-AZ-CCS|tucson:TUC-PROP-PIMA-OA-FY27|contractor": {
+   "group": "contracts",
+   "label": "Contractor — A4 case management",
+   "original": "Named contractor • A4 case management",
+   "source": "5593c58d211ab730160f69881881a73ce4d2b160f338dee03d687190ba10dc66"
+  },
+  "ORG-AZ-CCS|tucson:TUC-PROP-CCS-PO2600000868|contractor": {
+   "group": "contracts",
+   "label": "Contractor",
+   "original": "Named contractor",
+   "source": "f3aadadb57d37395053ea60356f27ae7dfecbfd8c89d83e7a7f6c631e2e22b60"
+  },
+  "ORG-AZ-CCS|tucson:TUC-PROP-CCS-PO2600000856|contractor": {
+   "group": "contracts",
+   "label": "Contractor",
+   "original": "Named contractor",
+   "source": "172992fbec77b4c0b98928a3ac64bd661651c5f1052cdbd0810b09260fcaf5f2"
+  },
+  "ORG-AZ-CCS|tucson:TUC-PROP-CCS-FY25-AUDIT|expenditure_reporter": {
+   "group": "payments",
+   "label": "Audited expenditure reporter",
+   "original": "Audited expenditure reporter",
+   "source": "b50be99bb8a69020a83a9394a777033e02da85759e9ddc13135629b694c8704b"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-CCS-PO2600000868|purchasing_county": {
+   "group": "contracts",
+   "label": "Contracting funder",
+   "original": "Contracting funder",
+   "source": "be32e307bed721c86acb0679fe77dd55d0656027652834af7053a259622a7bc8"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-CCS-PO2600000856|purchasing_county": {
+   "group": "contracts",
+   "label": "Contracting funder",
+   "original": "Contracting funder",
+   "source": "37f3b4a7b062c64650d1d52230837e0853d0ff2fbd0ae2386f3cddabb923333b"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-PROP-PIMA-OA-FY27|named_organization": {
+   "group": "funding",
+   "label": "Listed Outside Agency allocation party",
+   "original": "Named Outside Agency allocation party",
+   "source": "e1612ba94614444262260c62ca40731ced4bde2865a2436d25428060432c6789"
+  },
+  "ORG-AZ-DES|shared:AZ-SRC-SLFRF-20260930|named_organization": {
+   "group": "programs",
+   "label": "State program department",
+   "original": "State program department",
+   "source": "5b6d46a36f6f979f0927f60104e4b8cc162e15ab8d1e69ff38ff6a917a9710ac"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-PIMA-OA-FY27|named_organization": {
+   "group": "funding",
+   "label": "Listed department-priority allocation party",
+   "original": "Named department-priority allocation party",
+   "source": "98117dab923f72e4b3f6b2919ab77cd2c9fca1328c984a5ee1b28bddb3942a37"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:tucson:casitas-on-park-homeownership|named_organization": {
+   "group": "programs",
+   "label": "Listed homeownership intake organization",
+   "limit": "Habitat Tucson handles the record’s Casitas on Park Avenue homeownership opportunity and intake. The 21 planned homes and first 10 applications are not completed or occupied homes. No rental placement, eligibility or available-home guarantee. The deadline was historical. The PDF caveat still applies.",
+   "original": "Named homeownership intake organization",
+   "source": "141ac6bdf523f5284df3e7e3f3588e0e493af3c5c39071a8b1b7685aa4f41f41"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:belvedere-terrace|named_organization": {
+   "group": "programs",
+   "label": "Planned supportive-services partner",
+   "original": "Named planned supportive-services partner",
+   "source": "bd970f7c71bc82bda00bf04708d958cd082c7d8f8daff4751f554519944848e8"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:dec22:SRC-D21D-PRIM-PAV|named_organization": {
+   "group": "oversight",
+   "label": "Veterans program reporting",
+   "original": "Veterans program reporting organization",
+   "source": "9a0d96d9d86b0b4adc978b077e991120b9b921da75d6818611fb88bb954f611b"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:tucson:funding-explorer.html#tuc-d16-htf-568-24|named_organization": {
+   "group": "funding",
+   "label": "Grantee listed in quarterly HTF report",
+   "original": "Named grantee in quarterly HTF report",
+   "source": "7570262001c202dfc1e874eb939612e8b1abbf2a0526f1b9265a0e6d8650afad"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-PROP-COMPASS-FY2022-AUDIT|named_organization": {
+   "group": "payments",
+   "label": "Audited recipient and expenditure reporting",
+   "original": "Audited recipient and expenditure reporter",
+   "source": "be54774df28f9b27d509404de52a92d11199f36b6ea952e0e4026a013208eb13"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-EMERGE-FY2025-AUDIT|named_organization": {
+   "group": "payments",
+   "label": "Audited recipient and expenditure reporting",
+   "original": "Audited recipient and expenditure reporter",
+   "source": "afd42134015d45fb8a48369fe5262c5e016ddcdde1a3fb3efe9c01f1528d3b7f"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:TUC-A24-SISTER-JOSE-FY26|named_organization": {
+   "group": "payments",
+   "label": "Service reporting and independently audited expenses",
+   "original": "Named service reporter and independently audited expense reporter",
+   "source": "ca6b9a312e2728c38c7368d950bd2b043c50a2206ed451afe03f94ad61db19fe"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:TUC-PROP-PIMA-HEAT-20250722|named_organization": {
+   "group": "funding",
+   "label": "Listed heat-relief award party",
+   "original": "Named heat-relief award party",
+   "source": "cedbc327d5e0ee7ca6f39b42cfaa945e0a1375ba0dfee7028cb78961632f9c6e"
+  },
+  "ORG-AZ-FRONTERA-CENTER|tucson:TUC-PROP-LAFRONTERA-FY2025-PATH|named_organization": {
+   "group": "payments",
+   "label": "Audited PATH expenditures",
+   "original": "Audited PATH expenditure reporter",
+   "source": "abf8d04b5f82a724713cac8998880e8657e655791aeef10d6bde0f9557c11c59"
+  },
+  "ORG-AZ-SOLARI|shared:AZ-PROP-SOLARI-FY2025-H2O|named_organization": {
+   "group": "oversight",
+   "label": "Statewide H2O coordination and audited reporting",
+   "original": "Statewide H2O coordinator and audited reporter",
+   "source": "feb62c47700134c3d39d7bd4e87c2d4079d5822074d39a81d43389746ca5fdee"
+  },
+  "ORG-AZ-FHR|tucson:TUC-PROP-FHR-CY2024-2025-IRS|named_organization": {
+   "group": "oversight",
+   "label": "Organization-wide tax filing",
+   "original": "Organization-wide tax return filer",
+   "source": "cd05367e74f377a27d2b7733c863a9eb050d6c097a4176705f0aba4d9c5891e1"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-PROP-OPCS-VETERANS-PERMITS-2026|named_organization": {
+   "group": "programs",
+   "label": "Veterans Center permit / project party",
+   "original": "Named Veterans Center permit/project party",
+   "source": "6b93f3d3a20bd70744ad843e0d1ce6478ea6d3f6c54bca4ccfda89721e7f9bcf"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26|named_organization": {
+   "group": "payments",
+   "label": "Publisher of County vendor expense reports",
+   "original": "County vendor expense report publisher",
+   "source": "1ca4f91544e09f5f7bb0bdcc51f4ebdb8df7d12cd977509145148c3d5c009de0"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-ROSAC-Q3-20261217|named_organization": {
+   "group": "oversight",
+   "label": "County reporting and MOU administration",
+   "original": "County reporting and MOU administrator",
+   "source": "c2c0f9f3569bc58a41ddd259ca113da6f86b670f8a9580d04b485dac116a1593"
+  },
+  "ORG-AZ-OFS|tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26|named_organization": {
+   "group": "payments",
+   "label": "Vendor identified in expense context",
+   "original": "Named vendor expense context",
+   "source": "b72330119f48d333bf64083487a4d8d20d8f628f68ef3c5d4288e720f879664a"
+  },
+  "ORG-AZ-CCS|tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26|named_organization": {
+   "group": "payments",
+   "label": "Vendor identified in expense context",
+   "original": "Named vendor expense context",
+   "source": "b72330119f48d333bf64083487a4d8d20d8f628f68ef3c5d4288e720f879664a"
+  },
+  "ORG-AZ-FHR|tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26|named_organization": {
+   "group": "payments",
+   "label": "Vendor identified in expense context",
+   "limit": "Payee role may differ from ESG operator. County signed net expense postings across programs. No housing-only amount, specific invoice settlement or operator attribution.",
+   "original": "Named vendor expense context; payee role may differ from ESG operator",
+   "source": "ab5aebe44d83a0b308517d2322944ec45234621d6145bad54acab2a2fe88121f"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-EMERGE-PIMA-FY26-EXPENSES|named_organization": {
+   "group": "payments",
+   "label": "County expense reporting",
+   "original": "Named County expense reporter",
+   "source": "734c8de94fb94fc6ba590b71f4532834c81895229f887aa53c70d3a7bc9bcf6c"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:TUC-PROP-SISTER-JOSE-PIMA-LEDGER-FY26|named_organization": {
+   "group": "payments",
+   "label": "County expense reporting",
+   "original": "Named County expense reporter",
+   "source": "1f7873d9aea790a73c1ef9579f70269098b99e74dcbe93ae1960cd4b6ed78c5d"
+  },
+  "ORG-AZ-CHRPA|tucson:TUC-SRC-CHRPA-COUNTY-AGREEMENTS-FY24-27|contractor": {
+   "group": "contracts",
+   "label": "County agreement recipient and repair-program implementer",
+   "original": "named County agreement recipient and repair-program implementer",
+   "source": "7469c1ecd4abb103d9709a8e15c6a2bd1ae1a30479568848f939036a271efaf9"
+  },
+  "ORG-AZ-CHRPA|tucson:TUC-SRC-CHRPA-OPENBOOKS-FY26|named_organization": {
+   "group": "payments",
+   "label": "Vendor in FY2026 County accounting export",
+   "original": "named County vendor in FY2026 accounting export",
+   "source": "fcb7d60645603eb58862e83b29f6f2b69565fbc5d9a1e02906ba7ed29084d2f2"
+  },
+  "ORG-AZ-CHRPA|tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE|named_organization": {
+   "group": "payments",
+   "label": "FY2026 rural CSBG expenditure reference",
+   "original": "specifically named FY2026 rural CSBG expenditure reference",
+   "source": "c33d94d047c3b0ea908cfa006dacc97b084e6853d33e689fbbddb36e87ef6778"
+  },
+  "ORG-AZ-SALA|tucson:TUC-PROP-SALA-EELS-CY2022-24|audited_recipient": {
+   "group": "payments",
+   "label": "Audited Pima EELS expense and revenue reporter, CY2022–24",
+   "original": "audited Pima EELS expense and revenue reporter, CY2022–24",
+   "source": "84e997f52176b667048a7d462950e55097d4d83f3e7fe0d3e0ad16c8f58de322"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-PIMA-CAPER-PY2025|named_organization": {
+   "group": "funding",
+   "label": "Separate signed MAP-ES subaward party in draft CAPER bridge",
+   "original": "separate signed MAP-ES subaward party named in draft CAPER bridge",
+   "source": "d6d5abc5242621794c9459a47194de3732226eba2efee3b5f282f6d6c5982914"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-VALLEY-ESG-2024-2026|contractor": {
+   "group": "contracts",
+   "label": "Recipient/implementer for three distinct signed ESG agreement periods",
+   "original": "named recipient/implementer for three distinct signed ESG agreement periods",
+   "source": "cc854d7af109217ac39dc453a7354c6c88b2da2caf4978ae25c201958a5c536a"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-PIMA-PROVIDER-EXPENSES-FY26|named_organization": {
+   "group": "payments",
+   "label": "Vendor in signed County net expense export",
+   "original": "named vendor in County signed net expense export",
+   "source": "bbe3d1c0367a04aa19c22481bb445961d52cf8c680b8b9bca7f946dbb43ff356"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:TUC-D23-HTFQ1-920-24|named_organization": {
+   "group": "funding",
+   "label": "Listed State HTF Rodeo project organization",
+   "original": "named State HTF Rodeo project organization",
+   "source": "1b300532ac66f792d94e7d0a08ab027655b16529d720f5e5f3b979337575c445"
+  },
+  "ORG-AZ-SOUTH-TUCSON|shared:AZ-A24-PHA-20261227|named_hud_agency": {
+   "group": "funding",
+   "label": "HUD voucher/public housing agency AZ025",
+   "original": "Named HUD voucher/public housing agency AZ025",
+   "source": "b70dea349177d398d48f7600ca1077a6c9ce13d62bb92ba04668569083c67610"
+  },
+  "ORG-AZ-ADOH|tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228|expense_reporter": {
+   "group": "payments",
+   "label": "State payer and OpenBooks expense reporting agency",
+   "limit": "Exact payee is OLD PUEBLO COMMUNITY FOUNDATION. State payer/official recorded expense reporter",
+   "original": "State payer and OpenBooks recorded-expense reporting agency; payee exactly OLD PUEBLO COMMUNITY FOUNDATION",
+   "source": "2f5a704d5f389d201996b63971879517d55dce9bdcd4665b55a338877b277737"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228|named_organization": {
+   "group": "funding",
+   "label": "Federal prime award recipient",
+   "limit": "Net obligation and cumulative federal outlay; not recipient cash or expenditure.",
+   "original": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+   "source": "81a80cb1ad0a6c15420edcfec27ddffe9f1c6d8a5221f9384ce2b226fc6d5dad"
+  },
+  "ORG-AZ-DES|tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27|state_pass_through": {
+   "group": "funding",
+   "label": "State issuer/obligation schedule administrator",
+   "original": "State issuer/obligation schedule administrator",
+   "source": "f4c150d28dc1b61e85a2ab5254b3252b73cddf885c85e8280488b50a96eb9afb"
+  },
+  "ORG-AZ-DES|shared:AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26|reporting_division": {
+   "group": "oversight",
+   "label": "State review system oversight",
+   "limit": "No specific payment or performance attribution beyond the report. State policy issuer/disburser under current Rev16A. State LIHEAP administering agency, HHS state-level funding/service reporter context only",
+   "original": "State review system oversight context; no specific payment or performance attribution beyond report",
+   "source": "d47188fd2a231053ae79e313887d14f5a9016e362adcdde30dbe81da5dce2087"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228|named_organization": {
+   "group": "funding",
+   "label": "Federal prime award recipient",
+   "limit": "Net obligation and cumulative federal outlay; not recipient cash or expenditure.",
+   "original": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+   "source": "81a80cb1ad0a6c15420edcfec27ddffe9f1c6d8a5221f9384ce2b226fc6d5dad"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS|contractor": {
+   "group": "contracts",
+   "label": "Signed development/reimbursement counterparty",
+   "original": "Named signed development/reimbursement counterparty",
+   "source": "3ceb7e34af90f0bdc62eb467c19e95aa04177ef4a736a8eabcd31f58f70598fc"
+  },
+  "ORG-AZ-HUDSON-HOUSING|tucson:project-pub-005|project_partner": {
+   "group": "funding",
+   "label": "Self-reported financing collaboration at closing",
+   "limit": "Exact fund, affiliate and amount held.",
+   "original": "Financing participant’s self-reported closing collaboration; exact fund/affiliate/amount held",
+   "source": "ced5a7f8b8908f2fd6176e63f14555bab1decd7ff6b79a8a469c9d3198182fcb"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-PROP-OPCS-CY23-24-AUDITED-HUD|audited_recipient": {
+   "group": "payments",
+   "label": "Audited City CDBG recipient (EIN 86-0836556)",
+   "limit": "Not the state payee identity. Audited CoC direct/City pass-through recipient, exact periods separate. Audited direct YHDP recipient, no shelter/outcome inference",
+   "original": "Audited City CDBG recipient EIN 86-0836556; not state payee identity",
+   "source": "fe2d19f059516ddeea797bdd7470ccf4c732d88e2defa40ce7de0f6eeff06235"
+  },
+  "ORG-AZ-PCCLT|tucson:TUC-PROP-PCCLT-COUNSELING-FY25-26|contractor": {
+   "group": "contracts",
+   "label": "Counseling cost-reimbursement party under two annual terms",
+   "original": "Named counseling cost-reimbursement party under two annual terms",
+   "source": "c7b2c66611db1978a23b6647756c10da7a75053e244156432250765ce4fdcf8c"
+  },
+  "ORG-AZ-PIMA|tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228|named_organization": {
+   "group": "payments",
+   "label": "Payee identified in state expense rows",
+   "limit": "Not proof of settlement or project-specific expenditure.",
+   "original": "Exact named payee in state expense rows; not proof of settlement or project-specific expenditure",
+   "source": "3db619142c7e19b231e4b044cf0f32b6cbdfa48d87ea53d61543f3ac999f9b6e"
+  },
+  "ORG-AZ-PIMA|tucson:AZ-PROP-DES-PIMA-CAN-SFY26-27|allocation_jurisdiction": {
+   "group": "funding",
+   "label": "County allocation schedule party / administrator",
+   "limit": "Allocation stage only.",
+   "original": "Named County allocation schedule counterparty/administrator; allocation stage only",
+   "source": "e478cf58f033482b2343cd0035611dabe7fac2dff9c55c8536340c1f86aa48b5"
+  },
+  "ORG-AZ-PIMA|shared:AZ-PROP-LIHEAP-REPORTING-ACCESS-FY24-26|reporting_county": {
+   "group": "oversight",
+   "label": "County reporting on historical navigation and delays",
+   "original": "County reported historical navigator and delay context",
+   "source": "a25c66172800a666f2506a942b4e0ee4ee19dd3ab29fc08b0a71583a0d3fed11"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-HABITAT-COUNTY-CAPITAL-AGREEMENTS|project_jurisdiction": {
+   "group": "contracts",
+   "label": "Party to County funding agreement",
+   "original": "County funding agreement counterparty",
+   "source": "79bb6c7f72095a7254751f49d9c301c46aee08d3f821f46009e1d23c629e1608"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PCCLT-COUNSELING-FY25-26|project_jurisdiction": {
+   "group": "contracts",
+   "label": "County contract funding and administration",
+   "original": "County contract funder/administrator",
+   "source": "7ad96bb72d482618c0daac9b919b6753adc0e2dab414934fae1f5d920d171d22"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE|reporting_county": {
+   "group": "oversight",
+   "label": "CAAB reporting and administration",
+   "original": "County CAAB reporter and administering agency",
+   "source": "f7ffe76ef7171ee31664550974a6b47432d4a89899c39bd5a72039d8062f8f90"
+  },
+  "ORG-AZ-PIMA|tucson:project-pub-005|project_jurisdiction": {
+   "group": "funding",
+   "label": "County gap funding under IGA",
+   "original": "County IGA gap funder",
+   "source": "2ab18ff47bbaf1d22ac9af4d559c905e53d7b07fd1b3b2b4415bcb4c8e4de3d1"
+  },
+  "ORG-AZ-PIMA|tucson:tucson:evidence.html#src-112|project_jurisdiction": {
+   "group": "funding",
+   "label": "County gap funding under signed IGA",
+   "original": "County signed gap-financing IGA funder",
+   "source": "a5e015592a30820f2694747f0ef52e9951a5752e6da5558ada2179e1be54d6db"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228|named_organization": {
+   "group": "funding",
+   "label": "Federal prime award recipient",
+   "limit": "Net obligation and cumulative federal outlay; not recipient cash or expenditure.",
+   "original": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+   "source": "81a80cb1ad0a6c15420edcfec27ddffe9f1c6d8a5221f9384ce2b226fc6d5dad"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-PRIMAVERA-HISTORICAL-CITY-AUDIT|audited_recipient": {
+   "group": "payments",
+   "label": "Audited City CDBG nonloan costs",
+   "limit": "Separate loan-accounting context. Audited City CoC recipient cost, separate FY24/FY25",
+   "original": "Audited City CDBG nonloan cost and separate loan-accounting context",
+   "source": "e9c6f493aa5be89f8470a941b53bfd6c43ba2f477ed39e64a68591f47a1e2595"
+  },
+  "ORG-AZ-SAAF|tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228|named_organization": {
+   "group": "funding",
+   "label": "Federal prime award recipient",
+   "limit": "Net obligation and cumulative federal outlay; not recipient cash or expenditure.",
+   "original": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+   "source": "9831285160692d56118d94ffc631cc85128ecfa71c07ce6d96e25f2d46a962fb"
+  },
+  "ORG-AZ-SAAF|tucson:TUC-PROP-SAAF-FY25-AUDITED-HUD|audited_recipient": {
+   "group": "payments",
+   "label": "Audited local City ESG pass-through recipient expenditure",
+   "original": "Audited local City ESG pass-through recipient expenditure",
+   "source": "3532eb316fe62e5fe0ac67d702878f770c3ae6d36f4d7ba6dd723ca04e7591a8"
+  },
+  "ORG-AZ-SAAF|tucson:TUC-PROP-PIMA-CAAB-FY26-27-ASSISTANCE|named_organization": {
+   "group": "oversight",
+   "label": "FY24 rural CSBG utilization subject",
+   "limit": "County-reported percentage only.",
+   "original": "Named FY24 rural CSBG utilization subject; County-reported percentage only",
+   "source": "f747fa940c11ec3b79b884342aec5566018bf9ad63a6b0d535086a19ef1c43ae"
+  },
+  "ORG-AZ-TMM|tucson:TUC-PROP-TMM-FY25-HOME-LOANS|audited_recipient": {
+   "group": "payments",
+   "label": "Audited City CoC nonloan pass-through recipient expense",
+   "original": "Audited City CoC nonloan pass-through recipient expense",
+   "source": "4ad9da26df97ad07da15f093f8ede21f5c928782f2f6f0485aebdf33d9fc8ed5"
+  },
+  "ORG-AZ-TOKA|tucson:AZ-PROP-TOKA-COMPETITIVE-FEDERAL-OUTLAYS|named_organization": {
+   "group": "funding",
+   "label": "TDHE federal grantee (UEI VZ7JZDAL8SB1)",
+   "limit": "Obligations and cumulative federal outlays are distinct; the place field is not a county allocation.",
+   "original": "Exact named TDHE federal grantee UEI VZ7JZDAL8SB1; obligations vs cumulative federal outlays; place field not county allocation",
+   "source": "409f48209c4b7612b7568c8df9315a4369b81689a42906d1f71ed3df2e1ed3ae"
+  },
+  "ORG-AZ-TUCSON|tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228|named_organization": {
+   "group": "payments",
+   "label": "Payee identified in state expense rows",
+   "limit": "Not proof of settlement or project-specific expenditure.",
+   "original": "Exact named payee in state expense rows; not proof of settlement or project-specific expenditure",
+   "source": "3db619142c7e19b231e4b044cf0f32b6cbdfa48d87ea53d61543f3ac999f9b6e"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-COC-EXACT-OUTLAYS-20261228|named_organization": {
+   "group": "funding",
+   "label": "Federal prime award recipient",
+   "limit": "Net obligation and cumulative federal outlay; not recipient cash or expenditure.",
+   "original": "Exact federal prime recipient; net obligation and cumulative federal outlay; not recipient cash/spend",
+   "source": "e681383607523d694bd61ca2b1adaf47851b40d168e1ca632ad9eca631f2d49c"
+  },
+  "ORG-AZ-TUCSON|tucson:project-pub-005|project_jurisdiction": {
+   "group": "contracts",
+   "label": "City intermediary under signed IGA",
+   "limit": "Project borrower identified in record.",
+   "original": "City signed IGA intermediary to named project borrower",
+   "source": "c384ac12e2d88f2a73408f5efba4466173e79540a01ac6dfc2ff919defdcaeb0"
+  },
+  "ORG-AZ-TUCSON|tucson:tucson:evidence.html#src-112|project_jurisdiction": {
+   "group": "contracts",
+   "label": "City IGA counterparty and project jurisdiction",
+   "original": "City IGA counterparty and project jurisdiction",
+   "source": "f6206a82c04060fb912650fa77bd99774d90aacca040decca36dded07f86b4d1"
+  },
+  "ORG-AZ-TUCSON-IDA|tucson:project-pub-005|project_partner": {
+   "group": "funding",
+   "label": "Issuer-reported bond issuance",
+   "limit": "Not evidence of developer, housing provider or recipient cash.",
+   "original": "Issuer-reported bond issuance; not developer, housing provider or recipient cash",
+   "source": "6a19978a330f31d3c0a19a045178b4864cf99cddb01474e4626c837b42f3aed7"
+  },
+  "ORG-AZ-ADOH|shared:dec22:SRC-D21D-ADOH-IB5726|rule_issuer": {
+   "group": "oversight",
+   "label": "Rule issuer and application reviewer",
+   "limit": "Those roles only. ADOH state rule issuer and allocation/application reviewer; separate referral condition, no requirement proof at specific property, payment or placed household.",
+   "original": "Rule issuer and application reviewer only.",
+   "source": "c66f298e1298b0571704d687ccbb3218e599090c0f80e635eefe47b6700739df"
+  },
+  "ORG-AZ-ADOH|tucson:AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL|reporting_jurisdiction": {
+   "group": "oversight",
+   "label": "Issuer’s annual commitment and purchase reporting",
+   "limit": "No payment tag. ADOH state issuer and report author; Pima/Maricopa separately and aggregate only as labeled; commitments mix nominal tax credits/grants, purchase and aggregate outcomes are reporting context not agency direct service or paid funds. No attribution to individual grantee.",
+   "original": "Annual issuer reporting county commitments and purchases. No payment tag.",
+   "source": "5983b904c8a84250ae6055a5d5a6e1d89007a93c266615dc305d76e614953d66"
+  },
+  "ORG-AZ-CHRPA|tucson:TUC-PROP-CHRPA-WATER-REPAIRS-FY25|service_reporter": {
+   "group": "payments",
+   "label": "Service provision and expense reporting",
+   "limit": "Repair outputs only. CHRPA exact EIN filer and named Tucson Water repair provider; PCOA program expenses/revenue separately and plumbing expenditures; 426 toilets and 248 plumbing repairs are actions, not unique households, payments to CHRPA or permanent housing. Do not conflate prior 2021 water link.",
+   "original": "Service provider and expense reporter. Repair outputs only.",
+   "source": "6cc1ba2885be81aff14231560023047e39e9ab1b579e7900151cff82928fede1"
+  },
+  "ORG-AZ-CHRPA|tucson:TUC-PROP-WATER-CHRPA-REPAIRS-2021|service_provider": {
+   "group": "programs",
+   "label": "Repair provider — Tucson Water reporting geography",
+   "original": "Named repair provider • Tucson Water reporting geography",
+   "source": "732ea6201c31146464aba56b79db2d1db599281bbafbf5cdf115b83de087782e"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-PROP-COMPASS-990-RENT-FY25|expense_reporter": {
+   "group": "payments",
+   "label": "Nonprofit rental assistance expense reporting",
+   "limit": "Rental assistance expense only. No C6 dependency. Compass exact return EIN 86-0708645; organization-wide FY25 rental assistance expense, no county/grant split, settled cash or placements. Separate from held C6 and prior ROSAC projects-only relationship.",
+   "original": "Reporting nonprofit, rental assistance expense only. No C6 dependency.",
+   "source": "300e15cc38b98143a69678ad2a0cc183891706a6b41a946c737cb80d8e37d7dc"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-PROP-ROSAC-Q3-20261217|project_partner": {
+   "group": "programs",
+   "label": "The Haven’s listed housing-navigation partner",
+   "original": "Housing navigation partner named by The Haven",
+   "source": "a6d245b7e3e70d46b0534b16c3731d84e46ec810b3ab2cb3d48147dd6038bbba"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-EMERGE-SHELTER-FY25-FY26|shelter_operator": {
+   "group": "oversight",
+   "label": "Shelter reporting",
+   "limit": "Reporting only; no change to outcome classification. Emerge exact named report subject; provider versus state bed-night periods unresolved; bed nights are shelter utilization, not exits or permanent housing outcomes.",
+   "original": "Shelter reporting role only. No outcome-category change.",
+   "source": "84d80dbd5856190b8185fc19c268036efb426f5a63407cec44149e5d91b82199"
+  },
+  "ORG-AZ-EPHD|tucson:TUC-PROP-EPHD-FY25-FUND-BOARD|expenditure_reporter": {
+   "group": "payments",
+   "label": "Blended fund and board reporter",
+   "original": "Blended fund and board reporter",
+   "source": "d4929d7a2c5a0a4514de76eafc2b8aa64e090b14fd5c04f99662d07ff2e95cb8"
+  },
+  "ORG-AZ-ESPERANZA|tucson:TUC-PROP-ESPERANZA-VA-TRANSITIONAL-FY2022|service_reporter": {
+   "group": "oversight",
+   "label": "VA transitional cohort reporting",
+   "limit": "VA transitional cohort only. See source record for evidence stage, cohort and limits.",
+   "original": "Provider report • VA transitional cohort only",
+   "source": "2782b18db70213b32c202cced7ecc7a3e0fb4bcf83516493116ff458e5e29bb0"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228|named_payee": {
+   "group": "payments",
+   "label": "Payee listed",
+   "limit": "No Pima spending attribution. See source record for evidence stage, cohort and limits.",
+   "original": "Named payee only • no Pima spending attribution",
+   "source": "05ce7aeeeb999ff6d980465284d13a2568fabfc504854b024d5006172d758b01"
+  },
+  "ORG-AZ-OFS|tucson:TUC-PROP-DPS-VOCA-15POVC23GG00388ASSI|award_recipient": {
+   "group": "funding",
+   "label": "2026-G25 subrecipient listed",
+   "limit": "2026-G25 only; separate from STCER and local contracts. OFS exact named award 2026-G25; Arizona program, county-specific share unknown; no separate STCER/contract cash or placements.",
+   "original": "Named subrecipient 2026-G25 only. Separate from STCER and local contract funding.",
+   "source": "9a8aab6420973fb934be1c3a40c6f9a3e0564db75412b9f88555d8240ff91b5f"
+  },
+  "ORG-AZ-OFS|tucson:TUC-PROP-GARCIA-990PF-CIC-FY23-25|named_organization": {
+   "group": "funding",
+   "label": "Organization identified by donor for 2025",
+   "limit": "Funding context only; no attribution to a service or housing program. Our Family Services named 2025 recipient in donor return; local use or housing program not established; Funding only.",
+   "original": "Named by donor for 2025. Funding context only. Do not assign to a service or a housing program.",
+   "source": "71ecbd9a34d2d463a7b142d42b1471bcc6b6a0c875a3089a1f130d51eac171ef"
+  },
+  "ORG-AZ-OFS|tucson:TUC-PROP-PIMA-STCER-2026-R1-R2|award_recipient": {
+   "group": "funding",
+   "label": "Round Two award recipient",
+   "original": "Named Round Two award recipient",
+   "source": "aadc7abcdde529d6e6f41efd9387b9c4154eb0e75ba6d1061ca609dd8a1b1872"
+  },
+  "ORG-AZ-PCCLT|tucson:TUC-PROP-PIMA-BUILD-MORE-EXPENSE-POSTINGS|named_payee": {
+   "group": "payments",
+   "label": "Vendor in signed expense entries",
+   "limit": "Signed expense entries only. See source record for evidence stage, cohort and limits.",
+   "original": "Named vendor • signed Expense entries only",
+   "source": "7c7b051c65af4edbc2700d5e31bf0c2f624212940fdda575dc05893a566550ce"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-DIRECT-PIMA-CDBG-POSTINGS|reporting_county": {
+   "group": "funding",
+   "label": "County grant administration",
+   "limit": "Expense postings only; no purchase-order-level or cash confirmation. County grant administrator and ledger reporter, not DIRECT. Two separate signed CDBG ceilings; County expense postings only, no PO join or cleared payment. No DIRECT profile.",
+   "original": "County grant administrator. Expense postings only, no PO-level or cash confirmation.",
+   "source": "e31d968e9c78e355206e26325c4f4e9c639a10f9c0a32c02085b679860ca0b7f"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-ERA-TUCSON-PIMA-2021-25|reporting_county": {
+   "group": "payments",
+   "label": "Treasury grantee’s spending report",
+   "limit": "Distinct grantee row; no second award. Pima County Treasury grantee row and own SEFA only; distinct Tucson grantee; overlapping accounting views not additive, no settled cash.",
+   "original": "Distinct Treasury grantee row. Spending reports only, no second award.",
+   "source": "21914fea6d69227241da7ac89f7e3d504a09a153521098936478303d1e347494"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-915-26-107359|named_organization": {
+   "group": "funding",
+   "label": "Recipient listed in funding substitution",
+   "limit": "One funding envelope; no completed transfer inferred. Pima County 915-26 named in same funding envelope substitution; proposal, no completed transfer, paid expense or delivered units.",
+   "original": "Recipient named in funding substitution. One envelope, no completed transfer inferred.",
+   "source": "705504bdd8b0c5c3fbd21aea4257e98d9ec55d622bc9e7e04c44e0b44041bd4b"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-ERAP-EELS-2023|reporting_county": {
+   "group": "outcomes",
+   "label": "County emergency housing transition reporting",
+   "limit": "The survey is independent; no permanent-only rate. County reporting role; overlapping 2023 scopes, transition figures not permanent-only or retention. Independent voluntary survey, not County-confirmed retention; denominator limitations.",
+   "original": "County reports emergency housing transitions. Survey is independent, with no permanent-only rate.",
+   "source": "190e2ab4cbc638553c01d75151d447d3632ca998b6ddeacbae3132cc55107ee7"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-ONEPIMA-REPAIRS-FY26|cost_reporter": {
+   "group": "payments",
+   "label": "County cross-agency cost reporting",
+   "limit": "No individual contractor attribution. County program cost reporter, not named individual contractor. Cumulative count and cost measures; overlapping households and fourth-quarter cash unresolved.",
+   "original": "County reports costs across agencies. No individual contractor attribution.",
+   "source": "4d8bbdf15c1527b0e54edc06191190d37654fa6df78673bb0fe603b41e6c479c"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-STCER-2026-R1-R2|reporting_county": {
+   "group": "funding",
+   "label": "Grant administration and reporting",
+   "original": "County grant administrator and reporting agency",
+   "source": "1e0f2715d564036b41f78aec295ca7db4775993c15981b9587b56dc1c563b5c6"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-PIMA-WAP-218-26-207-27|reporting_county": {
+   "group": "contracts",
+   "label": "County agreement and planning",
+   "limit": "Coverage excludes Tucson. Agreement and planning only. Pima County outside City of Tucson; 218-26 weatherization scope/extension and separately proposed 207-27 adjustment. No payment, completed unit or execution inference.",
+   "original": "Agreement and planning record only. Coverage excludes Tucson.",
+   "source": "2ca0fb01e8f3ee62305a5a6426cd1cba015a3b0065ba07778f97c8348e2fe7fc"
+  },
+  "ORG-AZ-PIMA|tucson:tucson:evidence.html#county-fy27-q1-source|reporting_county": {
+   "group": "oversight",
+   "label": "County reporting",
+   "limit": "Conflicting editions; no extra placement claim. Pima County memo issuer; 95/98 and 925/928 source discrepancies retained. No extrapolated placement counts or newly attributed payment.",
+   "original": "County reporting agency. Conflicting editions, no extra placement claim.",
+   "source": "26ceb84aded9a22aa76672c7e74a8c91130078d3a27ca38e01f7bdade3b41c91"
+  },
+  "ORG-AZ-PIMA|tucson:tucson:evidence.html#src-126|reporting_county": {
+   "group": "oversight",
+   "label": "County reporting and authorization",
+   "limit": "Pima IDA, not County, is the issuer. Pima County is report/authorization body; Pima IDA is distinct issuer, not Tucson IDA. Pricing/reservations and historical purchases, no closing or funded loans for Series 2026A or retention.",
+   "original": "County reporting and authorizing body only. Pima IDA is the issuer.",
+   "source": "ba957d31e039bd65fb9bb0272d11553eb857669ea8a7e5b0ca892b2be9269525"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-GARCIA-990PF-CIC-FY23-25|named_organization": {
+   "group": "funding",
+   "label": "Organization identified by donor for 2025",
+   "limit": "Funding context only; no attribution to a service or housing program. The Primavera Foundation named 2025 recipient in donor return; local use or housing program not established; Funding only.",
+   "original": "Named by donor for 2025. Funding context only. Do not assign to a service or a housing program.",
+   "source": "93d2938843fbc98b348ede84a94b9943dfdcc2b1a78e214919cae5eef13635bc"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:TUC-PROP-PRIMAVERA-990-SCHI-FY25|expense_reporter": {
+   "group": "payments",
+   "label": "Filer-reported Schedule I grants",
+   "limit": "Recipient and resident counts do not show housing retention. Exact named Primavera IRS filer; organization-wide housing/utility cash grants as reported, not Pima subtotal, unique households or cleared receipts. Rental resident figures not new move-ins.",
+   "original": "Schedule I grants reported by filer. Recipient and resident counts do not show housing retention.",
+   "source": "f61f84655b65c4a3bd5d1ec96c3520bee5ccbb7dbee4915d51151b66ae3f7969"
+  },
+  "ORG-AZ-SALA|tucson:TUC-PROP-ROSAC-Q3-20261217|project_partner": {
+   "group": "programs",
+   "label": "The Haven’s listed legal-aid partner",
+   "original": "Legal aid partner named by The Haven",
+   "source": "b6d7c9e0d2c5b09850e62829c3a5fc0af19c19686f068930909acca700351968"
+  },
+  "ORG-AZ-SALT|tucson:TUC-PROP-PIMA-BUILD-MORE-EXPENSE-POSTINGS|named_payee": {
+   "group": "payments",
+   "label": "Vendor in signed expense entries",
+   "limit": "Signed expense entries only. See source record for evidence stage, cohort and limits.",
+   "original": "Named vendor • signed Expense entries only",
+   "source": "7c7b051c65af4edbc2700d5e31bf0c2f624212940fdda575dc05893a566550ce"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:AZ-PROP-ADOH-FY2026-ANNUAL-REGIONAL|named_organization": {
+   "group": "funding",
+   "label": "Listed overnight shelter grantee",
+   "limit": "No award share, provider bed count or exit attribution. Sister José separately named overnight shelter grantee in ADOH FY26 annual report; funding only, no provider-specific share or beds/exits. Does not clear earlier distinct Sister José locator hold.",
+   "original": "Named overnight shelter grantee only. No award share, provider bed count or exit attribution.",
+   "source": "dc7160f95bd4805279dce9e580aa5ad6b8c240083eb259377822ad912bf5c3d0"
+  },
+  "ORG-AZ-SOUTH-TUCSON|tucson:TUC-PROP-HUD-PICTURE-2025-PIMA|named_hud_agency": {
+   "group": "funding",
+   "label": "Housing agency — AZ025",
+   "original": "Housing agency • AZ025",
+   "source": "4042f968644247464d176bb1c22052ef0b5f5a49939b744e1629f746854f3649"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-ERA-TUCSON-PIMA-2021-25|reporting_city": {
+   "group": "payments",
+   "label": "Treasury grantee’s spending report",
+   "limit": "Distinct grantee row; no second award. City of Tucson Treasury grantee row only; distinct County row and SEFA; no payment verification or duplicate award.",
+   "original": "Distinct Treasury grantee row. Spending reports only, no second award.",
+   "source": "3a2d90581a58b32b9c6c12e8a3efc09a9a0ffb1cb4616db9fb4080d79c28d26b"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-HAUS-DRAFT-20260108|reporting_city": {
+   "group": "oversight",
+   "label": "City design-stage record",
+   "limit": "Draft context only, conditional on acceptance. No service guidance. City one-year pilot design context only; January 2026 draft and proposed guarantee. The proposal remains a draft. It provides no service instructions or evidence of lease-up or payment.",
+   "original": "City design only. Conditional on accepting draft context. No service guidance.",
+   "source": "bf72064ff6a5c1cef6a18e4e62ae5007c9c4df3e230db202a2544bc51887dccc"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-HCD-CY2025-ASSISTANCE|reporting_city": {
+   "group": "outcomes",
+   "label": "Household assistance and 100-Acre Wood reporting",
+   "limit": "Dated figures; no retention conclusion. City-reported 2025 program metrics and 100-Acre Wood; reported housing only, separate mixed counts and periods; no deduced retention.",
+   "original": "Issuer of dated household assistance and 100-Acre Wood figures. No retention conclusion.",
+   "source": "718324783731766d29f6b3c693fd78f9d810908d0d348b400b7d097cdad612b5"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-SERI-384448-TPN-042365|reporting_city": {
+   "group": "oversight",
+   "label": "City project reporting",
+   "limit": "No cleared SERI payment asserted. City recovery-plan reporter, not SERI beneficiary. Reported expenses and planned households, not cleared payment or outcomes.",
+   "original": "City project reporter. No SERI cleared payment asserted.",
+   "source": "da5ae014f3a6b6de389c90c18e2b6163fc17c822999a26858848263d65260533"
+  },
+  "ORG-AZ-TUCSON|tucson:tucson:evidence.html#src-101|reporting_city": {
+   "group": "payments",
+   "label": "City program spending report",
+   "limit": "Spending covers both programs. City report; combined Lead Hazard Removal and Healthy Homes spending only; no separate award allocation or cost per completion.",
+   "original": "City program report. Spending covers both programs.",
+   "source": "eab13d6701ecb1fc50ec28bfb8189e2dcd91bc5186c96c356770b95c7bcbf2ca"
+  },
+  "ORG-AZ-TUCSON|tucson:tucson:evidence.html#src-108|award_recipient": {
+   "group": "funding",
+   "label": "Federal grantee",
+   "limit": "Federal outlay only. City of Tucson federal grant AZLHD0515-24; federal outlays through Sep 2026 not recipient cash or City SEFA; no award double count.",
+   "original": "Federal grantee. Federal outlay only.",
+   "source": "347ff8fb28edf59ef7313666928ebd49990848869be8f04b675d0c7818786a94"
+  },
+  "ORG-AZ-TUCSON-IDA|tucson:lariat-village|bond_issuer": {
+   "group": "funding",
+   "label": "Lariat bond issuer listed",
+   "limit": "Issuer only; no developer, manager or paid-beneficiary attribution. Tucson IDA distinct from Pima IDA; issuer only on exact Lariat Village key. Live official publisher paragraph matched retained excerpt and claim on Dec 29. No developer status, draws, construction payment, or occupancy. The online citation may change.",
+   "original": "Named Lariat bond issuer only. No developer, manager or paid-beneficiary attribution.",
+   "source": "db00d72b26f7cc47326093fe2bf9b863047b7f7feb9a95e69e61dd90eac8adf5"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-PIMA-STCER-2026-R1-R2|service_provider": {
+   "group": "contracts",
+   "label": "Basic needs contract and reported transport spending",
+   "limit": "Transport spending only as reported by County. Green Valley Assistance Services, Inc., County two distinct first-round programs. Funding includes separate basic-needs contract target/budget; literal Payments evidence is County-reported TRANSPORT expenditure ONLY, not housing aid, settlement, or housing outcomes. No Step Up role or ride-to-household extrapolation.",
+   "original": "Basic needs contract and County-reported transport spending only",
+   "source": "e8e740fb83eac41d4e0c45d7a6ad0f241b1fb2997c42306aaa64f3969467fdff"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-VALLEY-CSBG-2024-26|contractor": {
+   "group": "contracts",
+   "label": "Signed County CSBG subrecipient",
+   "limit": "Not a payment match. Same exact Valley legal entity, three signed County CSBG ceilings and amendments; budget goals not actual vendor payments, assistance or retention. Do not sum overlapping unrelated program agreements.",
+   "original": "Signed County CSBG subrecipient, not a payment match",
+   "source": "e0bfc8d327b38a50bb3e37fe94f638d70ea0740038625dedc19ca77f4c0e6aa5"
+  },
+  "ORG-AZ-VALLEY|tucson:TUC-PROP-VALLEY-IRS-2023-25|expense_reporter": {
+   "group": "payments",
+   "label": "Vendor and in-kind assistance reporting",
+   "original": "Organization reporting mixed assistance to vendors and in kind",
+   "source": "8b87a1693c42c7220b07d7b1eef91d61cae125edf6fcbc66b2ca727f888bc072"
+  },
+  "ORG-AZ-TOKA|tucson:AZ-PROP-TOKA-APR-FY2024|expenditure_reporter": {
+   "group": "payments",
+   "label": "Recipient-reported spending and veteran housing status",
+   "limit": "Distinct cohort. APR pp.16–17, 29–30 supports recipient expense and reported veteran housing status; 48 narrative vs 47 enrolled unresolved; 44 housed, 9/13 new enrollees, no unique permanent move-ins, recipient payment or retention. All-funder expense and VASH subset not added.",
+   "original": "Recipient-reported program spending and veteran housing status, distinct cohort",
+   "source": "6b70edcd3714ee3e5cf3f6b68ddf1df276f2d825396a9c89c1ba54d2b81d4e61"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-WILLARD-CPF-2022|award_recipient": {
+   "group": "funding",
+   "label": "Federal award recipient",
+   "limit": "Federal outlay only. City UEI X487LACQEQN6; GAO 2022_4464; $800,000 obligation and $688,289.22 cumulative federal outlay. Existing eight apartments, phase I reported complete; no contractor cash, phase II completion or occupancy.",
+   "original": "Federal award recipient; federal outlay only",
+   "source": "276dc37887b5c4f5c07458f9dd9939df91cade24263ed944f43cdd7796a3bbe2"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-AMPHI-CPF-2023|award_recipient": {
+   "group": "funding",
+   "label": "City award recipient and owner",
+   "original": "City award recipient and owner",
+   "source": "13299190ef011a6af9079e0e0024777989203d2bdd6f360536f5936b267e0638"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-SOUTH-10TH-CPF-2024|award_recipient": {
+   "group": "funding",
+   "label": "Federal award recipient",
+   "limit": "Two cumulative reported outlays. City UEI X487LACQEQN6; GAO 2024_5751 / 2024_5758; separate $4m and $850k obligations; cumulative federal outlays $125,443.41 and $615,652.30. Dated planning/funding estimate and 300–400 planned units not delivery or cash.",
+   "original": "Federal award recipient; two cumulative reported outlays",
+   "source": "6f3ec71f79c7df5469699088c821f42ef9f4e5384668aecec4b831e970cb7fe6"
+  },
+  "ORG-AZ-HABITAT-TUC|tucson:TUC-PROP-HABITAT-CPF-PREDEV-2024|award_recipient": {
+   "group": "funding",
+   "label": "Federal award recipient: predevelopment",
+   "original": "Exact federal award recipient, predevelopment",
+   "source": "54fa5ba5d603de40f8e777758bcecdb8d562f7298ee597306104326a0bedc505"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-PROP-AMITY-CPF-2022|environmental_review_entity": {
+   "group": "oversight",
+   "label": "County environmental review / release-request notice",
+   "limit": "Direct federal recipient is Epidaurus. No County funding or payments attributed. See source record for evidence stage, cohort and limits.",
+   "original": "County responsible environmental entity / release-request notice only. Direct federal recipient is Epidaurus; no County funding or payments attributed.",
+   "source": "fbd6fadf233c0322c77ac8bae152023be6b6efc7ed1b3c3dcf57ebf330c651c0"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-PROP-NAC-OSBORN-CPF-2023|award_recipient": {
+   "group": "funding",
+   "label": "Federal award recipient and audited affiliate note holder",
+   "limit": "Provider-reported opening; no traced receipt, fee payment or occupancy. See source record for evidence stage, cohort and limits.",
+   "original": "Exact federal award recipient and audited affiliate note holder; provider-reported opening, no traced receipt, fee payment or occupancy.",
+   "source": "4c7abdca69502db328a1cb1884df83147ba1af0977a488a825ec536915a135f8"
+  },
+  "ORG-AZ-CASS|phoenix:PHX-PROP-CASS-VISTA-COLINA-CPF-2023|award_recipient": {
+   "group": "funding",
+   "label": "Award recipient and FY25 audited expenditure",
+   "limit": "Inventory conflict; no cleared payment or grant-specific outcome. See source record for evidence stage, cohort and limits.",
+   "original": "Exact award recipient and FY25 audited expenditure; inventory conflict, no cleared payment or grant-specific outcome.",
+   "source": "5f273cd75ed0ff2b3a7c792b04cf237212cdcaa53e792fb5eb44ad5d0b9df049"
+  },
+  "ORG-AZ-CASS|phoenix:PHX-PROP-CASS-SENIOR-HAVEN-CPF-2024|award_recipient": {
+   "group": "funding",
+   "label": "Award recipient and separately reported clinic/housing cohort",
+   "limit": "No CPF-specific outcome or outlay tag. See source record for evidence stage, cohort and limits.",
+   "original": "Exact award recipient and separately reported clinic/housing cohort; no CPF-specific outcome, no outlay tag.",
+   "source": "afc0c86ba67ca5fb0ebc6b04ee5531e5c99fa204b0f471b8ff686941e63d5136"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-PROP-UMOM-CPF-2024|award_recipient": {
+   "group": "funding",
+   "label": "Award recipient with separate opening and transitions reporting",
+   "limit": "No CPF/building funding or payment attribution. See source record for evidence stage, cohort and limits.",
+   "original": "Exact award recipient; separately reported opening and transitions; no CPF/building funding or payment attribution.",
+   "source": "235de7e02dbb33e99c17c06d8681443f732aeea61c7ffe7d4343117afa381f4c"
+  },
+  "ORG-AZ-ADOH|shared:AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA|enacted_recipient": {
+   "group": "funding",
+   "label": "Recipient on South Tucson enacted appropriation",
+   "limit": "South Tucson only. See source record for evidence stage, cohort and limits.",
+   "original": "Named recipient on enacted line for South Tucson only.",
+   "source": "eb4b0523a0f13fc7cd4ebf4130e6eea0d73720e84c11acb2fb597fc5c7d241a4"
+  },
+  "ORG-AZ-PHOENIX|shared:AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA|enacted_recipient": {
+   "group": "funding",
+   "label": "Recipient on two distinct City enacted appropriation lines",
+   "limit": "Not pass-through. See source record for evidence stage, cohort and limits.",
+   "original": "Named recipient on two distinct City enacted appropriation lines only; not pass-through.",
+   "source": "2b03b4fdc68d9815eaf409a06fadaa6931a53571e40bd27259f3ddf534af0e89"
+  },
+  "ORG-AZ-TEMPE|shared:AZ-PROP-FY26-CPF-SOUTH-TUCSON-MARICOPA|enacted_recipient": {
+   "group": "funding",
+   "label": "Recipient on FY26 enacted affordable housing line",
+   "limit": "Distinct from earlier two awards. See source record for evidence stage, cohort and limits.",
+   "original": "Named recipient on FY26 enacted affordable housing line only; distinct from earlier two awards.",
+   "source": "5a18309fd2024213edf8785f8762bdbe7e35400147a96b3273f2f123178ded9e"
+  },
+  "ORG-AZ-TUCSON|tucson:project-pub-001|project_jurisdiction": {
+   "group": "oversight",
+   "label": "City HCD project and permit publishing",
+   "limit": "Permit stage only; no finances or occupancy. See source record for evidence stage, cohort and limits.",
+   "original": "City HCD project and City permit publisher; permit stage only, no finances or occupancy.",
+   "source": "b0a97c1874efd6a8b884c29dba8aff71153850c6fa488988a6023b3161a4b42d"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0169|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "c1bab902306404baa5787d867422302196f92baf68833fdca11ec70257fc5207"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0170|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "7238a623496aa20dc3100a139c6ef66b4658b2bc1179ee0ca5a9c354a1766a16"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0199|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "a739f4bc36282d721401a6901804422bf1bb9170a6d781b139d458834e8efe2a"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0201|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "1d788584361cb43614a9b75f75b1a0d0c6eb1e755a55e7a7fe25c1038d386d58"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0214|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "7739db787550f0591a0a96b695c6e9ca1373d8291293ee47dc933ba9c320b56c"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0242|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "dd83692074f348683feb95bb2ea96c4793406d53d41d897e90f78cef09facbbf"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0257|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "6c67c6946721328501ddf8017db2e72a2d0d975797f677d2123f107992314994"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0258|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "fe5eb5c9775ded812fbc6699118c0c02008e8b2f59ebb2e9cff3b9515a5d89b1"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0275|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "bbb014ab7369fdc84509f71f7d58ba3b1326628f2733d00436f8c43681dc1bd9"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0310|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "169cbac75e0be9fe1952959b052c2606fbb1f70110c8615be0c20c53b5913d74"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0311|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "63fcbc30cfa563e5f786e7472d150db5500a000f5d495cd0321109f2614c6e30"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0322|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "f5afc7378197f8c11d24e6c9b432297e8d9b7fa196020d9228b721d2181c389e"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0338|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "e0cbcd1bd03c8fb024dfcc632a75b330c5bc82c0219fa7714a246d2543a6b672"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0341|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "15a5465f8d0213464dc1238be2829f01895d292779369f716521aee8909c0973"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0360|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "ab42e90dd32c4ff8e30c2f76141673236c0913acc44662fe3eb90359a264e936"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0377|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "ec42f5b8d2d819d341f352f6d80186ff40dc579958ec73235722196ab0a4383d"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-FUND-0384|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "29e75f3af24589494c0d222aaf120c04dbb8cde023e5d2d7d587822d7ff8de0e"
+  },
+  "ORG-AZ-PHOENIX|phoenix:phoenix:PHX-CFP-WEB-007|reporting_city": {
+   "group": "oversight",
+   "label": "Reporting city",
+   "original": "Reporting city",
+   "source": "3bf4ab93a9b2a7bf064630894b420eaa45065f890823a76d06c3f73e25e78805"
+  },
+  "ORG-AZ-PHOENIX|phoenix:phoenix:PHX-WEB-042|reporting_city": {
+   "group": "oversight",
+   "label": "Reporting city",
+   "original": "Reporting city",
+   "source": "c2feb19662c9e6bc572a6c90dc8dbb7e4a53d6213b925adbe5dbd5414eb1f9e8"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-043|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "742dd9f164fb4c80471b88526bfe705325110a4110ac07da9e8ac7d1307d7933"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-044|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "1b032780be0bde6e64b60fcb4473c6e023b3398bdd66e733d761cf79037ccde5"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-045|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "c0911c396f7e9678ccb4a0dc0441edbe0b9f44d728e5608a9fe626149b82b429"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-046|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "87434711ec8d324e54f11f05bc617f895e3a5cf68395638dd77c225898bf201a"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-047|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "b8afa2ba8ef85819616b3a11d0c6321d1d34d3d726b7d591e63b2694afac5897"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-048|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "a182f851494afaa69f45ac09abeb5cf4f100e4d329ff1928c625135110354ead"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-049|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "841a88cdf2fa35f475eb59e86ff148421f5b123c47ebb1d0c29a33378841f7fa"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-050|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "b30a06b1abeab082f2102b61e828e46184fc005a8cc2cdbc50a12eb97e5f1c8e"
+  },
+  "ORG-AZ-MARICOPA|phoenix:phoenix:PHX-WEB-051|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "8eb39642122030c969db44b85dc999858b37e62f7cb362529c62a8bfd03b6419"
+  },
+  "ORG-AZ-CPLC|phoenix:phoenix:PHX-WEB-043|named_organization": {
+   "group": "programs",
+   "label": "Development party listed by County",
+   "limit": "Project context only. Maricopa County reports $1.6 million of cumulative spending on Pueblo Apartments. Its plan identifies Chicanos Por La Causa, Inc. as the development party. No amount received by CPLC is established.",
+   "original": "Development party named by County, project context only",
+   "source": "cb9ce3275307485ce821838a2f2be679357d81b61ae3b59a0259527ec73480cc"
+  },
+  "ORG-AZ-CPLC|phoenix:project-pueblo|listed_developer": {
+   "group": "programs",
+   "label": "Development party listed by County",
+   "limit": "Project context only. Maricopa County’s opening announcement reported 140 of 161 apartments occupied at Ascent on Broadway, formerly Pueblo; CPLC named for construction. Snapshot does not isolate eight ARPA apartments or establish retention.",
+   "original": "Development party named by County, project context only",
+   "source": "b52b92819ab7d3e5504c61aacb85f8060f14f44aad37ca46e9e8f4c1a6580351"
+  },
+  "ORG-AZ-MARICOPA|phoenix:project-pueblo|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "867b0b4ad90420024a0c20c2042e4c6a4c0768ba93db027453c684e6c3d0a0a4"
+  },
+  "ORG-AZ-SOUTH-TUCSON|tucson:TUC-PROP-SOUTH-TUCSON-FY25-AUDIT|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "9d2230983570a319888d3d6ba99d69df23ca8005c4b9fa5f21c96d0180067cb4"
+  },
+  "ORG-AZ-COPE|tucson:TUC-D23-HTFQ1-925-24|named_organization": {
+   "group": "funding",
+   "label": "Sequoia grantee listed by ADOH",
+   "original": "Sequoia grantee named by ADOH",
+   "source": "69f57d68eec0ed2f0c81023854741375db9479c807d309745d4bb2363559ffaf"
+  },
+  "ORG-AZ-COPE|tucson:TUC-S5-COPE-SEQUOIA-925-24-SFY26-H1|named_organization": {
+   "group": "funding",
+   "label": "Sequoia grantee listed by ADOH",
+   "original": "Sequoia grantee named by ADOH",
+   "source": "f8c9766e6d371bfa009aff377883ade93dd685e6b17a8babebc9496824787e30"
+  },
+  "ORG-AZ-SAAF|tucson:TUC-S5-SAAF-HOPWA-PY2018-19|service_provider": {
+   "group": "programs",
+   "label": "Housing program sponsor in City reporting",
+   "original": "Housing program sponsor in City reporting",
+   "source": "93fff8e9236fea1634d3626d65732f17f9f17663e0bb9983c72459766a1f09a9"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-S5-MESA-SEFA-FY25|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "a2bda2f44f564ab2d14bcd3e3d5dde2f6a910689e76a8f44ff582f607e121f8a"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:PHX-S5-SCOTTSDALE-SEFA-FY25|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "7449b6a1f10c3673559dda174595e209f5f8749b89bfce37ca55b0b31194bdde"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-S5-TEMPE-SEFA-FY25|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction",
+   "original": "Audited jurisdiction",
+   "source": "59fe1f5b85f927a7472c23a7cae17dcdbc63b68ae01f2f909ffeb0af857e2708"
+  },
+  "ORG-AZ-SCOTTSDALE|phoenix:PHX-S5-SCOTTSDALE-HOUSING-CY2025|reporting_city": {
+   "group": "oversight",
+   "label": "Reporting city",
+   "original": "Reporting city",
+   "source": "4ec501d15cee54abe2542f7367a2431cbdb881406f396d03bb17763909239ea3"
+  },
+  "ORG-AZ-CHANDLER|phoenix:PHX-S5-CHANDLER-HOME-PHA-PY2025|reporting_city": {
+   "group": "oversight",
+   "label": "City and PHA reporting on assistance",
+   "original": "City and PHA reporting on assistance",
+   "source": "019d6ad6ad540843b2176ddcf477c3bff32301209bf12f5f82ad11e735641cb3"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-S5-MESA-HOME-TBRA-FY25|reporting_city": {
+   "group": "oversight",
+   "label": "Reporting city",
+   "original": "Reporting city",
+   "source": "27859ac29ee79fbdb690dc76e2b21a634d555a92df42d95f4133e8a344ff416b"
+  },
+  "ORG-AZ-GILA-RIVER|phoenix:PHX-S5-GRIC-IHBG-OPERATIONS-FY26|tribal_reporter": {
+   "group": "funding",
+   "label": "Tribal IHBG recipient and reporting jurisdiction",
+   "original": "Tribal IHBG recipient and reporting jurisdiction",
+   "source": "a1ba21b107a40109125776280e52e867a42478d8fd82fe88ee2b561b6a5baa4d"
+  },
+  "ORG-AZ-ABC|phoenix:PHX-S5-ABC-SEFA-OUTLAYS-2025|audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient",
+   "original": "Audited recipient",
+   "source": "0553a68df761e179d4523b60208f0236dbf4870ba292b8b5165be5708afa5451"
+  },
+  "ORG-AZ-JUSTA|phoenix:PHX-S5-JUSTA-PLACEMENT-2024-25|service_reporter": {
+   "group": "oversight",
+   "label": "Service reporter",
+   "original": "Service reporter",
+   "source": "8edf98be49f9c2ee00d4d16a05d1f4aee61d32ae1989039b188ea039311df62d"
+  },
+  "ORG-AZ-JUSTA|phoenix:PHX-S5-JUSTA-EXPENSES-2024-25|expense_reporter": {
+   "group": "payments",
+   "label": "Expense reporter",
+   "original": "Expense reporter",
+   "source": "600fef2e95f37b98cd55577196c36d463077e60cb0d4f57537bfba1daaddf246"
+  },
+  "ORG-AZ-PPEP|tucson:TUC-PROP-PPEP-RURAL-ASSISTANCE-2021-23|service_provider": {
+   "group": "programs",
+   "label": "Reported assistance provider",
+   "limit": "County recorded-expense payee is separately qualified. These historical provider-reported assistance measures are separate from later County ledger postings and do not establish bank-cleared payments, permanent move-ins, unduplicated cross-program households or housing retention.",
+   "original": "reported assistance provider; County recorded expense payee separately qualified",
+   "source": "8f2bfb90c1c55f805445ac5b7ce39ceea387c9374971439155c34ec7855167a2"
+  },
+  "ORG-AZ-PPEP|tucson:TUC-PROP-PPEP-COUNTY-LEDGER-FY25-27|named_payee": {
+   "group": "programs",
+   "label": "Reported assistance provider",
+   "limit": "County recorded-expense payee is separately qualified. The entries establish recorded County expenses, not cleared cash, matching assistance to the provider’s earlier reporting cohorts, permanent placements or retention.",
+   "original": "reported assistance provider; County recorded expense payee separately qualified",
+   "source": "33df54f83138ba880b7d2eb502cd53e3da33760572315b98a0e0ed920d3bd4e7"
+  },
+  "ORG-AZ-ISDA|tucson:TUC-PROP-ISDA-AJO-ONE-STOP-FY26-27|contractor": {
+   "group": "contracts",
+   "label": "Signed County service contractor and scoped reporter",
+   "original": "signed County service contractor and scoped reporter",
+   "source": "9eed9fc5c36c01f960b2dca528468c13892dfda23c097abcccbb448708df5dcf"
+  },
+  "ORG-AZ-ISDA|tucson:TUC-PROP-ISDA-AJO-REPAIR-ASSISTANCE-2024-25|contractor": {
+   "group": "contracts",
+   "label": "Signed County service contractor and scoped reporter",
+   "original": "signed County service contractor and scoped reporter",
+   "source": "f7ce3be603e212e927d0dcbd3fb14fa7a8d8e1fb31553f204f13728100a67f71"
+  },
+  "ORG-AZ-TUCSON-IDA|tucson:AZ-PROP-ADOH-SELECTED-PIMA-PAYEE-EX-20261228|named_organization": {
+   "group": "payments",
+   "label": "Payee identified by ADOH",
+   "original": "Named ADOH payee",
+   "source": "28c6b802b810395e8ee473406ffa5c99e92c35c0b5c1c7b262f15a058559a5b0"
+  },
+  "ORG-AZ-SALT-RIVER|shared:AZ-S5-SRPMIC-IHBG-55IT0403680-OUTLAY|named_organization": {
+   "group": "funding",
+   "label": "IHBG award recipient listed",
+   "original": "Named IHBG award recipient",
+   "source": "92dfe18d93b9333ae204894e07aca84da78875e81fe53e50bae0a817de0a4ceb"
+  },
+  "ORG-AZ-PHOENIX|phoenix:phoenix:BELL-07|council_authorizer": {
+   "group": "contracts",
+   "label": "Council authorizer",
+   "original": "Council authorizer",
+   "source": "bdd9216282fd462d382dbc836caa7e7881f03c30de770de611514124ee855a9b"
+  },
+  "ORG-AZ-CPLC|phoenix:phoenix:BELL-07|listed_developer": {
+   "group": "programs",
+   "label": "Listed developer",
+   "original": "Listed developer",
+   "source": "0bc080113f8a798755508f1c390d406117054c159b659a332feb0b1cb8dff6d2"
+  },
+  "ORG-AZ-TUCSON|tucson:tucson:evidence.html#src-081|named_organization": {
+   "group": "outcomes",
+   "label": "Project performance subject in City report",
+   "original": "City-named project performance subject",
+   "source": "c63870ee2d1fe37aac24e80c1b81beaafb9a42e6c6416eaf852671382b5e2c8a"
+  },
+  "ORG-AZ-EPHD|tucson:tucson:evidence.html#src-079|project_reporter": {
+   "group": "oversight",
+   "label": "Portfolio briefing and report subject",
+   "original": "Portfolio briefing and report subject",
+   "source": "109cff1649bd743167977a8a4300506e88ce38e0c51b8cbc455e88737a5ac7de"
+  },
+  "ORG-AZ-FRONTERA-CENTER|tucson:TUC-PROP-LAFRONTERA-PATH-2022-23|service_reporter": {
+   "group": "oversight",
+   "label": "PATH service reporter",
+   "original": "PATH service reporter",
+   "source": "d175b39e4720ad41f1780dbb5620fc07bbfc6c8ead6a84775521a2780c497ecf"
+  },
+  "ORG-AZ-EMERGE|tucson:TUC-PROP-TPCH-FY2021-SCORE-V2|named_organization": {
+   "group": "programs",
+   "label": "Listed project organization",
+   "original": "Named project organization",
+   "source": "9d6e2f864265016b6b0aacfe205c6419568ffeb7c8e8d9c07e232c3662bb2e68"
+  },
+  "ORG-AZ-FRONTERA-CENTER|tucson:TUC-PROP-TPCH-FY2021-SCORE-V2|named_organization": {
+   "group": "programs",
+   "label": "Listed project organization",
+   "original": "Named project organization",
+   "source": "784fd353f107883125ee48da2aff4600e7783c986f70ab1a0f42fd2d74cbbab2"
+  },
+  "ORG-AZ-FHR|tucson:TUC-S6-SILVERWOOD-2025|named_organization": {
+   "group": "programs",
+   "label": "Corporate sponsor and management agent",
+   "original": "Corporate sponsor and management agent",
+   "source": "f41abe15e2a3419d133ac3a6327dd5b5aa3c3505c2e477340c28b021803e4db2"
+  },
+  "ORG-AZ-TMM|tucson:SRC-298|cdbg_activity": {
+   "group": "programs",
+   "label": "CDBG activity — TMM Family Services – HRC",
+   "original": "CDBG activity • TMM Family Services – HRC",
+   "source": "e96d3fb1e344cf12ef3cbf2e3b1d736f504c2e14ad7a54d531cfd5b0a1f2db4b"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:tucson:evidence.html#src-023|cdbg_activity": {
+   "group": "programs",
+   "label": "CDBG activity",
+   "original": "Named CDBG activity",
+   "source": "823cfec57cd9de06737ac18bafbc42fe9b54cedf7395c85198824bb564f96b36"
+  },
+  "ORG-AZ-SISTER-JOSE|tucson:tucson:evidence.html#src-023|cdbg_activity": {
+   "group": "programs",
+   "label": "CDBG activity",
+   "original": "Named CDBG activity",
+   "source": "35fefc254303968fede30feff17465172cc3a63e546d1028e51676ff84bfb560"
+  },
+  "ORG-AZ-CBI|tucson:tucson:evidence.html#src-023|named_organization": {
+   "group": "programs",
+   "label": "Organization listed for ESG shelter activity",
+   "original": "Named in ESG shelter activity",
+   "source": "9d0dc1aa380987e74899ad0c7b9ffca1c53866f85eb90a3c0a4071a41847fe9f"
+  },
+  "ORG-AZ-ARM|phoenix:PHX-S6-ARM-SCHOLAR|listed_developer": {
+   "group": "programs",
+   "label": "Co-developer",
+   "limit": "Separate historical fee. Retain the approved developer fee scope only for Payments. Save the Family reports property occupancy. Do not infer A.R.M. operated the housing.",
+   "original": "Co-developer • separate historical fee",
+   "source": "8c5fc1bc090f4dc46cddab3811355002d5c943bac46b41df040371a41e66127b"
+  },
+  "ORG-AZ-MAG|phoenix:PHX-S6-MAG-202512|project_reporter": {
+   "group": "oversight",
+   "label": "Regional compiler",
+   "original": "Regional compiler",
+   "source": "243d014e2458768164c601dec900d13075312cf3dc243c6983c31e61b8a60665"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-S6-VMS-AZ004-AZ033|reporting_jurisdiction": {
+   "group": "oversight",
+   "label": "Reporting jurisdiction",
+   "original": "Reporting jurisdiction",
+   "source": "3f27f326be4bec653ff939fc52fc0a1fe33a28b541b1c596f09438e8bdc8b7d0"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-S6-VMS-AZ004-AZ033|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency",
+   "original": "Voucher agency",
+   "source": "a97d0e03bde64e44b4fc24454e676a85eafa677bdc849b5637fd822666d4ff6d"
+  },
+  "ORG-AZ-PRIMAVERA|tucson:SRC-298|named_organization": {
+   "group": "programs",
+   "label": "Listed historical project organization",
+   "original": "Named organization • historical project",
+   "source": "67efa725c7f2b2ecc8e999f723ad443d94aaf3779fab254939c78f6832f2772f"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-P26-PIMA-HPG-10433-FY14-23|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited reporting jurisdiction",
+   "original": "Audited reporting jurisdiction",
+   "source": "f1cee4bfee6bd35b3e348c080550d32715e6d46920aa40fcd12b3b425707555f"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-P26-PIMA-REPAIR-GEOGRAPHY-20230703|reporting_county": {
+   "group": "oversight",
+   "label": "Reporting county",
+   "original": "Reporting county",
+   "source": "ec0c796d61e83defe1629259c139e01a1d96be29d058bf5e488ea07bd42f154f"
+  },
+  "ORG-AZ-TOKA|tucson:TUC-P27-TOKA-APR-FY2026|service_reporter": {
+   "group": "oversight",
+   "label": "Program reporter and construction partner",
+   "original": "Program reporter and construction partner",
+   "source": "3cfc71bc44e78b4b69b7650017b0096d68b4f14dfd08fd1eb85735940fbce5cd"
+  },
+  "ORG-AZ-SOLARI|shared:AZ-S7-H2O-YH240041|contractor": {
+   "group": "programs",
+   "label": "H2O program administrator",
+   "original": "H2O program administrator",
+   "source": "f38c5e5f1031c3fba71355db6456feb93588cc10449e4ffd4ad778a10581cebc"
+  },
+  "ORG-AZ-SOLARI|shared:AZ-S7-H2O-FFY25|named_organization": {
+   "group": "programs",
+   "label": "Eligibility administration",
+   "original": "Eligibility administration",
+   "source": "002e2b49b8b5c0310991c84e4ce3cc8f210a875da364c598e31096c16c628351"
+  },
+  "ORG-AZ-TUCSON|shared:AZ-S7-H2O-FFY25|project_partner": {
+   "group": "programs",
+   "label": "Voucher transition process",
+   "original": "Voucher transition process",
+   "source": "c948001472fe1577ac4f333dd74b4f390fed44232fce788a82265eb20591ee75"
+  },
+  "ORG-AZ-CBI|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "86b707e4eafa62cf0572befd5ee7a8b1c7c94b4e7e6dfdd5f44444cb645ac38d"
+  },
+  "ORG-AZ-CCS|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "c3ec1e759ec69b20ae46acdcfb8f905213955a0862fe20610919d05913db67f2"
+  },
+  "ORG-AZ-COPA|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "c439f26250c00c5dd70eebd39521f38d47a50bf710383232d8865d0493d978f1"
+  },
+  "ORG-AZ-CPLC|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "abe99b2c47b6b86e73a9e35319d7dd070cbda6329787cb1a8fc91c464fe06427"
+  },
+  "ORG-AZ-LEAF|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "90ede1292523462b805832e9ab993822d7cf243212625695fd6dc0d4e38cec94"
+  },
+  "ORG-AZ-PRIMAVERA|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "89fc32e88c78adbb15584921a3c3ede2ecad102853687402d944b13124e3386d"
+  },
+  "ORG-AZ-TUCSON|shared:AZ-S7-H2O-NETWORK-20261217|named_organization": {
+   "group": "programs",
+   "label": "H2O provider listing",
+   "original": "Listed H2O provider",
+   "source": "aab63e8b21d7fca52f90b5a461cc568cef6776111afaba86746c8c8bf77e15da"
+  },
+  "ORG-AZ-ABC|shared:AZ-S7-H2O-ABC-SHA|contractor": {
+   "group": "programs",
+   "label": "Statewide housing administrator",
+   "original": "Statewide housing administrator",
+   "source": "dd99f84f6f92081b88c85d1f9f4c887f4949c3e2e3781d0716df6b17be75f96e"
+  },
+  "ORG-AZ-PHOENIX|phoenix:phoenix:PHX-WEB-031|reporting_city": {
+   "group": "outcomes",
+   "label": "City shelter transition reporting",
+   "original": "City shelter transitions",
+   "source": "dea17f8bd1f18b016594bb0c4210dae2289cd74c56dda3912afd127cd4d9b9ec"
+  },
+  "ORG-AZ-TCAA|phoenix:PHX-S8-TCAA-RRH-20261201|service_provider": {
+   "group": "programs",
+   "label": "Rapid rehousing program",
+   "original": "Rapid rehousing program",
+   "source": "9c810b3429841d285a7bf3751cc18e5fe4c787dc5f2599de81d5e836b3926cda"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-S8-AZ031-VMS-FY25|voucher_agency": {
+   "group": "programs",
+   "label": "Tempe Housing Authority — AZ031",
+   "original": "Tempe Housing Authority • AZ031",
+   "source": "0bd3a0278eb26662ccb2c8e8f8bb43de0067d7c8f77cf9dc15fdde1015ff2096"
+  },
+  "ORG-AZ-KEYS|phoenix:PHX-S8-KEYS-202506|service_reporter": {
+   "group": "oversight",
+   "label": "Prevention and diversion reporter",
+   "original": "Prevention and diversion reporter",
+   "source": "d8e48a087f8382758f86e6bf8937587f45abb624107ffecea8a892008041c56f"
+  },
+  "ORG-AZ-NAC|phoenix:PHX-S8-NAC-HOMEBASE-PY22|service_provider": {
+   "group": "programs",
+   "label": "HomeBase navigation support",
+   "original": "HomeBase navigation support",
+   "source": "7a95dc2ad8a959b5c85c02d50da393ef1e4f82bf755c78232c92a29c9cccf3fb"
+  },
+  "ORG-AZ-MAG|phoenix:PHX-S8-MAG-COC-FY24-FY25|audited_recipient": {
+   "group": "funding",
+   "label": "Direct HUD recipient (14.267)",
+   "original": "Direct HUD recipient • 14.267",
+   "source": "223fa8e6a39ae430400a18bbf3edd29dc3a93a569b230dc298cafb5a3318dca7"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-S8-UMOM-FY24-FY25|audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient and consolidated program reporting",
+   "original": "Audited recipient and consolidated program reporter",
+   "source": "680ee882464540b9ef227839f098f2aaf93d3da569a7290d93bd26c44be47ade"
+  },
+  "ORG-AZ-PIMA|tucson:TUC-P29-PIMA-HOUSING-FUNDS-FY26-DRAFT|budget_reporter": {
+   "group": "oversight",
+   "label": "County budget and draft expenses",
+   "original": "County budget and draft expense reporting",
+   "source": "b07eaed559d6213df1998edbdfd2616294403067a4d29b21eb1a6cf6ba47db48"
+  },
+  "ORG-AZ-GLENDALE|shared:AZ-S9-HCV-202609|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ003",
+   "original": "Voucher agency • AZ003",
+   "source": "ecd2e9710c17f2b790a8eeab79b0198262d400a34781d39b3f39bb9224ddc6f1"
+  },
+  "ORG-AZ-MESA|shared:AZ-S9-HCV-202609|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ005",
+   "original": "Voucher agency • AZ005",
+   "source": "5fbbc19a8e70ff61f2f796d976f5dbcef67d799a830b175049f52d7240b7b611"
+  },
+  "ORG-AZ-PHOENIX|shared:AZ-S9-HCV-202609|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ001",
+   "original": "Voucher agency • AZ001",
+   "source": "e6b371f68a13b0b2c0691c8cc65be79b3057cc0ca535f7a3df8c1630753d043d"
+  },
+  "ORG-AZ-TUCSON|shared:AZ-S9-HCV-202609|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ004",
+   "original": "Voucher agency • AZ004",
+   "source": "29270f78a5d5d47b5de6543b97e31fb28205283f82d89a986d3fe9ce1293f7f6"
+  },
+  "ORG-AZ-CHANDLER|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ028",
+   "original": "Voucher agency • AZ028",
+   "source": "c0de674d4c18f580f39532d662fb1de30f01551fa50f46e31fd3733cfa04a5a4"
+  },
+  "ORG-AZ-GLENDALE|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ003",
+   "original": "Voucher agency • AZ003",
+   "source": "2acabe651b31cea251fd6c0ae0cdae4436f2d159bfdcf8b904242091870c8b54"
+  },
+  "ORG-AZ-MESA|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ005",
+   "original": "Voucher agency • AZ005",
+   "source": "ceded18b6fe8748a3697d52c77a4c3da56879f4a8a58ce9a6c4a69a876342742"
+  },
+  "ORG-AZ-PHOENIX|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ001",
+   "original": "Voucher agency • AZ001",
+   "source": "3666dfbd9dc58b17f563798f315d43ccb0fc5d69ee17bb4f1b1355eae2bc532d"
+  },
+  "ORG-AZ-SCOTTSDALE|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ032",
+   "original": "Voucher agency • AZ032",
+   "source": "1f9febef482a6dbe2a023e68c3a45906af3e63cf700087d2aea834ad7d2bac25"
+  },
+  "ORG-AZ-SOUTH-TUCSON|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ025",
+   "original": "Voucher agency • AZ025",
+   "source": "a3157a7b25cbcd77e2942f12ae29669abebd854ec71712b59ab2e83eb9b126be"
+  },
+  "ORG-AZ-TEMPE|shared:AZ-S9-VMS-CY2025|voucher_agency": {
+   "group": "programs",
+   "label": "Voucher agency — AZ031",
+   "original": "Voucher agency • AZ031",
+   "source": "3c503d4419655674a75e42716731813827fdc24892c3f238006268db50d6ad82"
+  },
+  "ORG-AZ-TUCSON|tucson:S9-PH-TUCSON|project_reporter": {
+   "group": "oversight",
+   "label": "Public housing project reporting — AZ004",
+   "original": "Public housing project reporting • AZ004",
+   "source": "3a69082523c8e8c9db10beace3d058e8703cdb565be86c6932186ab72d267339"
+  },
+  "ORG-AZ-PHOENIX|phoenix:S9-PH-PHOENIX|project_reporter": {
+   "group": "oversight",
+   "label": "Public housing project reporting — AZ001",
+   "original": "Public housing project reporting • AZ001",
+   "source": "ee7344f89562471cf79f8b396b29ee5ee681462fd9cbf315b0d3b40c88e9e1a2"
+  },
+  "ORG-AZ-SOUTH-TUCSON|tucson:S9-PH-SOUTH-TUCSON|project_reporter": {
+   "group": "oversight",
+   "label": "Public housing project reporting — AZ025",
+   "original": "Public housing project reporting • AZ025",
+   "source": "75ab5a5b3218eec051c47389ccd35a329ced7216e2fe538b3837bc7cef2bf051"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-S9-ACFR-HOUSING-FY25|audited_jurisdiction": {
+   "group": "oversight",
+   "label": "Audited jurisdiction — Phoenix",
+   "original": "Audited jurisdiction • Phoenix",
+   "source": "423e281b7857620b84e3f1e3f9c9ae9531eaedfa367abbec7f4c666239ab7ac6"
+  },
+  "ORG-AZ-PHOENIX|phoenix:PHX-S9-HOUSING-ACCESS-2021-26|reporting_city": {
+   "group": "outcomes",
+   "label": "City housing access reporting",
+   "original": "City reporting on housing access",
+   "source": "5a6213fe9c257c9f8f88ed881fba76a0baaa367815e3d4b309c79b243e3b1f1e"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-S10-FRY-PBRA-2025|named_organization": {
+   "group": "programs",
+   "label": "City-owned project",
+   "original": "City-owned project",
+   "source": "ac1e3d2fadae78481ff819fcbbee87e28561325828add6acd0ad4e3cd8276254"
+  },
+  "ORG-AZ-TUCSON|tucson:TUC-PROP-CIC-ERA-2020-22|council_authorizer": {
+   "group": "contracts",
+   "label": "Council approval",
+   "original": "Council approval",
+   "source": "df71a771bc7956855be68989230c1ca346768e44e422f387a4b551983923be4c"
+  },
+  "ORG-AZ-MESA|phoenix:PHX-P35-MESA-SUNAIRE-2026|reporting_city": {
+   "group": "oversight",
+   "label": "City cost estimates",
+   "original": "City cost estimates",
+   "source": "a42052cce51674cf6a1edd96079b3c63c4dc9a78796031eb591426c9f95f3bd4"
+  },
+  "ORG-AZ-GILBERT|phoenix:PHX-P35-GILBERT-AZCEND-NAS-FY25|reporting_jurisdiction": {
+   "group": "oversight",
+   "label": "Town program report",
+   "original": "Town program report",
+   "source": "760c6e98c6b2fc4bc5d893d2c19658cec45a8cb02d449b423305a605502e821d"
+  },
+  "ORG-AZ-AZCEND|phoenix:PHX-P35-GILBERT-AZCEND-NAS-FY25|service_provider": {
+   "group": "programs",
+   "label": "Neighborhood Assistance Services",
+   "original": "Neighborhood Assistance Services",
+   "source": "adfcf07889aefd1a3a878d1a6b1ee423cc5b1241946ffd1a48639a2452247a56"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-P35-TEMPE-HOPE-RESOLUTIONS|reporting_city": {
+   "group": "oversight",
+   "label": "Weekly outreach report",
+   "original": "Weekly outreach report",
+   "source": "65220b721646ea177ed03961ed82eaa31610f2414cf1e61d2d7edea3ff12cccf"
+  },
+  "ORG-AZ-TEMPE|phoenix:PHX-P35-TEMPE-SHELTER-TRANSITIONS|reporting_city": {
+   "group": "outcomes",
+   "label": "Shelter move-out reporting",
+   "original": "Shelter move-out report",
+   "source": "73875b7601f5cfa977a648222e321279ec58dca604b7dd00b89c5998f1109c35"
+  },
+  "ORG-AZ-DES|shared:AZ-P36-DES-DV-SFY25|named_organization": {
+   "group": "funding",
+   "label": "State funding administrator",
+   "original": "State funding administrator",
+   "source": "dd50f9c84332d9f6cb757465cc67b9db1783661815c8e509a3fb19d61068111b"
+  },
+  "ORG-AZ-COPE|tucson:TUC-S12-COPE-SEQUOIA-FY25|audited_reporter": {
+   "group": "oversight",
+   "label": "Audited reporter",
+   "original": "Audited reporter",
+   "source": "c1ef4031ced7739cb3710365ea2ccded40db8aaa9355b4fa918079945bcceb56"
+  },
+  "ORG-AZ-COMPASS|tucson:TUC-S12-COMPASS-COUNTY-FY25|audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient",
+   "original": "Audited recipient",
+   "source": "9582f22232a7c418d5e682b60897cc39484e45ea0746040444c0feb44e4f5962"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-S12-OPCS-RENT-CY25|expense_reporter": {
+   "group": "payments",
+   "label": "Expense reporter",
+   "original": "Expense reporter",
+   "source": "3e2e025d374be1d08138287d075938f030112ee9f5fab1789a105ec639c85dd4"
+  },
+  "ORG-AZ-OPCS|tucson:TUC-S12-OPCS-VA-CY25|audited_recipient": {
+   "group": "payments",
+   "label": "Audited recipient",
+   "original": "Audited recipient",
+   "source": "7e71d1cd367aaf2224eb58651f45f418c37e19229180c732dc1ef5bb051df9a9"
+  },
+  "ORG-AZ-LEAF|phoenix:PHX-S12-LEAF-MAR-RRH-20261201|service_provider": {
+   "group": "programs",
+   "label": "Service provider",
+   "limit": "Solari names A New Leaf in the organization filter and the MAR rapid rehousing row. The outcome evidence applies only to this project.",
+   "original": "Service provider",
+   "source": "4b0b8fdf3258cd074b637c2a77445c254b9f38235496386d8c4a98b3da8076b3"
+  },
+  "ORG-AZ-CASS|phoenix:PHX-S12-CASS-COC-RRH-20261201|service_provider": {
+   "group": "programs",
+   "label": "Service provider",
+   "original": "Service provider",
+   "source": "7ac648b5587ddefd1bd9e27f1e9f48d097cd28fa77877bab7888ccbb05e944e9"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-S12-UMOM-RRH-20261201|service_provider": {
+   "group": "programs",
+   "label": "Service provider",
+   "original": "Service provider",
+   "source": "b97e2ec56e5ba895c9f03f52e6e115b666be6b107e90092a2c724710f356d29b"
+  },
+  "ORG-AZ-UMOM|phoenix:PHX-S12-UMOM-IMPACT-FY26|service_reporter": {
+   "group": "oversight",
+   "label": "Service reporter",
+   "original": "Service reporter",
+   "source": "1dad2117cf143225a47042dea1ec736cefd5ed1915f1b226cb20398896571fc9"
+  }
+ }
+}

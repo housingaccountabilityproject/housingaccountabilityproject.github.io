@@ -99,7 +99,7 @@ def render_phoenix_link(text, content):
     # Remove only the separator owned by this renderer, preserving original markup.
     text = text.replace('</a> </p><p class="muted">Projects, funding',
                         '</a></p><p class="muted">Projects, funding', 1)
-    marker = 'href="/search.html"'
+    marker = 'data-filter="phoenix"'
     start = text.index(marker)
     end = text.index('</a>', start) + len('</a>')
     return text[:end] + ' ' + content['fragments']['edition-link'] + text[end:]

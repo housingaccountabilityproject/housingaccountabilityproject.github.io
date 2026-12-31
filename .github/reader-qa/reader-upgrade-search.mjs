@@ -624,8 +624,19 @@ try {
             await checkPage(page,subset,n);
           }
         }
+        // With all record types selected, More filters exposes all three secondary fields.
+        const secondary=page.locator('#more-filters select:visible');
+        assert.equal(await secondary.count(),0);
         await page.locator('#more-filters summary').click();
+        assert.deepEqual(await secondary.evaluateAll(els=>els.map(el=>el.id)),['facet','stage','subject']);
+        for (const [type,visible] of [['Funding','stage'],['Questions','subject'],['Projects','']]) {
+          await page.locator('#type').selectOption(type);
+          assert.equal(await page.locator('#stagewrap').isVisible(),visible==='stage');
+          assert.equal(await page.locator('#subjectwrap').isVisible(),visible==='subject');
+          assert.equal(await page.locator('#q').inputValue(),term);
+        }
         for (const id of ['#stagewrap','#subjectwrap']) assert(await page.locator(id).isHidden());
+        await page.locator('#type').selectOption('');
         if(scope==='tucson'){
           await page.locator('#type').selectOption('Projects');
           for(const query of ['Emery Park Place','PO2400004774','TC-MDP-0324-00271']){
