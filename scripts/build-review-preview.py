@@ -36,7 +36,14 @@ for f in files:
  for e in list(doc.xpath('//script[@defer]')):
   del e.attrib['defer'];e.getparent().remove(e);doc.xpath('//body')[0].append(e)
  for e in doc.xpath('//img[@src]|//link[@rel="icon"]'):
-  key='src' if e.tag=='img' else 'href';p=(f.parent/e.get(key)).resolve()
+  key='src' if e.tag=='img' else 'href'
+  value=e.get(key)
+  # A self-contained PNG is already embedded, not a filesystem path.
+  if value.startswith('data:image/png;base64,'):
+   if not base64.b64decode(value.split(',',1)[1],validate=True).startswith(b'\x89PNG\r\n\x1a\n'):
+    raise ValueError(f'Invalid embedded PNG in {rel}')
+   continue
+  p=(f.parent/value).resolve()
   if p.is_file():e.set(key,'data:'+mimetypes.guess_type(p.name)[0]+';base64,'+base64.b64encode(p.read_bytes()).decode())
  shim=html.Element('script');shim.text='''
 const currentPath=PATH;
