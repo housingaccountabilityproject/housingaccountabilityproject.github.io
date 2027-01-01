@@ -87,7 +87,11 @@ try{
    }else {
     assert.equal(await page.locator('.lead a').first().getAttribute('href'),'2026-12-28-maricopa-cdbg-audit.html');
     assert.equal(await page.locator('.landing-reading article').first().locator('h3 a').getAttribute('href'),'2026-12-28-phoenix-rio-fresco.html');
-    assert.match(await page.locator('.lead').textContent(),/target, not verified completion/);
+    const update='Maricopa County set December 31, 2026 as its target to correct the reporting errors. HAP hasn’t verified completion.';
+    const audit=await page.locator('.lead').textContent();
+    assert.equal(audit.split(update).length,3,'Phoenix teaser and expanded context');
+    assert.doesNotMatch(audit,/target, not verified completion|year-end correction target approaching/);
+    assert(audit.includes('$2,975,127')&&audit.includes('$766,648'));
    }
    const old=scope==='tucson'?'tucson-house':'approved-nov19-02';
    await page.getByRole('link',{name:/Earlier dated story/}).click();
@@ -101,12 +105,29 @@ try{
    assert.equal(await questions.locator('details.story-sources').count(),3);
    assert.deepEqual(await questions.locator('h3 a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),scope==='tucson'
     ? ['questions-records.html#q-005','questions-records.html#q-007','questions-records.html#q-020']
-    : ['phoenix/records.html#question-overview-03','phoenix/records.html#question-overview-04','phoenix/records.html#question-bell-06']);
+    : ['phoenix/questions.html#need-question-overview-03','phoenix/questions.html#need-question-overview-04','phoenix/questions.html#need-question-bell-06']);
+   if(scope==='phoenix'){
+    const previous=['phoenix/records.html#question-overview-03','phoenix/records.html#question-overview-04','phoenix/records.html#question-bell-06'];
+    for(const [i,href] of previous.entries()){
+     const disclosure=questions.nth(i).locator('details.story-sources');
+     await disclosure.locator('summary').press('Enter');
+     const evidence=disclosure.getByRole('link',{name:'Phoenix evidence record',exact:true});
+     assert(await evidence.isVisible());
+     assert.equal(await evidence.getAttribute('href'),href);
+     await disclosure.locator('summary').press('Enter');
+    }
+   }
    assert.equal((await page.request.get(base+'/watch-'+scope+'.html')).status(),404);
    await page.goto(base+'/archive-'+scope+'.html');await overflow(page);
    await checkBrand(page,standard,'archive-'+scope+'.html',width);mastheads.push('archive-'+scope+'.html');
    const catalog=data.filter(r=>r.scope===scope||r.regionalScopes?.includes(scope));
-   assert.equal(catalog.length,scope==='tucson'?390:121);
+   const januaryKeys=['FQ-035',...['038','039','040'].map(n=>'tucson:questions-records.html#q-'+n)];
+   const additions=catalog.filter(row=>januaryKeys.includes(row.key));
+   assert.deepEqual(additions.map(row=>row.key),scope==='tucson'?januaryKeys:[]);
+   assert(additions.every(row=>row.category==='questions' && row.scope==='tucson'));
+   assert.equal(catalog.length-additions.length,scope==='tucson'?390:121);
+   assert.equal(catalog.length,scope==='tucson'?394:121);
+   assert.equal(catalog.filter(row=>row.category==='questions').length,scope==='tucson'?27:13);
    assert.equal(await page.locator('.archive-group').count(),0);
    assert.equal(await page.locator('[data-record-key]').count(),scope==='tucson'?34:0);
    await page.locator('[data-filter="'+scope+'"]').press('Enter');

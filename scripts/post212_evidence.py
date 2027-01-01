@@ -216,7 +216,9 @@ def validate_registry(registry, rows):
 def question_projection(result, records):
     t = approved()
     for f, digest in t['questionPages'].items():
-        assert sha256((ROOT/f).read_bytes()).hexdigest() == digest, 'Question page changed'
+        from january_search import baseline, verify_page
+        assert sha256(baseline(f)).hexdigest() == digest, 'Original question page changed'
+        verify_page(f)
     index = t['questionIndex']
     assert len(index) == 7
     for key in index:

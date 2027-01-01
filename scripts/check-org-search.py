@@ -25,6 +25,12 @@ FEATURE_ARTICLES = {
     '2026-12-28-maricopa-cdbg-audit.html',
     '2026-12-28-phoenix-rio-fresco.html',
 }
+JANUARY_BASE = 'b0971b92af96830dba3160354674e3f6f48ef363'
+JANUARY_ROUTES = ('point-in-time.html', 'december-evidence.html')
+JANUARY_EXCLUSIONS = (
+    'scripts/build-january.py', 'scripts/january_questions.py', 'scripts/january_placements.py',
+    'scripts/january_search.py', 'scripts/january_regions.py',
+)
 TEST_EXPECTATION_BASE = 'f5935cd29716452c9db5691669b9dab13aa69d09'
 HOMEPAGE_RELEASE_BASE = '1c9d6146757bc03c358cdfb01c7f260b46a82264'
 HOMEPAGE_RELEASE_PATHS = {
@@ -75,6 +81,36 @@ def canonical(content):
     nodes = html.fromstring(content).xpath('//link[@rel="canonical"]/@href')
     assert len(nodes) == 1, 'Missing or duplicate canonical'
     return nodes[0]
+
+
+def january_inventory(root, output, rows, historical_config):
+    """Verify the frozen inventory first, then the two additions and five build exclusions."""
+    previous = lambda name: subprocess.check_output(['git', 'show', JANUARY_BASE + ':' + name], cwd=root)
+    original_map = previous('sitemap.xml')
+    original_urls = locs(original_map)
+    assert len(original_urls) == 39 == len(rows) - 1
+    assert set(original_urls) == {r['canonical'] for r in rows}, 'Migration inventory changed before January'
+    marker = f'  <url>\n    <loc>{ORIGIN}/tucson.html</loc>\n  </url>\n'.encode()
+    assert original_map.count(marker) == 1
+    addition = b''.join(f'  <url>\n    <loc>{ORIGIN}/{name}</loc>\n  </url>\n'.encode() for name in JANUARY_ROUTES)
+    expected_map = original_map.replace(marker, addition + marker)
+    for tree in (root, output):
+        assert (tree / 'sitemap.xml').read_bytes() == expected_map, 'Unexpected January sitemap delta'
+    additions = []
+    for name in JANUARY_ROUTES:
+        url = ORIGIN + '/' + name
+        assert canonical(previous(name)) == url, ('Historical canonical changed', name)
+        assert canonical((root / name).read_bytes()) == url, ('January canonical mismatch', name)
+        assert (output / name).read_bytes() == (root / name).read_bytes(), ('Built January page differs', name)
+        additions.append({'file': name, 'canonical': url})
+    assert previous('_config.yml') == historical_config, 'Protected historical config changed'
+    expected_config = historical_config + b''.join(f'  - {name}\n'.encode() for name in JANUARY_EXCLUSIONS)
+    assert (root / '_config.yml').read_bytes() == expected_config, 'Unexpected January Pages configuration'
+    for name in JANUARY_EXCLUSIONS:
+        assert (root / name).is_file(), ('Missing build module', name)
+        if output != root:
+            assert not (output / name).exists(), ('Build script in production output', name)
+    return additions
 
 
 def check_retired_routes(output):
@@ -172,6 +208,7 @@ def main():
         assert canonical((ROOT / name).read_bytes()) == expected_url, ('Feature source canonical', name)
         assert canonical((output / name).read_bytes()) == expected_url, ('Feature output canonical', name)
         rows.append({'file': name, 'canonical': expected_url})
+    rows.extend(january_inventory(ROOT, output, rows, original('_config.yml')))
     canonical_urls = {r['canonical'] for r in rows}
     # Only the Phoenix compatibility entry shares another page's canonical.
     assert len(canonical_urls) == len(rows) - 1 == len(new_urls)
@@ -192,9 +229,11 @@ def main():
             assert atom_feed_legacy_bytes(ROOT) == original(name), 'Protected historical feed changed'
             assert (output / name).read_bytes() == (ROOT / name).read_bytes(), 'Built Atom successor differs from source'
             continue
+        if name == '_config.yml':
+            # january_inventory checked both the historical bytes and the exact successor.
+            continue
         assert (ROOT / name).read_bytes() == original(name), ('Protected source changed', name)
-        if name != '_config.yml':
-            assert (output / name).read_bytes() == original(name), ('Protected output changed', name)
+        assert (output / name).read_bytes() == original(name), ('Protected output changed', name)
     allowed = (set(transition['files']) | set(transition['added']) | {MANIFEST} |
                verified_test_expectation_paths() | verified_homepage_release_paths() | release_paths)
     # verify_release verified history through the HUD merge for its descendants.
@@ -213,7 +252,7 @@ def main():
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS {report["scope"]}: {len(new_urls)} current sitemap paths, {len(canonical_urls)} .org canonicals, '
-          'sitemap/canonical agreement, robots directive, exact Atom successor and unchanged verification/config/CNAME.')
+          'sitemap/canonical agreement, robots directive, exact Atom/config successors and unchanged verification/CNAME.')
     print('PASS six archive redirects, both Watchlists and Classic Search retired, custom 404 recovery and no retired links.')
 
 

@@ -724,6 +724,14 @@ assert after.xpath('//div[@class="home-actions"]/a[last()]/@href') == ['about.ht
 assert after.xpath('//div[@class="home-actions"]/a[position()<3]/@href') == ['tucson.html', 'phoenix.html']
 assert baseline['homepage']['actions'] == after.xpath('//div[@class="home-actions"]/a//text()')
 
+# One parse per immutable input during this inventory pass. Preserve duplicate
+# detection as well as the separate generated-fragment checks.
+from functools import lru_cache
+@lru_cache(maxsize=None)
+def fragment_counts(path):
+    return Counter(html.parse(str(path)).xpath('//@id'))
+
+
 def destination(path, href):
     url = urlsplit(urljoin(SITE + path, href))
     if url.netloc != urlsplit(SITE).netloc:
@@ -733,8 +741,8 @@ def destination(path, href):
         target += 'index.html'
     assert (ROOT / target).is_file(), ('Missing route', path, href)
     if url.fragment and target.endswith('.html') and not is_approved_library_filter(path, href):
-        anchors = html.parse(str(ROOT / target)).xpath('//*[@id=$id]', id=unquote(url.fragment))
-        assert len(anchors) == 1 or (not anchors and resolves_generated_fragment(ROOT, ROOT / target, unquote(url.fragment))), ('Missing deep link', path, href)
+        anchors = fragment_counts(ROOT / target)[unquote(url.fragment)]
+        assert anchors == 1 or (not anchors and resolves_generated_fragment(ROOT, ROOT / target, unquote(url.fragment))), ('Missing deep link', path, href)
     return target
 
 inventory = {'baseline': BASE, 'routes': [], 'records': [], 'preservedFiles': len(protected)}
@@ -770,6 +778,16 @@ for route in baseline['routes']:
             assert provenance[0] not in doc.xpath('//a/@href'), ('Obsolete URL is still actionable', path)
             expected_citations -= obsolete
         if path == 'updates/2026-11-14-arizona-housing-research.html':
+            # This single href is the complete change to the dated snapshot since #219.
+            snapshot = subprocess.check_output(['git', 'show', 'b0971b92af96830dba3160354674e3f6f48ef363:' + path], cwd=ROOT)
+            old_notice = 'https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers'
+            city_pdf = 'https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-22-amazon-flats-fonsi-rrof-002.pdf#page=1'
+            assert snapshot.count(old_notice.encode()) == 1 and old_notice in expected_citations
+            assert (ROOT / path).read_bytes() == snapshot.replace(old_notice.encode(), city_pdf.encode())
+            assert doc.xpath('//a[@href=$url]/text()', url=city_pdf) == ['Voucher notice']
+            assert old_notice not in doc.xpath('//a/@href')
+            expected_citations.remove(old_notice)
+            expected_citations.add(city_pdf)
             old_marcos = 'https://apps-secure.phoenix.gov/PublicRecordsSearch/Home/RenderPDF/?id=pxSNQY4yCkHvqMME51RAcXse72ojIrrrhcRojVBu1mY%3D#page=36'
             new_marcos = 'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2025/3-26-25%20Formal%20Minutes%20Final.pdf#page=36'
             assert old_marcos in expected_citations, 'Missing earlier Marcos citation'
@@ -818,7 +836,16 @@ original_keys = Counter(record['key'] for record in original_records)
 pchip_previous_catalog = json.loads(pchip_preserved_bytes('data/category-search.json'))['records']
 funding_records = json.loads((ROOT / '_data/tucson_funding.json').read_text())['records']
 funding_keys = Counter('tucson:funding-explorer.html#' + r['id'].lower() for r in funding_records)
-assert Counter(record['key'] for record in api['CATALOG']) == funding_keys + Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
+january_base = 'b0971b92af96830dba3160354674e3f6f48ef363'
+january_keys = ['FQ-035', *['tucson:questions-records.html#q-' + n for n in ('038','039','040')]]
+previous_catalog = json.loads(subprocess.check_output(
+    ['git','show',january_base+':data/category-search.json'],cwd=ROOT))['records']
+assert len(previous_catalog) == 508
+expected_keys = [r['key'] for r in previous_catalog]
+assert expected_keys[255:257] == ['phoenix:PHX-WEB-051','tucson:funding-explorer.html#fund-pub-028']
+expected_keys[256:256] = january_keys
+assert [r['key'] for r in api['CATALOG']] == expected_keys
+assert Counter(record['key'] for record in api['CATALOG']) == Counter(january_keys) + funding_keys + Counter(record['key'] for record in pchip_previous_catalog) + Counter(['tucson:research-updates.html#pchip-qa-2026-11-24',
  'tucson:evidence.html#src-126', 'tucson:evidence.html#src-127',
  'tucson:research-updates.html#pima-rural-csbg-faq-2026-12-02',
  'phoenix:PHX-HCV-001', 'tucson:arizona-housing-research-2026-11-14',
@@ -890,10 +917,19 @@ for record in api['CATALOG']:
         else:
             assert matches == 1, (region, record['key'], matches)
             coverage['search'] += 1
-        assert len(doc.xpath('//*[@data-record-key=$key]', key=record['key'])) == 1, record['key']
+        historic = doc.xpath('//*[@data-record-key=$key]', key=record['key'])
+        if record['key'] in january_keys:
+            assert not historic and region == 'tucson' and record['category']=='questions'
+            assert url == ('questions-records.html', 'FQ-035' if record['id']=='FQ-035' else record['id'].lower())
+            node, = html.parse(str(ROOT/url[0])).xpath('//*[@id=$anchor]',anchor=url[1])
+            card, = node.xpath('ancestor-or-self::article[@data-reader-id]')
+            assert card.get('data-reader-id') == record['id'].replace('FQ-', 'Q-')
+            assert card.get('id') == card.get('data-reader-id').lower()
+        else:
+            assert len(historic) == 1, record['key']
 
-assert coverage == {'search':509,'library':2}
-print('PASS exact regional destinations, 509 Search placements and two Library survey exceptions.')
+assert coverage == {'search':509 + len(january_keys),'library':2}
+print('PASS exact regional destinations, 509 earlier and four additional Search placements, two Library survey exceptions.')
 # All six featured questions now live directly on the editions. Compare their
 # dates, text, qualifications and destinations with the last published Watchlists.
 for region in api['REGIONS']:
@@ -902,7 +938,28 @@ for region in api['REGIONS']:
     old = html.fromstring(subprocess.check_output(
         ['git', 'show', '729d6fefbd0c96830f6094c8d19bbdc4b29be88c:' + retired], cwd=ROOT))
     edition = html.parse(str(ROOT / (region + '.html')))
-    cards = edition.xpath('//section[contains(@class,"landing-watch")]//article')
+    # Check the last watchlist and its successor independently. The January
+    # heading points to the full question, with the old record retained too.
+    published = html.fromstring(subprocess.check_output(
+        ['git','show',january_base+':'+region+'.html'],cwd=ROOT).decode())
+    watch = '//section[contains(@class,"landing-watch")]//article'
+    cards = published.xpath(watch)
+    live_cards = edition.xpath(watch)
+    assert [c.get('data-story') for c in live_cards] == [c.get('data-story') for c in cards]
+    questions = json.loads((ROOT/'_data/january-questions.json').read_text())
+    featured = [5,7,20] if region=='tucson' else [26,27,37]
+    for prior, card, n in zip(cards, live_cards, featured, strict=True):
+        q = questions['Q-%03d'%n]
+        old_href, = prior.xpath('.//h3/a/@href')
+        assert old_href in card.xpath('.//a/@href')
+        assert card.xpath('./h3/a/@href') == [q['path']]
+        assert card.xpath('./h3/a/text()') == [q['title']+' →']
+        assert card.xpath('./p[@class="meta"]/text()') == [q['id']+' · '+region.title()]
+        disclosure, = card.xpath('./details[@class="story-sources"]')
+        assert disclosure.xpath('./summary/text()') == ['Evidence and next question']
+        assert card.xpath('./p[2]/text()') == [q['paragraphs'][0]]
+        assert all(text in disclosure.text_content() for text in [*q['paragraphs'][1:], q['gap']])
+        assert disclosure.xpath('.//a/@href') == [url.lstrip('/') for _,url in q['links']] + ([old_href] if region=='phoenix' else [])
     rows = old.xpath('//div[@class="watch-row"]')
     assert len(cards) == len(rows) == 3, region
     for card, row in zip(cards, rows):
@@ -962,5 +1019,5 @@ if '--inventory' in sys.argv:
     path = Path(sys.argv[sys.argv.index('--inventory') + 1])
     path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + '\n')
 print(f'PASS {len(inventory["routes"])} original routes, {sum(len(r["ids"]) for r in inventory["routes"])} current fragments in those routes, {len(inventory["records"])} research records; destinations, dates, citations and approved research changes enumerated; other original research bytes preserved.')
-print('PASS five deterministic editorial views; six preserved questions and one-entry lead/archive/watch placement; published-only excerpts and qualifications; statewide branding and approved illustration metadata.')
+print('PASS five deterministic editorial views; six historical questions and six January successors and one-entry lead/archive/watch placement; published-only excerpts and qualifications; statewide branding and approved illustration metadata.')
 print('Records by region/category:', dict(Counter((r['scope'], r['category']) for r in api['CATALOG'])))

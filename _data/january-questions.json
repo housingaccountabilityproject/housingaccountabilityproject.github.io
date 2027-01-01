@@ -1,0 +1,1532 @@
+{
+  "Q-001": {
+    "id": "Q-001",
+    "region": "Tucson",
+    "legacy": "Q-001",
+    "alias": "",
+    "path": "questions-records.html#q-001",
+    "group": "cdbg",
+    "status": "Original point answered",
+    "date": "January 1, 2027",
+    "period": "PY2024",
+    "years": [
+      2024,
+      2025
+    ],
+    "title": "Does Tucson’s $5,418,132 CDBG subtotal already include program income?",
+    "paragraphs": [
+      "Yes. The $5,068,664 grant plus $349,468 in program income equals $5,418,132. Counting that income again would overstate the subtotal."
+    ],
+    "gapLabel": "What we can conclude",
+    "gap": "Yes for this subtotal. Carryover is separate. The spending difference is addressed in Q-007.",
+    "context": [],
+    "notes": [
+      "PY2024 CAPER p. 13, Table 3 and p. 149, PR-26 lines 2, 5 and 45. Line 45 calculates the planning and administration cap base."
+    ],
+    "links": [
+      [
+        "2024 CAPER",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf"
+      ]
+    ]
+  },
+  "Q-002": {
+    "id": "Q-002",
+    "region": "Tucson",
+    "legacy": "Q-002",
+    "alias": "",
+    "path": "questions-records.html#q-002",
+    "group": "home",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "PY2024",
+    "years": [
+      2024,
+      2025
+    ],
+    "title": "Did Tucson have $2,668,840 in HOME cash left to spend?",
+    "paragraphs": [
+      "The PY2024 report shows $3,148,083 in resources and $479,243 spent. The rounded difference is $2,668,840. It is not a current cash balance."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The next draft separately shows $373,430.46 recaptured less $65,866.33 applied, leaving $307,564.13 to carry forward. What was obligated or restricted at each year-end?",
+    "context": [],
+    "notes": [
+      "PY2024 CAPER p. 13; PY2025 draft CR-50. Do not use a later year to close this one."
+    ],
+    "links": [
+      [
+        "2024 CAPER",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf"
+      ],
+      [
+        "Draft",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/public-comment-draft/new-folder/py2025-caper-public-comment-draft.pdf"
+      ]
+    ]
+  },
+  "Q-003": {
+    "id": "Q-003",
+    "region": "Tucson",
+    "legacy": "Q-003",
+    "alias": "",
+    "path": "questions-records.html#q-003",
+    "group": "home",
+    "status": "Still open",
+    "date": "January 1, 2027",
+    "period": "PY2024 and PY2025 draft",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "title": "Why does Tucson report four homebuyer households in one place and zero in another?",
+    "paragraphs": [
+      "The PY2024 narrative says four households received assistance. The performance table lists 32 planned and zero actual. The next year’s draft reports 12, a separate period."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Compare the program definitions, reporting dates and households included in each PY2024 measure. Do not use the 12 to reconcile the four.",
+    "context": [],
+    "notes": [
+      "PY2024 highlights and CR-05 outcome table; PY2025 draft p. 3."
+    ],
+    "links": [
+      [
+        "2024 CAPER",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf"
+      ],
+      [
+        "Draft",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/public-comment-draft/new-folder/py2025-caper-public-comment-draft.pdf"
+      ]
+    ]
+  },
+  "Q-004": {
+    "id": "Q-004",
+    "region": "Tucson",
+    "legacy": "Q-004",
+    "alias": "",
+    "path": "questions-records.html#q-004",
+    "group": "esg",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "PY2024",
+    "years": [
+      2024,
+      2025
+    ],
+    "title": "Was Tucson’s rapid-rehousing target 30 people or 30 households?",
+    "paragraphs": [
+      "The plan uses both 30 people and 30 households. A separate target of 10 households combines prevention and rapid rehousing. The City reports 18 households assisted."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Clarify the comparable target. The $48,734 draw is a financial record, not a denominator or a cost per household.",
+    "context": [],
+    "notes": [
+      "PY2024 action plan, goals and project description; CAPER PR-91 and accomplishments."
+    ],
+    "links": [
+      [
+        "Action plan",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/plans/city-of-tucson_pima-county-py24-annual-action-plan.pdf"
+      ],
+      [
+        "2024 CAPER",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf"
+      ]
+    ]
+  },
+  "Q-005": {
+    "id": "Q-005",
+    "region": "Tucson",
+    "legacy": "Q-005",
+    "alias": "",
+    "path": "questions-records.html#q-005",
+    "group": "caper",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "PY2025 draft · November 2026 acknowledgment",
+    "years": [
+      2025,
+      2026
+    ],
+    "title": "What’s still missing from Tucson’s housing report?",
+    "paragraphs": [
+      "The public draft includes three of 15 main tables. Tucson reserved the other 12 for the final report, including results, program income and households served.",
+      "The draft contains the HOME match summary, labor hours and Section 3 activities. It says a separate HOPWA report will be attached. On January 1, the City still listed the 2025 report as a draft and 2024 as its latest published CAPER."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The final report, attachments and HUD’s receipt or review. The public listing alone cannot tell us whether the City filed.",
+    "context": [
+      "<h4>Records-request status</h4>",
+      "<p>HUD acknowledged HAP’s records request in November 2026. That does not confirm HUD received Tucson’s final report. HAP has not verified the final report or supporting schedules.</p>"
+    ],
+    "notes": [
+      "PY2025 CAPER draft pp. 3–7 and Tables 14–15. HUD’s acknowledgment of HAP’s request is not proof the City filed."
+    ],
+    "links": [
+      [
+        "City draft, pp. 3–7",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/public-comment-draft/new-folder/py2025-caper-public-comment-draft.pdf#page=3"
+      ],
+      [
+        "City reports",
+        "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/Documents/Reports"
+      ],
+      [
+        "Records request",
+        "/questions-records.html#record-request"
+      ]
+    ]
+  },
+  "Q-006": {
+    "id": "Q-006",
+    "region": "Tucson",
+    "legacy": "Q-006",
+    "alias": "",
+    "path": "questions-records.html#q-006",
+    "group": "cdbg",
+    "status": "Original point answered",
+    "date": "January 1, 2027",
+    "period": "2026 council action",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "Which projects received money after Tucson’s $1.5 million CDBG transfer?",
+    "paragraphs": [
+      "On October 6, 2026, the Council approved shifting $1.5 million from community facilities and improvements to affordable rental and homeowner housing. The vote did not increase Tucson’s CDBG allocation.",
+      "The facilities budget fell from $2,238,524 to $738,524. Housing rose from $992,410 to $2,492,410. Together they still total $3,230,934."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which projects received commitments or payments? Check the HUD submission, accounting entries and draws.",
+    "context": [],
+    "notes": [
+      "Resolution 24188, Exhibit A §3, Projects 3 and 4. Decision verified; follow-through remains open."
+    ],
+    "links": [
+      [
+        "Council minutes",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1960&type=minutes&doctype=2"
+      ],
+      [
+        "Resolution",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/RESOLUTION%2024188.pdf?meetingId=1960&documentType=Minutes&itemId=80670&publishId=206197&isSection=false"
+      ],
+      [
+        "Exhibit A",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/EXHIBIT%20A%20TO%20RESOLUTION%2024188.pdf?meetingId=1960&documentType=Minutes&itemId=80670&publishId=206198&isSection=false"
+      ]
+    ]
+  },
+  "Q-007": {
+    "id": "Q-007",
+    "region": "Tucson",
+    "legacy": "Q-007",
+    "alias": "",
+    "path": "questions-records.html#q-007",
+    "group": "cdbg",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "PY2024",
+    "years": [
+      2024,
+      2025
+    ],
+    "title": "Why do Tucson’s CDBG figures differ?",
+    "paragraphs": [
+      "Tucson’s corrected PR-26 adds up to $4,717,936.37. The City’s narrative says $3,433,346.66. It notes a draw after year-end but doesn’t explain the $1,284,589.71 difference.",
+      "The corrected PR-26 combines $4,021,038.14 in other disbursements with $696,898.23 for planning and administration. The $102,106.09 correction affects the public services cap, not total expenditures. Coronavirus relief is separate."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The dates, amounts and activity codes behind each regular CDBG figure, including the draw after June 30, 2025. The difference is not evidence of missing money.",
+    "context": [],
+    "notes": [
+      "CAPER PDF pp. 13, 148–149. $4,021,038.14 + $696,898.23 = $4,717,936.37. The Single Audit p. 3 uses another accounting measure."
+    ],
+    "links": [
+      [
+        "Narrative, p. 13",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf#page=13"
+      ],
+      [
+        "Correction and totals, pp. 148–149",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf#page=148"
+      ]
+    ]
+  },
+  "Q-008": {
+    "id": "Q-008",
+    "region": "Tucson",
+    "legacy": "Q-008",
+    "alias": "",
+    "path": "questions-records.html#q-008",
+    "group": "caper",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "PY2025 draft",
+    "years": [
+      2025,
+      2026
+    ],
+    "title": "How many homes were newly built, rehabilitated and occupied?",
+    "paragraphs": [
+      "Tucson’s draft calls 378 units newly constructed. Yet the Casa del Pueblo permit describes renovating 96 existing apartments. The five project names appear to match 22 HOME-designated units on a schedule covering work in progress or homes built but not yet occupied.",
+      "Page 26 also highlights 483 units, 105 more than page 3. The draft does not reconcile the two lists. The difference is not evidence of 105 more completed homes."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How many were new homes, how many were renovations, and how many households moved in? The 22 are funding designations, not extra units. Verify each project by ID before reporting a completed total.",
+    "context": [
+      "<p>Five developments: Lariat Village 120, Casa del Pueblo 96, Shasta 100, Elstone II 3 and Amazon Flats 59. The draft’s corresponding HOME designations are 4, 11, 2, 3 and 2. A designation is not a move-in.</p>"
+    ],
+    "notes": [
+      "CR-05 p. 3 and CR-50 p. 26: 120 + 96 + 100 + 3 + 59 versus 4 + 11 + 2 + 3 + 2. Five projects only, not all nine activities. Casa del Pueblo TC-COM-1224-02366 is marked complete. The Elstone and Ellstone II names still need a project ID match."
+    ],
+    "links": [
+      [
+        "Draft",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/public-comment-draft/new-folder/py2025-caper-public-comment-draft.pdf"
+      ],
+      [
+        "Casa del Pueblo permit",
+        "https://pro.tucsonaz.gov/permitdetails/TC-COM-1224-02366/"
+      ],
+      [
+        "Amazon Flats permit",
+        "https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/"
+      ]
+    ]
+  },
+  "Q-009": {
+    "id": "Q-009",
+    "region": "Tucson",
+    "legacy": "Q-009",
+    "alias": "",
+    "path": "questions-records.html#q-009",
+    "group": "pbv",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "December 2026 inspections and conversion",
+    "years": [
+      2025,
+      2026
+    ],
+    "title": "Do the voucher announcements mean apartments are available?",
+    "paragraphs": [
+      "The records do not confirm vacancies. Amazon Flats had partial inspection passes on December 31, 2026. The Craycroft and Lee Street voucher conversion closed December 18. Neither event establishes that applications are open."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Check signed voucher contracts, vacancies and referral rules. Amazon Flats has 59 units in the building record and 58 in the development record. The 30-unit Amazon Motel conversion is separate.",
+    "context": [],
+    "notes": [
+      "Dec. 30 electrical clearance canceled; Dec. 31 mechanical, framing and electrical intermediate partial passes. The original SRC-065 link returned HTTP 404. On January 1, HAP matched the City’s December 22, 2025 notice, p. 1, to its archived text. It proposed 39 project-based vouchers and $500,000 in HOME funds for 59 apartments."
+    ],
+    "links": [
+      [
+        "Amazon Flats permit",
+        "https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/"
+      ],
+      [
+        "Development plan",
+        "https://pro.tucsonaz.gov/permitdetails/TD-DEV-0625-00157/"
+      ],
+      [
+        "RAD data",
+        "https://www.radresource.net/fcgen.cfm?p1=fp&RequestTimeout=3000"
+      ],
+      [
+        "HAP · Prior notice",
+        "/evidence.html#src-065"
+      ]
+    ]
+  },
+  "Q-010": {
+    "id": "Q-010",
+    "region": "Tucson",
+    "legacy": "Q-010",
+    "alias": "",
+    "path": "questions-records.html#q-010",
+    "group": "hcv",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "July 2025–June 2026",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "title": "How much did the housing authority pay for City and County vouchers?",
+    "paragraphs": [
+      "For July 2025 through June 2026, Tucson’s housing authority reported $49,539,339 paid for City vouchers and $9,161,950 for County vouchers, or $58,701,289 in total. The report describes $920,490 as both reserves and an operating surplus."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Reconcile the two unaudited carryover labels with restricted balances and actual receipts. The prior year’s $62,789,037 audit figure is not FY2026 cash.",
+    "context": [],
+    "notes": [
+      "Oct. 20 PHA report pp. 1–2. $614,215 + $306,275 = $920,490. No added spending claim."
+    ],
+    "links": [
+      [
+        "Housing authority",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/MAYOR%20AND%20COUNCIL%20COMMUNICATION_%20PHA_OCT20-26-19.pdf?meetingId=1987&documentType=Agenda&itemId=80473&publishId=206278&isSection=False"
+      ],
+      [
+        "2025 Single Audit",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/bsd/documents/finance-documents/city-of-tucson-fy2025-single-audit-final.pdf"
+      ]
+    ]
+  },
+  "Q-011": {
+    "id": "Q-011",
+    "region": "Tucson",
+    "legacy": "Q-011",
+    "alias": "",
+    "path": "questions-records.html#q-011",
+    "group": "home",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "PY2024 and PY2025 draft",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "title": "How do HOME matching credits carry forward?",
+    "paragraphs": [
+      "The draft starts with the prior report’s $19,161,281, adds $206,520 and deducts $112,242, leaving $19,255,559 in match credit. That is not cash available for new awards. HUD’s FY2024 match reduction supports a 12.5% rate for that year."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which contributions qualify, and what restrictions apply? Matching credits, program income and spendable cash are different measures.",
+    "context": [],
+    "notes": [
+      "Both CAPERs, Table 5. The carryforward arithmetic reconciles; not a final eligibility determination. FY2024 rate: retained SRC-114, row 24. Program-year figures are draft, not final."
+    ],
+    "links": [
+      [
+        "2024 CAPER",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/caper/2024-consolidated-annual-performance-and-evaluation-report-caper.pdf"
+      ],
+      [
+        "Draft",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/public-comment-draft/new-folder/py2025-caper-public-comment-draft.pdf"
+      ],
+      [
+        "HAP · Match",
+        "/evidence.html#src-114"
+      ]
+    ]
+  },
+  "Q-012": {
+    "id": "Q-012",
+    "region": "Tucson",
+    "legacy": "Q-012",
+    "alias": "",
+    "path": "questions-records.html#q-012",
+    "group": "cdbg home esg hopwa",
+    "status": "Original point answered",
+    "date": "January 1, 2027",
+    "period": "Federal FY2026 · City FY2027",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "How much was allocated, and what was actually received?",
+    "paragraphs": [
+      "HUD and Tucson’s plan agree on $9,613,482.81 for federal FY2026 across CDBG, HOME, ESG and HOPWA. The four federal obligations match those allocations. HOME covers the consortium. The $700,000 forecast for program income is separate."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How much did each program receive, commit or spend? The $700,000 forecast includes $200,000 for CDBG and $500,000 for HOME.",
+    "context": [],
+    "notes": [
+      "FY26 HUD workbook row 41; local annual plan. $4,962,047 + $3,061,840.81 + $448,998 + $1,140,597. City FY2027 / PY2026, July 2026 through June 2027. HAP’s Jan. 1 grant review: September 23–24 federal actions, FY26 period 12. The individual award links have not all been reverified."
+    ],
+    "links": [
+      [
+        "HUD grants",
+        "https://www.hud.gov/sites/dfiles/CPD/documents/FY2026-Formula-Allocations-All-Grantees.xlsx"
+      ],
+      [
+        "City plan",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/plans/cd/fy2026-py25-hud-annual-action-plan.pdf"
+      ]
+    ]
+  },
+  "Q-013": {
+    "id": "Q-013",
+    "region": "Tucson",
+    "legacy": "Q-013",
+    "alias": "",
+    "path": "questions-records.html#q-013",
+    "group": "bonds",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "December 2026",
+    "years": [
+      2026
+    ],
+    "title": "How much bond financing reached Craycroft and Lee Street?",
+    "paragraphs": [
+      "The state allocation and Tucson’s authorization cover the same financing of up to $10 million. The December 18 voucher conversion is a separate event. HAP has not verified the bond closing documents or the proceeds.",
+      "A separate Pima County grant of $500,000 is not bond financing. The County approval does not establish receipt."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What do the dated bond closing statement and funds transfer records show about the amount issued and the net proceeds?",
+    "context": [],
+    "notes": [
+      "Arizona Finance Authority p. 4, BX260130022. Compare the Oct. 7 schedule and Resolution 24206. The later tracker’s publication date and any closing proceeds remain unverified. County PO2600037631, December 8 meeting summary p. 9, item 6. Grant and cap are separate."
+    ],
+    "links": [
+      [
+        "AFA index",
+        "https://afa.az.gov/pabcap"
+      ],
+      [
+        "October tracker",
+        "https://afa.az.gov/sites/default/files/users/user21/2026%20Volume%20Cap%20Tracking%2010.7.2026.pdf"
+      ],
+      [
+        "Resolution 24206",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/RESOLUTION%2024206.pdf?meetingId=1962&documentType=1&itemId=80698&publishId=207080&isSection=false"
+      ],
+      [
+        "RAD data",
+        "https://www.radresource.net/fcgen.cfm?p1=fp&RequestTimeout=3000"
+      ],
+      [
+        "County project records",
+        "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects"
+      ]
+    ]
+  },
+  "Q-014": {
+    "id": "Q-014",
+    "region": "Tucson",
+    "legacy": "Q-014",
+    "alias": "",
+    "path": "questions-records.html#q-014",
+    "group": "coc",
+    "status": "Original point answered",
+    "date": "January 1, 2027",
+    "period": "FY2026 · December 28, 2026 filing",
+    "years": [
+      2026
+    ],
+    "title": "How much of the $22,827,346 request did HUD award?",
+    "paragraphs": [
+      "The September 28 priority listing shows a $22,827,346 Tucson–Pima request for FY2026 Continuum of Care funding, including renewals. HUD’s December 28 request for a Supreme Court stay is not an award decision.",
+      "TPCH later described reopening Tier 2 for nine projects from four partners. The original request is not necessarily the final list."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Compare final project awards with the submission. The January 4 response deadline is not a ruling or a payment date.",
+    "context": [],
+    "notes": [
+      "Priority listing p. 36. Supreme Court docket 26A921, checked January 1, 2027."
+    ],
+    "links": [
+      [
+        "CoC priority list",
+        "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf"
+      ],
+      [
+        "Court docket",
+        "https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html"
+      ],
+      [
+        "Local competition",
+        "https://tpch.net/fy26nofo/"
+      ],
+      [
+        "Court timeline",
+        "/hud-coc-funding-court-tracker.html#latest-record-check"
+      ]
+    ]
+  },
+  "Q-015": {
+    "id": "Q-015",
+    "region": "Tucson",
+    "legacy": "Q-015",
+    "alias": "",
+    "path": "questions-records.html#q-015",
+    "group": "pbv hcv",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "December 18, 2026 conversion",
+    "years": [
+      2026
+    ],
+    "title": "What closed at Craycroft and Lee Street, and what work remains?",
+    "paragraphs": [
+      "HUD’s Rental Assistance Demonstration file now lists December 18, 2026 as the closing date for conversion to project-based vouchers for 82 homes. El Pueblo describes renovating 74 apartments and eight duplex units. Closing does not mean the work is finished or that homes are available."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What assistance terms were signed, and what work is complete? The plans include a new clubhouse. Clarify what the federal new-construction field covers and why the slides show 124 versus 85 bedrooms and two costs.",
+    "context": [],
+    "notes": [
+      "Property Detail row 120, AZ004600113, columns G, I, L and P. The November snapshot predates closing. El Pueblo presentation pp. 12 and 31."
+    ],
+    "links": [
+      [
+        "RAD data",
+        "https://www.radresource.net/fcgen.cfm?p1=fp&RequestTimeout=3000"
+      ],
+      [
+        "Developer",
+        "https://www.elpueblohousing.org/home/craycrofttowers"
+      ],
+      [
+        "El Pueblo slides",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf"
+      ]
+    ]
+  },
+  "Q-016": {
+    "id": "Q-016",
+    "region": "Tucson",
+    "legacy": "Q-016",
+    "alias": "",
+    "path": "questions-records.html#q-016",
+    "group": "pbv hcv",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "October 2026 memo",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "How many El Portal households have actually received the planned voucher assistance?",
+    "paragraphs": [
+      "Tucson’s 2026 plan allows up to 120 project-based vouchers. Its revenue projection assumes 181 voucher units across two phases. The 41 summer placements in existing apartments do not establish use of the planned vouchers. The November 17 operating policies are not a placement count.",
+      "The projected $1.15 million in additional annual rental revenue assumes both phases. It is not an amount already collected."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Verify HUD approvals, signed contracts and dated assisted-household totals. Keep Fry’s 48 City-reported versus 47 HUD-assisted units separate from the new voucher count.",
+    "context": [],
+    "notes": [
+      "October 30 memo pp. 1–2, City newsletter and Fry record. See also the Tucson story."
+    ],
+    "links": [
+      [
+        "City memo",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/2026/nov-2026/el-portal-operating-policies-cehd-memo-10.30.26.pdf"
+      ],
+      [
+        "City newsletter",
+        "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/42a9889"
+      ],
+      [
+        "HAP · Fry",
+        "/tucson.html#T1"
+      ]
+    ]
+  },
+  "Q-017": {
+    "id": "Q-017",
+    "region": "Tucson",
+    "legacy": "Q-017",
+    "alias": "",
+    "path": "questions-records.html#q-017",
+    "group": "coc",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "June 2024–June 2026 · separate groups",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "title": "Who was included in Housing First’s exit and return rates?",
+    "paragraphs": [
+      "Of 44 people who left Tucson’s Housing First project, eight were excluded and 21 of the remaining 36 exited to permanent housing (58.3%). Seven of 43 people in a different, earlier group returned within a year (16.3%)."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What destinations did the eight exclusions represent? The two groups cover different periods. Filling 26 openings through coordinated entry does not measure retention.",
+    "context": [],
+    "notes": [
+      "TPCH Data Back Up row 7. Exits July 1, 2025–June 1, 2026; returns for prior exits June 1, 2024–June 1, 2025."
+    ],
+    "links": [
+      [
+        "TPCH scorecard",
+        "https://tpch.net/wp-content/uploads/TPCH-FY-2026-CoC-Performance-Score-Card-Final-7.13.26.xlsx"
+      ],
+      [
+        "Scoring rules",
+        "https://tpch.net/wp-content/uploads/TPCH-FY-2026-NOFO-Competition-Overview-Instructions-and-Process-v1.pdf"
+      ]
+    ]
+  },
+  "Q-018": {
+    "id": "Q-018",
+    "region": "Tucson",
+    "legacy": "Q-018",
+    "alias": "",
+    "path": "questions-records.html#q-018",
+    "group": "projects",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "November 5, 2026 presentation",
+    "years": [
+      2026
+    ],
+    "title": "Why does El Pueblo’s project table add up to 590.8 instead of 593.5?",
+    "paragraphs": [
+      "Some rows omit the scale. If the figures use the same units, replacing Tucson House’s 201 with 201.2 and Craycroft’s 33.9 with 34.7 from the detail slides gives 591.8. That still leaves 1.7 unexplained."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which units, estimates and dates govern the total? This check is not an official correction or evidence of an overrun. The 1,326 homes include projects at different stages, including rehabilitation.",
+    "context": [],
+    "notes": [
+      "November 5 EPHD presentation: pipeline p. 12 and project detail slides. Separate from the preservation bond request. See pp. 22 and 31. The printed figures may use different rounding or definitions."
+    ],
+    "links": [
+      [
+        "El Pueblo slides",
+        "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf"
+      ]
+    ]
+  },
+  "Q-019": {
+    "id": "Q-019",
+    "region": "Tucson",
+    "legacy": "Q-019",
+    "alias": "",
+    "path": "questions-records.html#q-019",
+    "group": "coc",
+    "status": "Original point answered",
+    "date": "January 1, 2027",
+    "period": "September 2026–August 2027",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "How does Tucson’s Housing First proposal compare with its existing grant?",
+    "paragraphs": [
+      "HUD committed $4,706,481 under the existing Tucson Housing First award for September 2026 through August 2027. The next funding proposal would retain $3,485,762 and make $1,220,719 available to other projects. These amounts are not additional grants."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How much did HUD ultimately award in the new competition, and what service capacity did it support? A federal obligation is not proof of a payment.",
+    "context": [],
+    "notes": [
+      "Priority listing p. 17. $3,485,762 + $1,220,719 = $4,706,481. Housing First PSH · AZ0267L9T012501."
+    ],
+    "links": [
+      [
+        "CoC priority list",
+        "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf"
+      ],
+      [
+        "Court docket",
+        "https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html"
+      ],
+      [
+        "Existing HUD award",
+        "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0267L9T012501_086/"
+      ],
+      [
+        "Court timeline",
+        "/hud-coc-funding-court-tracker.html#latest-record-check"
+      ]
+    ]
+  },
+  "Q-020": {
+    "id": "Q-020",
+    "region": "Tucson",
+    "legacy": "Q-020",
+    "alias": "",
+    "path": "questions-records.html#q-020",
+    "group": "coc",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "September 28, 2026 priority list",
+    "years": [
+      2026
+    ],
+    "title": "Which project kept its funding?",
+    "paragraphs": [
+      "The board decided against reallocating one project’s funds after the agency documented spending despite a payment-system lockout. The application doesn’t name it. SAAF’s reallocation was a separate decision.",
+      "The September 28 priority list names SAAF’s AVP-RRH grant AZ0268D9T012501. SAAF was notified July 2, 2026. The board reallocated $792,695 for underspending and directed SAAF to voluntarily reallocate the remaining $792,694 because renewal space was limited. Two transitional housing proposals, SAAF ($792,694) and Endeavors ($792,695), total the same $1,585,389. That match does not establish a direct transfer or final award."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The name of the project locked out of HUD’s payment system, and final award and implementation records for the proposed reallocations.",
+    "context": [],
+    "notes": [
+      "Priority listing p. 8; application pp. 44, 172. Distinguish the involuntary share and voluntary remainder. SAAF AVP-RRH AZ0268D9T012501. Existing SAAF award signed May 14 for October 2026 through September 2027, $1,585,389. This is not the next award."
+    ],
+    "links": [
+      [
+        "Lockout, p. 44",
+        "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Consolidated-Application-APPROVED.pdf#page=44"
+      ],
+      [
+        "SAAF, p. 8",
+        "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=8"
+      ],
+      [
+        "Proposals, p. 172",
+        "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Consolidated-Application-APPROVED.pdf#page=172"
+      ],
+      [
+        "SAAF base award",
+        "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ0268D9T012501_086/"
+      ]
+    ]
+  },
+  "Q-021": {
+    "id": "Q-021",
+    "region": "Tucson",
+    "legacy": "county-questions-fy27-q1",
+    "alias": "",
+    "path": "questions-records.html#q-021",
+    "group": "county",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "July–September 2026 · County FY2027 Q1",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "How did Pima County calculate its housing assistance averages?",
+    "paragraphs": [
+      "Pima County’s revised July–September 2026 report counts 98 rapid-rehousing households: 33 new and 65 carried over. The reported $348,785 divided by 98 gives $3,559.03, not the printed $3,290.42. For CDBG-funded home repair and weatherization, $207,436 divided by 91 gives $2,279.52, not $2,280.52."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which costs, dates and household counts did the County use? Dividing $348,785 by 106 gives the printed average after rounding. That is a calculation, not evidence that 106 households were served. The two differences do not establish misuse.",
+    "context": [
+      "<p>The six categories total $2,486,511. The revised table totals 928, up from 925 in the original. Category counts may overlap. They are not verified unique households or new move-ins.</p>",
+      "<details><summary>Check all six averages</summary><p>US dollars per reported household. The two highlighted rows do not reproduce.</p><table><thead><tr><th>Program</th><th>Printed</th><th>Recalculated</th></tr></thead><tbody><tr><td>Rapid rehousing</td><td>3,290.42</td><td>3,559.03</td></tr><tr><td>Repair · CDBG</td><td>2,280.52</td><td>2,279.52</td></tr><tr><td>Repair · County share</td><td>7,403.00</td><td>7,403.00</td></tr><tr><td>Rent</td><td>3,394.99</td><td>3,394.99</td></tr><tr><td>Utilities</td><td>1,002.57</td><td>1,002.57</td></tr><tr><td>Mortgage</td><td>2,320.92</td><td>2,320.92</td></tr><tr><td>Total</td><td>2,679.43</td><td>2,679.43</td></tr></tbody></table></details>"
+    ],
+    "notes": [
+      "One Pima FY27 Q1, Nov. 5, 2026, Table 2 and p. 3. The archived table listed 95. The revised table agrees with the narrative count of 98."
+    ],
+    "links": [
+      [
+        "Revised County memo",
+        "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189"
+      ],
+      [
+        "Original County memo",
+        "/docs/reports/one-pima-fy2027-q1-original.pdf"
+      ],
+      [
+        "County report history",
+        "/research-updates.html#one-pima-fy27-q1-version-comparison"
+      ]
+    ]
+  },
+  "Q-022": {
+    "id": "Q-022",
+    "region": "Tucson",
+    "legacy": "county-price-records-2026",
+    "alias": "",
+    "path": "questions-records.html#q-022",
+    "group": "county price",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "Federal outlays through September 2026",
+    "years": [
+      2026
+    ],
+    "title": "How much of Tucson’s PRICE award reached Pima County?",
+    "paragraphs": [
+      "Federal records show $78,172.27 in cumulative outlays through September 2026 for the City’s $11,519,567.21 award. That is unchanged from August. County approvals for $2,009,932 in repairs and $976,399 for eviction prevention and legal services are within the award, not additional funding.",
+      "The forms and headers use different City references: 19783 and 19866 for repairs, 19782 and 19867 for prevention. The prevention exhibit lists 14.218, while the federal PRICE award lists 14.024. Match the signed versions before attributing spending."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What did the County request and receive, and how many households received each service? Check executed agreements, reimbursements and outcomes. The federal figure does not answer those questions.",
+    "context": [
+      "<p>September’s cumulative outlay equals August’s. Do not add the two. The $2,986,331 in County approvals is part of the City award. The separate $8.7 million County approval also needs spending and service records.</p>"
+    ],
+    "notes": [
+      "B-23-PR-04-0001, FY2026 month 12. September supersedes the August cutoff. County scopes July 2026–June 2029. County approvals retained from HAP’s published record. Direct packet requests were denied. Retained City resolutions 24174 and 24176, exhibits pp. 1, 3–4. Verify signed G-CWD-114286 and 114287."
+    ],
+    "links": [
+      [
+        "Federal award",
+        "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-23-PR-04-0001_086/"
+      ],
+      [
+        "HAP · PRICE",
+        "/funding-explorer.html#county-price-funding-2026"
+      ]
+    ]
+  },
+  "Q-023": {
+    "id": "Q-023",
+    "region": "Tucson",
+    "legacy": "additional-record-questions-2026",
+    "alias": "",
+    "path": "questions-records.html#q-023",
+    "group": "county coc",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "June 2024–June 2026 · separate groups",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "title": "How many people stayed housed after One Stop rapid rehousing?",
+    "paragraphs": [
+      "Pima County’s One Stop program reported 17 permanent housing exits among 24 people who left. In an earlier group of 24 people who exited to permanent housing, 13 returned to homelessness within a year. These are different groups."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How many of the 17 remained housed at follow-up? Do not subtract the 13 returns from the 17 exits. All 19 openings were filled through coordinated entry, which measures access rather than retention.",
+    "context": [
+      "<p><b>Other November follow-ups:</b> Voucher payments <a href=\"/questions-records.html#q-010\">Q-010 →</a> · Amazon Flats <a href=\"/questions-records.html#q-009\">Q-009 →</a> · Rapid-rehousing target <a href=\"/questions-records.html#q-004\">Q-004 →</a> · Tucson House <a href=\"/questions-records.html#q-038\">Q-038 →</a> · PIT method <a href=\"/questions-records.html#q-039\">Q-039 →</a>. An agenda alone does not show which long-term housing measures were adopted.</p>"
+    ],
+    "notes": [
+      "TPCH July 13 scorecard, Data Back Up row 18: exits July 1, 2025–June 1, 2026; returns measured within 12 months for exits June 1, 2024–June 1, 2025."
+    ],
+    "links": [
+      [
+        "TPCH scorecard",
+        "https://tpch.net/wp-content/uploads/TPCH-FY-2026-CoC-Performance-Score-Card-Final-7.13.26.xlsx"
+      ]
+    ]
+  },
+  "Q-024": {
+    "id": "Q-024",
+    "region": "Phoenix",
+    "legacy": "question-overview-01",
+    "alias": "PHX-Q-GEN-01",
+    "path": "phoenix/questions.html#need-question-overview-01",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "Project designations · overlap unresolved",
+    "years": [],
+    "title": "Which La Victoria Commons apartments are counted by more than one funder?",
+    "paragraphs": [
+      "Tempe reports 104 rentals. Two financing portions of 52 each describe that rental project, not another 104 apartments. The 19 homes planned for sale are separate."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The housing plan’s 109 figure and the tax-credit schedules still need a common unit list. Don’t sum overlapping designations.",
+    "context": [],
+    "notes": [
+      "Tempe agenda and opening account. HAP’s dated summary retains the City’s 104 and 109 references. Both City pages denied direct recheck."
+    ],
+    "links": [
+      [
+        "Tempe agenda",
+        "https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2"
+      ],
+      [
+        "Opening report",
+        "https://molinacares.com/la-victoria-commons-opens-with-on-site-integrated-health-services/"
+      ],
+      [
+        "HAP · Tempe",
+        "/phoenix/records.html#PHX-WEB-029"
+      ]
+    ]
+  },
+  "Q-025": {
+    "id": "Q-025",
+    "region": "Phoenix",
+    "legacy": "question-overview-02",
+    "alias": "PHX-Q-GEN-02",
+    "path": "phoenix/questions.html#need-question-overview-02",
+    "group": "",
+    "status": "Still open",
+    "date": "January 1, 2027",
+    "period": "Affordability period unverified",
+    "years": [],
+    "title": "When does affordability protection end at Phoenix Manor?",
+    "paragraphs": [
+      "The investor describes 450 existing apartments renovated for affordable senior housing. That is preservation, not 450 new homes.",
+      "HUD lists 2024 as the year placed in service. That date alone does not establish when protection ends."
+    ],
+    "gapLabel": "Still open",
+    "gap": "An opening date isn’t the start of a restriction. Verify the recorded agreement, start date and amendments before assigning an end date.",
+    "context": [],
+    "notes": [
+      "R4 Capital property profile and reopening statement. HAP register: HUD LIHTC AZA20240026, row 2468. Verify the recorded term before assigning an expiry."
+    ],
+    "links": [
+      [
+        "Investor",
+        "https://r4cap.com/featured-properties/phoenix-manor/"
+      ],
+      [
+        "Reopening",
+        "https://www.linkedin.com/posts/r4-capital-llc_r4-capital-recently-celebrated-the-grand-activity-7309942844494917633-PNhR"
+      ]
+    ]
+  },
+  "Q-026": {
+    "id": "Q-026",
+    "region": "Phoenix",
+    "legacy": "question-overview-03",
+    "alias": "PHX-Q-GEN-03",
+    "path": "phoenix/questions.html#need-question-overview-03",
+    "group": "",
+    "status": "Updated evidence",
+    "date": "January 1, 2027",
+    "period": "Through March 31, 2026",
+    "years": [
+      2026
+    ],
+    "title": "Which housing expenses did Phoenix and Maricopa County report?",
+    "paragraphs": [
+      "Through March 31, 2026, Maricopa County reported $1.6 million in cumulative spending for Pueblo Apartments, now Ascent on Broadway. For the same period, Phoenix reported $3,188,970.57 for Moreland I."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The reports do not verify individual contractor payments. Which invoices and payments match each project and period? The two projects do not resolve the ten other projects linked to this question.",
+    "context": [],
+    "notes": [
+      "Treasury Projects (Q1 2026), rows 11590 and 2392, identifiers TPN-125959 and TPN-250644, columns L–M. Opening the source downloads a workbook. These figures were reported previously."
+    ],
+    "links": [
+      [
+        "Treasury workbook",
+        "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx"
+      ]
+    ]
+  },
+  "Q-027": {
+    "id": "Q-027",
+    "region": "Phoenix",
+    "legacy": "question-overview-04",
+    "alias": "PHX-Q-GEN-04",
+    "path": "phoenix/questions.html#need-question-overview-04",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "December 2025 schedule and FY2026 records",
+    "years": [
+      2025,
+      2026
+    ],
+    "title": "Which Moreland figures cover one phase and which cover both?",
+    "paragraphs": [
+      "Arizona lists 132 apartments in Moreland I, including 131 tax-credit units, and 105 apartments in Moreland II, including 78 tax-credit units. That makes 237 planned apartments across both phases. The $50 million limit and $43.1 million closing for Phase I are not separate awards."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which apartments does the final schedule cover? Treasury describes 131 affordable apartments and one manager unit in Phase I. Check that distinction against the state audit’s 132-unit tax-credit entry.",
+    "context": [],
+    "notes": [
+      "Phoenix IDA closed-bond schedule, December 2025. Phase counts from HAP’s project record. Council report links denied direct access. State FY2026 LIHTC pp. 3–4; Treasury row 2392, K; Arizona audit 26-118 pp. 87, 101."
+    ],
+    "links": [
+      [
+        "Council agenda",
+        "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/2-15-23%20formal%20agenda%20-%20final.pdf"
+      ],
+      [
+        "Bond closings",
+        "https://phoenixida.com/wp-content/uploads/2026/09/Closed-Bond-Transactions-Spreadsheet_Revised_Updated-9.24.2026.pdf#page=1"
+      ],
+      [
+        "HAP · Moreland",
+        "/phoenix/projects.html#project-moreland"
+      ],
+      [
+        "Arizona housing schedule",
+        "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3"
+      ],
+      [
+        "Treasury workbook",
+        "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx"
+      ]
+    ]
+  },
+  "Q-028": {
+    "id": "Q-028",
+    "region": "Phoenix",
+    "legacy": "capital-evidence-needed-01",
+    "alias": "PHX-Q-CFP-01",
+    "path": "phoenix/questions.html#need-capital-evidence-needed-01",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "2026 plan and grant",
+    "years": [
+      2026
+    ],
+    "title": "Which Capital Fund projects did HUD approve?",
+    "paragraphs": [
+      "Phoenix’s proposed 2026 Capital Fund budget totals $2,713,865. HUD’s updated grant schedule lists $2,842,753. The proposal is not an approved spending breakdown.",
+      "The federal commitment is $128,888 above the proposal. The difference does not show unspent cash."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Match the signed annual statement, budget, plan year and amendments to the grant. Do not infer a balance from these totals.",
+    "context": [],
+    "notes": [
+      "Phoenix proposed 2026–30 plan p. 1; HUD Grants row 218."
+    ],
+    "links": [
+      [
+        "Capital plan",
+        "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2030_Capital_Fund_Program_Annual_and_Five-Year_Plan_Draft.pdf"
+      ],
+      [
+        "HUD grant list",
+        "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FormulaBumpUpACC-LOCKED.xlsx"
+      ]
+    ]
+  },
+  "Q-029": {
+    "id": "Q-029",
+    "region": "Phoenix",
+    "legacy": "capital-evidence-needed-02",
+    "alias": "PHX-Q-CFP-02",
+    "path": "phoenix/questions.html#need-capital-evidence-needed-02",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "2026 grant and September schedule",
+    "years": [
+      2026
+    ],
+    "title": "What did Phoenix commit, draw and pay under each grant?",
+    "paragraphs": [
+      "HUD’s commitment for AZ20P00150126 rose from $2,813,904 by $28,849 to $2,842,753. That resolves the two federal amounts, not Phoenix’s spending."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Verify local contracts, draw records and vendor payments separately. The federal summary outlay field is blank, not proof of zero payments.",
+    "context": [],
+    "notes": [
+      "USAspending award summary and HUD September grant schedule. Adjustment is already in the total."
+    ],
+    "links": [
+      [
+        "Federal award",
+        "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ20P00150126_086/"
+      ],
+      [
+        "HUD grant list",
+        "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FormulaBumpUpACC-LOCKED.xlsx"
+      ]
+    ]
+  },
+  "Q-030": {
+    "id": "Q-030",
+    "region": "Phoenix",
+    "legacy": "capital-evidence-needed-03",
+    "alias": "PHX-Q-CFP-03",
+    "path": "phoenix/questions.html#need-capital-evidence-needed-03",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "FY2025 Single Audit",
+    "years": [
+      2025
+    ],
+    "title": "Which grant years make up Phoenix’s $7,218,862 in Capital Fund expenditures?",
+    "paragraphs": [
+      "Phoenix’s FY2025 Single Audit reports $7,218,862 in Capital Fund expenditures. The annual row does not identify which grant years paid for which work."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Tie each expenditure to a grant and activity. Don’t subtract one federal award from the annual accounting total.",
+    "context": [],
+    "notes": [
+      "FY2025 Single Audit, PDF pp. 3 and 9, ALN 14.872."
+    ],
+    "links": [
+      [
+        "Single Audit",
+        "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/single-audit-report/City-of-Phoenix%2CArizona%20-6-30-25-SA-Report-FINAL.pdf"
+      ]
+    ]
+  },
+  "Q-031": {
+    "id": "Q-031",
+    "region": "Phoenix",
+    "legacy": "question-bell-01",
+    "alias": "PHX-Q-BELL-01",
+    "path": "phoenix/questions.html#need-question-bell-01",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "HOME designations · matched schedule needed",
+    "years": [],
+    "title": "Do City and State HOME funds cover the same apartments at 25th @ Bell?",
+    "paragraphs": [
+      "Phoenix reports six HOME apartments and Arizona reports five at the same 53-unit development. The City’s draft performance report lists 11 HOME apartments."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which apartments appear on both schedules? Which also have ARPA designations? Six plus five does not establish 11 distinct apartments.",
+    "context": [],
+    "notes": [
+      "BELL-03 and BELL-04 · HUD activities 4938 and 7160. BELL-05 · Draft City performance report, p. 49. Compare unit schedules with resident names removed."
+    ],
+    "links": [
+      [
+        "HUD activities",
+        "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+      ],
+      [
+        "Phoenix draft",
+        "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-032": {
+    "id": "Q-032",
+    "region": "Phoenix",
+    "legacy": "question-bell-02",
+    "alias": "PHX-Q-BELL-02",
+    "path": "phoenix/questions.html#need-question-bell-02",
+    "group": "",
+    "status": "Still open",
+    "date": "January 1, 2027",
+    "period": "Affordability restrictions · expiration unverified",
+    "years": [],
+    "title": "When do affordability restrictions at 25th @ Bell expire?",
+    "paragraphs": [
+      "The City’s 2023 ARPA authorization describes a term of at least 20 years. The authorization alone cannot establish when a signed restriction starts or expires."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which signed restrictions and amendments apply to each funding source? What starts each term, and did any later agreement extend or end it?",
+    "context": [],
+    "notes": [
+      "BELL-07 · June 14, 2023 Council minutes, item 82, pp. 90–92. The terms appear on p. 91. The administrative dates in HUD’s HOME records do not establish the start of a contract term."
+    ],
+    "links": [
+      [
+        "Council packet",
+        "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+      ],
+      [
+        "HUD activities",
+        "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-033": {
+    "id": "Q-033",
+    "region": "Phoenix",
+    "legacy": "question-bell-03",
+    "alias": "PHX-Q-BELL-03",
+    "path": "phoenix/questions.html#need-question-bell-03",
+    "group": "",
+    "status": "Still open",
+    "date": "January 1, 2027",
+    "period": "2021 City file · current title unverified",
+    "years": [
+      2021
+    ],
+    "title": "What records would verify current ownership at 25th @ Bell?",
+    "paragraphs": [
+      "The City’s November 2021 dedication records identify file FN 210078. A City file number alone cannot identify the current owner."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which parcel and legal description match the development, and who holds the latest recorded deed?",
+    "context": [],
+    "notes": [
+      "BELL-11 · November 17, 2021 City staff report, easement (a). Match the legal description to the recorded deed and any later transfers."
+    ],
+    "links": [
+      [
+        "November 17, 2021 City staff report",
+        "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=21002&M=R&N=TextL5"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-034": {
+    "id": "Q-034",
+    "region": "Phoenix",
+    "legacy": "question-bell-04",
+    "alias": "PHX-Q-BELL-04",
+    "path": "phoenix/questions.html#need-question-bell-04",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "2023 and 2025 records",
+    "years": [
+      2023,
+      2025
+    ],
+    "title": "Why do the City’s reports give different affordability terms for 25th @ Bell?",
+    "paragraphs": [
+      "The 2023 Council record described 11 ARPA units at or below 65% of area median income. The City’s 2025 recovery report describes 16 units at or below 40% for the same allocation."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What explains the difference? Which signed terms apply? The change in the reported count does not show that the developer built more apartments.",
+    "context": [],
+    "notes": [
+      "BELL-07 · June 14, 2023 Council minutes, item 82, p. 91. BELL-08 · 2025 recovery report, p. 19. A signed amendment remains unverified."
+    ],
+    "links": [
+      [
+        "Council packet",
+        "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+      ],
+      [
+        "Recovery plan",
+        "https://home.treasury.gov/system/files/136/City-of-Phoenix-Arizona-2025-Recovery-Plan-SLT-0576.pdf"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-035": {
+    "id": "Q-035",
+    "region": "Tucson",
+    "legacy": "FQ-035",
+    "alias": "",
+    "path": "questions-records.html#q-035",
+    "group": "hcv pbv",
+    "status": "Still open",
+    "date": "January 1, 2027",
+    "period": "December 1, 2026 adoption",
+    "years": [
+      2026
+    ],
+    "title": "What rent impact did Tucson project before approving the voucher change?",
+    "paragraphs": [
+      "The housing board heard comments and voted 7–0 on December 1, 2026, to adopt PHA2026-59. That vote does not tell readers what the change would cost or how the board addressed the comments."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What did the pre-vote analysis project for eligible RAD voucher rents of up to 110% of fair market rent, less utilities? How did the board address comments? The policy is not proof of a rent increase.",
+    "context": [],
+    "notes": [
+      "City legal action report, item 2. Distinguish the vote closing the hearing from the vote adopting the resolution. PHA/DEC01-26-20 pp. 1–2, exhibit pp. 2–3."
+    ],
+    "links": [
+      [
+        "Legal action",
+        "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1994&type=minutes&doctype=2"
+      ]
+    ]
+  },
+  "Q-036": {
+    "id": "Q-036",
+    "region": "Phoenix",
+    "legacy": "question-bell-05",
+    "alias": "PHX-Q-BELL-05",
+    "path": "phoenix/questions.html#need-question-bell-05",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "2020 HOME authorization and later funding records",
+    "years": [
+      2020
+    ],
+    "title": "How much was actually paid for 25th @ Bell?",
+    "paragraphs": [
+      "HUD lists $1,000,000 in City HOME funding and $1,082,181.40 in State HOME funding. The City separately authorized up to $896,564 in ARPA assistance. These figures do not establish cash payments."
+    ],
+    "gapLabel": "Still open",
+    "gap": "What did each funder pay, and what loan balance remains? Match dated payments to the final financing schedule and loan records.",
+    "context": [],
+    "notes": [
+      "BELL-03 and BELL-04 · HUD activities 4938 and 7160. BELL-06 · 2020 HOME authorization, S-46492. BELL-07 · 2023 ARPA authorization, S-49892. Keep authorizations separate from payments."
+    ],
+    "links": [
+      [
+        "HUD activities",
+        "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+      ],
+      [
+        "Council packet",
+        "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-037": {
+    "id": "Q-037",
+    "region": "Phoenix",
+    "legacy": "question-bell-06",
+    "alias": "PHX-Q-BELL-06",
+    "path": "phoenix/questions.html#need-question-bell-06",
+    "group": "",
+    "status": "Narrower question",
+    "date": "January 1, 2027",
+    "period": "December 9, 2025 occupancy certificates",
+    "years": [
+      2025
+    ],
+    "title": "How many apartments at 25th @ Bell are occupied now?",
+    "paragraphs": [
+      "Phoenix issued two occupancy certificates on December 9, 2025: 29 apartments in Building 1 and 24 in Building 2. Together they cover all 53 apartments. The certificates do not show how many households moved in."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How many apartments in each building were occupied as of a specified date? Neither a vacancy nor a waitlist opening is established.",
+    "context": [
+      "<h4>What the certificates cover</h4>",
+      "<p>The certificates match the two buildings by street address, permit and work description. A separate project label on both forms remains unexplained. A dated occupancy report would show how many apartments had residents.</p>"
+    ],
+    "notes": [
+      "Phoenix · December 9, 2025. Building 1, COFO-2501197, permit 21011127. Building 2, COFO-2501198, permit 21011128. Neither form establishes a contract milestone or a move-in date."
+    ],
+    "links": [
+      [
+        "Building 1 · 29 units",
+        "https://pddonline.phoenix.gov/Search/Reports/PDDReport?PID=2898963&ReportType=COFO"
+      ],
+      [
+        "Building 2 · 24 units",
+        "https://pddonline.phoenix.gov/Search/Reports/PDDReport?PID=2898964&ReportType=COFO"
+      ],
+      [
+        "Phoenix draft",
+        "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf"
+      ],
+      [
+        "HUD activities",
+        "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+      ],
+      [
+        "Phoenix records search",
+        "https://publicrecordssearch.phoenix.gov/"
+      ]
+    ]
+  },
+  "Q-038": {
+    "id": "Q-038",
+    "region": "Tucson",
+    "legacy": "Q-038",
+    "alias": "FQ-049",
+    "path": "questions-records.html#q-038",
+    "group": "projects",
+    "status": "New follow-up",
+    "date": "January 1, 2027",
+    "period": "December 2026 · temporary certificate expires January 30, 2027",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "Which Tucson House apartments could be occupied, and how many households moved in?",
+    "paragraphs": [
+      "Tucson’s 14th-floor temporary certificate, TC-CFO-1126-00224, is listed as issued. The City parcel register now lists January 30, 2027 as its expiration, replacing the December 24 date in the November snapshot. A December 11 site consultation recorded a partial pass."
+    ],
+    "gapLabel": "Still open",
+    "gap": "Which apartments and conditions did the certificate cover? Check the dated turnover, vacancy and move-in records for that floor. A temporary certificate is not evidence that residents moved in or that the entire renovation is finished.",
+    "context": [
+      "<p>The October milestone concerned the 15th floor and a separate certificate, TC-CFO-1026-00207. Keep 24 renovated units separate from 25 households relocating. Verify each count and date rather than assuming the two groups should match.</p>"
+    ],
+    "notes": [
+      "City parcel register checked January 1, 2027. The certificate and renovation permit are separate records. The broader FQ-049 follow-up covers accessibility, voucher effects and funding."
+    ],
+    "links": [
+      [
+        "Tucson House certificate",
+        "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/"
+      ],
+      [
+        "Parcel records",
+        "https://pro.tucsonaz.gov/parcel_search/115180220"
+      ],
+      [
+        "F-012 · dated history",
+        "/findings.html#f-012"
+      ],
+      [
+        "Tucson House project",
+        "/housing-projects.html#project-pub-005"
+      ]
+    ]
+  },
+  "Q-039": {
+    "id": "Q-039",
+    "region": "Tucson",
+    "legacy": "Q-039",
+    "alias": "",
+    "path": "questions-records.html#q-039",
+    "group": "pit",
+    "status": "New follow-up",
+    "date": "January 1, 2027",
+    "period": "2027 Point-in-Time count · December 30, 2026 announcement",
+    "years": [
+      2026,
+      2027
+    ],
+    "title": "How will Pima County avoid double counting and include people missing from service records?",
+    "paragraphs": [
+      "For the 2027 Point-in-Time count, the University of Arizona will combine survey results with Homeless Management Information System records. Earlier counts relied on volunteers canvassing designated areas. The method change could raise the estimate without the same increase in homelessness."
+    ],
+    "gapLabel": "Still open",
+    "gap": "How will the team match duplicate records, cover rural areas, estimate people absent from both sources and report uncertainty? What comparison with earlier counts is valid? No 2027 total is available in the announcement.",
+    "context": [
+      "<p><a href=\"/point-in-time.html#tucson-pima\">See the historical series and method change →</a></p>"
+    ],
+    "notes": [
+      "December 30, 2026 City announcement. Survey activities, referrals and housing assessments are not move-ins or evidence of long-term housing."
+    ],
+    "links": [
+      [
+        "City announcement",
+        "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Changes-Coming-to-2027-Point-in-Time-Count-Clothing-Donations-Being-Accepted"
+      ],
+      [
+        "TPCH count",
+        "https://tpch.net/point-in-time-count/"
+      ],
+      [
+        "2027 count hub",
+        "https://pit2027-cotgis.hub.arcgis.com/"
+      ]
+    ]
+  },
+  "Q-040": {
+    "id": "Q-040",
+    "region": "Tucson",
+    "legacy": "Q-040",
+    "alias": "",
+    "path": "questions-records.html#q-040",
+    "group": "county usda",
+    "status": "Partially answered",
+    "date": "December 31, 2026",
+    "period": "December 31, 2026 · second partial release",
+    "years": [
+      2026
+    ],
+    "title": "How much of Pima County’s $75,727 USDA repair grant has the County received?",
+    "paragraphs": [
+      "Both second-quarter reports describe four projects starting in June, not four completed repairs. The earlier copy and the financial report support June 30. The later copy says March 30, before the quarter began."
+    ],
+    "gapLabel": "Still open",
+    "gap": "The records reviewed don’t establish how much USDA advanced or reimbursed, or when the County received it.",
+    "context": [
+      "<h4>What the financial reports show</h4>",
+      "<p>Through September 30, 2026, the County reported $0 in cash receipts and $28,957 as the federal share of unliquidated obligations. These are commitments the County had yet to pay. They do not establish a USDA reimbursement.</p>",
+      "<p>HAP’s notes refer separately to a December 4 repair list. A repair list is not a payment record, and September’s $0 is not a December balance.</p>",
+      "<p>Match the County grant to the federal award number. Compare signed SF-270 requests or advance records with dated County receipts.</p>"
+    ],
+    "notes": [
+      "Both Q2 reports describe June starts on p. 4, section VI.A. On p. 1, the earlier report lists April 1 through June 30, 2026. The later report lists April 1 through March 30, 2026. The Q2 financial report (SF-425, box 9) gives June 30. Which copy controls remains unconfirmed.",
+      "USDA Housing Preservation Grant · County reference G-CWD-94833. Both SF-425 reports, p. 1, box 9 and line 10d, show the reporting periods and $75,727 authorized. The September report shows cumulative cash receipts on line 10a and unliquidated obligations on line 10f."
+    ],
+    "links": [
+      [
+        "County minutes · item 19 (access restricted in this check)",
+        "https://pima.legistar.com/View.ashx?GUID=38E62B9A-893C-4E91-9C44-EC3F87DA518E&ID=1330095&M=M#page=17"
+      ],
+      [
+        "Historical USDA grants · FY2014–23 →",
+        "/december-evidence.html#TUC-P26-PIMA-HPG-10433-FY14-23"
+      ],
+      [
+        "Pima County profile and related question",
+        "/search.html#provider=ORG-AZ-PIMA&view=questions"
+      ],
+      [
+        "Request status",
+        "/questions-records.html#record-request"
+      ],
+      [
+        "County public records portal",
+        "https://pimacountyaz.mycusthelp.com/WEBAPP/_rs/supporthome.aspx"
+      ]
+    ]
+  }
+}

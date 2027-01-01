@@ -5,7 +5,13 @@ from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 def data(p):return json.loads((ROOT/p).read_text())
-source=(ROOT/'assets/unified-search-data.js').read_text()
+from _january_transition import verify_search, read
+from _january_legacy import verify_legacy_search
+actual = (ROOT/'assets/unified-search-data.js').read_bytes()
+december = verify_search(actual)
+old = read(december, 'UNIFIED_RECORDS')
+prior_passages = read(december, 'PUBLIC_PASSAGES')
+source=actual.decode()
 r=json.loads(source.split('=',1)[1].split(';\n',1)[0]); keys={(x['scope'],x['id']) for x in r}
 passages=json.loads(source.split('window.HAP_PUBLIC_PASSAGES=',1)[1].split(';\n',1)[0])
 assert passages['cards'] and passages['extensions']
@@ -16,7 +22,7 @@ assert not any(card['id'] in {i for _,i in library_reference_only} for card in p
 covered_source_keys=keys | library_reference_only
 from december_review_projection import legacy_projection
 # Validate every old/new field before applying the immutable legacy coverage oracle.
-legacy=legacy_projection(r)
+legacy=legacy_projection(old)
 # One shared statewide update and three shared documents retain exact
 # aliases in both regions. No other missing regional key is accepted.
 statewide='arizona-shelter-reservations-2026-11-19'
@@ -61,7 +67,25 @@ assert all(('tucson',x['public_id']) in keys for x in data('data/source-register
 assert all(('phoenix',x['id']) in covered_source_keys for x in data('data/phoenix-records.json')['sources'])
 assert all(('tucson',x) in (keys | shared_source_keys) for x in tucson['sources'])
 assert all(('phoenix',x) in (keys | shared_source_keys) for x in phoenix['documents'])
-searchable=json.dumps([r,passages],ensure_ascii=False).lower()
+# Preserve the complete previous draft guard, then constrain the two newly
+# documented figures to their specific records and qualifications.
+searchable=json.dumps([old,prior_passages],ensure_ascii=False).lower()
+allowed = {
+ '2,713,865': {'capital-evidence-needed-01': {'desc','terms'}},
+ '53 apartments': {'question-bell-06': {'desc','terms'}, 'project-bell': {'desc'}},
+}
+for term in ('2,713,865','556 apartments','53 apartments','thirty-three (37'):
+ matches = {}
+ for row in r:
+  fields = {f for f, v in row.items() if term in str(v).lower()}
+  if fields:
+   assert row['id'] not in matches and row['scope']=='phoenix'
+   matches[row['id']]=fields
+   if term=='53 apartments':
+    assert 'do not show how many households moved in' in row['desc']
+   elif term=='2,713,865':
+    assert 'proposed' in row['desc'] and '$2,842,753' in row['desc']
+ assert matches == allowed.get(term,{}) and term not in str(passages).lower(), term
 for q in ['2,713,865','556 apartments','53 apartments','Thirty-three (37']:
  assert q.lower() not in searchable,q
 assert any(x['id']=='PHX-WEB-012' and '$500,000' in x['desc'] for x in r)
@@ -80,7 +104,9 @@ def route(url):
     parts=urlsplit(url)
     assert parts.netloc in ('','housingaccountabilityproject.org','housingaccountabilityproject.github.io')
     return parts.path.lstrip('/')+('#'+parts.fragment if parts.fragment else '')
-legacy=json.JSONDecoder().raw_decode((ROOT/'assets/search-index.js').read_text().split('=',1)[1].lstrip())[0]['records']
+legacy=read(verify_legacy_search((ROOT/'assets/search-index.js').read_bytes()), 'SEARCH_INDEX')['records']
+# The additions and alias placements were verified before replaying #219.
+r, passages = old, prior_passages
 original=Counter(route(row['url']) for row in legacy)
 covered={route(row['live']) for row in r if urlsplit(row['live']).netloc in ('','housingaccountabilityproject.org','housingaccountabilityproject.github.io')}
 review=data('_data/unified-public-passages.json')

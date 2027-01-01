@@ -36,6 +36,9 @@ const entries = [
   ['dec8-hud-compliance-report','December 8, 2026 | HUD reports steps to review previously rejected applications',[dec8Source]],
 ];
 entries.push(['dec21-first-circuit-order','December 21, 2026 | First Circuit denied a stay and vacated its administrative pause.',['https://democracyforward.org/wp-content/uploads/2026/12/NAEH-v-HUD-2026.12.21-Order-denying-stay.pdf#page=2']]);
+const supremeCourt = 'https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html';
+const dec28 = 'HUD and the other applicants asked for a stay pending appeal. Justice Jackson requested a response by January 4, 2027, at noon Tucson time. The docket checked January 1 showed no ruling on the request. The application does not establish a local grant award or payment.';
+entries.push(['dec28-supreme-court-application','December 28, 2026 | HUD asks the Supreme Court for a stay.',[supremeCourt]]);
 const oldAnchors = ['main','what-happened','sources','latest-record-check','latest-record-check-heading','timeline','nov23-orders','nov25-stay-request','funding-process','funding-set-aside','arguments','arizona','next','tucson-pima','phoenix-maricopa','dec7-first-circuit-order','dec8-hud-compliance-report'];
 const path = '/hud-coc-funding-court-tracker.html';
 const server = spawn('python3', ['-u','-m','http.server','0','--bind','127.0.0.1','--directory',built], {stdio:['ignore','pipe','inherit']});
@@ -76,7 +79,11 @@ try {
       assert.equal(await page.locator('#nov30-washington-appeal > p').first().innerText(),notice);
       assert.equal(await page.locator('#nov30-text-order > p').first().innerText(),order);
       assert.equal(await page.locator('#nov30-text-order a').innerText(),'Find the docket entry in PACER');
-      assert.equal(await page.locator('#latest-record-check-heading').innerText(),'Latest record check · December 22, 2026');
+      assert.equal(await page.locator('#latest-record-check-heading').innerText(),'Latest record check · January 1, 2027');
+      assert.equal(await page.locator('#dec28-supreme-court-application > p').first().innerText(),dec28);
+      assert.equal(await page.locator('#dec28-supreme-court-application').getAttribute('data-timeline-kind'),'action');
+      assert.equal(await page.locator('#latest-record-check a').first().getAttribute('href'),supremeCourt);
+      assert.match(await page.locator('#latest-record-check').innerText(),/response deadline, not a ruling on the request/);
       assert.match(await page.locator('#latest-record-check').innerText(),/December 4 schedule/);
       assert.equal(await page.locator('#dec4-order > p').first().innerText(),dec4);
       assert.equal(await page.locator('#dec4-order a').getAttribute('href'),entries.find(([id])=>id==='dec4-order')[2][0]);
@@ -97,7 +104,7 @@ try {
       for (const stale of ['We have not independently verified the November 30 order’s text','We could not verify its text or effect on deadlines']) assert(!pageText.includes(stale));
       assert(!/Transaction Receipt|PACER Login|libfile_|file_00000000|sandbox:|\/workspace\/scratch\//.test(await page.content()));
     });
-    for (const id of oldAnchors) await run(`bookmark-${width}-${id}`, async () => {
+    for (const id of new Set([...oldAnchors,...entries.map(e=>e[0])])) await run(`bookmark-${width}-${id}`, async () => {
       await open('#'+id);
       assert.equal(await page.evaluate(()=>location.hash),'#'+id);
       const target=page.locator('#'+id);
@@ -113,9 +120,9 @@ try {
     await page.pdf({path:pdf,format:'Letter',printBackground:true});
     const text=clean(execPDF('pdftotext',[pdf,'-'],{encoding:'utf8'}));
     for (const [,heading] of entries) assert(text.includes(heading),heading);
-    assert(text.includes(dec7)); assert(text.includes(dec8)); assert(text.includes(notice)); assert(text.includes(order)); assert(text.includes(intro));
+    assert(text.includes(dec28)); assert(text.includes(dec7)); assert(text.includes(dec8)); assert(text.includes(notice)); assert(text.includes(order)); assert(text.includes(intro));
     const annotations=execPDF('pdfinfo',['-url',pdf],{encoding:'utf8'});
-    for (const url of [recap(54)+'#page=2',recap(58)+'#page=1',recap(67)+'#page=2',dec8Source,'https://ecf.rid.uscourts.gov/','https://cases.justia.com/federal/district-courts/rhode-island/ridce/1%3A2026cv00439/62592/70/0.pdf']) assert(annotations.includes(url),url);
+    for (const url of [supremeCourt,recap(54)+'#page=2',recap(58)+'#page=1',recap(67)+'#page=2',dec8Source,'https://ecf.rid.uscourts.gov/','https://cases.justia.com/federal/district-courts/rhode-island/ridce/1%3A2026cv00439/62592/70/0.pdf']) assert(annotations.includes(url),url);
   });
 } finally {
   writeFileSync(join(output,'results.json'),JSON.stringify({revision:process.env.GITHUB_SHA,chromium:browser?.version(),cases},null,2));

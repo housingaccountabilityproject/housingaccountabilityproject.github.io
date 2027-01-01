@@ -10,7 +10,9 @@ def block(path,key,body,before='</main>'):
 def cites(r):return ''.join('<li><a href="'+e(c['url'],quote=True)+'">'+e(c['id']+' — '+c['title'])+'</a><small>'+e(c['locator'])+'</small></li>' for c in r['citations'])
 q=next(r for r in records if r['id']=='FQ-035');a=q['after']
 body='<section class="wrap" aria-label="December17 policy evidence"><article class="claim" id="'+e(q['id'])+'"><span class="label">'+e(q['id'])+' · Open research question · December 17, 2026</span><h2>'+e(a['title'])+'</h2><p>'+e(a['question'])+'</p><p>'+e(a['finding'])+'</p><p class="caveat">'+e(a['status'])+'. '+e(a['funding_stage'])+'</p><p class="claim-meta">'+e(q['recipient']+' · '+q['period'])+'</p><details><summary>Exact sources</summary><ul>'+cites(q)+'</ul></details></article></section>'
-block('questions-records.html','DEC17 QUESTION',body)
+# The current register owns this bookmark and retains the December entry.
+if '<!-- JANUARY REGISTER -->' not in (R/'questions-records.html').read_text():
+ block('questions-records.html','DEC17 QUESTION',body)
 heat=next(r for r in records if r['id']=='PHX-FM17-002');a=heat['after']
 body='<section class="wrap" aria-label="December17 heat-relief evidence"><article class="claim" id="PHX-FM17-002"><span class="label">Reported aggregate service outputs · December17,2026</span><h3>'+e(a['title'])+'</h3><p class="record-text">'+e(a['finding'])+'</p><p class="record-text">Open question: '+e(a['open_question'])+'</p><p class="caveat">'+e(a['qualification']+' '+a['status'])+'</p><p class="claim-meta">'+e(heat['recipient']+' · '+heat['period'])+'</p><p class="record-id">PHX-FM17-002 · PHX-FM17-Q-HEAT</p><ul>'+cites(heat)+'</ul></article></section>'
 block('phoenix/index.html','DEC17 HEAT',body)

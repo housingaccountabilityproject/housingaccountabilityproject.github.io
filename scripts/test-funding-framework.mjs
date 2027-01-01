@@ -8,13 +8,13 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {execPDF} from './pdf-tools.mjs';
 import {decemberAdditions, verifyDecemberInventory} from '../.github/reader-qa/dec22-approved-inventory.mjs';
+import {verifyJanuarySearch} from '../.github/reader-qa/january-transition.mjs';
 import {verifyWordingSearch} from '../.github/reader-qa/wording-transition.mjs';
 import {adohAdditions} from '../.github/reader-qa/adoh-q1-transition.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const base=process.env.FUNDING_TEST_BASE_URL||'http://127.0.0.1:8773';
 const output=process.env.FUNDING_TEST_OUTPUT||'/tmp/hap-funding-framework';
-const server=process.env.FUNDING_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8773','--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});
 mkdirSync(output,{recursive:true});
 const phoenixRegister=JSON.parse(readFileSync(new URL('../_data/phoenix_funding.json',import.meta.url))).rows;
 const approvedLists=JSON.parse(readFileSync(new URL('./fixtures/_nov19-approved-lists.json',import.meta.url)));
@@ -501,7 +501,18 @@ const priceReviewDate='Funding-period evidence checked 2026-11-13.';
 assert(price.desc.endsWith(priceReviewDate));
 assert(priorPrice.desc.includes('The September figure does not establish Pima County spending or what services were delivered.'));
 const priceScope='Two Pima County PRICE scopes: July 1, 2026–June 30, 2029 (both repair and eviction-prevention/legal-services packets), components not additional to full City federal award January 15, 2025–September 20, 2032.';
-assert(price.desc.startsWith(priceScope));
+// Pin the complete #219 explanation at its original position in the
+// predecessor, then require the exact Q-022 follow-up and intact history.
+const decemberPrice=readPrice(verifyJanuarySearch(priceRaw));
+assert(decemberPrice.desc.startsWith(priceScope));
+const question22=JSON.parse(readFileSync(new URL('../_data/january-questions.json',import.meta.url)))['Q-022'];
+const followup22=['January 1, 2027 follow-up ·',...question22.paragraphs,question22.gap].join(' ');
+assert.equal(price.desc,followup22+'\n\nEarlier record · '+decemberPrice.desc);
+assert.equal(price.period,decemberPrice.period);
+assert.equal(price.limit,decemberPrice.limit);
+assert.equal(price.citations.filter(c=>c.url==='https://housingaccountabilityproject.org/'+question22.path).length,1);
+assert(followup22.includes('within the award, not additional funding'));
+assert(followup22.includes('$78,172.27 in cumulative outlays through September 2026'));
 function checkCurrentPrice(text,label,print=false,pdf=false){
  // Chromium collapses line breaks in HTML. Only extracted PDF text can wrap inside a word.
  const flat=s=>s.replace(/\s+/g,pdf?'':' ');
@@ -509,6 +520,8 @@ function checkCurrentPrice(text,label,print=false,pdf=false){
  const once=s=>assert.equal(actual.split(flat(s)).length-1,1,label+' exact PRICE field once: '+s.slice(0,55));
  once(price.period);
  once(priceScope);
+ once(followup22);
+ once(decemberPrice.desc);
  once(price.desc);
  assert(actual.indexOf(flat(price.period))<actual.indexOf(flat(price.desc)),label+' period before full explanation');
  assert(!actual.includes(flat(priceExplanation)),label+' no duplicate predecessor explanation');
@@ -678,6 +691,7 @@ async function group(name,run){
   for(const context of browser.contexts())await context.close();
  }
 }
+const server=process.env.FUNDING_TEST_BASE_URL?null:spawn('python3',['-m','http.server','8773','--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});
 try{
  for(let i=0;i<50;i++){try{assert((await fetch(base+'/search.html')).ok);break;}catch(e){if(i===49)throw e;await new Promise(r=>setTimeout(r,100));}}
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)});

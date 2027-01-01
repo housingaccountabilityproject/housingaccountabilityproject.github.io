@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {beforeJanuary} from './january-transition.mjs';
 import {predecessorBeforeDec29} from './dec29-transition.mjs';
 import {predecessorBeforeWording} from './wording-transition.mjs';
 import {createHash} from 'node:crypto';
@@ -11,6 +12,7 @@ export const adohCoreCount=2257+adohAdditions.length;
 // Validate the entire current delta first. Only an exact reviewed transition
 // can be reversed for predecessor tests; no field, ID or record is ignored.
 export function predecessorBeforeADOH(rows){
+ if(rows.length===2523)rows=beforeJanuary(rows);
  if(rows.length===2470||rows.length===2520){
   rows=predecessorBeforeWording(rows);
   const raw=readFileSync(new URL('../../_data/post213-evidence.json',import.meta.url));

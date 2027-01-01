@@ -1,0 +1,1863 @@
+{
+  "base": "b0971b92af96830dba3160354674e3f6f48ef363",
+  "before": "f0612f97f4b96b4f4e9d9622495cc5cfe9fa58aa76ae0963ac94e42fe248f9be",
+  "candidate": "50be5514f3cce5bbe44811d7c204f0c115afc6299e6c465feedd8a63eff59d8b",
+  "sources": {
+    "_data/january-questions.json": "b580061389e25d4077c85aee74de8e8fb6d868f75114f34605f8f67d9f0807d8",
+    "_data/january-records.json": "97fede6004277c9d7cb7df88b6c4aa198ee4e2102817eb4cae4612f0b41867d2"
+  },
+  "edits": {
+    "phoenix:phoenix:question-overview-01": {
+      "before": {
+        "title": "Which assisted apartments overlap?",
+        "period": "No explicit question period The question has no stated period. Unit designations cannot be dated from a page review or footer.",
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Unit-level schedules are needed before combining designations from different funders at the same property.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-01",
+        "locator": "Published HAP record",
+        "terms": "Projects & plans /phoenix/index.html questions",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-01",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "80fc66f1ec728c4d4a5a8f08692569829ee992eceadf56343dc6b161be8fb2f8"
+    },
+    "phoenix:phoenix:question-overview-02": {
+      "before": {
+        "title": "When do affordability restrictions end?",
+        "period": "No explicit question period The question seeks unverified restriction dates. Neither a term nor an end year is established.",
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Use executed restriction agreements, amendments and their start dates. Leave unverified end dates blank.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-02",
+        "locator": "Published HAP record",
+        "terms": "Projects & plans /phoenix/index.html questions",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-02",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "30a0286713259ac8302a8f48c7dcd87a771d46970d78c0c999f99929f5a9db28"
+    },
+    "phoenix:phoenix:question-overview-03": {
+      "before": {
+        "title": "What was actually paid?",
+        "period": "No explicit question period The question calls for payment evidence by phase and period but does not identify a particular period.",
+        "years": [],
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Match project-specific disbursement records to the funder, phase and period before calculating spending per apartment.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-03",
+        "locator": "Published HAP record",
+        "terms": "Project funding /phoenix/index.html questions",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-03",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "dc2ea931f69733584ffae1728b24aa0ef8422a314ce477e8e0e9d39c1e74ad9c"
+    },
+    "phoenix:phoenix:question-overview-04": {
+      "before": {
+        "title": "How do conflicting records get resolved?",
+        "period": "No explicit question period This is a general reconciliation question without identified dated sources in the question itself.",
+        "years": [],
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Keep both dated sources visible until a correction, executed agreement or closeout record explains the difference.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-04",
+        "locator": "Published HAP record",
+        "terms": "Project funding /phoenix/index.html questions",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-overview-04",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "27440a072a1998d7f0ca8ae1cbbd11600bac8160eb22e2bf0e8338a30c6912db"
+    },
+    "phoenix:phoenix:capital-evidence-needed-01": {
+      "before": {
+        "title": "HUD-approved grant Annual Statements/Budgets and approved five-year plan",
+        "period": "Leave the question period unassigned. FY2026 may be shown separately as the linked guidance year, not as a verified period of the requested Phoenix records. The question asks about each grant without identifying the grant years. The linked FY2026 guidance provides relevant background but does not establish the full requested-record period.",
+        "years": [],
+        "stage": "Evidence still needed · no submitted-request status asserted",
+        "desc": "Which uses and budget line items were approved for each grant?",
+        "limit": "Reviewed evidence lacks complete award-to-project spending reconciliation; unknown draws and project expenditure unverified, not zero.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-01",
+        "locator": "Published HAP record",
+        "terms": "Public Housing Capital Fund /phoenix/capital-fund.html records-needed",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-01",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "6449ccd5bf777279d9ec646aa7d1143d6141aaaec111f4ff9994faa809491fc4"
+    },
+    "phoenix:phoenix:capital-evidence-needed-02": {
+      "before": {
+        "title": "Grant-level Performance and Evaluation or LOCCS reports",
+        "period": "Requested grant years not specified No grant period is specified. The training date cannot date the requested grant transactions.",
+        "years": [],
+        "stage": "Evidence still needed · no submitted-request status asserted",
+        "desc": "What were Phoenix’s PHA obligations, draws and expenditures by grant and activity?",
+        "limit": "Reviewed evidence lacks complete award-to-project spending reconciliation; unknown draws and project expenditure unverified, not zero.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-02",
+        "locator": "Published HAP record",
+        "terms": "Public Housing Capital Fund /phoenix/capital-fund.html records-needed",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-02",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "c6de6ec1839ef98a7c37adc8c0b09534bc0c4574f3fc8341bf5cf76e1ee2f728"
+    },
+    "phoenix:phoenix:capital-evidence-needed-03": {
+      "before": {
+        "title": "A grant-to-project and City-year reconciliation",
+        "period": "Index 2025 as the explicitly named fiscal year ended June 30, 2025. Do not treat it as the grant year or a verified cash-payment year. The question text does not explicitly name 2024, so 2024 is not assigned here. The contributing federal grant years and project/activity spending remain unidentified. FY2025 is the City expenditure-reporting year, not a single award year.",
+        "stage": "Evidence still needed · no submitted-request status asserted",
+        "desc": "Which grant years and activities support the annual SEFA expenditure row?",
+        "limit": "Reviewed evidence lacks complete award-to-project spending reconciliation; unknown draws and project expenditure unverified, not zero.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-03",
+        "locator": "Published HAP record",
+        "terms": "Public Housing Capital Fund /phoenix/capital-fund.html records-needed",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#capital-evidence-needed-03",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "76ff74fd6eafad9b13924a920d6820959c3561455f7bcfe0a2a184a4c3582563"
+    },
+    "phoenix:phoenix:question-bell-01": {
+      "before": {
+        "title": "Which designated units overlap?",
+        "period": "No explicit verified period for this open question No dated, unit-level City/State HOME and ARPA schedule is established. Administrative activity completion dates do not date or resolve the overlap question.",
+        "stage": "Open question · not a finding of misuse",
+        "desc": "City and State HOME schedules have not been matched unit by unit. HOME and ARPA set-asides are also not established as separate apartments.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-01",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-01",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "587af660afa25f741e6d8c8695a20439a8ef88c2c8fe02d1ca337a98fe726aad"
+    },
+    "phoenix:phoenix:question-bell-02": {
+      "before": {
+        "title": "When do the restrictions end?",
+        "period": "No explicit verified period for this open question No executed restriction start date, term, or expiry date is established. Do not calculate an expiry by adding 20 years to the authorization date.",
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Executed affordability start dates, terms and expiry remain unknown. A dated authorization is not a verified end date.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-02",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-02",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "b961c1a5d05679e107c83446c8f3d44c1c65d472c939b29063e1fea18b7fc982"
+    },
+    "phoenix:phoenix:question-bell-03": {
+      "before": {
+        "title": "Who currently owns the property?",
+        "period": "No explicit verified period for this open question Current deed ownership and a dated parcel/legal-description verification are not established by the published question or the inspected originals.",
+        "years": [],
+        "stage": "Open question · not a finding of misuse",
+        "desc": "Current deed ownership and the parcel/legal description have not been verified.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-03",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-03",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "40dec4bcb26bfae6275ee5bb8cce106072300874899b9732f529e6d197f97694"
+    },
+    "phoenix:phoenix:question-bell-04": {
+      "before": {
+        "title": "What explains the changed ARPA terms?",
+        "period": "Index 2023 and 2025 as the compared authorization and recovery-report years. Preserve the unresolved explanation and executed-amendment caveat. The dates identify the records being compared. They do not establish when an amendment occurred, that an amendment was executed, or that either designation was a separate set of apartments.",
+        "stage": "Open question · not a finding of misuse",
+        "desc": "The 2023 authorization and 2025 report give different unit and income statements. An executed amendment has not been verified.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-04",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-04",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "930124af1cc2c48494400e53cf6cc0a5aa80fe4282433c6e0cbe4c36c6bff9d2"
+    },
+    "phoenix:phoenix:question-bell-05": {
+      "before": {
+        "title": "What was actually paid?",
+        "period": "No explicit verified period for this open question City cash-disbursement dates, loan balances, total development cost, and a complete financing stack remain unverified.",
+        "years": [],
+        "stage": "Open question · not a finding of misuse",
+        "desc": "City cash disbursements, loan balances, total development cost and a complete financing stack are not established.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-05",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-05",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "0272c8ef2f87a7eaef3c8f2a0b03d9f42aa1fd60fae637c3c110a0118b70cb6b"
+    },
+    "phoenix:phoenix:question-bell-06": {
+      "before": {
+        "title": "What is the current occupancy status?",
+        "period": "No explicit verified period for this open question No current occupancy as-of date or inspected certificate of occupancy for Bell is established. A report period is not a verified occupancy date.",
+        "years": [],
+        "stage": "Open question · not a finding of misuse",
+        "desc": "The City draft CAPER is not a verified current occupancy record or an inspected certificate of occupancy.",
+        "limit": "Reviewed repository records do not establish the answer.",
+        "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-06",
+        "locator": "Published HAP record",
+        "terms": "25th @ Bell /phoenix/projects/25th-at-bell.html unknowns",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/records.html#question-bell-06",
+            "label": "Published HAP record"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/questions.html#need-question-bell-06",
+            "label": "Bell · Building 1 (COFO-2501197) and Building 2 (COFO-2501198)"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "2e8f28ae5f6b70e9e80671d67910f3ab554dd6ee1b9f5bcc62a82efcfd653c1c"
+    },
+    "tucson:tucson:evidence.html#county-fy27-q1-source": {
+      "before": {
+        "period": "The memo is dated November 5, 2026 and reports FY27 Q1. Its first-quarter table explicitly covers July–September 2026. FY2027 is a fiscal label, not a claim that the reported activity occurred in calendar 2027.",
+        "stage": "Tucson / Pima County · FY2027 Q1",
+        "desc": "November 5, 2026 memo, pages 2–3.\n\nTwo copies of November 5, 2026 memo July–September differ: archived rapid rehousing 95 households, total 925; County copy 98 and 928. Both describe 33 new enrollments and 65 carried over, not 98 new placements. Both $348,785 rapid-rehousing cost and $3,290.42 printed average; ÷95 gives $3,671.42, ÷98 $3,559.03. Printed-average basis unclear. CDBG repairs: $207,436 ÷91 = $2,279.52 vs $2,280.52 printed. Separate affordable housing fund repair row: 15 households, $111,045 County share alone. Counts may overlap, no verified new move-ins or retention.",
+        "limit": "Counts and averages need reconciliation; household overlap and the specific CDBG award are not established. Discrepancies alone do not establish misuse.",
+        "related": [
+          "County FY27 Q1 memo"
+        ],
+        "terms": "Memo dated November 5, 2026, pages 2–3. Published November 6, 2026 at 4:48 p.m. MST (Tucson). Carried forward from published County update f69fd33af440c114402f2179f3d18d768a8c9ef3; no new source-content verification. Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified. Period FY2027 Q1 Website ID County FY27 Q1 memo Workbook IDs (separate namespace) SRC-116 CDBG County funding /research-updates.html county-housing-fy27-q1-2026-11-06",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+          },
+          {
+            "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+            "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+            "label": "Archived PDF pp. 2–3, Table 2 and rapid rehousing note. Exact file via project repository at a50c20c9a3dc7815d7a3e29f8ac67275243bb9d3, blob f23d21424afe52ee679590c590596b8e42cf70d5, SHA-256 957a2d84fd4d2b52325cd674210ab3bea77070e562aac5831b6fa6384d6654de. Public reader URL not independently tested here."
+          },
+          {
+            "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+            "label": "Nov 5 FY27 Q1 pp. 2–3 Table 2 and RRH note. Same memo date, different bytes."
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/december-evidence.html#County FY27 Q1 memo",
+            "label": "December 29 evidence supplement • exact cited sources and qualifications"
+          }
+        ],
+        "evidenceNotes": [
+          "Memo dated November 5, 2026, pages 2–3.",
+          "Published November 6, 2026 at 4:48 p.m. MST (Tucson).",
+          "Carried forward from published County update f69fd33af440c114402f2179f3d18d768a8c9ef3; no new source-content verification.",
+          "Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified."
+        ]
+      },
+      "inserted": [],
+      "candidate": "fccbae0525bb0a25d446588d47cff6f3db986ff90e152426ff973f493da8f87e"
+    },
+    "tucson:tucson:evidence.html#src-065": {
+      "before": {
+        "limit": "Original official City notice checked; 39 proposed PBVs for 59 units; no current availability established",
+        "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers",
+        "citations": [
+          {
+            "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers",
+            "label": "Original source"
+          }
+        ],
+        "historicalLinks": []
+      },
+      "inserted": [],
+      "candidate": "654bcaf5740a1494208f7c3599f7a3dedb1fcf3cfe41472f7a43fb1f1aded152"
+    },
+    "tucson:tucson:evidence.html#src-099": {
+      "before": {
+        "period": "The export dates the Craycroft/Lee Street CHAP July 21, 2026. This event date is not the RCC issuance date, export retrieval date or closing date. The export checked November 14 lists RCC Issued and a blank Actual Closing Date; a blank does not prove that no closing occurred.",
+        "stage": "Tucson / Pima County · other",
+        "desc": "The HUD-linked RAD export checked November 14, 2026 lists “RCC Issued” (RAD Conversion Commitment) for Craycroft and Lee Street. This is a step before closing. The export does not give an issuance date and its closing-date field is blank. Closing, proceeds, signed housing assistance contracts and available units remain unverified.",
+        "limit": "No issuance date is shown. A blank closing-date field does not establish that closing did not occur. Earlier snapshot: The November 7, 2026 RAD export listed “Financing Plan Submitted” without a closing date.",
+        "related": [
+          "SRC-099"
+        ],
+        "terms": "Craycroft/Lee Street, 82 units. RAD export snapshots checked November 7 and 14, 2026. Latest selected source content checked November 14, 2026; November 7 snapshot retained. Primary source supporting the November 7, 2026 review; stable new source ID. No equivalent registered document ID verified in the November 7 workbook Evidence Registry. The document may be cited elsewhere in the workbooks; do not substitute the same-numbered workbook ID. Period other Website ID SRC-099 Vouchers / HCV / PBV Bonds / financing /research-updates.html records-clarified-2026-11-07",
+        "citations": [
+          {
+            "url": "https://www.radresource.net/pha_data.cfm",
+            "label": "Original source"
+          },
+          {
+            "url": "https://www.radresource.net/fcgen.cfm?p1=fp&RequestTimeout=3000",
+            "label": "HUD-linked RAD financing-plan export"
+          }
+        ],
+        "evidenceNotes": [
+          "Craycroft/Lee Street, 82 units. RAD export snapshots checked November 7 and 14, 2026.",
+          "Latest selected source content checked November 14, 2026; November 7 snapshot retained.",
+          "Primary source supporting the November 7, 2026 review; stable new source ID.",
+          "No equivalent document ID verified in November 7 workbook Evidence Registry. Document may be cited elsewhere in workbooks; do not substitute same-numbered workbook ID."
+        ]
+      },
+      "inserted": [],
+      "candidate": "829c72176e61003d63efa61d7c58679c1dc76ef665025211c661803ad63b3be4"
+    },
+    "tucson:tucson:evidence.html#src-111": {
+      "before": {
+        "period": "The City register directly dates the application November 6, 2026. It is not an issued-certificate date or proof of occupancy.",
+        "years": [
+          2026
+        ],
+        "stage": "Tucson / Pima County · other",
+        "desc": "City parcel register checked November 29, 2026: TC-CFO-1126-00224 is listed as Issued for floor 14, with a December 24, 2026 expiration. The November 19 check recorded December 10, 2026.",
+        "limit": "The certificate applies only to floor 14. It does not establish move-ins or whole-building completion. Earlier Submitted – Online and Fees Paid observations are retained as dated history, not current status.",
+        "related": [
+          "SRC-111"
+        ],
+        "terms": "TC-CFO-1126-00224; application November 6; checked November 7, 2026. Selected source content reviewed November 7, 2026; access and date limits stated. Original source for the approved additional November 7 review. Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified. Submitted – Online, not issued in the reviewed register. Status can change. The November 7 observation was Submitted – Online. The November 10 check showed Fees Paid. Neither observation establishes when the status changed, certificate issuance, occupancy or move-in. Period other Website ID SRC-111 Workbook IDs (separate namespace) SRC-112 Other / not tagged /findings.html f-012",
+        "citations": [
+          {
+            "url": "https://pro.tucsonaz.gov/permitdetails/TC-CFO-1126-00224/",
+            "label": "Original source"
+          }
+        ],
+        "evidenceNotes": [
+          "TC-CFO-1126-00224; application November 6; checked November 7, 2026.",
+          "Selected source content reviewed November 7, 2026; access and date limits stated.",
+          "Original source for the approved additional November 7 review.",
+          "Registered public URL match; page fragments, query order and share-tracking parameter ignored. Source content not newly reverified.",
+          "Submitted – Online, not issued in the reviewed register. Status can change. The November 7 observation was Submitted – Online. The November 10 check showed Fees Paid. Neither observation establishes when the status changed, certificate issuance, occupancy or move-in."
+        ]
+      },
+      "inserted": [],
+      "candidate": "19c9bdcf56f701fd749342df377b8919959a3e042c97f75b3158cb9382c0c550"
+    },
+    "tucson:tucson:funding-explorer.html#county-price-funding-2026": {
+      "before": {
+        "desc": "Two Pima County PRICE scopes: July 1, 2026–June 30, 2029 (both repair and eviction-prevention/legal-services packets), components not additional to full City federal award January 15, 2025–September 20, 2032. County review November 8, 2026, 10:41:35 AM MST Tucson; federal check November 19, 2026.\nFY2027 County $8,700,000 approval: $5 million gap + $3.7 million stability; separate $1 million indefinitely tabled September 8, 2026. No spending/households served (meeting summary · official action).\nCounty PRICE $2,986,331 approved scopes ($2,009,932 repairs + $976,399 eviction-prevention/legal), July 2026–June 2029, included in existing award. Execution, reimbursement/outcomes unverified (repair and prevention packets).\nCity PRICE $78,172.27 cumulative reported USAspending outlay through September 2026, unchanged August; $11,519,567.21 obligation not payout. September not County spending or delivered services. September 2026 (FY2026 month 12) reporting cutoff checked November 19, 2026. Later spending/available balance unverified; cumulative monthly rows/County components not additive to full award. Federal record, query/September cutoff · November 8 article · August snapshot. Full Source Review · Records Still Needed. Funding-period evidence checked 2026-11-13.",
+        "related": [
+          "SRC-124",
+          "SRC-118",
+          "SRC-119",
+          "SRC-120",
+          "SRC-121"
+        ],
+        "citations": [
+          {
+            "url": "https://www.usaspending.gov/award/ASST_NON_B-23-PR-04-0001_086",
+            "label": "SRC-124 · USAspending City of Tucson PRICE award and federal-account reporting · B-23-PR-04-0001 · federal obligation"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "92222920f0c92bb6bff685a79252136f8667317969270bc07fb257f310db0bec"
+    },
+    "tucson:tucson:funding-explorer.html#county-funding-fy27-q1": {
+      "before": {
+        "period": "County FY27 Q1: July–September 2026",
+        "stage": "Tucson / Pima County · Published research",
+        "desc": "What Funding Is Involved in the County’s Housing Report?Published: November 6, 2026, 4:48 p.m. MST (Tucson). Source: November 5, 2026 County memo, pages 2–3.The $207,436 home-repair line is listed under County CDBG agencies. CDBG is a federal HUD program, but the memo doesn’t identify the specific award. It separately lists $111,045 as the County-funded portion of Affordable Housing Fund repair and weatherization work.Read the County Report Review and Its Reconciliation Limits.Source: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative, page 3.",
+        "limit": "Keep the original period, scope and measurement limits attached. This preview does not newly verify the research.",
+        "related": [],
+        "terms": "What Funding Is Involved in the County’s Housing Report?Published: November 6, 2026, 4:48 p.m. MST (Tucson). Source: November 5, 2026 County memo, pages 2–3.The $207,436 home-repair line is listed under County CDBG agencies. CDBG is a federal HUD program, but the memo doesn’t identify the specific award. It separately lists $111,045 as the County-funded portion of Affordable Housing Fund repair and weatherization work.Read the County Report Review and Its Reconciliation Limits.Source: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative, page 3. County funding /funding-explorer.html county-funding-fy27-q1",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+            "label": "Pima County · One Pima Initiative FY27 Q1 update, November 5, 2026 · p. 2, Table 2, first two repair rows and AHF note · archived original"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+            "label": "Pima County · rapid-rehousing narrative · p. 3 · archived original"
+          }
+        ],
+        "evidenceNotes": [
+          "What Funding Is Involved in the County’s Housing Report?Published: November 6, 2026, 4:48 p.m. MST (Tucson). Source: November 5, 2026 County memo, pages 2–3.The $207,436 home-repair line is listed under County CDBG agencies. CDBG is a federal HUD program, but the memo doesn’t identify the specific award. It separately lists $111,045 as the County-funded portion of Affordable Housing Fund repair and weatherization work.Read the County Report Review and Its Reconciliation Limits.Source: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative, page 3."
+        ]
+      },
+      "inserted": [],
+      "candidate": "df5c0aebcba62dd5a13646f82148d3d8a362a2ac30dbcff48d09bddfc69d332c"
+    },
+    "tucson:tucson:questions-records.html#q-001": {
+      "before": {
+        "title": "How Is CDBG Program Income Included in Reported Resources?",
+        "period": "The public record identifies PY2024 CAPER scope; the exact cached CAPER cover expressly gives July 1, 2024–June 30, 2025. Keep both calendar years. Later PR-26 correction dates, research reviews and grant-draw checkpoints remain separate. Existing financial and historical corrections are preserved.",
+        "stage": "Q-001 · PY2024",
+        "desc": "$349,468 program income is already part of the $5,418,132 resource subtotal.",
+        "limit": "Resolved scope: Resource arithmetic reproduced from the corrected PR-26; do not count program income twice. This does not resolve Q-007’s spending reconciliation or Q-006’s implementation questions.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-001",
+        "locator": "Published HAP record",
+        "terms": "Q-001 · PY2024How Is CDBG Program Income Included in Reported Resources?$349,468 program income is already part of the $5,418,132 resource subtotal.Resolved scope: Resource arithmetic reproduced from the corrected PR-26; do not count program income twice. This does not resolve Q-007’s spending reconciliation or Q-006’s implementation questions.Source: SRC-023Research status: Resolved: resource arithmetic reproducedOpen Original Q RecordBrowse Evidence Index Published context Q-001 · PY2024 CDBG /questions-records.html q-001",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-001",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-001 · PY2024How Is CDBG Program Income Included in Reported Resources?$349,468 program income is already part of the $5,418,132 resource subtotal.Resolved scope: Resource arithmetic reproduced from the corrected PR-26; do not count program income twice. This does not resolve Q-007’s spending reconciliation or Q-006’s implementation questions.Source: SRC-023Research status: Resolved: resource arithmetic reproducedOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "533468cf901a0c1949500d07ec93783047bd97c42ebddb68b3d36b1d4b17f555"
+    },
+    "tucson:tucson:questions-records.html#q-002": {
+      "before": {
+        "title": "Do HOME Resources Minus Expenditures Show Usable Cash?",
+        "period": "The public record identifies PY2024 CAPER scope; the exact cached CAPER cover expressly gives July 1, 2024–June 30, 2025. Keep both calendar years. Later PR-26 correction dates, research reviews and grant-draw checkpoints remain separate. Existing financial and historical corrections are preserved.",
+        "stage": "Q-002 · PY2024",
+        "desc": "Rounded historical amounts cannot be interpreted as a live cash balance.",
+        "limit": "Still needed: Obligations, draws, eligible-use restrictions and comparable accounting periods.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-002",
+        "locator": "Published HAP record",
+        "terms": "Q-002 · PY2024Do HOME Resources Minus Expenditures Show Usable Cash?Rounded historical amounts cannot be interpreted as a live cash balance.Still needed: Obligations, draws, eligible-use restrictions and comparable accounting periods.Source: SRC-023Research status: Open interpretationOpen Original Q RecordBrowse Evidence Index Published context Q-002 · PY2024 HOME /questions-records.html q-002",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-002",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-002 · PY2024Do HOME Resources Minus Expenditures Show Usable Cash?Rounded historical amounts cannot be interpreted as a live cash balance.Still needed: Obligations, draws, eligible-use restrictions and comparable accounting periods.Source: SRC-023Research status: Open interpretationOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "5682d596100d6618a75111e81216583da319d7b4ac90eeb474e6465a8f276dab"
+    },
+    "tucson:tucson:questions-records.html#q-003": {
+      "before": {
+        "title": "Why Do Homebuyer Outcome Counts Differ?",
+        "period": "The public record identifies PY2024 CAPER scope; the exact cached CAPER cover expressly gives July 1, 2024–June 30, 2025. Keep both calendar years. Later PR-26 correction dates, research reviews and grant-draw checkpoints remain separate. Existing financial and historical corrections are preserved.",
+        "years": [
+          2024,
+          2025
+        ],
+        "stage": "Q-003 · PY2024",
+        "desc": "A narrative reports four households, while a program table shows 32 planned and zero actual.",
+        "limit": "Still needed: Matched reporting definitions, dates and beneficiary cohorts.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-003",
+        "locator": "Published HAP record",
+        "terms": "Q-003 · PY2024Why Do Homebuyer Outcome Counts Differ?A narrative reports four households, while a program table shows 32 planned and zero actual.Still needed: Matched reporting definitions, dates and beneficiary cohorts.Source: SRC-023Research status: Open source comparisonOpen Original Q RecordBrowse Evidence Index Published context Q-003 · PY2024 HOME /questions-records.html q-003",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-003",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-003 · PY2024Why Do Homebuyer Outcome Counts Differ?A narrative reports four households, while a program table shows 32 planned and zero actual.Still needed: Matched reporting definitions, dates and beneficiary cohorts.Source: SRC-023Research status: Open source comparisonOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "dec085b4522ae47ee9f22d80db0965010f241212f917b084fbb266eede0fa021"
+    },
+    "tucson:tucson:questions-records.html#q-004": {
+      "before": {
+        "title": "What Explains ESG Rapid-Rehousing Plan Versus Actual?",
+        "period": "The public record identifies PY2024 CAPER scope; the exact cached CAPER cover expressly gives July 1, 2024–June 30, 2025. Keep both calendar years. Later PR-26 correction dates, research reviews and grant-draw checkpoints remain separate. Existing financial and historical corrections are preserved.",
+        "stage": "Q-004 · PY2024",
+        "desc": "The original PY2024 Annual Action Plan describes the rapid-rehousing target as 30 individuals in its project narrative but 30 households in its goal table; another entry gives 10 households for combined rapid rehousing and prevention. The comparison with 18 reported actual households therefore needs a clarified target definition.",
+        "limit": "Still needed: The CAPER’s PR-91 shows the entire $48,734 rapid-rehousing budget drawn by September 23, 2025. That later grant-draw checkpoint does not explain the outcome count or establish cost per household. Comparable outcome definitions and an agency explanation remain needed.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-004",
+        "locator": "Published HAP record",
+        "terms": "Q-004 · PY2024What Explains ESG Rapid-Rehousing Plan Versus Actual?The original PY2024 Annual Action Plan describes the rapid-rehousing target as 30 individuals in its project narrative but 30 households in its goal table; another entry gives 10 households for combined rapid rehousing and prevention. The comparison with 18 reported actual households therefore needs a clarified target definition.Still needed: The CAPER’s PR-91 shows the entire $48,734 rapid-rehousing budget drawn by September 23, 2025. That later grant-draw checkpoint does not explain the outcome count or establish cost per household. Comparable outcome definitions and an agency explanation remain needed.Source: SRC-023 · SRC-115Research status: Open performance questionOpen Original Q RecordBrowse Evidence Index Published context Q-004 · PY2024 ESG /questions-records.html q-004",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-004",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-004 · PY2024 — What Explains ESG Rapid-Rehousing Plan Versus Actual?\nOriginal PY2024 Action Plan target: 30 individuals in narrative vs 30 households in goal table; another entry 10 households combined rehousing/prevention. Clarify target before comparing 18 reported actual households.\nCAPER PR-91: entire $48,734 rehousing budget drawn by September 23, 2025. Later draw does not explain outcome count/cost per household. Need comparable definitions and agency explanation.\nSource: SRC-023 · SRC-115Research status: Open performance question\nOpen Original Q Record · Browse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "62d0a63049d494c300ad54e21fb5322c953f1f9f3ffbc2ee973eed0d5c859e39"
+    },
+    "tucson:tucson:questions-records.html#q-005": {
+      "before": {
+        "title": "Where Can the Final PY2025 CAPER and Its Supporting Tables Be Verified?",
+        "period": "The public record names the PY2025 draft CAPER; its exact cached cover gives July 1, 2025–June 30, 2026. Keep both years as reporting coverage, not a final-adoption or review date. Draft status and all substantive qualifications remain.",
+        "stage": "Q-005 · PY2025",
+        "desc": "The City draft references schedules expected in the final report.",
+        "limit": "Still needed: Final document, HUD receipt or acceptance and supporting attachments.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-005",
+        "locator": "Published HAP record",
+        "terms": "Q-005 · PY2025Where Can the Final PY2025 CAPER and Its Supporting Tables Be Verified?The City draft references schedules expected in the final report.Still needed: Final document, HUD receipt or acceptance and supporting attachments.Source: SRC-024 / SRC-071Research status: Final records unconfirmedOpen Original Q RecordBrowse Evidence Index Published context Q-005 · PY2025 Other / not tagged /questions-records.html q-005",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-005",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-005 · PY2025Where Can the Final PY2025 CAPER and Its Supporting Tables Be Verified?The City draft references schedules expected in the final report.Still needed: Final document, HUD receipt or acceptance and supporting attachments.Source: SRC-024 / SRC-071Research status: Final records unconfirmedOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "ec47e888413b38842f9f6dd66bfec80881f7de2818fba077bb775bd5ce76247a"
+    },
+    "tucson:tucson:questions-records.html#q-006": {
+      "before": {
+        "title": "Was the $1.5 Million CDBG Transfer New Funding?",
+        "period": "The original October 6, 2026 action and Resolution 24188 identify adoption, while the attached amendment expressly identifies FY2027/PY2026 and July 1, 2026–June 30, 2027. Retain both 2026 and 2027 as action/plan-scope years. The exhibit still says proposed; adoption is supported by the separate resolution/action report. No implementation, draw or new-revenue inference.",
+        "stage": "Q-006 · PY2026 · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-102 · SRC-103 · SRC-104 · November 7 review",
+        "desc": "The October 6 Council action report, Resolution 24188 and Exhibit A document adoption of the $1.5 million transfer between CDBG categories, with no increase in total resources. The action report records a 7–0 vote.",
+        "limit": "Still needed: HUD submission/receipt and IDIS implementation records, project commitments and actual draws.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-006",
+        "locator": "Published HAP record",
+        "terms": "Q-006 · PY2026Was the $1.5 Million CDBG Transfer New Funding?The October 6 Council action report, Resolution 24188 and Exhibit A document adoption of the $1.5 million transfer between CDBG categories, with no increase in total resources. The action report records a 7–0 vote.Still needed: HUD submission/receipt and IDIS implementation records, project commitments and actual draws.Source: SRC-071 (proposal) / SRC-060 (approval recap)Research status: Adopted amendment verified; implementation openOpen Original Q RecordBrowse Evidence IndexUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-102 · SRC-103 · SRC-104 · November 7 review Published context Q-006 · PY2026 Published context Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-102 · SRC-103 · SRC-104 · November 7 review CDBG /questions-records.html q-006",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-006",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-006 · PY2026Was the $1.5 Million CDBG Transfer New Funding?The October 6 Council action report, Resolution 24188 and Exhibit A document adoption of the $1.5 million transfer between CDBG categories, with no increase in total resources. The action report records a 7–0 vote.Still needed: HUD submission/receipt and IDIS implementation records, project commitments and actual draws.Source: SRC-071 (proposal) / SRC-060 (approval recap)Research status: Adopted amendment verified; implementation openOpen Original Q RecordBrowse Evidence IndexUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-102 · SRC-103 · SRC-104 · November 7 review"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "fd8eeed9b0b85aa895c9673aba7e65e6171cb284a1a2bb69003bf666f6048311"
+    },
+    "tucson:tucson:questions-records.html#q-007": {
+      "before": {
+        "title": "What Still Needs Explaining in CDBG Spending?",
+        "period": "The public record identifies PY2024 CAPER scope; the exact cached CAPER cover expressly gives July 1, 2024–June 30, 2025. Keep both calendar years. Later PR-26 correction dates, research reviews and grant-draw checkpoints remain separate. Existing financial and historical corrections are preserved.",
+        "stage": "Q-007 · PY2024 · corrected November 6, 2026",
+        "desc": "The corrected PR-26 reports $4,717,936.37 in formula-CDBG expenditures. The City’s narrative reports $3,433,346.66, leaving a $1,284,589.71 arithmetic difference requiring a transaction-level explanation.",
+        "limit": "Still needed: A transaction-level bridge matching formula-CDBG activities and dates. The public-service-cap adjustment does not change total expenditures. This is not a finding of missing funds, currently available assistance or a cost per housing outcome. CDBG-CV is reported separately.",
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2025/05/Part-4-Department-of-Housing-and-Urban-Development-HUD.pdf#page=61",
+        "locator": "OMB reporting guidance, PDF p. 61",
+        "terms": "Q-007 · PY2024 · corrected November 6, 2026What Still Needs Explaining in CDBG Spending?The corrected PR-26 reports $4,717,936.37 in formula-CDBG expenditures. The City’s narrative reports $3,433,346.66, leaving a $1,284,589.71 arithmetic difference requiring a transaction-level explanation.Still needed: A transaction-level bridge matching formula-CDBG activities and dates. The public-service-cap adjustment does not change total expenditures. This is not a finding of missing funds, currently available assistance or a cost per housing outcome. CDBG-CV is reported separately.Sources: SRC-023 and OMB reporting guidance, PDF p. 61Research status: Formula-CDBG reconciliation open; earlier mixed-program comparison withdrawn.Open Q-007Corrected Review What Still Needs Explaining in CDBG Spending? Documented: The corrected PR-26’s resources, spending and ending balance add up. Its $4,717,936.37 spending total exceeds the City’s $3,433,346.66 formula-CDBG narrative by $1,284,589.71. OMB’s reporting guidance separates formula CDBG from CDBG-CV; the $339,616.74 CV narrative amount belongs to a different report scope. Unknown: The formula-CDBG difference remains unexplained. The earlier resource difference is resolved, and the separate public-service-limit correction does not reconcile these spending figures. Next: Match formula-CDBG activities, funding categories and dates before drawing conclusions about spending or completed work. The companion CDBG review gives the detailed reconciliation. Source date: City PY2024 CAPER; corrected PR-26 March 13, 2026, PDF pp. 13 and 148–150. OMB 2025 Compliance Supplement, PDF p. 61. [ 11 , 15 ] Read the Complete CDBG Reconciliation . Published context Q-007 · PY2024 · corrected November 6, 2026 CDBG /questions-records.html q-007",
+        "citations": [
+          {
+            "url": "https://www.whitehouse.gov/wp-content/uploads/2025/05/Part-4-Department-of-Housing-and-Urban-Development-HUD.pdf#page=61",
+            "label": "OMB reporting guidance, PDF p. 61"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-007 · PY2024 · corrected November 6, 2026 — What Still Needs Explaining in CDBG Spending?\nCorrected PR-26 formula-CDBG expenditures $4,717,936.37 vs City narrative $3,433,346.66 = $1,284,589.71 difference. Transaction bridge needed matching activities/dates. Public-service-cap adjustment does not change total expenditures. Not missing funds, currently available assistance or cost per housing outcome. CDBG-CV reported separately.\nSources: SRC-023 and OMB reporting guidance, PDF p. 61\nResearch status: Formula-CDBG reconciliation open; earlier mixed-program comparison withdrawn.\nOpen Q-007 · Corrected Review",
+          "What Still Needs Explaining in CDBG Spending?\nCorrected PR-26 resources/spending/ending balance add up. $4,717,936.37 exceeds City $3,433,346.66 formula-CDBG narrative by $1,284,589.71, unexplained. OMB separates formula CDBG from CDBG-CV; $339,616.74 CV narrative has different report scope. Earlier resource difference resolved; public-service-limit correction does not reconcile spending. Next: match formula-CDBG activities, funding categories and dates before spending/completed-work conclusions. Companion CDBG review details reconciliation.\nSource date: City PY2024 CAPER; corrected PR-26 March 13, 2026, PDF pp. 13 and 148–150. OMB 2025 Compliance Supplement, PDF p. 61. [ 11 , 15 ] Read the Complete CDBG Reconciliation."
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "f67048f9b37757a61ce7f99ce5728d8053482c49b0172379e01d2aa90745d6e1"
+    },
+    "tucson:tucson:questions-records.html#q-008": {
+      "before": {
+        "title": "Are the reported construction unit counts comparable?",
+        "period": "The public record names the PY2025 draft CAPER; its exact cached cover gives July 1, 2025–June 30, 2026. Keep both years as reporting coverage, not a final-adoption or review date. Draft status and all substantive qualifications remain.",
+        "stage": "Q-008 · PY2025 draft · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-095 · SRC-096 · SRC-097 · November 7 review",
+        "desc": "The draft construction list includes existing apartments being rehabilitated. Current permit records show continuing construction. A comparable completed-new-home total remains unverified.",
+        "limit": "Still needed: Project IDs, construction and completion dates, and nonduplicative aggregate unit and occupancy counts, with an explanation of how overlaps are removed.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-008",
+        "locator": "Published HAP record",
+        "terms": "construction units Casa del Pueblo Lariat Shasta completion CAPER /questions-records.html q-008",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-008",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "0a3fd1d59d119bd11315333ba59f9b3f26916e901ea65a7202a0e80261a39132"
+    },
+    "tucson:tucson:questions-records.html#q-009": {
+      "before": {
+        "title": "Do Announced Project-Based Vouchers Represent Vacancies?",
+        "period": "The matched Craycroft/Lee Street notice with 82 allocated PBVs is published August 3, 2026; the Amazon Flats notice proposing 39 PBVs is published December 22, 2025. Retain 2025–2026 as those notices’ dates, not verified vacancy, signed contract, future release-request or construction-completion dates.",
+        "stage": "Q-009 · 2025–2026",
+        "desc": "39 proposed Amazon Flats and 82 allocated Craycroft/Lee Street PBVs do not establish open units. November 27 follow-up: City TC-COM-0625-01140 records November 25, 2026 Partial Pass for framing, after earlier partial results. Case remains In Review; final approval, occupancy, payment and proposed 39-voucher agreement execution unestablished.",
+        "limit": "Still needed: Public or appropriately redacted contract records, dated aggregate unit and occupancy counts, and published referral rules.",
+        "locator": "City construction permit TC-COM-0625-01140",
+        "terms": "Q-009 · 2025–2026Do Announced Project-Based Vouchers Represent Vacancies?39 proposed Amazon Flats and 82 allocated Craycroft/Lee Street PBVs do not establish open units.Still needed: Public or appropriately redacted contract records, dated aggregate unit and occupancy counts, and published referral rules.Source: SRC-034 / SRC-064 / SRC-065Research status: Contract and availability unverifiedOpen Original Q RecordBrowse Evidence Index Published context Q-009 · 2025–2026 Vouchers / HCV / PBV Projects / housing delivery /questions-records.html q-009",
+        "citations": [
+          {
+            "url": "https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/",
+            "label": "City construction permit TC-COM-0625-01140"
+          },
+          {
+            "url": "https://pro.tucsonaz.gov/inspectionhistorydetails/TC-COM-0625-01140/a8c0af2b-87b0-40db-bb9d-aaf91c8bb5d8",
+            "label": "City framing inspection history"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-009 · 2025–2026Do Announced Project-Based Vouchers Represent Vacancies?39 proposed Amazon Flats and 82 allocated Craycroft/Lee Street PBVs do not establish open units.Still needed: Public or appropriately redacted contract records, dated aggregate unit and occupancy counts, and published referral rules.Source: SRC-034 / SRC-064 / SRC-065Research status: Contract and availability unverifiedOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "5e8a0988f96bafa5543a9cc7421131b1b1daa5ee8970f809df1670c70055654c"
+    },
+    "tucson:tucson:questions-records.html#q-010": {
+      "before": {
+        "title": "How Should HCV Funding and Payments Be Compared?",
+        "period": "The exact PHA report ties the selected owner/manager payment table to FY2026, July 1, 2025–June 30, 2026; the Single Audit explicitly covers July 1, 2024–June 30, 2025. Retain 2024–2026. Do not propagate the source report’s separate FY2027 Q1 material to this funding comparison, or substitute its 2026 auditor/report date for the expenditure period. Accounting-scope and reserve qualifications remain.",
+        "stage": "Q-010 · FY2026",
+        "desc": "The October 20 PHA report records $49,539,339 in Tucson and $9,161,950 in Pima County payments to property owners or managers for FY2026 (July 1, 2025–June 30, 2026), totaling $58,701,289. It reports $614,215 plus $306,275, totaling $920,490, as unaudited unspent assistance or next-year reserves, while its narrative calls the amount an operating surplus. Those labels still need reconciliation.",
+        "limit": "Still needed: The FY2025 Single Audit separately reports $62,789,037 in Housing Choice Voucher federal expenditures for July 1, 2024–June 30, 2025. Its accrual or modified-accrual measure is not FY2026 cash receipts. Match FY2026 receipts, HAP, administration and restricted-reserve roll-forwards.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-010",
+        "locator": "Published HAP record",
+        "terms": "Q-010 · FY2026How Should HCV Funding and Payments Be Compared?The October 20 PHA report records $49,539,339 in Tucson and $9,161,950 in Pima County payments to property owners or managers for FY2026 (July 1, 2025–June 30, 2026), totaling $58,701,289. It reports $614,215 plus $306,275, totaling $920,490, as unaudited unspent assistance or next-year reserves, while its narrative calls the amount an operating surplus. Those labels still need reconciliation.Still needed: The FY2025 Single Audit separately reports $62,789,037 in Housing Choice Voucher federal expenditures for July 1, 2024–June 30, 2025. Its accrual or modified-accrual measure is not FY2026 cash receipts. Match FY2026 receipts, HAP, administration and restricted-reserve roll-forwards.Source: SRC-024 · SRC-106 · SRC-108Research status: Open accounting/scope comparisonOpen Original Q RecordBrowse Evidence Index Published context Q-010 · FY2026 Vouchers / HCV / PBV /questions-records.html q-010",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-010",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-010 · FY2026 — How Should HCV Funding and Payments Be Compared?\nOctober 20 PHA report: FY2026 owner/manager payments July 1, 2025–June 30, 2026: Tucson $49,539,339 + Pima County $9,161,950 = $58,701,289. Unaudited unspent assistance/next-year reserves $614,215 + $306,275 = $920,490; narrative calls operating surplus, labels unresolved.\nFY2025 Single Audit $62,789,037 HCV federal expenditures July 1, 2024–June 30, 2025; accrual/modified accrual, not FY2026 cash receipts. Match FY2026 receipts, HAP, administration and restricted-reserve roll-forwards.\nSource: SRC-024 · SRC-106 · SRC-108Research status: Open accounting/scope comparison\nOpen Original Q Record · Browse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "2fe9889ec7942b5a0ec017fddabf1ecad6005fe9f8643c5ada92ac2fdd18ad2b"
+    },
+    "tucson:tucson:questions-records.html#q-011": {
+      "before": {
+        "title": "How Are HOME Matching Credits and Carryforwards Classified?",
+        "period": "2024 is independently supported by the specifically discussed FY2024 HOME match-reduction sheet; 2025–2026 is the draft CAPER reporting period. These distinct scopes must not be collapsed into one transaction year.",
+        "stage": "Q-011 · PY2025 draft",
+        "desc": "HUD’s HOME match workbook, FY2024 sheet row 24, lists a 50% fiscal-distress reduction for the Tucson Consortium, supporting a 12.5% required match rate. This does not validate accumulated match-credit eligibility or make credits available cash.",
+        "limit": "Still needed: Confirm credit eligibility, restrictions, commitments, activity IDs and actual balances.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-011",
+        "locator": "Published HAP record",
+        "terms": "Q-011 · PY2025 draftHow Are HOME Matching Credits and Carryforwards Classified?HUD’s HOME match workbook, FY2024 sheet row 24, lists a 50% fiscal-distress reduction for the Tucson Consortium, supporting a 12.5% required match rate. This does not validate accumulated match-credit eligibility or make credits available cash.Still needed: Confirm credit eligibility, restrictions, commitments, activity IDs and actual balances.Source: SRC-024 · SRC-114Research status: Open funding classificationOpen Original Q RecordBrowse Evidence Index Published context Q-011 · PY2025 draft HOME /questions-records.html q-011",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-011",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-011 · PY2025 draftHow Are HOME Matching Credits and Carryforwards Classified?HUD’s HOME match workbook, FY2024 sheet row 24, lists a 50% fiscal-distress reduction for the Tucson Consortium, supporting a 12.5% required match rate. This does not validate accumulated match-credit eligibility or make credits available cash.Still needed: Confirm credit eligibility, restrictions, commitments, activity IDs and actual balances.Source: SRC-024 · SRC-114Research status: Open funding classificationOpen Original Q RecordBrowse Evidence Index"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "b8d6c1900973c3713573cb87477f6283ff251810dbf4a7698236479416433d50"
+    },
+    "tucson:tucson:questions-records.html#q-012": {
+      "before": {
+        "title": "How Much Federal Funding Is Documented?",
+        "period": "HUD’s public workbook explicitly labels FY2026 allocations and identifies Tucson row 41. The City plan cover explicitly gives FY2027/PY2026, July 1, 2026–June 30, 2027, despite an older filename. Retain 2026–2027 for allocation/plan scope, not receipts, expenditure or all historical years mentioned in the plan.",
+        "stage": "Q-012 · FY2026 / City FY2027–PY2026",
+        "desc": "Documented: HUD and the City plan agree on CDBG $4,962,047, HOME $3,061,840.81 for the Tucson/Pima consortium, ESG $448,998 and HOPWA $1,140,597, totaling $9,613,482.81. Forecast program income is separate: CDBG $200,000 and HOME $500,000. These are allocations and forecasts, not verified receipts or spending.",
+        "limit": "Unknown: How much has been received, committed or spent is not established by these allocations and forecasts.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-012",
+        "locator": "Published HAP record",
+        "terms": "Q-012 · FY2026 / City FY2027–PY2026How Much Federal Funding Is Documented?Documented: HUD and the City plan agree on CDBG $4,962,047, HOME $3,061,840.81 for the Tucson/Pima consortium, ESG $448,998 and HOPWA $1,140,597, totaling $9,613,482.81. Forecast program income is separate: CDBG $200,000 and HOME $500,000. These are allocations and forecasts, not verified receipts or spending.Unknown: How much has been received, committed or spent is not established by these allocations and forecasts.Next: Match receipts and spending to completed activities and aggregate household counts for the same reporting period.Sources: Source 1 · Source 2Research status: Allocations verified; receipts and outcomes openEvidence Question Q-012Full Question and Source Limits Published context Q-012 · FY2026 / City FY2027–PY2026 CDBG HOME ESG HOPWA /questions-records.html q-012",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-012",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-012 · FY2026 / City FY2027–PY2026How Much Federal Funding Is Documented?\nHUD/City plan agree: CDBG $4,962,047; HOME Tucson/Pima consortium $3,061,840.81; ESG $448,998; HOPWA $1,140,597; total $9,613,482.81. Separate forecast income CDBG $200,000/HOME $500,000. Allocation/forecast only; receipts, commitments, spending unknown. Match receipts/spending to completed activities and aggregate households, same period.\nSources: Source 1 · Source 2Research status: Allocations verified; receipts and outcomes open\nEvidence Question Q-012 · Full Question and Source Limits"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "cc962a4dcb35c29af4db2f84dbe7a10d1b14aa5fafa30c84eafa9bbc91faf67f"
+    },
+    "tucson:tucson:questions-records.html#q-013": {
+      "before": {
+        "title": "What Do the Two Craycroft Financing Records Mean?",
+        "period": "The exact AFA row for BX260130022 directly dates approval February 9, 2026. October 7 is only suggested by the filename and is not used as the date basis. The IDA minutes say October 15, 2026 and Council Resolution 24206/action report say November 4, 2026. Retain 2026 for these specific events; blank closing fields and authorization do not establish bond closing or proceeds.",
+        "stage": "Q-013 · 2026 · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-107 · November 7 review",
+        "desc": "Documented: The Arizona Finance Authority’s $10 million volume-cap allocation and the City’s bond authorization concern the same financing and must not be added as separate funding. Posted Resolution 24206 states adoption on November 4 of authorization for up to $10 million in bonds. The IDA’s October 15 action report records its earlier final approval. The November 4 legal action report confirms a separate 6–0 vote adopting Resolution 24206 under Consent Agenda Item J, with Cunningham absent/excused. Council action report, reviewed November 9.",
+        "limit": "Unknown: Bond closing, proceeds received and signed assistance contracts remain unverified. Blank tracker closing fields do not prove that no closing occurred.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-013",
+        "locator": "Published HAP record",
+        "terms": "Q-013 · 2026What Do the Two Craycroft Financing Records Mean?Documented: The Arizona Finance Authority’s $10 million volume-cap allocation and the City’s bond authorization concern the same financing and must not be added as separate funding. Posted Resolution 24206 states adoption on November 4 of authorization for up to $10 million in bonds. The IDA’s October 15 action report records its earlier final approval. The November 4 legal action report confirms a separate 6–0 vote adopting Resolution 24206 under Consent Agenda Item J, with Cunningham absent/excused. Council action report, reviewed November 9.Unknown: Bond closing, proceeds received and signed assistance contracts remain unverified. Blank tracker closing fields do not prove that no closing occurred.Next: Obtain closing documents and use-of-proceeds records.Sources: Source 3 · Source 4Research status: Official resolution and IDA approval located; closing and proceeds unverifiedEvidence Question Q-013Full Question and Source LimitsUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-107 · November 7 review Published context Q-013 · 2026 Published context Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-107 · November 7 review Bonds / financing /questions-records.html q-013",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-013",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-013 · 2026 — What Do the Two Craycroft Financing Records Mean?\nArizona Finance Authority $10 million volume-cap allocation and City bond authorization same financing, not additive. Posted Resolution 24206: November 4 authorization up to $10 million bonds; IDA October 15 action report earlier final approval. November 4 legal action report separate 6–0 adoption Resolution 24206, Consent Agenda Item J, Cunningham absent/excused; reviewed November 9.\nUnknown: closing, proceeds, signed assistance contracts; blank tracker closing fields do not prove no closing. Next: closing/use-of-proceeds records.\nSources: Source 3 · Source 4\nResearch status: Official resolution and IDA approval located; closing and proceeds unverified\nEvidence Question Q-013 · Full Question and Source Limits\nUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-107 · November 7 review"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "5a76b215f98d711d019991c2c58ba34b43cd0d1a74b5de22f3a9da0228303ffd"
+    },
+    "tucson:tucson:questions-records.html#q-014": {
+      "before": {
+        "title": "How Much CoC Funding Was Requested?",
+        "period": "The exact priority listing labels FY2026 and prints September 28, 2026. The public submission-confirmation image expressly shows the FY2026 Priority Listing and CoC Application submitted September 29, 2026. Retain 2026 as request/submission year; a stated future award deadline is not a final award.",
+        "stage": "Q-014 · FY2026",
+        "desc": "Next: Compare HUD’s published awards with TPCH’s submitted request. Later court orders changed the schedule in HUD’s November 3 notice. See the court tracker for the dated orders. [14]",
+        "limit": "Documented: TPCH submitted a $22,827,346 total FY2026 Continuum of Care request on September 29, 2026. It includes renewals and other categories, not just new funding. The submission is not a final HUD award. [12–13] Research status: Request submitted; final award unverified",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-014",
+        "locator": "Published HAP record",
+        "terms": "Q-014 · FY2026How Much CoC Funding Was Requested?Documented: TPCH submitted a $22,827,346 total FY2026 Continuum of Care request on September 29, 2026. It includes renewals and other categories, not just new funding. The submission is not a final HUD award. [12–13]Next: Compare HUD’s published awards with TPCH’s submitted request. Later court orders changed the schedule in HUD’s November 3 notice. See the court tracker for the dated orders. [14]Sources: Source 12 · Source 13 · Source 14Research status: Request submitted; final award unverifiedEvidence Question Q-014Full Question and Source Limits Published context Q-014 · FY2026 CoC / homelessness /questions-records.html q-014",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-014",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-014 · FY2026How Much CoC Funding Was Requested?Documented: TPCH submitted a $22,827,346 total FY2026 Continuum of Care request on September 29, 2026. It includes renewals and other categories, not just new funding. The submission is not a final HUD award. [12–13]Next: Compare HUD’s published awards with TPCH’s submitted request. Later court orders changed the schedule in HUD’s November 3 notice. See the court tracker for the dated orders. [14]Sources: Source 12 · Source 13 · Source 14Research status: Request submitted; final award unverifiedEvidence Question Q-014Full Question and Source Limits"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "fe4716f30b291330ecd0379a58ff7dc194cb2fd04e212e44f6438ea645e4a8b9"
+    },
+    "tucson:tucson:questions-records.html#q-015": {
+      "before": {
+        "title": "What Is Planned for Craycroft and Lee Street?",
+        "period": "The separately checked RAD export dates the Craycroft/Lee Street CHAP to July 21, 2026. HUD environmental review, HEROS 900000010528814. The record lists 7015.15 certification on August 11, 2026, and 7015.16 certification on September 1, 2026. HUD lists September 1, 2027 as the posting end. The filename segment 09012027 represents that date. The November 9, 2026 source check and November 10 link verification are separate from website publication.",
+        "stage": "Q-015 · 2026 · Original review: November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-099 · SRC-100 · November 7 review",
+        "desc": "Documented: The plan is to rehabilitate 82 existing homes: 74 apartments and eight duplex units. El Pueblo Housing Development (EPHD) also describes a Rental Assistance Demonstration conversion, which changes their subsidy structure. The HUD-linked RAD export checked November 14, 2026 lists “RCC Issued” (RAD Conversion Commitment) for Craycroft and Lee Street. This is a step before closing. The export does not give an issuance date and its closing-date field is blank. Closing, proceeds, signed housing assistance contracts and available units remain unverified.",
+        "limit": "The earlier public link serves a different project in Renton, Washington. The verified Craycroft link is supplied here; the dates support recorded certification entries only, not closing or all remaining approvals. Unknown: Which budget and bedroom count govern? The November presentation lists 124 bedrooms in its summary and 85 in its detailed slide. The summary cost entry is $33.9, without a millions label; the detail gives $34.7 million. The environmental record establishes neither financing closing, disbursement, completed conversion, executed contracts, nor occupancy. A separate final signed 7015.16 instrument has yet to be independently inspected.",
+        "url": "https://cpd.hud.gov/cpd-public/erlink?f=ERR_900000010528814_Craycroft-Towers-and-Lee-Street-Duplexes_Tucson_AZ_CEST_AN_09012027_1788285600223.docx",
+        "locator": "Corrected official source",
+        "terms": "Q-015 · 2026What Is Planned for Craycroft and Lee Street?Documented: The plan is to rehabilitate 82 existing homes: 74 apartments and eight duplex units. El Pueblo Housing Development (EPHD) also describes a Rental Assistance Demonstration conversion, which changes their subsidy structure.The HUD-linked RAD export checked November 14, 2026 lists “RCC Issued” (RAD Conversion Commitment) for Craycroft and Lee Street. This is a step before closing. The export does not give an issuance date and its closing-date field is blank. Closing, proceeds, signed housing assistance contracts and available units remain unverified. Earlier snapshot: The November 7, 2026 RAD export listed “Financing Plan Submitted” without a closing date. Unknown: Which budget and bedroom count govern? The November presentation lists 124 bedrooms in its summary and 85 in its detailed slide. The summary cost entry is $33.9, without a millions label; the detail gives $34.7 million.Next: Confirm the governing budget and bedroom count, then document public contract status, aggregate occupancy totals and published application and referral rules.Sources: Source 5 · Source 6Research status: Financing and environmental stages documented; budget and bedroom count unresolvedEvidence Question Q-015Full Question and Source LimitsOriginal review: November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-099 · SRC-100 · November 7 review The November 9 source check recorded Solera Apartments in Renton, Washington at the former /8818 link. On November 10 that link returned a different unrelated review, for 452 NE Baker Drive in Grants Pass, Oregon. HUD lists September 1, 2027 as the posting end. The filename segment 09012027 represents that date. The November 9, 2026 source check and November 10 link verification are separate from website publication. Published context Q-015 · 2026 Published context Original review: November 7, 2026, 9:30 a.m. MST (Tucson). SRC-098 · SRC-099 · SRC-100 · November 7 review Vouchers / HCV / PBV /questions-records.html q-015",
+        "citations": [
+          {
+            "url": "https://cpd.hud.gov/cpd-public/erlink?f=ERR_900000010528814_Craycroft-Towers-and-Lee-Street-Duplexes_Tucson_AZ_CEST_AN_09012027_1788285600223.docx",
+            "label": "Corrected official source"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-015 · 2026 Craycroft/Lee Street: rehabilitate 82 existing homes (74 apartments/eight duplex units). EPHD describes RAD conversion affecting subsidy. November 14, 2026 HUD-linked export “RCC Issued” (RAD Conversion Commitment), preclosing; issuance date absent, closing field blank. Closing/proceeds, signed assistance contracts/availability unverified. November 7, 2026 earlier “Financing Plan Submitted” no close.\nUnknown governing budget/bedrooms: November summary 124 bedrooms vs detail 85; cost $33.9 without millions label vs $34.7 million detail. Confirm budget/count, public contract status, aggregate occupancy and published referral/application rules. Source 5 · Source 6; financing/environment stages documented, budget/bedrooms unresolved. Evidence Q-015/full question/source limits. Original November 7, 2026 9:30 a.m. MST Tucson, SRC-098 · SRC-099 · SRC-100 (November 7 review).",
+          "November 9 source check former /8818 returned Solera Apartments, Renton, Washington; November 10 unrelated 452 NE Baker Drive, Grants Pass, Oregon.",
+          "HUD posting end September 1, 2027; filename 09012027 is that date. November 9, 2026 source check/November 10 link verification separate from website publication."
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "0401193bfeef3c35b261465fd1069f448db4060c07a1fd20af50f432a440caa0"
+    },
+    "tucson:tucson:questions-records.html#q-016": {
+      "before": {
+        "title": "What Assistance Is Authorized for El Portal Homes?",
+        "period": "The October 30, 2026 memo expressly identifies the 2026 plan-year up-to-120 PBV action and a second phase in an unspecified subsequent plan year. Its separate fiscal objective is FY2027; the October 20 PHA report anticipates approvals in FY2027 Q2. Retain 2026 and 2027 only with those distinct labels. Do not describe this as a confirmed 2027 second-phase voucher plan or actual new PBV delivery. The October 1, 2026 newsletter’s placements are separate. The year of the second PBV phase is not specified. FY2027 identifies a financial objective/expected approval window, not a verified second-phase authorization, completed HUD approval or delivered homes.",
+        "stage": "Q-016 · 2026–2027 plan years · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-101 · SRC-105 · SRC-106 · November 7 review",
+        "desc": "Documented: The August 18 PHA packet supports the up-to-120 El Portal voucher plan; its attached amendment is a public-comment draft, and the local action was adopted as amended. The October 30 memo estimates 181 planned voucher units across two phases, not delivered new homes. Separately, the City’s October 1 newsletter reports 41 households placed in existing El Portal apartments over the summer with Housing First assistance. That report does not establish implementation of the planned voucher expansion. The City adopted the El Portal operating policies and Resident Handbook on November 17, 2026 through Resolution 24214, effective immediately.",
+        "limit": "Unknown: Final HUD approval, signed assistance contracts and dated totals of households receiving the new PBV assistance remain unverified. The October 20 PHA report anticipated related HUD approvals during October–December; that expectation is not approval. Exhibit A still ends its hardship-fund paragraph with “Applicants may” on PDF page 13. The completed application and review procedure, available hardship funding, inspections and rent determinations remain unverified.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-016",
+        "locator": "Published HAP record",
+        "terms": "Q-016 · 2026–2027 plan yearsWhat Assistance Is Authorized for El Portal Homes?Documented: The August 18 PHA packet supports the up-to-120 El Portal voucher plan; its attached amendment is a public-comment draft, and the local action was adopted as amended. The October 30 memo estimates 181 planned voucher units across two phases, not delivered new homes. Separately, the City’s October 1 newsletter reports 41 households placed in existing El Portal apartments over the summer with Housing First assistance. That report does not establish implementation of the planned voucher expansion. The City adopted the El Portal operating policies and Resident Handbook on November 17, 2026 through Resolution 24214, effective immediately.Unknown: Final HUD approval, signed assistance contracts and dated totals of households receiving the new PBV assistance remain unverified. The October 20 PHA report anticipated related HUD approvals during October–December; that expectation is not approval. Exhibit A still ends its hardship-fund paragraph with “Applicants may” on PDF page 13. The completed application and review procedure, available hardship funding, inspections and rent determinations remain unverified.Next: Obtain aggregate counts of contracted units and households assisted, with reporting dates, inspection-completion totals and effective program policies. Do not request resident names, unit-level addresses or individual case records.Sources: Source 7 · November 17 adopted Resolution 24214, PDF page 2 · Exhibit A, hardship-fund text, PDF page 13 · November 17 Council legal action report, consent item 7fResearch status: Local plan action and separate placements reported; new PBV implementation unverifiedEvidence Question Q-016Full Question and Source LimitsUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-101 · SRC-105 · SRC-106 · November 7 review Published context Q-016 · 2026–2027 plan years Published context Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-101 · SRC-105 · SRC-106 · November 7 review Vouchers / HCV / PBV /questions-records.html q-016",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-016",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-016 · 2026–2027 plan years — What Assistance Is Authorized for El Portal Homes?\nDocumented: August 18 PHA packet supports up-to-120 vouchers; attached amendment is a public-comment draft, local action adopted as amended. October 30 memo estimates 181 planned voucher units across two phases, not delivered homes. City October 1 newsletter reports 41 households placed in existing El Portal apartments over summer with Housing First assistance, not implementation of expanded vouchers. City adopted operating policies and Resident Handbook November 17, 2026, Resolution 24214, effective immediately.\nUnknown: Final HUD approval, signed assistance contracts, dated new PBV household totals. October 20 PHA report expected HUD approvals October–December, not approval. Exhibit A hardship-fund paragraph ends “Applicants may” (PDF page 13); completed application/review procedure, available funding, inspections and rent determinations unverified.\nNext: Obtain dated aggregate contracted-unit/assisted-household counts, inspection-completion totals and effective policies; no resident names, unit-level addresses or individual case records.\nSources: Source 7 · November 17 adopted Resolution 24214, PDF page 2 · Exhibit A, hardship-fund text, PDF page 13 · November 17 Council legal action report, consent item 7f\nResearch status: Local plan action and separate placements reported; new PBV implementation unverified\nEvidence Question Q-016\nFull Question and Source Limits\nUpdated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-101 · SRC-105 · SRC-106 · November 7 review"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "f6f7494021322fb2b8d6ed6ca967810d3326b35b7d9b9911796de9135e521ca9"
+    },
+    "tucson:tucson:questions-records.html#q-017": {
+      "before": {
+        "title": "What Do Housing First’s Results Tell Us?",
+        "period": "The exact public scorecard Data Back Up sheet identifies the return cohort in AA3/AC3 as June 1, 2024–June 1, 2025 and referrals/openings in BC3/BD3 as July 1, 2025–June 1, 2026; row 7 is Housing First. Retain 2024–2026 for these specific measured periods, not a uniform FY2026 window imposed on every metric. Inclusion/exclusion and later-outcome limits remain.",
+        "stage": "Q-017 · FY2026; measure-specific cohorts",
+        "desc": "Documented: Housing First recorded 21 permanent-housing exits among 36 counted leavers (58.3%), after excluding eight of 44 leavers, and all 26 openings filled through Coordinated Entry for July 1, 2025–June 1, 2026. Separately, seven of 43 people in the June 1, 2024–June 1, 2025 permanent-housing exit cohort returned within 12 months (16.3%). These are different groups and periods; weighted scores are not housing-success percentages or evidence of underspending.",
+        "limit": "Unknown: The aggregate destination categories accounting for the eight excluded exits are not established. Later aggregate outcomes and costs for comparable groups and reporting periods also remain unverified.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-017",
+        "locator": "Published HAP record",
+        "terms": "Q-017 · FY2026; measure-specific cohortsWhat Do Housing First’s Results Tell Us?Documented: Housing First recorded 21 permanent-housing exits among 36 counted leavers (58.3%), after excluding eight of 44 leavers, and all 26 openings filled through Coordinated Entry for July 1, 2025–June 1, 2026. Separately, seven of 43 people in the June 1, 2024–June 1, 2025 permanent-housing exit cohort returned within 12 months (16.3%). These are different groups and periods; weighted scores are not housing-success percentages or evidence of underspending.Unknown: The aggregate destination categories accounting for the eight excluded exits are not established. Later aggregate outcomes and costs for comparable groups and reporting periods also remain unverified.Next: Obtain an agency-prepared aggregate breakdown by broad destination category and updated outcome totals, with inclusion rules, denominators and reporting periods. Combine or suppress small groups where individuals could be identified; do not request participant records.Sources: Source 8 · Source 9Research status: Dated outcomes checked; exclusions and later outcomes openEvidence Question Q-017Full Question and Source Limits Published context Q-017 · FY2026; measure-specific cohorts CoC / homelessness /questions-records.html q-017",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-017",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-017 · FY2026; measure-specific cohorts — What Do Housing First’s Results Tell Us?\nJuly 1, 2025–June 1, 2026: 21 permanent exits/36 counted leavers (58.3%), eight of 44 excluded; all 26 openings filled through Coordinated Entry. Separate June 1, 2024–June 1, 2025 cohort: seven of 43 permanent exits returned within 12 months (16.3%). Different groups/periods; weighted scores not housing-success percentages or underspending evidence.\nUnknown: broad destination categories for eight excluded exits; later comparable outcomes/costs.\nNext: agency-prepared aggregate destinations and updated outcomes with inclusion rules, denominators/periods. Combine/suppress identifiable small groups; no participant records.\nSources: Source 8 · Source 9\nResearch status: Dated outcomes checked; exclusions and later outcomes open\nEvidence Question Q-017 · Full Question and Source Limits"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "e0917c86909026879b70800aa316431aa1de56b154a3ff8d2009f7125ad6ca42"
+    },
+    "tucson:tucson:questions-records.html#q-018": {
+      "before": {
+        "title": "What Explains the Project-Cost Total and Unit Categories?",
+        "period": "The exact EPHD presentation cover explicitly dates November 5, 2026. Retain 2026 for the source presentation underlying this project-cost/unit question, not future project completion years or HAP Added/review timestamps.",
+        "stage": "Q-018 · November 2026 · Added November 6, 2026.",
+        "desc": "Documented: The November EPHD presentation’s project-cost entries sum to 590.8; its printed total is 593.5. Several entries omit the millions label. Its 1,326-unit total includes projects at different stages and rehabilitation work.",
+        "limit": "Unknown: The cost unit and total need clarification. The unit total alone does not show how many new homes were completed.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-018",
+        "locator": "Published HAP record",
+        "terms": "Q-018 · November 2026What Explains the Project-Cost Total and Unit Categories?Documented: The November EPHD presentation’s project-cost entries sum to 590.8; its printed total is 593.5. Several entries omit the millions label. Its 1,326-unit total includes projects at different stages and rehabilitation work.Unknown: The cost unit and total need clarification. The unit total alone does not show how many new homes were completed.Next: Obtain a corrected project table with explicit cost units and separate planned, existing, rehabilitated and completed homes.Sources: Source 6Research status: Cost total and unit categories unresolvedAdded November 6, 2026.Source date: EPHD presentation November 5, 2026, PDF p. 12. [6]Evidence Question Q-018 Published context Q-018 · November 2026 Published context Added November 6, 2026. Projects / housing delivery /questions-records.html q-018",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-018",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-018 · November 2026 — What Explains the Project-Cost Total and Unit Categories?\nEPHD November presentation cost entries sum 590.8 vs printed 593.5; several omit millions label. 1,326-unit total includes different stages/rehab, not count of new completed homes. Cost unit/total unclear. Obtain corrected table with explicit cost units and separate planned, existing, rehabilitated, completed homes.\nSources: Source 6Research status: Cost total and unit categories unresolved\nAdded November 6, 2026. Source date EPHD presentation November 5, 2026, PDF p. 12 [6]. Evidence Question Q-018"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "416f4810f53d59ddbd9755d9435fdf534ed7d0c09cf9c051c9a506fccdf25a9d"
+    },
+    "tucson:tucson:questions-records.html#q-019": {
+      "before": {
+        "title": "What Funding Change Is Proposed for Housing First?",
+        "period": "The exact FY2026 priority listing prints September 28, 2026; the Housing First PSH reduced-project section is the matched subject. Retain 2026 for submitted funding-decision scope, not final HUD award or a year inferred from the grant identifier.",
+        "years": [
+          2026
+        ],
+        "stage": "Q-019 · FY2026 · Added November 6, 2026.",
+        "desc": "Next: Verify the final award and resulting service capacity. The separate roughly 50% case is identified as SAAF AVP-RRH in Q-020, not Housing First.",
+        "limit": "Documented: The submitted FY2026 priority listing names Housing First PSH for partial reallocation: $4,706,481 in annual renewal funding, $3,485,762 retained and $1,220,719 available for new projects. The Board cites the amount available for renewals in Tier 1 and says the applicant was notified June 25. This is a submitted funding decision, not a final HUD award. [12, p. 17] Research status: Named partial reallocation submitted; award unverified",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-019",
+        "locator": "Published HAP record",
+        "terms": "Q-019 · FY2026What Funding Change Is Proposed for Housing First?Documented: The submitted FY2026 priority listing names Housing First PSH for partial reallocation: $4,706,481 in annual renewal funding, $3,485,762 retained and $1,220,719 available for new projects. The Board cites the amount available for renewals in Tier 1 and says the applicant was notified June 25. This is a submitted funding decision, not a final HUD award. [12, p. 17]Next: Verify the final award and resulting service capacity. The separate roughly 50% case is identified as SAAF AVP-RRH in Q-020, not Housing First.Sources: Source 12Research status: Named partial reallocation submitted; award unverifiedAdded November 6, 2026.Evidence Question Q-019 Published context Q-019 · FY2026 Published context Added November 6, 2026. CoC / homelessness /questions-records.html q-019",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-019",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-019 · FY2026 — What Funding Change Is Proposed for Housing First?\nSubmitted FY2026 priority list: Housing First PSH partial reallocation, $4,706,481 renewal, $3,485,762 retained, $1,220,719 available for new projects. Board cites Tier 1 renewal space; applicant notified June 25. Submitted decision, not final HUD award [12, p. 17]. Verify final award/service capacity. Separate roughly 50% case SAAF AVP-RRH (Q-020), not Housing First.\nSources: Source 12Research status: Named partial reallocation submitted; award unverified\nAdded November 6, 2026. Evidence Question Q-019"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "e44c451b315ba6779bf36b16efb265e54ddfe3a318271aede76b510093d91504"
+    },
+    "tucson:tucson:questions-records.html#q-020": {
+      "before": {
+        "title": "Which Projects Do the CoC Funding Decisions Concern?",
+        "period": "Both exact documents explicitly identify FY2026 and September 28, 2026. The priority list supplies the AVP-RRH subject identification; the application’s separate unnamed case remains distinct. Retain 2026, not the grant-identifier suffix or unverified final-award year.",
+        "stage": "Q-020 · FY2026 · Added November 6, 2026. · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-040 · November 7 review",
+        "desc": "Documented: The submitted priority listing identifies SAAF AVP-RRH, grant AZ0268D9T012501, as the roughly 50% underspending-reallocation case: $792,695 from a $1,585,389 annual renewal amount, followed by reallocation of the balance because of limited Tier 1 renewal space. The separate payment-system-lockout case remains unidentified.",
+        "limit": "Unknown: The application passage itself names neither project; the priority listing supplies the AVP-RRH identification. It does not identify the retained-funding lockout case. Final HUD awards and implementation remain unverified.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#q-020",
+        "locator": "Published HAP record",
+        "terms": "Q-020 · FY2026Which Projects Do the CoC Funding Decisions Concern?Documented: The submitted priority listing identifies SAAF AVP-RRH, grant AZ0268D9T012501, as the roughly 50% underspending-reallocation case: $792,695 from a $1,585,389 annual renewal amount, followed by reallocation of the balance because of limited Tier 1 renewal space. The separate payment-system-lockout case remains unidentified.Unknown: The application passage itself names neither project; the priority listing supplies the AVP-RRH identification. It does not identify the retained-funding lockout case. Final HUD awards and implementation remain unverified.Next: Obtain the underlying Board decisions and recipient notices, identify the retained-funding case, and verify final awards and implementation.Sources: Source 10Research status: One project identified; other decision and final outcomes openAdded November 6, 2026.Source date: FY2026 CoC application September 28, 2026, PDF p. 44. [10]Evidence Question Q-020Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-040 · November 7 review Published context Q-020 · FY2026 Published context Added November 6, 2026. Published context Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-040 · November 7 review CoC / homelessness /questions-records.html q-020",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#q-020",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "Q-020 · FY2026 — Which Projects Do the CoC Funding Decisions Concern?\nSubmitted priority listing: SAAF AVP-RRH AZ0268D9T012501 roughly 50% underspending reallocation, $792,695 from $1,585,389 annual renewal, then balance reallocated for limited Tier 1 renewal space. Application itself names neither project; priority listing identifies AVP-RRH only. Separate retained-funding payment-system-lockout case unidentified; final HUD awards/implementation unknown.\nNext: underlying Board decisions, recipient notices, identify lockout case and verify final awards/implementation.\nSources: Source 10\nResearch status: One project identified; other decision and final outcomes open\nAdded November 6, 2026. Source date FY2026 CoC application September 28, 2026 PDF p. 44 [10]\nEvidence Question Q-020 · Updated November 7, 2026, 9:30 a.m. MST (Tucson). SRC-040 · November 7 review"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "136797518b1bb927cdd1fbde023f5b239dac1de7db492fe2b1407cbba756c121"
+    },
+    "tucson:tucson:questions-records.html#additional-record-questions-2026": {
+      "before": {
+        "title": "What Do the Additional Records Leave Open?",
+        "period": "The year comes from the linked original County memo identifying the November 10, 2026 study session, not from the question anchor ID. The supporting County memo is dated November 3, 2026. The question itself has no verified publication date. The linked budget packet discusses later fiscal periods. They are not added as primary years for this question section. Recommendation is a subject/event year only. The HAP question section is undated and spans other topics. The separately linked November 12 TPCH agenda URL returned HTTP 404, so that original and its meeting date were not newly verified. The 2026 recommendation only establishes the explicitly dated November 10 event, not November 12 or the question publication date.",
+        "years": [
+          2026
+        ],
+        "stage": "Tucson / Pima County · Published research",
+        "desc": "Match voucher accounting periods and carryover labels; verify Tucson House certificate conditions and aggregate moves; obtain executed Amazon project records; and clarify ESG target definitions. County One Stop’s two outcome cohorts require separate follow-up. Read the additional November 7 records.",
+        "limit": "The 2026 year dates the linked November 10 meeting subject, not this question’s publication. This section covers other topics too. The separate November 12 TPCH agenda was not verified; its link returned 404. November 10 and 12 meeting questions: which draft measures will track lasting housing, and how would PIT methodology changes affect comparisons? The agendas do not establish adoption.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#additional-record-questions-2026",
+        "locator": "Published HAP record",
+        "terms": "What Do the Additional Records Leave Open?Match voucher accounting periods and carryover labels; verify Tucson House certificate conditions and aggregate moves; obtain executed Amazon project records; and clarify ESG target definitions. County One Stop’s two outcome cohorts require separate follow-up. Read the additional November 7 records.November 10 and 12 meeting questions: which draft measures will track lasting housing, and how would PIT methodology changes affect comparisons? The agendas do not establish adoption. Other / not tagged /questions-records.html additional-record-questions-2026",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#additional-record-questions-2026",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "What Do the Additional Records Leave Open?Match voucher accounting periods and carryover labels; verify Tucson House certificate conditions and aggregate moves; obtain executed Amazon project records; and clarify ESG target definitions. County One Stop’s two outcome cohorts require separate follow-up. Read the additional November 7 records.November 10 and 12 meeting questions: which draft measures will track lasting housing, and how would PIT methodology changes affect comparisons? The agendas do not establish adoption."
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "53821061ec251c9e5931ad77ac2f3f6ecaeeeb7e69e9eab0c5b1d65b19e5311d"
+    },
+    "tucson:tucson:questions-records.html#county-questions-fy27-q1": {
+      "before": {
+        "title": "What Needs Clarification in the County’s Housing Report?",
+        "period": "The exact County memo is dated November 5, 2026, identifies FY27 Q1 and explicitly places first-quarter reporting in July–September 2026. The housing table on page 2 is labeled FY27 First-Quarter. Index 2026 plus the fiscal label 2027, without suggesting the activity took place in calendar 2027. Preserve the unreconciled housing counts/averages and privacy limits.",
+        "stage": "Tucson / Pima County · Published research",
+        "desc": "What Needs Clarification in the County’s Housing Report? Published November 6, 2026, 4:48 p.m. MST (Tucson); November 5, 2026 County memo pages 2–3.\nRapid-Rehousing: table 95 households vs narrative 98; costs ÷ 95 = $3,671.42 vs printed $3,290.42. Home-Repair: ÷ 91 = $2,279.52 vs printed $2,280.52.\nNeed reconciled table/explanation of counts/calculations; cross-category overlap unknown. Discrepancies alone do not establish misuse. Use aggregate counts, not resident identities/individual records. Read the Complete County Report Review.\nSource: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative page 3.",
+        "limit": "Resident privacy: Reconciliation should use aggregate counts, not residents’ identities or individual records.",
+        "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+        "locator": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2",
+        "terms": "What Needs Clarification in the County’s Housing Report?Published: November 6, 2026, 4:48 p.m. MST (Tucson). Source: November 5, 2026 County memo, pages 2–3.Rapid-Rehousing: The table lists 95 households, but the narrative totals 98.Rapid-Rehousing Average: The reported costs divided by 95 equal $3,671.42, not the printed $3,290.42.Home-Repair Average: The reported costs divided by 91 equal $2,279.52, not the printed $2,280.52.A reconciled table and an explanation of the counts and calculations would clarify the results. The discrepancies alone do not establish misuse of funds.The report does not say whether households appear in more than one category.Resident privacy: Reconciliation should use aggregate counts, not residents’ identities or individual records.Read the Complete County Report Review.Source: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative, page 3. County funding /questions-records.html county-questions-fy27-q1",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+          },
+          {
+            "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+            "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+          }
+        ],
+        "evidenceNotes": [
+          "What Needs Clarification in the County’s Housing Report?\nPublished November 6, 2026, 4:48 p.m. MST (Tucson); November 5, 2026 County memo pages 2–3.\nRapid-Rehousing: table 95 households, narrative 98; costs ÷ 95 = $3,671.42 vs printed $3,290.42. Home-Repair: costs ÷ 91 = $2,279.52 vs printed $2,280.52.\nNeed reconciled table and explanation of counts/calculations; cross-category household overlap unknown. Discrepancies alone do not establish misuse. Use aggregate counts, not resident identities or individual records.\nRead the Complete County Report Review.\nSource: Pima County, One Pima Initiative: Fiscal Year 27 First Quarter Update, November 5, 2026, page 2; rapid-rehousing narrative, page 3."
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "b1837e49f790e83204cc145b0624773b29464f5fcf0735e22d807fd963b3efb1"
+    },
+    "tucson:tucson:questions-records.html#county-price-records-2026": {
+      "before": {
+        "title": "County Housing Funding: Records Still Needed",
+        "period": "The exact USAspending funding-results response for award 259676177 ends at reporting_fiscal_year 2026, reporting_fiscal_month 11 with hasNext=false. Federal fiscal month 11 is August. Retain 2026 for this specific reporting cutoff, not the separate 2025 award date, ID prefix, retrieval date or future performance end.",
+        "stage": "Follow-up record targets from the November 8, 2026, 10:41:35 AM MST (Tucson) research update. These supplement the 20 numbered questions on this page.",
+        "desc": "Read the Documented Approvals and Limits · Agreement records · Federal reporting",
+        "limit": "The County’s allocations and PRICE approvals do not establish spending or completed assistance. Obtain fully executed agreements and amendments, monthly expenditure and reimbursement records, and agency-prepared aggregate counts of repairs, households assisted, evictions avoided and housing retention for matching periods. Keep program and geographic scopes distinct, and establish household overlap before combining targets or outcomes. Request appropriately redacted records and suppress identifiable small groups, not tenant rosters or individual case files. The City-award federal outlay cutoff remains August 2026; later reports are still needed.",
+        "url": "https://housingaccountabilityproject.org/questions-records.html#county-price-records-2026",
+        "locator": "Published HAP record",
+        "terms": "County Housing Funding: Records Still NeededFollow-up record targets from the November 8, 2026, 10:41:35 AM MST (Tucson) research update. These supplement the 20 numbered questions on this page.The County’s allocations and PRICE approvals do not establish spending or completed assistance. Obtain fully executed agreements and amendments, monthly expenditure and reimbursement records, and agency-prepared aggregate counts of repairs, households assisted, evictions avoided and housing retention for matching periods.Keep program and geographic scopes distinct, and establish household overlap before combining targets or outcomes. Request appropriately redacted records and suppress identifiable small groups, not tenant rosters or individual case files. The City-award federal outlay cutoff remains August 2026; later reports are still needed.Read the Documented Approvals and Limits · Agreement records · Federal reporting Published context Follow-up record targets from the November 8, 2026, 10:41:35 AM MST (Tucson) research update. These supplement the 20 numbered questions on this page. County funding /questions-records.html county-price-records-2026",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/questions-records.html#county-price-records-2026",
+            "label": "Published HAP record"
+          }
+        ],
+        "evidenceNotes": [
+          "County Housing Funding: Records Still Needed\nNovember 8, 2026, 10:41:35 AM MST (Tucson) follow-up supplements 20 numbered questions.\nAllocations/PRICE approvals not spending/completed assistance. Obtain fully executed agreements/amendments, monthly expenses/reimbursements and agency-prepared aggregate repairs, households assisted, evictions avoided, retention for matching periods. Separate program/geographic scopes; establish household overlap before combining targets/outcomes. Request appropriately redacted records, suppress identifiable small groups; no tenant rosters/individual case files. City federal outlay cutoff August 2026; later reports needed.\nRead the Documented Approvals and Limits · Agreement records · Federal reporting"
+        ]
+      },
+      "inserted": [
+        "readerId",
+        "recordAliases",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "b0bcf0bd6d0a6ddfa9353f64c4cad1af775709e4129b8ac7646047f48fd54367"
+    },
+    "tucson:tucson:research-updates.html#county-housing-funding-2026-11-08": {
+      "before": {
+        "desc": "Pima County approved $8.7 million for housing and stability programs. A separate $1 million request was tabled indefinitely. The County also approved $2.99 million in PRICE agreement scopes for home repairs and eviction assistance. These approvals and targets do not establish actual County spending or households served.",
+        "related": [],
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/research-updates.html#county-housing-funding-2026-11-08",
+            "label": "Published HAP record"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "aebd44492a277bb969e7d1a1446c8b0a567ee9bc2896d48c342633d9d5f9e9bf"
+    },
+    "tucson:tucson:research-updates.html#county-housing-fy27-q1-2026-11-06": {
+      "before": {
+        "desc": "Pima County reported $2.49 million spent and 925 households served across six housing assistance strategies in the first quarter of FY27. The figures are subject to reconciliation; the report does not say whether households appear in more than one category.",
+        "related": [],
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=2",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 2, Table 2"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/docs/reports/one-pima-fy2027-q1-original.pdf#page=3",
+            "label": "Pima County · FY2027 first quarter · archived original, p. 3, rapid rehousing narrative"
+          },
+          {
+            "url": "https://content.civicplus.com/api/assets/71f15fe4-af8e-4a50-b63d-0265f9f50189#page=2",
+            "label": "Pima County · FY2027 first quarter · revised report, p. 2, Table 2"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "07dc19c6d4e65504ffa3883a68b15c7dfe75c956dd299031b3b048a67dae6ac1"
+    },
+    "tucson:tucson:funding-explorer.html#craycroft-financing-2026": {
+      "before": {
+        "desc": "Documented: The Arizona Finance Authority’s $10 million volume-cap allocation and the City’s bond authorization concern the same financing and must not be added as separate funding. Posted Resolution 24206 states adoption on November 4 of authorization for up to $10 million in bonds. The IDA’s October 15 action report records its earlier final approval. The November 4 legal action report confirms a separate 6–0 vote adopting Resolution 24206 under Consent Agenda Item J, with Cunningham absent/excused. Council action report, reviewed November 9. Funding-period evidence checked: 2026-11-13.",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/funding-explorer.html#craycroft-financing-2026",
+            "label": "Published HAP record"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "bd6ee89bc6cd198e449f8d1a2937ec489a5c965859cf5809734fface1b846688"
+    },
+    "tucson:tucson:funding-explorer.html#coc-request-2026": {
+      "before": {
+        "desc": "Documented: TPCH submitted a $22,827,346 total FY2026 Continuum of Care request on September 29, 2026. It includes renewals and other categories, not just new funding. The submission is not a final HUD award. [12, 13]",
+        "citations": [
+          {
+            "url": "https://tpch.net/wp-content/uploads/FY2026-HUD-CoC-Priority-Listing-esnaps.pdf#page=36",
+            "label": "SRC-040 · TPCH FY2026 AZ-501 priority listing · p. 36, Funding Summary, Total Funding Request"
+          },
+          {
+            "url": "https://tpch.net/wp-content/uploads/submission-confirmation.jpg",
+            "label": "SRC-084 · TPCH e-snaps confirmation · AZ-501 COC_REG_2026_228245, Date Submitted column, highlighted priority listing and application rows"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "c60ea8e96b63088a98d214a728308aadc7decc3499650d1fcc1d39a7ac8f3d9b"
+    },
+    "tucson:tucson:casitas-on-park-homeownership": {
+      "before": {
+        "period": "The deadline applies to intake for the first 10 planned homes.",
+        "years": [
+          2026
+        ],
+        "stage": "Provider homeownership intake",
+        "desc": "Habitat Tucson extended the application deadline to December 31, 2026 for the first 10 homes in a planned 21-home community. The English and Spanish application PDFs still show October 16, 2026. Call Habitat Tucson at 520-326-1217 to confirm how to submit your application. The opportunity is for veterans or adults age 55 and older who meet Habitat’s homeownership requirements. Complete the required free information session in English or Spanish before applying.",
+        "limit": "This is an opportunity to buy a home with a mortgage. It does not offer rental housing or guarantee placement.",
+        "locator": "Habitat Tucson intake and required free English or Spanish session",
+        "terms": "Homeownership /housing-help.html casitas-on-park-homeownership",
+        "citations": [
+          {
+            "url": "https://habitattucson.org/casitas-on-park-avenue/",
+            "label": "Habitat Tucson intake and required free English or Spanish session"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "28a86bfa4609047b8d8496d841ca6ef12a3271eb9d78c5e2540cd3b9ec8aa5a9"
+    },
+    "tucson:project-pub-001": {
+      "before": {
+        "period": "See record for dated milestones",
+        "years": [
+          2026
+        ],
+        "stage": "Announced groundbreaking · April 2026",
+        "desc": "59 apartments described.\n\nDecember 29, 2026 permit follow-up: TC-COM-0625-01140 commercial building permit describes 59 planned one-bedroom apartments, In Review. Associated development package TD-DEV-0625-00157 describes 58 units, Inspections, version 5 approved January 13, 2026. Retained permit page lists 19 outstanding inspection categories, three completed/passed categories and four inspections scheduled December 29, not verified results. 58/59 planned-unit descriptions unreconciled. No manager unit, completion, certificate of occupancy, occupied units or actual disbursements inferred. Separate Amazon Motel conversion, dated financial closing and earlier milestones unchanged.",
+        "limit": "Separate from 30-studio Amazon Motel conversion. Proposed vouchers and HOME designations are not additional homes.",
+        "terms": "Direct link Amazon Flats Tucson What the record says Announced groundbreaking · April 2026 59 apartments described Separate from the 30-studio Amazon Motel conversion. Proposed vouchers and HOME designations are not additional homes. Read the record Project details Place Tucson Stage & date Announced groundbreaking · April 2026 Homes 59 apartments described Funding record Financial closing ratified April 8, 2026; actual disbursements remain unverified. Separate from the 30-studio Amazon Motel conversion. Proposed vouchers and HOME designations are not additional homes. Announced groundbreaking · April 2026 59 apartments described The County’s PO2500016491 packet uses the name “Amazon Flats” but describes $749,625 for conversion of a 30-room motel into 30 studios. That physical scope is the Amazon Motel conversion, separate from the 59-apartment Flats construction project. The April 8, 2026 EPHD legal action report records a 5–0 ratification of Amazon Flats’ financial closing. Important limit:  The action report does not supply the closing package or precise closing date, signed assistance contracts or actual Flats occupancy. The published County packet has blank signature and covenant lines; executed documents, completion reporting and certificates of occupancy remain record targets. Do not add 59 apartments, 39 proposed PBVs and two HOME-designated units as distinct homes. November 27 follow-up: The City’s construction case TC-COM-0625-01140 records a November 25, 2026 Partial Pass for framing, following the earlier partial inspection results. The case remains In Review. These entries do not establish final approval, occupancy, payment or execution of the proposed 39-voucher agreement. City record 1  ·  City record 2 Source:  F-002 · SRC-113 F-002 — Project Finding Q-009 — PBV Status",
+        "citations": [
+          {
+            "url": "https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/",
+            "label": "City record 1"
+          },
+          {
+            "url": "https://pro.tucsonaz.gov/permitdetails/TC-COM-0625-01140/",
+            "label": "Capture Dec29 7:11 a.m. Tucson; description 59 / In Review / 19 outstanding inspection entries / 3 completed passed / 4 scheduled"
+          },
+          {
+            "url": "https://pro.tucsonaz.gov/permitdetails/TD-DEV-0625-00157/",
+            "label": "Capture Dec29; description 58 / Inspections / v5 approved Jan13 2026"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/december-evidence.html#project-pub-001",
+            "label": "December 29 evidence supplement • exact cited sources and qualifications"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "b93275a9fbc4484cdaf94bf4cc9b88b92814afa89913ed9e082087eff6565e59"
+    },
+    "tucson:project-pub-002": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "Existing housing · August 2026 notice",
+        "desc": "74 Craycroft + 8 Lee Street apartments",
+        "limit": "These are existing homes, not 82 newly constructed apartments or available vacancies.",
+        "terms": "Direct link Craycroft Towers and Lee Street Duplexes Tucson What the record says Existing housing · August 2026 notice 74 Craycroft + 8 Lee Street apartments These are existing homes, not 82 newly constructed apartments or available vacancies. Read the record Project details Place Tucson Stage & date Existing housing · August 2026 notice Homes 74 Craycroft + 8 Lee Street apartments Funding record 82 project-based vouchers allocated; executed HAP contracts remain unverified. These are existing homes, not 82 newly constructed apartments or available vacancies. Existing housing · August 2026 notice 74 + 8 existing apartments; 82 PBVs allocated City notices describe 74 Craycroft and eight Lee Street apartments. The 82 Section 8 project-based vouchers concern the existing units, with RAD and Section 18 classifications also described for Craycroft. Important limit:  Not 82 newly constructed units or 82 available vacancies. Executed HAP contracts, occupancy and application procedures remain unverified. Source:  City notice cited in F-003 F-003 — Project Finding Q-009 — PBV Question Q-015 · Craycroft and Lee Street rehabilitation",
+        "citations": [
+          {
+            "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Copy-of-Notice-of-Intent-to-Request-Release-of-Funds-August-2026-",
+            "label": "City of Tucson · Craycroft Towers and Lee Street Duplexes · August 2026 notice"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/housing-projects.html#project-pub-002",
+            "label": "See the public project record for its evidence"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "ef525e71c5c3ce8f360ef313e5ea8d2a1004f3beddc22046992959d701683fce"
+    },
+    "tucson:project-pub-003": {
+      "before": {
+        "limit": "Reviewed records do not explain discrepancy; final apartment count unverified. Reported opening does not establish current occupancy, availability or audited resident count.\n\nThe City’s December 2024 construction account and subsequent inspection dates cover different milestones. Do not infer occupancy at inspection, that the unit groups coincide, a six-unit expansion, or an amended covenant. The 25 residents are a separate measure. No new move-in or retention count.",
+        "citations": [
+          {
+            "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/3cb8b78",
+            "label": "January 9, 2025 opening bulletin"
+          },
+          {
+            "url": "https://services.arcgis.com/VTyQ9soqVukalItT/ArcGIS/rest/services/HOME_Program_Activity/FeatureServer/0/query",
+            "label": "one exact matching activity5239, selected nonsensitive source fields"
+          },
+          {
+            "url": "https://assets.tucsonaz.gov/share/bcc/39742.pdf",
+            "label": "PDF2–3 FY25 actuals and forecast escrow"
+          },
+          {
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/2/hcd/documents/reports/2024-hcd-annual-report.pdf#page=12",
+            "label": "source-rendered relevant original page; original hash in SOURCE-NOTES"
+          },
+          {
+            "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Receives-State-Award-for-Adaptive-Reuse-of-Old-Motel-for-Affordable-Housing",
+            "label": "dated Aug15 2025, construction/occupancy/financing paragraph"
+          },
+          {
+            "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/cehd/ephd-project-and-board-presentation-for-cehd-november-2026-1.pdf",
+            "label": "PDF12,15 extract of development totals & project budget/affordability, no voucher work"
+          }
+        ],
+        "historicalLinks": []
+      },
+      "inserted": [],
+      "candidate": "99f18b0efd46291b4558b81557f4358208a47f0fdc5f5cd58f6e7c2ab3e04885"
+    },
+    "tucson:project-pub-005": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "Floor-14 temporary certificate listed · checked November 19, 2026",
+        "desc": "HUD November 3, 2026: 358 Thrive Tucson House apartments, one active assistance contract covers 357; one-apartment gap unexplained, current occupancy/vacancies and planned replacement voucher activity elsewhere unknown. Separate October announcement 24 renovated apartments. ADOH Q1 SFY2027 State Housing Trust Fund contract 435-24 $8,100,000 expenditure July 1–September 30, 2026; 0 “Units Created,” goal 358. Quarterly state expense, not total spending, City receipt, later move-ins or current vacancies.\nSigned County–City PO2500028550 $1 million ceiling payable to City for loan to Thrive Tucson House, LLC rehabilitation; invoice/completion documentation required, not receipt/draw. Tucson IDA October 18, 2026 issuer account more than $100 million tax-exempt bonds issued; Hudson Housing Capital 2025 retrospective financing closed for 358-unit rehab. Rounded reports, no exact series/closing date/proceeds/construction payments. County ceiling and separate City receivable not added to issuance.\n\nHUD’s December 2026 AZ20RD00005 schedule lists monthly contract rents: 59 studios $1,107, 276 one-bedroom units $1,229, 22 two-bedroom units $1,580. All three list $0 utility allowance, totaling 357 assisted units within 358 property units. Current term through December 31, 2026; overall expiration December 31, 2045. Owner field: Thrive Tucson House Master Tenant, LLC; management agent: Gorman & Company LLC.",
+        "limit": "City parcel register checked November 29 lists December 24, 2026 expiration for floor-14 temporary certificate. November 16 building final is Partial Pass. Move-ins and whole-building completion unestablished. See F-012 for dated evidence and earlier qualifications.\n\nAnnual renewal, final rents, occupied assisted units and tenant contributions remain unverified. The files do not establish who received County financing.",
+        "related": [
+          "SRC-106",
+          "SRC-109",
+          "SRC-110",
+          "SRC-D23-HTFQ1"
+        ],
+        "terms": "Direct link Tucson House Renovation Tucson · floor-specific renovation records What the record says Floor-14 temporary certificate listed · checked November 19, 2026 HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Read the record Project details Property workbook · 800502341  ·  Contract workbook · AZ20RD00005 Place Tucson · floor-specific renovation records Stage & date Floor-14 temporary certificate listed · checked November 19, 2026 Homes HUD’s November 3, 2026 records list 358 apartments at Thrive Tucson House. One active rental assistance contract in that snapshot covers 357 apartments. The records do not explain the one-apartment difference or establish current occupancy, vacancies, or whether planned replacement vouchers elsewhere are active. Separate October renovation milestone: 24 renovated apartments announced. Funding record A comparable project-spending total is not established in this summary. ADOH’s Q1 SFY2027 report lists $8,100,000 spent from the State Housing Trust Fund for Tucson House contract 435-24 during July 1–September 30, 2026. The grantee-reported output column lists 0 under “Units Created,” against a contract goal of 358. This is quarterly state expenditure; it does not establish total project spending, City receipt, later move-ins or current vacancies. SRC-D23-HTFQ1: PDF p. 32 contract 435-24; p. 34 key The City parcel register checked November 29 lists December 24, 2026, as the expiration for the floor-14 temporary certificate. The November 16 building final is Partial Pass. These records do not establish move-ins or whole-building completion. Read F-012 for the dated evidence and earlier qualifications. Reported milestone · October 16, 2026 24 renovated apartments on the 15th floor The City permit page shows an October 15, 2026 application for TC-CFO-1026-00207. The register listed the permit as Issued when reviewed November 7 for temporary occupancy associated with Tucson House’s 15th-floor Level 4 renovation. The issue date remains unverified. The register lists a November 15, 2026 expiration. The October 20 PHA report says the renovation was 30% complete, the 15th floor was finished and residents were moving back. Important limit:  The October 16 announcement’s 24 apartments and 25 households remain unreconciled. Neither the permit register nor the later narrative verifies a completed move count, new admissions or current vacancies. The original certificate and any conditions or renewal still need verification. Source:  F-012 · SRC-106 · SRC-109 · SRC-110 F-012 — Renovation Finding Permit evidence · SRC-109 Research Milestones SFY2027 Q1 July September calendar 2026 SRC-D23-HTFQ1",
+        "citations": [
+          {
+            "url": "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+            "label": "Property workbook · 800502341"
+          },
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-12/ADOH%202027%20Q1%20Reports.pdf#page=32",
+            "label": "SRC-D23-HTFQ1 · Q1 SFY2027, PDF p.32 contract 435-24; p.34 key"
+          },
+          {
+            "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/ASO5bwu2K9kmWD%C3%89HEcCBTRRFVPnbtha7gYOQrXfndmw%C3%81%C3%89uFcczTxexinXq%C3%81XIXCVFeoRJuv8S9jZ1BWU8yWcxzM%3D/",
+            "label": "onbase.pima.gov • physical pp4–7 IGA §§1–4 and project scope; pp10–11 signed counterparts; p17 form covenant; p28 additional cure party; 30 pages"
+          },
+          {
+            "url": "https://www.tucsonida.org/post/tucson-house-welcomes-residents-to-newly-remodeled-apartments",
+            "label": "www.tucsonida.org • Oct 18, 2026 article paragraph reporting tax-exempt bond issuance; BlogPosting metadata datePublished"
+          },
+          {
+            "url": "https://www.hudsonhousing.com/news-items/2025-housing-milestones",
+            "label": "www.hudsonhousing.com • 2025 Housing Milestones; Tucson, AZ / Tucson House Apartments section"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "b6903e4f131930e8df2e515dbebd81c29ff754266df7a58bac92ada3e8e1020c"
+    },
+    "tucson:housing-first-outcomes-2026": {
+      "before": {
+        "period": "See record for dated milestones",
+        "years": [
+          2026
+        ],
+        "stage": "",
+        "desc": "",
+        "limit": "",
+        "terms": "Housing First source notes and privacy limits Q-017 · Housing First outcomes and source limits Housing First’s 50/100 and MDOT’s 10/40 are weighted scores, not housing-success percentages. Both programs were exempt from the grant-expenditure measure. Their scores do not establish underspending. Unknown:  The aggregate destination categories accounting for the eight excluded exits are not established. Later aggregate outcomes and costs for comparable groups and reporting periods also remain unverified. Next:  Obtain an agency-prepared aggregate breakdown by broad destination category and updated outcome totals, with inclusion rules, denominators and reporting periods. Combine or suppress small groups where individuals could be identified; do not request participant records. Source date:  TPCH scorecard July 13, 2026; FY2026 methodology pp. 24–26. Exact cells and definitions appear in  source 8  and  source 9 . Posted:   November 6, 2026, 7:42 a.m. MST (Tucson) . Source dates and cohort periods are identified in this record.",
+        "citations": [
+          {
+            "url": "https://housingaccountabilityproject.org/housing-projects.html#housing-first-outcomes-2026",
+            "label": "See the public project record for its evidence"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "435d621a578f8ebc86ec686a64e3161feee35eaa1e3b6ff661a07f1da0dcd684"
+    },
+    "phoenix:project-bell": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "Completion reported · draft FY2025–26",
+        "desc": "Draft annual report lists the development as completed; draft-only unit figures are excluded.",
+        "limit": "Draft reporting does not establish current occupancy or vacancies.",
+        "related": [
+          "BELL-01",
+          "BELL-02",
+          "BELL-06",
+          "PHX-WEB-002",
+          "BELL-03",
+          "BELL-04",
+          "BELL-05",
+          "BELL-07",
+          "BELL-08",
+          "BELL-11"
+        ],
+        "terms": "25th Bell HOME ARPA completion",
+        "citations": [
+          {
+            "url": "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf",
+            "label": "Draft FY2025–26 CAPER"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/projects.html#project-bell",
+            "label": "See the public project record for its evidence"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "7edc81d2cb40871047dff5f75532f7b7874a0d1c62a9712b4abbfa8abac32f6c"
+    },
+    "phoenix:project-pueblo": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "County reported opening November 10, 2025; also reported complete in the City draft FY2025–26 CAPER",
+        "desc": "The County reported an opening; the City also describes completion in a draft report.",
+        "limit": "Ascent on Broadway and Pueblo Apartments are one development, not two. The County reported 140 apartments occupied at the opening announcement; that is not a current occupancy or vacancy count.",
+        "related": [
+          "PHX-WEB-002",
+          "PHX-WEB-043"
+        ],
+        "terms": "Ascent Broadway Pueblo County opening HOME",
+        "citations": [
+          {
+            "url": "https://housing.az.gov/ascent-broadway-fka-pueblo-apartments",
+            "label": "Read the source →"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "2a7fdbdeda3d0d2f897db62ac95adf1116aa8386b07e2ae7d6b93c32aafb92cb"
+    },
+    "phoenix:project-la-victoria-commons": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "Opening reported · March 2, 2026",
+        "desc": "Tempe reported that the affordable rental apartments opened and were leasing.",
+        "limit": "The announcement does not establish current vacancies. The full record explains differing counts.",
+        "related": [
+          "PHX-WEB-029"
+        ],
+        "terms": "Development Direct link La Victoria Commons Phoenix & Maricopa County What the record says Opening reported · March 2, 2026 City of Tempe opening announcement Tempe reported that the affordable rental apartments opened and were leasing. The announcement does not establish current vacancies. The full record explains differing counts. Tempe, Maricopa County · La Victoria Commons \n Funding year / meaning:  2023 federal Low-Income Housing Tax Credit (LIHTC) awards · 9% and 4% rows; nominal tax-credit totals over 10 years, not equity, cash received, or spending. Proposed ground leases Tempe’s April 2024 Council agenda identified two 52-apartment financing portions, one using 4% and one using 9% Low-Income Housing Tax Credits. Together the proposal describes 104 apartments. The 19 for-sale townhomes are a separate component. Read the record · PHX-WEB-029 Dated opening reports Tempe reported on March 2, 2026 that the 104 affordable rental apartments had opened and were leasing. Project partner MolinaCares corroborates the February 26 grand opening. Read the record · PHX-WEB-029 2023 LIHTC award rows · nominal tax credits Arizona Auditor General Report 26-118 lists the 2023 9% La Victoria Commons, LP row as 104 LIHTC units and $25,000,000 in total tax credits over 10 years (Table 5, PDF p. 89). The separate 4% La Victoria Commons 4% LIHTC, LP row lists 52 LIHTC units and $6,959,200 over 10 years (Table 6, PDF p. 99). These are nominal tax-credit totals, not equity, cash received, or spending. Preserve the audit row counts as printed; do not add 104 + 52 to claim 156 unique rentals. Read the record · PHX-WEB-029 Arizona Auditor General Report 26-118 · Table 5 · PDF p. 89 / printed a-5 Arizona Auditor General Report 26-118 · Table 6 · PDF p. 99 / printed a-15 Keep in mind The 2026–27 Tempe housing agency plan summary lists 109 rental units. The final count has not been independently reconciled. Current rental vacancies and completion or sales of the 19 townhomes are not independently confirmed. The 2024 agenda identifies proposed ground leases, not executed leases or a financing close. Its meeting date and the 2026 opening reports do not establish an active funding period or disbursement. Read the record Project details Connected evidence (1) La Victoria Commons: rental opening reported; counts differ PHX-WEB-029 Related published questions Which assisted apartments overlap? question-overview-01 \n Read the published context  →",
+        "citations": [
+          {
+            "url": "https://www.azauditor.gov/sites/default/files/2026-10/26-118_Report.pdf#page=89",
+            "label": "Arizona Auditor General Report 26-118 · Table 5 · PDF p. 89 / printed a-5"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "388f0cd4b75fe0cf656ac978c229450fcee918e265d07f5b2824aa04f7826159"
+    },
+    "phoenix:project-phoenix-manor": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "See the record for the documented stage.",
+        "desc": "",
+        "limit": "",
+        "related": [
+          "PHX-WEB-028"
+        ],
+        "terms": "Development Direct link Phoenix Manor Phoenix & Maricopa County What the record says See the record for the documented stage. Phoenix, Maricopa County · senior apartments at Phoenix Manor \n\n Investor-reported renovation and affordable conversion R4 Capital describes renovating and converting 450 existing Phoenix Manor apartments from market-rate to affordable senior housing. Count the 450 as preservation of existing apartments. Read the record · PHX-WEB-028 2023 LIHTC award · not grant spending The State Auditor lists Phoenix Manor / Reliant - Phoenix Manor, LLC for a 2023 4% award: $47,056,900 in tax credits over ten years. This is distinct from R4’s separately reported >$43.5m equity and is not grant dollars or spending. Read the record · PHX-WEB-028 Keep in mind Occupancy, household outcomes and the timing and terms of affordability restrictions require separate evidence. The 450 apartments are existing stock. Read the record Project details Connected evidence (1) Phoenix Manor preserves 450 existing apartments PHX-WEB-028 Related published questions When do affordability restrictions end? question-overview-02",
+        "citations": [
+          {
+            "url": "https://r4cap.com/featured-properties/phoenix-manor/",
+            "label": "R4 Capital Phoenix Manor property profile"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/projects.html#project-phoenix-manor",
+            "label": "See the public project record for its evidence"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "0ed02737380738a4a8eab385fede57859886ba58bf47011faa76c845bfd9fd46"
+    },
+    "phoenix:project-moreland": {
+      "before": {
+        "period": "See record for dated milestones",
+        "stage": "Planned phases · June 17, 2026 Council scope report",
+        "desc": "132 Phase I + 105 Phase II planned apartments",
+        "limit": "237 is planned scope, not completed Phase I housing. Closing and authorization amounts are not City spending; Phase II's fund split and execution remain unverified.",
+        "related": [
+          "PHX-WEB-007",
+          "PHX-WEB-009",
+          "PHX-WEB-010",
+          "PHX-WEB-042"
+        ],
+        "terms": "Direct link The Moreland Phoenix · former Deck Park Vista site What the record says Planned phases · June 17, 2026 Council scope report 132 Phase I + 105 Phase II planned apartments 237 is planned scope, not completed Phase I housing. Closing and authorization amounts are not City spending; Phase II's fund split and execution remain unverified. Read the record Project details Place Phoenix · former Deck Park Vista site Stage & date Planned phases · June 17, 2026 Council scope report Homes 132 Phase I + 105 Phase II planned apartments Funding record Phase I: $43.1m reported closing, December 2025. Phase II: up to $10m authorized, June 17, 2026. 237 is planned scope, not completed Phase I housing. Closing and authorization amounts are not City spending; Phase II's fund split and execution remain unverified. Two planned phases have different financing records and must remain separately identified. Planned scope · June 17, 2026 Council report Phase I: 132 apartments. Phase II: 105. Combined planned scope: 237. At the June 17, 2026 Council action, the staff report described Phase I as under construction and forecast completion in February 2028. Read the record · PHX-WEB-007 Phase I · reported financing closing $43.1 million reportedly closed in December 2025 after approval of up to $50 million. Neither is a City spending total. Read the record · PHX-WEB-009 Phase II · June 17, 2026 authorization Up to $10 million from mixed funding sources and up to 54 project-based vouchers; execution and fund split remain unverified. Read the record · PHX-WEB-010 Recipient-reported financial progress · Q1 2026 Treasury’s Q1 2026 project row TPN-250644 reports $10,000,000.00 in cumulative obligations and $3,188,970.57 in cumulative recipient-reported expenditures through March 31, 2026. Read the record · PHX-WEB-042 Keep in mind 237 is the planned two-phase scope, not completed Phase I apartments. Approval, closing, assistance and payment figures are not interchangeable or additive. The February 2028 forecast reflects the June 2026 report. Current construction status and actual completion remain unverified. Connected evidence (4) Moreland Phase II PHX-WEB-007 Moreland I: authorization and reported bond closing PHX-WEB-009 Moreland II: mixed-fund authorization and vouchers PHX-WEB-010 The Moreland Phase I: recipient-reported Treasury amounts through March 31, 2026 PHX-WEB-042 Related published questions What was actually paid? question-overview-03 How do conflicting records get resolved? question-overview-04",
+        "citations": [
+          {
+            "url": "https://housing.az.gov/sites/default/files/2026-06/2026%209%25%20LIHTC%20Reservation%20List.pdf#page=1",
+            "label": "State credit list"
+          },
+          {
+            "url": "https://housingaccountabilityproject.org/phoenix/projects.html#project-moreland",
+            "label": "See the public project record for its evidence"
+          }
+        ],
+        "evidenceNotes": []
+      },
+      "inserted": [],
+      "candidate": "a0d985ed9c27d4753953f237082dd40ef295401348cc3a832bb41cfb1c850d83"
+    },
+    "tucson:FQ-035": {
+      "before": {
+        "title": "Tucson adopted PHA2026-59; fiscal/rent analysis and comment disposition remain open",
+        "period": "Policy adopted December 1,2026; fiscal/rent-impact question remains open",
+        "stage": "Open — impact/comments unverified",
+        "desc": "PHA2026-59 was adopted December 1, 2026, by 7–0. The adoption action does not establish the requested quantified pre-adoption fiscal/rent analysis or how comments were addressed. For PHA2026-59, adopted December 1, 2026, provide the pre-adoption fiscal/rent impact analysis for RAD PBV exception rents up to 110% FMR and the disposition of public comments.",
+        "limit": "Policy adoption; no additional funding or payment established",
+        "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/42ee617",
+        "locator": "SRC-063 · HTML bulletin42ee617, RAD PBV rent-exception proposal paragraph; retained prior source, not a new adoption record",
+        "terms": " SRC-063 SRC-FM17-PHA59",
+        "citations": [
+          {
+            "url": "https://content.govdelivery.com/accounts/AZTUCSON/bulletins/42ee617",
+            "label": "SRC-063 · HTML bulletin42ee617, RAD PBV rent-exception proposal paragraph; retained prior source, not a new adoption record"
+          },
+          {
+            "url": "https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewAgenda?meetingId=1994&type=minutes&doctype=2",
+            "label": "SRC-FM17-PHA59 · December 1, 2026 Legal Action Report, item 2, PHA2026-59, 7–0 adoption"
+          }
+        ],
+        "evidenceNotes": [],
+        "recordAliases": []
+      },
+      "inserted": [
+        "readerId",
+        "gapLabel",
+        "context"
+      ],
+      "candidate": "ea11a610b461a49b06ed28b18235e767925220377d9f22903867857610ae2c6e"
+    },
+    "tucson:dec22:TUC-PIT-REPORT": {
+      "before": {
+        "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology. 2021 includes a sheltered-only count: 821; unsheltered and comparable total unavailable.",
+        "related": [
+          "SRC-141",
+          "SRC-D21-PIT27",
+          "SRC-NEXT-HUD501-2024",
+          "SRC-NEXT-SIROW21"
+        ],
+        "citations": [
+          {
+            "url": "https://tpch.net/wp-content/uploads/2026-pit-count-results.pdf#page=2",
+            "label": "TPCH 2026 preliminary summary, PDF p. 2 historical chart; p. 1 preliminary qualifier."
+          },
+          {
+            "url": "https://files.hudexchange.info/reports/published/CoC_Perf_CoC_AZ-501-2024_AZ_2024.pdf#page=3",
+            "label": "HUD 2024 CoC performance profile, PDF p.3: 2021 sheltered count and COVID-era exclusion note"
+          },
+          {
+            "url": "https://tpch.net/wp-content/uploads/People-Experiencing-Homelessness-in-Tucson-Pima-County-Report-SIROW_FINAL-2021.pdf#page=13",
+            "label": "University of Arizona SIROW, PDF pp.5,13: modeled 2021 unsheltered estimate"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "2fd8b1ec0b02cf209b03be144121186cdc2468a3f64b37bc50f430ffce67d895"
+    },
+    "phoenix:dec22:PHX-PIT-REPORT": {
+      "before": {
+        "desc": "Historical countywide one-night counts, sheltered and unsheltered categories, original reports and methodology. 2021 includes a sheltered-only count: 3,650; unsheltered and comparable total unavailable."
+      },
+      "inserted": [],
+      "candidate": "a47bd4581dd2f342b3b8197122139a21718acbfa76f1bf1734bbb31393d680d1"
+    },
+    "tucson:TUC-A24-ANGELS-2026": {
+      "before": {
+        "desc": "Pima County reports that 12 Angels Crossing households received keys in June 2026. Its July 10 account describes $1 million in County gap support and a 30-home project. The handovers documented in that account do not establish move-ins for all 30 homes.",
+        "citations": [
+          {
+            "url": "https://www.pima.gov/content/news/pima-county-investment-helps-families-find-home-of-their-own",
+            "label": "County Jul10 2026 · Pima County July 10, 2026 report, Angels Crossing passage."
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "95fa79c7b71c1904e4a19c5459a0267a410ebb698930be47293e56f96a1e15c3"
+    },
+    "tucson:TUC-A24-SISTER-JOSE-FY26": {
+      "before": {
+        "desc": "Sister José reports that its January 2026 expansion increased capacity from 42 to 54 shelter beds. It separately reports 23,861 guest visits, 17,486 overnight stays and 111,000 meals for FY2026. These counts measure service use, not distinct guests or permanent housing outcomes. Separately, its independent audit for the year ended June 30, 2025 reports $454,571 in governmental grant revenue and $2,299,798 in program service expenses within $3,114,466 total expenses. These all-source accounting figures include allocated and noncash costs; they do not establish grant-specific cash payments or housing placements. The FY2025 period is separate from the FY2026 service-use figures above.",
+        "citations": [
+          {
+            "url": "https://sisterjose.org/expansion/",
+            "label": "Expansion · Provider expansion timeline and FY26 impact metrics."
+          },
+          {
+            "url": "https://sisterjose.org/impact/",
+            "label": "FY26 Impact"
+          },
+          {
+            "url": "https://sisterjose.org/wp-content/uploads/2026/06/FinancialStatements25.pdf#page=7",
+            "label": "FY2025 independent audit p.7"
+          }
+        ]
+      },
+      "inserted": [],
+      "candidate": "ec199ee66cd1850c2391b2c0eae9b93894781f653ed0c6da225af02d3e2ae6de"
+    },
+    "tucson:TUC-P33-ELSTONE-II-PO2500026282": {
+      "before": {
+        "citations": [
+          {
+            "url": "https://onbase.pima.gov/publicaccess/PO_NextGen_Single/api/Document/Adf8jWy%C3%81FJ83VaAaktaMhMpH4OaaccaGLJZJnDKKecWEtZ5fymCNf3jWtzYVTVwrNjog4%C3%815Lc9s%C3%89yr6aSMu4idI%3D/",
+            "label": "PDF pp4–6 agreement, p13 signatures, p14 Exhibit A, pp16–17 covenant form"
+          },
+          {
+            "url": "https://pimacountyaz.opengov.com/transparency#/13080/query=45C419EBA9962AE4BAB78CE2AD9CBC94&embed=n",
+            "label": "16 raw, 8 unique exact SALT rows, FY>=2025, data refreshed Dec15 2026"
+          },
+          {
+            "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Request-for-Release-of-FundsFinding-of-No-Significant-Impact",
+            "label": "Dec16 2025 Elstone II environmental notice, 10 rentals/3 HOME/7 others, $3.2m total planned"
+          },
+          {
+            "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+            "label": "County inventory Elstone II 10 units 2026 without Completed marker"
+          },
+          {
+            "url": "https://www.pima.gov/board-of-supervisors-approved-affordable-housing-projects",
+            "label": "New development of rental properties; Lariat Village row"
+          }
+        ]
+      },
+      "inserted": [
+        "historicalLinks"
+      ],
+      "candidate": "5480933597fcaccfac458b044cd5ca4f593e17cf1aafd4cf0f02a434df5b4b59"
+    }
+  },
+  "insertions": [
+    "192850acc00ca7fd46d3c7de8ff8c6ee3daad744cd971c13062fd8fcf73ddd1b",
+    "2d056ed9f606f4f03e86301a8edbf785e866d80a0ddb5daba18cc4ab1f226248",
+    "ae93d051c0cd3e02ed58dd42cf843a347011c685c2d01c080931b35f4b1b2ec0"
+  ],
+  "sections": {
+    "tucson:tucson:questions-records.html#q-001": [
+      [
+        0,
+        "Evidence crosswalk · Q-001 · How Is CDBG Program Income Included in Reported Resources?",
+        "Q-001 · How is CDBG program income included in reported resources? CDBG · PY2024"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-002": [
+      [
+        0,
+        "Evidence crosswalk · Q-002 · Do HOME Resources Minus Expenditures Show Usable Cash?",
+        "Q-002 · Do HOME resources minus expenditures show usable cash? HOME · PY2024"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-003": [
+      [
+        0,
+        "Evidence crosswalk · Q-003 · Why Do Homebuyer Outcome Counts Differ?",
+        "Q-003 · Why do homebuyer reporting counts differ? HOME / CDBG · PY2024"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-004": [
+      [
+        0,
+        "Evidence crosswalk · Q-004 · What Explains ESG Rapid-Rehousing Plan Versus Actual?",
+        "Q-004 · What explains ESG rapid-rehousing plan versus actual? ESG · PY2024; PR-91 dated Sep 23, 2025"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-005": [
+      [
+        0,
+        "Evidence crosswalk · Q-005 · Where Can the Final PY2025 CAPER and Its Supporting Tables Be Verified?",
+        "Q-005 · Where can the final PY2025 CAPER and its supporting tables be verified? CAPER · PY2025 · City FY2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-006": [
+      [
+        0,
+        "Evidence crosswalk · Q-006 · Was the $1.5 Million CDBG Transfer New Funding?",
+        "Q-006 · Was the $1.5m CDBG transfer additional money? CDBG · PY2026 · City FY2027"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-007": [
+      [
+        0,
+        "Evidence crosswalk · Q-007 · What Still Needs Explaining in CDBG Spending?",
+        "Q-007 · What explains the formula-CDBG expenditure difference? CDBG · PY2024 · corrected November 6, 2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-008": [
+      [
+        0,
+        "Evidence crosswalk · Q-008 · Are the reported construction unit counts comparable?",
+        ""
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-009": [
+      [
+        0,
+        "Evidence crosswalk · Q-009 · Do Announced Project-Based Vouchers Represent Vacancies?",
+        "Q-009 · Do announced PBVs represent open apartments? PBV / HCV · 2025–2026 notices"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-010": [
+      [
+        0,
+        "Evidence crosswalk · Q-010 · How Should HCV Funding and Payments Be Compared?",
+        "Q-010 · How should HCV funding and owner payments be compared? HCV · FY2026 / PY2025"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-011": [
+      [
+        0,
+        "Evidence crosswalk · Q-011 · How Are HOME Matching Credits and Carryforwards Classified?",
+        "Q-011 · How are HOME match credits and program-income carryover classified? HOME · PY2025 draft"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-012": [
+      [
+        0,
+        "Evidence crosswalk · Q-012 · How Much Federal Funding Is Documented?",
+        "Q-012 · How much federal funding is documented? FY2026 / City FY2027–PY2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-013": [
+      [
+        0,
+        "Evidence crosswalk · Q-013 · What Do the Two Craycroft Financing Records Mean?",
+        "Q-013 · What do the two Craycroft financing records mean? 2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-014": [
+      [
+        0,
+        "Evidence crosswalk · Q-014 · How Much CoC Funding Was Requested?",
+        "Q-014 · How much CoC funding was requested? FY2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-015": [
+      [
+        0,
+        "Evidence crosswalk · Q-015 · What Is Planned for Craycroft and Lee Street?",
+        "Q-015 · What is planned for Craycroft and Lee Street? 2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-016": [
+      [
+        0,
+        "Evidence crosswalk · Q-016 · What Assistance Is Authorized for El Portal Homes?",
+        "Q-016 · What assistance is authorized for El Portal homes? 2026–2027 plan years"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-017": [
+      [
+        0,
+        "Evidence crosswalk · Q-017 · What Do Housing First’s Results Tell Us?",
+        "Q-017 · What do Housing First’s results tell us? FY2026; measure-specific cohorts"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-018": [
+      [
+        0,
+        "Evidence crosswalk · Q-018 · What Explains the Project-Cost Total and Unit Categories?",
+        "Q-018 · What explains the project-cost total and unit categories? November 2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-019": [
+      [
+        0,
+        "Evidence crosswalk · Q-019 · What Funding Change Is Proposed for Housing First?",
+        "Q-019 · What funding change is proposed for Housing First? FY2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#q-020": [
+      [
+        0,
+        "Evidence crosswalk · Q-020 · Which Projects Do the CoC Funding Decisions Concern?",
+        "Q-020 · Which projects do the CoC funding decisions concern? FY2026"
+      ]
+    ],
+    "tucson:tucson:questions-records.html#county-questions-fy27-q1": [
+      [
+        0,
+        "What Needs Clarification in the County’s Housing Report?",
+        ""
+      ]
+    ]
+  },
+  "other": {
+    "assets/provider-registry.js": [
+      "3c8ca5dddc27ae3353114e2508efc37441dbe98502e007348eec389442f80ab5",
+      "4968372cc026cabc7b3d1965385e98f79c2dc96f697084818ae44913d06241cd"
+    ],
+    "december-evidence.html": [
+      "7d4ef30e985fa3e920158d910e0a8c50b663484c528a04f9f7df7691574b8902",
+      "d4511c3de4132f282b14206be9a304d6ef225acaeb24482308ac39919cd0fd58"
+    ]
+  },
+  "findingLinks": {
+    "tucson:passage:findings.html#f-002": [
+      2,
+      "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers",
+      "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-22-amazon-flats-fonsi-rrof-002.pdf#page=1"
+    ],
+    "tucson:passage:findings.html#f-004": [
+      4,
+      "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Receives-State-Award-for-Adaptive-Reuse-of-Old-Motel-for-Affordable-Housing",
+      "https://web.archive.org/web/20250823181846/https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Receives-State-Award-for-Adaptive-Reuse-of-Old-Motel-for-Affordable-Housing"
+    ]
+  }
+}

@@ -8,7 +8,17 @@
   const entries = [...document.querySelectorAll('[data-connection-entry]')];
   const tools = window.HAPSearchText;
   const normalize = tools?.fold || (value => value.normalize('NFKC').toLowerCase());
-  const text = new Map(entries.map(entry => [entry, normalize(entry.id+' '+(entry.dataset.search||'')+' '+entry.textContent)]));
+  // A comparison can mention another development. Match the assigned
+  // question IDs here and keep full question text in the questions register.
+  const text = new Map(entries.map(entry => {
+    const body = entry.cloneNode(true);
+    const ids = [];
+    for (const aside of body.querySelectorAll('.january-followup')) {
+      ids.push(...(aside.textContent.match(/Q-\d{3}/g) || []));
+      aside.remove();
+    }
+    return [entry, normalize([entry.id,entry.dataset.search || '',body.textContent,...ids].join(' '))];
+  }));
   const reasons = new Map(entries.map(entry => {
     const reason = document.createElement('p'); reason.className = 'search-why'; reason.hidden = true;
     entry.querySelector('h2').after(reason); return [entry,reason];

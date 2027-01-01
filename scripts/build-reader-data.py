@@ -42,6 +42,10 @@ for rel in TUCSON_PAGES:
    node.drop_tree()
  # The guest opinion is a related link, not a new research/search record.
  if rel == 'research-updates.html':
+  # Related questions are indexed at their own anchors, not under the
+  # previous journal heading. Preserve the original feed and article.
+  for node in main.xpath('.//aside[@data-followup-for]'):
+   node.drop_tree()
   # In the older search index only, mirror the approved summary from the
   # permanent archive. Preserve the dated article, its FAQ and all links.
   rural_id='pima-rural-csbg-faq-2026-12-02'
@@ -70,6 +74,10 @@ for rel in TUCSON_PAGES:
   if not value or not clean(value):return
   chain=[parent,*parent.iterancestors()]
   container=next((a for a in chain if a.get('id') and a.get('id')!='main'),None)
+  # Preserve the earlier destination on the regional section index.
+  # Alias wrappers point within a single question and must not split it.
+  question=next((a for a in chain if a.get('data-reader-id')),None)
+  if question is not None:container=question
   anchor=container.get('id') if container is not None else heading_anchor
   if anchor=='report':anchor=heading_anchor or anchor
   own_heading=container.xpath('.//*[self::h1 or self::h2 or self::h3 or self::h4][1]') if container is not None else []

@@ -23,7 +23,7 @@
       "methodURL": "https://tpch.net/point-in-time-count/",
       "archiveURL": "https://tpch.net/tpch-2023-pit-report/",
       "archiveLabel": "2023 historical report and correction notice",
-      "method": "2027 method break: TPCH describes selected hotspot survey sites, with the University of Arizona combining survey and HMIS data to estimate the population. A higher reported count may reflect improved measurement, not necessarily increased homelessness. The detailed statistical specification and 2027 count are pending.",
+      "method": "January 27–28, 2027: survey activities, not two totals. Surveyors will interview people at sites selected using local hot spot data. The University of Arizona will use interviews and Homeless Management Information System records to estimate the population. A higher estimate could reflect better coverage, a real change, or both.",
       "qualification": "2026 is preliminary. 2021 is not displayed in the cited TPCH historical chart. The former historical archive URL currently returns 404; the linked 2023 notice preserves the historical report and correction.",
       "rows": [
         {
@@ -109,7 +109,28 @@
           "label": "University of Arizona SIROW, PDF pp.5,13: modeled 2021 unsheltered estimate"
         }
       ],
-      "methodology2021": "For 2021, HUD documents 821 sheltered people (267 in families plus 554 individuals). The unsheltered street count was cancelled. University of Arizona SIROW estimated 854 unsheltered people using a model, not a street count. Combining 821 observed sheltered with 854 modeled gives 1,675 on mixed methods; it is not a comparable official PIT total and is excluded from total bars and trend comparisons."
+      "methodology2021": "For 2021, HUD documents 821 sheltered people (267 in families plus 554 individuals). The unsheltered street count was cancelled. University of Arizona SIROW estimated 854 unsheltered people using a model, not a street count. Combining 821 observed sheltered with 854 modeled gives 1,675 on mixed methods; it is not a comparable official PIT total and is excluded from total bars and trend comparisons.",
+      "comparison": {
+        "title": "Of 88 fewer people counted, 81 fewer were in shelter",
+        "body": [
+          "Pima County’s preliminary total fell about 4%. But the unsheltered count changed by just seven people. Looking only at the total misses where most of the difference appeared.",
+          "TPCH also reported nearly 200 fewer shelter beds in its 2026 inventory. Some beds were temporarily unavailable during renovations. The count cannot tell us whether those counted in shelter the year before had moved into housing, slept elsewhere or left the area."
+        ]
+      },
+      "methodDetail": "The detailed statistical specification and 2027 estimate are pending. Before comparing 2027 with 2026, look for the night the estimate covers, how the team matches records without double counting, how rural communities and people missed by both sources are represented, and how much uncertainty remains.",
+      "methodLabel": "TPCH methods and survey schedule",
+      "question": "How will Pima County avoid double counting and include people missing from service records?",
+      "hub": "https://pit2027-cotgis.hub.arcgis.com/",
+      "comparisonSources": [
+        {
+          "url": "https://tpch.net/2026pit_report/",
+          "label": "TPCH shelter inventory context"
+        },
+        {
+          "url": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Changes-Coming-to-2027-Point-in-Time-Count-Clothing-Donations-Being-Accepted",
+          "label": "City of Tucson, December 30 method announcement"
+        }
+      ]
     },
     {
       "scope": "phoenix",
@@ -130,7 +151,7 @@
       "methodURL": "https://maricopacoc.org/point-in-time-count/2026-accessible-pit-count-report/#methodology",
       "archiveURL": "https://maricopacoc.org/point-in-time-count/",
       "archiveLabel": "Maricopa CoC PIT reports",
-      "method": "Published 2026 method: Phoenix samples low-density grids and extrapolates, with direct counting in high-density grids. Other jurisdictions conduct a direct count. Sheltered counts use HMIS and provider surveys. No new 2027 method or result is established here.",
+      "method": "January 26, 2027: scheduled count. Wait for the 2027 methods before assuming the 2026 rules or categories stayed the same.",
       "qualification": "HUD documents 3,650 sheltered people in 2021 (1,596 in families plus 2,054 individuals). Unsheltered/SOS and a comparable total are unavailable for that year; this partial count cannot establish a decline. In 2025–26 the unsheltered column excludes the separately reported SOS category. Earlier SOS values are not separately reported; do not infer zero or an unchanged category definition. Municipality totals include SOS: 4,908 in 2023 and 4,567 in 2026 imply a 6.95% decline, rather than the narrative’s unexplained 20%. The 2025–26 decrease from 5,207 to 4,567 is 12.29%. Preserve the report’s statement as an unresolved discrepancy; do not mix definitions.",
       "rows": [
         {
@@ -204,8 +225,18 @@
           "url": "https://files.hudexchange.info/reports/published/CoC_Perf_CoC_AZ-502-2024_AZ_2024.pdf#page=3",
           "label": "HUD 2024 CoC performance profile, PDF p.3: 2021 sheltered count and COVID-era exclusion note"
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Eight fewer people overall, 632 more in shelter",
+        "body": [
+          "Maricopa County’s total barely moved. The count inside shelters rose by 632, while the unsheltered count fell by 621 and the separately reported Safe Outdoor Space count fell by 19. These are differences between two nights a year apart, not a record of 632 people moving into shelter.",
+          "Why another source might say 4,567: adding 201 people in Safe Outdoor Space to 4,366 unsheltered people gives 4,567. If a table already includes that group, don't add it again."
+        ]
+      },
+      "methodDetail": "Published 2026 method: Phoenix samples low-density grids and extrapolates, with direct counting in high-density grids. Other jurisdictions conduct a direct count. Sheltered counts use HMIS and provider surveys.",
+      "methodLabel": "2026 counting method"
     }
   ],
-  "nextEvidenceCutoffTucson": "2026-12-22T22:17:20-07:00"
+  "nextEvidenceCutoffTucson": "2026-12-22T22:17:20-07:00",
+  "comparisonChecked": "January 1, 2027"
 }

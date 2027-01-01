@@ -171,7 +171,7 @@ function referencePlace(r){
  return facts(r).place || r.place;
 }
 function meta(r){
- return [referencePlace(r),r.period].filter(Boolean).map(escape).join(' · ');
+ return [r.type==='Questions'?facts(r).place:referencePlace(r),r.period].filter(Boolean).map(escape).join(' · ');
 }
 // Display only: transcribed from the existing Bell records and their linked evidence.
 // Authorization, HUD activity amounts and recovery-report statements are distinct.
@@ -226,6 +226,9 @@ function presentation(r){
  return shown;
 }
 function claim(x){
+ if(x.type==='Questions')return '<p>'+escape(x.desc)+'</p><div class="limits"><strong>'+escape(x.gapLabel)+'</strong><p>'+escape(x.limit)+'</p></div>'+
+   (x.context||[]).map(note=>'<p>'+escape(note)+'</p>').join('')+
+   '<details><summary>Evidence and source notes</summary>'+x.evidenceNotes.map(note=>'<p>'+escape(note)+'</p>').join('')+'</details>';
  const body=(x.desc!==x.limit&&hasDescription(x,facts(x).amount)?'<p>'+escape(x.desc)+'</p>':'')+
    (x.limit?'<p class="limits">'+(x.passage||x.limit.startsWith('Limit:')?'':'<strong>What the record does not establish:</strong> ')+escape(x.limit)+'</p>':'');
  return x.groupClaim?'<section class="claim" aria-label="Evidence and qualifications">'+body+'</section>':body;
@@ -295,10 +298,12 @@ function render(){
  // PIT-specific intent opens the two consolidated report cards. Mixed records
  // remain indexed and available to ordinary queries and their existing URLs.
  const pitIntent=/(?:\bpit\b|\bpoint[\s-]+in[\s-]+time\b|\bhomeless(?:ness)?\s+counts?\b)/i.test(searchRaw);
- const searchRows=sets.filter(r=>inBatch(r)&&(!pitIntent||r.pitReport)&&(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
+ const searchRows=sets.filter(r=>inBatch(r)&&(!pitIntent||r.pitReport||r.id==='Q-039')&&(!yearTerm||(yearTerm[1].toLowerCase()==='unknown'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):r.years.includes(+yearTerm[1])))&&phrases.every(p=>norm([r.title,r.id,r.place,r.period,r.program,r.stage,r.lead,r.desc,r.limit,r.locator,r.terms,r.published].join(' ')).includes(p))&&inSelectedRegion(r)&&(!activeType||r.type===activeType)&&(!year.value||(year.value==='__unindexed'?(r.type==='Funding'?Boolean(r.unknownPeriod):!r.years.length):year.value==='__not_applicable'?r.notApplicable:r.years.includes(+year.value)))&&(!facet.value||(r.filterSourceTypes||[]).includes(facet.value))&&(!program.value||(facet.value?(r.filterPairs||[]).some(p=>p[0]===facet.value&&p[1]===program.value):(r.filterPrograms||[]).includes(program.value)))&&(!subject.value||(r.facetValues||[]).includes(subject.value))&&(!stage.value||r.stage===stage.value)&&(!caperRange||norm([r.title,r.period,r.desc,r.limit,r.terms,r.published].join(' ')).includes(norm(range[0]))||((r.years||[]).includes(+range[1])&&(r.years||[]).includes(+(range[2].length===2?range[1].slice(0,2)+range[2]:range[2])))));
  const collect=(approx=false)=>searchRows.map(r=>fundingBrowse?{x:r,score:0,why:[]}:isId?(exactId(r.id)===exactId(raw)||(r.recordAliases||[]).some(id=>exactId(id)===exactId(raw))?{x:r,score:10000,why:['exact ID']}:null):sourceId?sourceIdMatch(r):match(r,tokens,raw,approx,wanted)).filter(Boolean).sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
  let found=collect(), close=false;
  if(!found.length&&!isId&&!sourceId&&!caperRange&&!fundingBrowse){found=collect(true);close=found.length>0}
+ // The combined register follows question numbers. Regional catalogs retain title order.
+ if(!raw&&!region.value&&activeType==='Questions')found.sort((a,b)=>a.x.readerId.localeCompare(b.x.readerId));
  foundMatches=found;
  const size=Number(pageSize.value);
  const pages=Math.max(1,Math.ceil(found.length/size));
@@ -333,7 +338,11 @@ function recordDateNotes(x){
   (dates.length?'<ul>'+dates.map(d=>'<li>'+escape(d)+'</li>').join('')+'</ul>':'')+
   (x.periodExplanation?'<p>'+escape(x.periodExplanation)+'</p>':'')+'</div>';
 }
-function additionalEvidence(row) {return window.HAP_EVIDENCE_CITATIONS?.[row.key]||[]}
+function additionalEvidence(row) {
+ const citations=window.HAP_EVIDENCE_CITATIONS?.[row.key]||[];
+ if(row.readerId==='Q-038')return [...citations,{label:'FQ-049 · Broader Tucson House follow-up',url:'https://housingaccountabilityproject.org/questions-records.html#FQ-049'}];
+ return citations;
+}
 function sourceGroups(sources) {
  const groups=[];
  for(const source of sources){
@@ -366,6 +375,11 @@ function showRecord(x){
  const relatives=rows.filter(y=>y.scope===x.scope && y.key!==x.key && (y.id&&x.related.includes(y.id)||x.id&&y.related.includes(x.id))).slice(0,40);
  $('detail').innerHTML='<div class="backrow"><button class="plain" id="back">← Back to results</button><button class="plain" id="copy">Copy record link</button><span id="copymsg" class="meta" role="status"></span></div><article class="record"><p class="kicker">'+escape(x.region)+' · '+escape(x.type)+'</p><h2 id="record-title" tabindex="-1">'+escape(x.title)+'</h2>'+cardFields(x,true)+'<span class="badge stage">'+escape(x.stage || 'Status not stated')+'</span>'+cardAmount(x)+claim(x)+'<div class="sourceblock"><h3>Source or evidence</h3><p>'+escape(x.locator)+'</p><a class="link" href="'+escape(primary)+'" rel="noopener noreferrer">'+(x.passage&&primary===x.live?'Open published section':primary.endsWith('.xlsx')?'Open official workbook':'Open source or evidence')+' ↗</a>'+sourceGroups([...(x.citations||[]),...(x.extraSources||[]).map(c=>({url:c.url,label:c.id+' · '+c.locator})),...additionalEvidence(x)]).map(group=>group.url===primary?(group.labels.some(label=>label!==x.locator)?'<p>'+sourceLabels(group.labels.filter(label=>label!==x.locator))+'</p>':''):'<p><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></p>').join('')+'</div>'+(x.id||x.program?'<div class="block"><h3>Record details</h3><p>'+[x.id,facts(x).program].filter(Boolean).map(escape).join(' · ')+'</p></div>':'')+recordDateNotes(x)+(relatives.length?'<div class="block"><h3>Related records</h3><ul class="related">'+relatives.map(y=>'<li><a data-related="'+escape(y.key)+'" href="'+escape(link(y.key))+'">'+escape(y.title)+' · '+escape(y.id)+'</a></li>').join('')+'</ul></div>':'')+(x.notice?'<p class="block">'+escape(x.notice)+'</p>':'')+publishedSections(x)+(publication&&(!x.passage||publication!==primary)?'<p class="block"><a href="'+escape(publication)+'" rel="noopener noreferrer">See on the current HAP site ↗</a></p>':'')+'</article>';
  $('detail').querySelector('.record').insertAdjacentHTML('beforeend',directory?.backlinks(x)||'');
+ // Question links stay in the reader’s edition. Print keeps canonical URLs.
+ if(x.type==='Questions')for(const a of $('detail').querySelectorAll('a[href^="https://housingaccountabilityproject.org/"]')){
+  const u=new URL(a.href);
+  a.setAttribute('href',u.pathname+u.search+u.hash);
+ }
  highlight($('detail').querySelector('.record'));
  $('back').onclick=()=>{if(cameFromList)history.back();else {history.replaceState({...history.state,hapFilters:historyFilters()},'',location.pathname+location.search);showList()}};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copymsg').textContent='Record link copied.'}catch{$('copymsg').textContent='Use your browser’s address bar to copy this preview location.'}};
@@ -378,6 +392,7 @@ function showList(){
  cameFromList=false;
 }
 function incomingSearch(){
+ if(hash().has('questions'))return {type:'Questions',page:1};
  if(hash().has('linked'))return {linked:hash().get('linked')};
  const shared=window.HAPSearchOptions?.incoming('unified-search');
  if(shared)return shared;
@@ -389,6 +404,10 @@ function incomingSearch(){
   if(type)return {region:scope==='phoenix'?'Phoenix & Maricopa County':'Tucson & Pima County',
    type,q:old.query,year:old.year,subject:old.subject,facet:old.sourceType,page:old.page};
  }
+}
+function selectedRecord(){
+ const id=hash().get('record');
+ return byKey.get(id)||(id&&rows.find(r=>r.type==='Questions' && r.recordAliases?.includes(id)));
 }
 function restore(event){
  if(directory?.route(hash()))return;
@@ -403,7 +422,7 @@ function restore(event){
  pageSize.value='6';
  if(f)applyFilters(f);else {updateFilters();pageNo=1}
  savedScroll=entry?.hapScroll||0;returnKey=entry?.hapReturnKey||'';cameFromList=Boolean(entry?.hapFromList);
- const x=byKey.get(hash().get('record'));if(x)showRecord(x);else showList();
+ const x=selectedRecord();if(x)showRecord(x);else showList();
 }
 pageSize.onchange=()=>{pageNo=1;render()};
 $('search').onsubmit=e=>{e.preventDefault();pageNo=1;render()};
@@ -418,6 +437,14 @@ $('clear').onclick=()=>{reset();pageNo=1;render();q.focus()};
 document.querySelectorAll('.eg').forEach(b=>b.onclick=()=>{if(norm(b.textContent)==='funding'){type.value='Funding';q.value='';updateFilters(true)}else q.value=b.textContent;pageNo=1;render();q.focus()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-open],a[data-related]');if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;e.preventDefault();const key=a.dataset.open||a.dataset.related;if(a.dataset.open){savedScroll=window.scrollY;returnKey=key;history.replaceState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:false},'',location.pathname+location.search);history.pushState({...history.state,hapFilters:historyFilters(),hapScroll:savedScroll,hapReturnKey:key,hapFromList:true},'',link(key));cameFromList=true}else history.replaceState(history.state,'',link(key));showRecord(byKey.get(key))});
 window.addEventListener('popstate',restore);restore();
+$('questions').querySelector('a[href="#questions"]').addEventListener('click',e=>{
+ if(location.hash==='#questions'){
+  e.preventDefault();
+  region.value='';reset();
+  type.value='Questions';updateFilters();pageNo=1;render();
+  $('list-title').focus();
+ }
+});
 
 function printRecord(r, full) {
  r=presentation(r);
@@ -430,8 +457,9 @@ function printRecord(r, full) {
  const groups=sourceGroups(sources);
  const links=groups.map(group=>'<li><a href="'+escape(group.url)+'">'+sourceLabels(group.labels)+'</a></li>').join('');
  const periodInfo=(r.periodExplanation?'<p>'+escape(r.periodExplanation)+'</p>':'')+((r.knownDates||[]).length?'<h3>Known source / event dates</h3>'+r.knownDates.map(d=>'<p>'+escape(d)+'</p>').join(''):'');
- const noteItems=(r.evidenceNotes||[]).map(n=>'<p>'+escape(n)+'</p>');
- const related=full&&r.related.length?'<p><strong>Related IDs:</strong> '+escape(r.related.join(' · '))+'</p>':'';
+ const noteItems=[...(r.context||[]),...(r.evidenceNotes||[])].map(n=>'<p>'+escape(n)+'</p>');
+ const identifiers=r.type==='Questions'?[...new Set([...r.recordAliases,...r.related])].filter(v=>v!==r.readerId&&v!==r.id):r.related;
+ const related=full&&identifiers.length?'<p><strong>Related IDs:</strong> '+escape(identifiers.join(' · '))+'</p>':'';
  const history=(r.historicalLinks||[]).map(u=>'<p>Historical URL, retained as text only: '+escape(u)+'</p>').join('');
  const publication=publicationUrl(r);
  const published=publication&&(!r.passage||!sources.some(source=>source.url===publication))?'<p><a href="'+escape(publication)+'">Published HAP record</a></p>':'';
@@ -439,11 +467,11 @@ function printRecord(r, full) {
  const notes=noteItems.slice(0,keepTail?-1:undefined).join('');
  const sourceBlock='<h3>Sources and locators</h3><ul>'+links+'</ul>';
  const tail=keepTail?'<div style="break-inside:avoid;page-break-inside:avoid">'+noteItems.at(-1)+sourceBlock+published+'</div>':sourceBlock;
- return '<article class="print-record" data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(r.desc!==r.limit&&hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p>'+(r.limit.startsWith('Limit:')?'':'<strong>Qualification:</strong> ')+escape(r.limit)+'</p>':'')+related+periodInfo+notes+tail+(full?publishedSections(r):'')+history+(keepTail?'':published)+'</article>';
+ return '<article class="print-record" '+(r.type==='Questions'?'data-question="'+escape(r.readerId)+'" ':'')+'data-record-key="'+escape(r.key)+'"><h2>'+escape(r.title)+'</h2><p>'+(r.id?'Record ID: '+escape(r.id)+' · ':'')+escape(r.region)+' · '+escape(r.type)+'</p><p>'+meta(r)+'</p><p>'+[r.stage,r.program].filter(Boolean).map(escape).join(' · ')+'</p>'+(r.lead?'<p>'+escape(r.lead)+'</p>':'')+(r.desc!==r.limit&&hasDescription(r,r.lead)?'<p>'+escape(r.desc)+'</p>':'')+(r.limit?'<p>'+(r.limit.startsWith('Limit:')?'':'<strong>Qualification:</strong> ')+escape(r.limit)+'</p>':'')+related+periodInfo+notes+tail+(full?publishedSections(r):'')+history+(keepTail?'':published)+'</article>';
 }
 function preparePrint(full) {
  const sheet=$('print-sheet');
- const record=!$('detail').hidden&&byKey.get(hash().get('record'));
+ const record=!$('detail').hidden&&selectedRecord();
  const chosen=record?[{x:record}]:$('print-scope').value==='current'?visibleMatches:foundMatches;
  const summary=record?'1 record printed · '+escape(record.region):foundMatches.length+' matching records · '+chosen.length+' printed · '+escape(region.value||'All regions');
  const providerPrint=directory?.print(full,printRecord);

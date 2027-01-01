@@ -7,6 +7,7 @@ import json
 import subprocess
 import tempfile
 import reader_wording as w
+from _january_transition import verify_search, verify_registry
 from post215_evidence import restore_records
 from post215_registry import restore_registry, restore_projection
 
@@ -23,7 +24,7 @@ def rejects(call):
     except (AssertionError,ValueError,KeyError): return
     raise AssertionError('Accepted unrelated wording mutation')
 old_text=baseline('assets/unified-search-data.js')
-new_text=(ROOT/'assets/unified-search-data.js').read_text()
+new_text=verify_search((ROOT/'assets/unified-search-data.js').read_bytes()).decode()
 old=js(old_text,'HAP_UNIFIED_RECORDS')+js(old_text,'HAP_PUBLIC_PASSAGES')['cards']
 new=js(new_text,'HAP_UNIFIED_RECORDS')+js(new_text,'HAP_PUBLIC_PASSAGES')['cards']
 new=restore_records(new)
@@ -55,7 +56,7 @@ assert len({(v['provider'],v['record'])for v in reg['links']})==431
 assert len({v['record']for v in reg['links']})==318
 assert reg['reviewedThrough']=='2026-12-30'
 old_registry=js(baseline('assets/provider-registry.js'),'HAP_PROVIDER_REGISTRY')
-new_registry=js((ROOT/'assets/provider-registry.js').read_text(),'HAP_PROVIDER_REGISTRY')
+new_registry=js(verify_registry((ROOT/'assets/provider-registry.js').read_bytes()).decode(),'HAP_PROVIDER_REGISTRY')
 new_registry=restore_projection(new_registry)
 assert w.apply_registry(old_registry)==new_registry
 views=old_registry['accountability']['byRelationship']

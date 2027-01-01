@@ -32,7 +32,16 @@ print('PASS document-specific program links, URL collision guard, SEFA negative 
 # matching official URL in the same region. No original record field may change.
 import hashlib,json
 root=Path(__file__).resolve().parents[1]
-candidate=json.loads((root/'assets/unified-search-data.js').read_text().split('=',1)[1].split(';\n',1)[0])
+from _january_transition import verify_search, read
+actual = (root/'assets/unified-search-data.js').read_bytes()
+candidate = read(verify_search(actual), 'UNIFIED_RECORDS')
+january = read(actual, 'UNIFIED_RECORDS')
+for old, current in zip(candidate, january[:-3], strict=True):
+ assert all(current.get(field) == old.get(field) for field in
+            ('key','id','scope','type','filterPairs','filterPrograms','filterSourceTypes','facetValues'))
+for new in january[-3:]:
+ assert new['type']=='Questions' and not any(new[field] for field in
+                                             ('filterPairs','filterPrograms','filterSourceTypes'))
 from reader_wording import change_rows
 from post215_evidence import restore_records as restore_dec30
 candidate=change_rows(restore_dec30(candidate),reverse=True)

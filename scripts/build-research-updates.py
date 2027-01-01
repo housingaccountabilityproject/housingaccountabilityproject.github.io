@@ -104,7 +104,10 @@ def generated(root=ROOT):
     # The established reader contract keeps the shared city theme last.
     theme = '<link rel="stylesheet" href="assets/city-layout.css'
     assert theme in page
-    page = page.replace(theme, assets + theme, 1)
+    # Keep the dated follow-up stylesheet between the journal and city styles.
+    january = '<link rel="stylesheet" href="assets/january-questions.css">'
+    marker = january + theme if january + theme in page else theme
+    page = page.replace(marker, assets + marker, 1)
     output = {PAGE: page}
     # These six retired routes keep the exact shell of their original release.
     # New journal entries live in the consolidated archive, not on these redirects.

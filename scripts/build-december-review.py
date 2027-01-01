@@ -5,6 +5,7 @@ import json,html,re,hashlib
 from lxml import html as lh
 import site_menu
 import library_guide
+import january_regions
 R=Path(__file__).resolve().parents[1]
 def esc(s):return html.escape(str(s or ''),quote=True)
 def number(v):return '—' if v is None else format(v,',')
@@ -21,10 +22,13 @@ def page(title,body):
  output=output.replace('src="assets/site-menu.js"','src="'+library_guide.asset('assets/site-menu.js')+'"',1)
  return output.replace('href="assets/site-menu.css"', 'href="assets/site-menu.css?v='+menu_css_version+'"', 1)
 (R/'assets/december-reports.css').write_text(css+'\n')
-pit=load('data/point-in-time-counts.json');body='<div class="intro"><p class="meta">Research Library / Homelessness outcomes</p><h1>Point-in-Time homelessness counts</h1><p>Historical one-night counts, original source reports and documented counting methods for both regions.</p><nav class="jumps" aria-label="Report sections"><a href="#tucson-pima">Tucson &amp; Pima</a><a href="#phoenix-maricopa">Phoenix &amp; Maricopa</a><a href="#methods">Methods and limits</a></nav><p class="meta">Sources checked '+esc(pit['observedAtTucson'])+'.</p><button class="print-control" type="button" onclick="window.print()">Print / Save full report PDF</button></div>'
+pit=load('data/point-in-time-counts.json');body='<div class="intro"><p class="meta">Research Library / Homelessness outcomes</p><h1>Point-in-Time homelessness counts</h1><p>Historical one-night counts, original source reports and documented counting methods for both regions.</p><nav class="jumps" aria-label="Report sections"><a href="#tucson-pima">Tucson &amp; Pima</a><a href="#phoenix-maricopa">Phoenix &amp; Maricopa</a><a href="#methods">Methods and limits</a></nav><p class="meta">Historical sources checked '+esc(pit['observedAtTucson'])+'. 2025–26 comparison and 2027 plans checked '+esc(pit['comparisonChecked'])+'.</p><button class="print-control" type="button" onclick="window.print()">Print / Save full report PDF</button></div>'
 for region in pit['regions']:
  latest=next(r for r in region['rows'] if r['year']==2026);phoenix=region['scope']=='phoenix';columns=[('sheltered','Sheltered'),('unsheltered','Unsheltered')]+([('sos','Safe Outdoor Space')] if phoenix else [])
- body+='<section class="region" id="'+region['anchor']+'"><p class="meta">'+esc(region['coc'])+'</p><h2>'+esc(region['region'])+'</h2><p>'+esc(region['countNight'])+' · Countywide persons · '+('Preliminary' if not phoenix else 'Published report')+'</p><div class="metrics">'
+ body+='<section class="region" id="'+region['anchor']+'">'
+ if region.get('question'):
+  body+='<div class="edition-note" id="pit-new"><h3>Q-039 · Method change, not a new total</h3><a href="questions-records.html#q-039">'+esc(region['question'])+' →</a></div>'
+ body+='<p class="meta">'+esc(region['coc'])+'</p><h2>'+esc(region['region'])+'</h2><p>'+esc(region['countNight'])+' · Countywide persons · '+('Preliminary' if not phoenix else 'Published report')+'</p><div class="metrics">'
  for key,label in [('total','Total people'),('unsheltered','Unsheltered')]+([('sos','Safe Outdoor Space')] if phoenix else [])+[('sheltered','Sheltered')]:body+='<div class="metric"><strong>'+number(latest[key])+'</strong><span>'+esc(label)+'</span></div>'
  body+='</div><div class="legend">'+''.join('<span><i class="swatch '+{'sheltered':'s','unsheltered':'u','sos':'o'}[key]+'" aria-hidden="true"></i>'+esc(label)+'</span>' for key,label in columns)+'<span>Scale: 0–'+number(region['scale'])+' people</span></div><div class="chart" role="img" aria-label="'+esc(region['region'])+' historical stacked count chart. Exact values and missing-year explanations follow in the table.">'
  for row in region['rows']:
@@ -37,18 +41,24 @@ for region in pit['regions']:
    body+='</div>'
    if row['total'] is None:body+='<span class="missing">Sheltered only; total unavailable</span>'
   body+='</div><strong>'+number(row['total'])+'</strong></div>'
- body+='</div><details open><summary>Exact values by year</summary><table data-region="'+region['scope']+'"><caption>'+esc(region['region'])+' · Persons on the count night</caption><thead><tr><th scope="col">Year</th>'+''.join('<th scope="col">'+esc(label)+'</th>' for key,label in columns)+'<th scope="col">Total</th><th scope="col">Status</th></tr></thead><tbody>'
+ comparison=region['comparison']
+ body+='</div><p class="meta">2025 to 2026 · HAP calculations</p><h3>'+esc(comparison['title'])+'</h3>'
+ body+=''.join('<p>'+esc(p)+'</p>' for p in comparison['body'])
+ body+='<details open><summary>Exact values by year</summary><table data-region="'+region['scope']+'"><caption>'+esc(region['region'])+' · Persons on the count night</caption><thead><tr><th scope="col">Year</th>'+''.join('<th scope="col">'+esc(label)+'</th>' for key,label in columns)+'<th scope="col">Total</th><th scope="col">Status</th></tr></thead><tbody>'
  for row in region['rows']:
   body+='<tr data-year="'+str(row['year'])+'"><th scope="row">'+str(row['year'])+'</th>'+''.join('<td data-field="'+key+'">'+number(row.get(key))+'</td>' for key,label in columns)+ '<td data-field="total">'+number(row['total'])+'</td><td class="status">'+esc(row['status'])+'</td></tr>'
- body+='</tbody></table></details><p class="meta">'+esc(region['qualification'])+'</p><div class="note"><h3>'+('2027: change in counting method' if not phoenix else 'Counting method and pending year')+'</h3><p>'+esc(region['method'])+'</p></div><p class="source"><strong>Original sources:</strong> <a href="'+esc(region['source'])+'">'+esc(region['locator'])+'</a> · <a href="'+esc(region['methodURL'])+'">Published counting method</a> · <a href="'+esc(region['archiveURL'])+'">'+esc(region['archiveLabel'])+'</a>'
+ body+='</tbody></table></details><p class="meta">'+esc(region['qualification'])+'</p><div class="note"><h3>'+('2027: change in counting method' if not phoenix else 'Counting method and pending year')+'</h3><p>'+esc(region['method'])+'</p><p>'+esc(region['methodDetail'])+'</p></div><p class="source"><strong>Original sources:</strong> <a href="'+esc(region['source'])+'">'+esc(region['locator'])+'</a> · <a href="'+esc(region['methodURL'])+'">'+esc(region['methodLabel'])+'</a>'
+ if region.get('hub'):
+  body+=' · <a href="'+esc(region['hub'])+'">2027 count hub</a> <small>Use the 2027 hub, not the older 2025 instructions.</small>'
+ body+=' · <a href="'+esc(region['archiveURL'])+'">'+esc(region['archiveLabel'])+'</a>'
  if phoenix:body+=' · <a href="https://maricopacoc.org/wp-content/uploads/2026/05/2026-Maricopa-CoC-PIT-Report.pdf">Complete original PDF</a>'
 
- for c in region.get('supplementalSources',[]):body+=' · <a href="'+esc(c['url'])+'">'+esc(c['label'])+'</a>'
+ for c in region.get('supplementalSources',[])+region.get('comparisonSources',[]):body+=' · <a href="'+esc(c['url'])+'">'+esc(c['label'])+'</a>'
  body+='</p>'
  if region.get('methodology2021'):body+='<div class="note"><h3>2021: observed count and modeled estimate</h3><p>'+esc(region['methodology2021'])+'</p></div>'
  body+='<p class="meta">Source IDs: '+esc(', '.join(region['sourceIDs']))+'. Annual updates revise this series and its regional card.</p></section>'
 body+='<section class="region" id="methods"><h2>Methods and limits</h2><ul><li>These are countywide persons counted or estimated on one night, not the year-round number of people experiencing homelessness.</li><li>Each region has a labeled scale. Bar lengths across regions are not directly comparable.</li><li>Missing values are not zero. Safe Outdoor Space remains separate where reported.</li><li>PIT persons, city-only counts, HIC beds, monthly HMIS households, funding, permanent placements and retention are different measures.</li><li>The data do not establish a causal relationship between funding and homelessness. Both 2027 counts are pending.</li></ul><p><a href="data/point-in-time-counts.json">Canonical data and source register (JSON)</a></p></section>'
-(R/'point-in-time.html').write_text(page('Point-in-Time homelessness counts',body))
+(R/'point-in-time.html').write_text(january_regions.report_print(page('Point-in-Time homelessness counts',body)))
 data=load('data/december-evidence-records.json');body='<div class="intro"><p class="meta">Research Library / Funding and outcomes</p><h1>Funding decisions, service reports and policy records</h1><p>Evidence checked through '+esc(data['cutoffTucson'])+'. Awards, obligations, budget authority and reported service outcomes retain their own periods and stages.</p><p>No combined funding total is presented across different programs, years or stages. Cumulative obligations already include their monthly increment. Eligibility is separate from an obligation, receipt or expenditure.</p><nav class="jumps"><a href="#tucson">Tucson &amp; Pima</a><a href="#phoenix">Phoenix &amp; Maricopa</a><a href="#shared">Shared original sources</a></nav><p><a href="data/december-funding-export.csv">Export the 53 verified funding decisions (CSV)</a> · <a href="point-in-time.html">Point-in-Time report</a></p><button class="print-control" onclick="window.print()" type="button">Print / Save evidence PDF</button></div>'
 for scope,title in [('tucson','Tucson & Pima County'),('phoenix','Phoenix & Maricopa County'),('shared','Shared original sources')]:
  body+='<section id="'+scope+'"><h2>'+esc(title)+'</h2>'
@@ -81,7 +91,9 @@ from post212_evidence import render_archive
 from post213_evidence import render_archive as render_dec30
 from post215_evidence import render_archive as render_housing
 from december_guide import present
-(R/'december-evidence.html').write_text(present(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body))))))))
+from january_questions import archive_notes
+archive=present(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body)))))))
+(R/'december-evidence.html').write_text(archive_notes(R, january_regions.december(archive, R)))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'

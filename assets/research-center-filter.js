@@ -37,6 +37,9 @@
   const query=search.value.trim().toLocaleLowerCase('en-US'),selected=filter.value;
   const base=cards.filter(item=>{
    const terms=(item.id+' '+[...item.querySelectorAll('[id]')].map(n=>n.id).join(' ')+' '+originalTerms.get(item)).toLocaleLowerCase('en-US'),group=(item.getAttribute('data-group')||'').split(' ');
+   if (item.dataset.readerId && /^(?:f?q)-[0-9]{3}$/i.test(query)) {
+    return (item.dataset.readerId.toLowerCase()===query||[...item.querySelectorAll('[id]')].some(n=>n.id.toLowerCase()===query))&&(!selected||group.includes(selected));
+   }
    return (!query||terms.includes(query))&&(!selected||group.includes(selected))&&(!stage?.value||(item.dataset.projectStages||'').split(' ').includes(stage.value));
   });
   if(fundingYear)funding.fill(fundingYear,[...fundingRows.values()],base.map(card=>fundingRows.get(card)));

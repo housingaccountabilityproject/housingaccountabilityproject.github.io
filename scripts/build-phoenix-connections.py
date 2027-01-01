@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 import json
 from phoenix_navigation import navigation
 from _phoenix_question_cards import load_cards
+from january_questions import load, source_note, paragraphs, style
+from january_placements import apply_project_followups
 from city_layout import apply as city_layout
 from city_reader_guide import project_facts
 
@@ -197,6 +199,9 @@ def build():
 </div></section>'''
     (ROOT / 'phoenix/projects.html').write_text(city_layout(shell('projects.html', 'Projects & phases', introduction, note + workspace(controls, cards, len(cards), project_jumps(data['projects']))), 'phoenix/projects.html'))
 
+    current = load(ROOT)
+    apply_project_followups(ROOT, current)
+    by_record = {q['legacy']:q for q in current.values() if q['region']=='Phoenix'}
     sources = {source['id']: source for source in index['sources']}
     cards = load_cards(ROOT)
     if set(cards) != mapped:
@@ -207,6 +212,8 @@ def build():
         key = entry['question_id']
         question = records[key]
         card = cards[key]
+        q = by_record[key]
+        assert q['alias'] == card['label'] and q['title'] == question['title']
         group = entry['group'] if entry['group'] in ('capital', 'bell') else 'general'
         citations = []
         for record_id in entry['record_ids']:
@@ -236,20 +243,22 @@ def build():
             for c in data['comparisons'] if key in c['question_ids']
         )
         grouped[group].append(f'''<article class="evidence-question tracker-card" id="need-{escape(key)}" data-public-id="{escape(key)}" data-connection-entry data-group="{group}">
-<header class="question-heading"><span>{escape(entry['scope'])} · {escape(card['status'])}</span><h2>{escape(card['title'])}</h2>
+<header class="question-heading"><span id="{q['id']}">{q['id']} · {escape(entry['scope'])} · {q['date']}</span><h2>{escape(q['title'])}</h2>
 <p class="tracker-id">Tracker label · <a id="{escape(card['label'])}" href="#need-{escape(key)}">{escape(card['label'])}</a><br>Record ID · <span>{escape(key)}</span></p></header>
-<div class="question-evidence"><h3>What the evidence supports</h3><p>{render_question_text(card['known'])}</p>
-<h3>What is still unknown</h3><p>{escape(card['unknown'])}</p></div>
-<div class="question-outcome"><h3>Record needed</h3><p>{escape(card['needed'])}</p><h3>What it would clarify</h3><p>{escape(entry['would_clarify'])}</p></div>
-<div class="tracker-sources"><details><summary>Relevant published records</summary><ul class="connection-links">{''.join(citations)}</ul></details>
-<p>Original entry · <a href="records.html#{escape(key)}">{escape(question['title'])}</a></p>{related}{comparisons_html}</div></article>''')
+<div class="question-evidence"><h3>What the evidence supports</h3>{paragraphs(q['paragraphs'])}</div>
+<div class="question-outcome"><h3>{q['gapLabel']}</h3><p>{escape(q['gap'])}</p>{''.join(q['context'])}</div>
+<div class="tracker-sources"><details><summary>Relevant published records</summary><ul class="connection-links">{''.join(citations)}</ul></details>{source_note(q,1)}
+<details class="question-history"><summary>Earlier published record</summary><p>{escape(card['status'])}</p>
+<p>{render_question_text(card['known'])}</p><p>{escape(card['unknown'])}</p><p>{escape(card['needed'])}</p><p>{escape(entry['would_clarify'])}</p></details>
+
+<p>Evidence entry · <a href="records.html#{escape(key)}">{escape(question['title'])}</a></p>{related}{comparisons_html}</div></article>''')
     section_html = [f'<section class="tracker-section" aria-label="{title}"><h2>{title}</h2>{"".join(grouped[group])}</section>'
                     for group, title in sections.items()]
     introduction = 'Find a research question by ID, project or topic. Print the matching entries with their sources.'
-    note = '<section class="connections-note"><div class="wrap"><p>These 10 questions and three Capital Fund evidence needs describe the state of the research. Missing evidence alone is not a finding of misuse. Each source retains its own project, program and date. Records-request correspondence is tracked separately.</p></div></section>'
+    note = '<section class="connections-note"><div class="wrap"><p>13 Phoenix and Maricopa County questions, including three Capital Fund evidence needs. <a href="../questions-records.html">27 Tucson and Pima County questions</a> · <a href="../search.html#questions">Search all 40</a>. Missing evidence alone is not a finding of misuse. Each source retains its own project, program and date. Records-request correspondence is tracked separately.</p></div></section>'
     controls = filters('Phoenix questions and records', list(sections.items()))
     page = shell('questions.html', 'Questions & Records Tracker', introduction, note + workspace(controls, section_html, len(cards)))
-    (ROOT / 'phoenix/questions.html').write_text(city_layout(page, 'phoenix/questions.html'))
+    (ROOT / 'phoenix/questions.html').write_text(style(city_layout(page, 'phoenix/questions.html'),1))
     comparisons(data, records)
     print(f'Built connected Phoenix pages: {len(data["projects"])} directory entries and {len(cards)} evidence needs.')
 

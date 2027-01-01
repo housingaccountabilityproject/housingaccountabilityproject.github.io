@@ -17,3 +17,8 @@ exclude:
   - scripts/private-hosted-print.mjs
 
   - scripts/fixtures/round1-verifier-transition.json
+  - scripts/build-january.py
+  - scripts/january_questions.py
+  - scripts/january_placements.py
+  - scripts/january_search.py
+  - scripts/january_regions.py

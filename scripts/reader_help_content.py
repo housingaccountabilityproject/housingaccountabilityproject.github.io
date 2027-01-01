@@ -1,4 +1,5 @@
 """Render the reviewed inline reader-help copy without adding indexed cards."""
+from html import escape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -67,6 +68,14 @@ def _append_card(text, title, fragment):
     return text[:end] + fragment + text[end:]
 
 
+def mountain_view(content):
+    item = content['mountain_view']
+    links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in item['links'])
+    return ('<div id="mountain-view-homeownership">'
+            f'<h3>{escape(item["title"])}</h3><p>{escape(item["description"])}</p>'
+            f'<p>{escape(item["timing"])}</p><p>{links}</p></div>')
+
+
 def render_help(text, scope, content):
     fragments = content['fragments']
     for element_id in content['help_anchors']:
@@ -75,7 +84,7 @@ def render_help(text, scope, content):
     end = text.index('</nav>', start) + len('</nav>')
     notice = ('<section class="reference-notice ' + ('wrap' if scope == 'phoenix' else 'city-wrap')
               + '" id="dated-help-updates"><h2>Dated help updates</h2>'
-              + fragments['realpage'] + (fragments['211-tucson'] + fragments.get('january-id-event', '')
+              + fragments['realpage'] + (fragments['211-tucson'] + fragments.get('january-id-event', '') + mountain_view(content)
                                         if scope == 'tucson' else '')
               + content['shared_caveat'] + '</section>')
     text = text[:end] + (fragments['hub'] if scope == 'phoenix' else '') + notice + text[end:]
@@ -86,6 +95,11 @@ def render_help(text, scope, content):
         closing = text.rfind('</article>', 0, end)
         text = text[:closing] + fragments['surprise-crossref'] + text[closing:]
     else:
+        print_script = '<script defer src="assets/general-page-print-links.js"></script>'
+        if print_script not in text:
+            text = text.replace('</head>', print_script + '</head>', 1)
+        start, end = span(text, 'id', 'casitas-on-park-homeownership')
+        text = text[:start] + fragments['casitas'] + text[end:]
         marker = '>City of Tucson Community Resources</a></h3>'
         if text.count(marker) != 1:
             raise ValueError('Ambiguous Tucson community resource article')

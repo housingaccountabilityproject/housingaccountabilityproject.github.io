@@ -169,5 +169,7 @@ def present(original):
 def predecessor(page):
     """Require the full reviewed forward transform before returning historical bytes."""
     source = subprocess.check_output(['git', 'show', BASE + ':december-evidence.html'], cwd=ROOT).decode()
-    assert present(source) == page, 'Unexpected evidence, presentation, citation or anchor change'
+    from january_questions import archive_notes
+    from january_regions import december
+    assert archive_notes(ROOT, december(present(source),ROOT)) == page, 'Unexpected evidence, presentation, citation or anchor change'
     return source

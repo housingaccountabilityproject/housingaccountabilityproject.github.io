@@ -54,7 +54,7 @@
       const jumpLinks = workspace.querySelector(':scope > .section-links');
       const caveat = workspace.querySelector(':scope > .notice');
       const introduction = catalog.querySelector(':scope > .intro');
-      const archive = [...workspace.children].filter(node => node.tagName==='SECTION' && node!==catalog);
+      const archive = [...workspace.children].filter(node => node.tagName==='SECTION' && node!==catalog && !node.querySelector('#record-request'));
       notes.append(...context,...archive);
       if (jumpLinks) searchBar.after(jumpLinks);
       if (introduction) searchBar.after(introduction);
@@ -68,7 +68,7 @@
         (status || title).after(make('h4',known,'regional-question-label'));
         const pending = [...card.children].find(node => node.matches('p.limit') || /^Next:/.test(node.textContent.trim()));
         if (pending) pending.before(make('h4', /^Resolved scope:/.test(pending.textContent.trim()) ? 'Scope of answer' : needed, 'regional-question-label'));
-        const firstLink = card.querySelector(':scope > .links > a');
+        const firstLink = card.querySelector(':scope > .links > a, :scope > .question-index');
         if (firstLink) {
           firstLink.textContent = record;
           firstLink.classList.add('regional-question-record');
@@ -90,7 +90,10 @@
       workspace.append(notes);
       for (const card of cards) {
         const headings = card.querySelectorAll('.question-evidence > h3');
-        if (headings.length === 2) {
+        if (headings.length === 1) {
+          headings[0].textContent = known;
+          headings[0].classList.add('regional-question-label');
+        } else if (headings.length === 2) {
           headings[0].textContent = known;
           headings[1].textContent = needed;
           for (const heading of headings) heading.classList.add('regional-question-label');

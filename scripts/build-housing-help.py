@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
-from reader_help_content import load, render_help
+from reader_help_content import load, render_help, mountain_view
 
 ROOT = Path(__file__).resolve().parents[1]
 resources = json.loads((ROOT / 'data/housing-help-resources.json').read_text())
@@ -28,4 +28,15 @@ for scope, filename in [('tucson', 'housing-help.html'), ('phoenix', 'phoenix/ho
     else:
         text = text.replace('</main>', section + '</main>')
     path.write_text(render_help(text, scope, inline_content))
+# The same referral appears in the Habitat profile, including its print view.
+# It is separate from the Casitas application and has no funding or question key.
+search = ROOT / 'search.html'
+text = search.read_text()
+start = '<template id="mountain-view-referral">'
+fragment = start + mountain_view(inline_content) + '</template>'
+# Place the template before the synchronous directory and Search scripts.
+marker = '<!-- UNIFIED SEARCH START -->'
+assert text.count(marker) == 1 and text.count(start) <= 1
+text = re.sub(re.escape(start) + '.*?</template>', '', text, count=1, flags=re.S)
+search.write_text(text.replace(marker, fragment + marker))
 print('Rendered individually qualified housing-help resource additions for both regions.')

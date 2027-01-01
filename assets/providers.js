@@ -197,13 +197,15 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
    const found=organizations.filter(p=>p.items.some(i=>i.r.key===r.key||questionsFor(i).includes(r.key)));
    return found.length?'<p class="org-reciprocal">'+found.map(p=>'<a href="'+href(p)+(questionIndex[r.key]?'&amp;view=questions':'')+'">'+(questionIndex[r.key]?'Related project · ':'Provider profile · ')+esc(p.name)+'</a>').join(' · ')+'</p>':'';
  }
+ const mountainView=el('mountain-view-referral')?.content.firstElementChild;
  function findProviders(value,area){
    const query=normalize(value);
    const candidates=organizations.filter(p=>regionOk(p,area));
    if(!value.trim())return candidates;
    if(!query)return [];
    const exact=candidates.filter(p=>[p.id,p.name,...p.aliases].some(a=>normalize(a)===query));
-   return exact.length?exact:candidates.filter(p=>label(p,value)||normalize(p.summary.intro+' '+p.summary.area).includes(query));
+   return exact.length?exact:candidates.filter(p=>label(p,value)||normalize(p.summary.intro+' '+p.summary.area).includes(query)||
+     (p.id==='ORG-AZ-HABITAT-TUC'&&mountainView&&normalize(mountainView.querySelector('h3').textContent).includes(query)));
  }
  function suggest(value,region,otherFilters){
    const matches=normalize(value).length>=3&&!otherFilters?findProviders(value,region):[];
@@ -217,7 +219,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
    modes[id]='all';pages[id]=0;profileState[id]=['','',''];
  });
  function directory(){
-   root.innerHTML='<div class="shell org-inner"><div class="org-nav"><a href="#records">← Search records</a><span>Coverage through '+esc(cutoff)+'</span></div>'+
+   root.innerHTML='<div class="shell org-inner"><div class="org-nav"><a href="#records">← Search records</a><span>Original coverage through '+esc(cutoff)+'</span></div>'+
      '<p class="kicker">Unified Search</p><h1 id="org-title" tabindex="-1">Organizations &amp; Providers</h1>'+
      '<p class="org-lead">Find a provider or public agency. The badge shows record coverage. Check the service area and eligibility with the organization.</p>'+
      '<div class="org-directory-filters"><label>Name, alias or service<input type="search" id="org-q" autocomplete="off" placeholder="Try Arizona DES"></label>'+
@@ -316,14 +318,29 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
    outcomes:'No verified provider outcomes in this selection. Move-ins, exits and retention need a defined group, a denominator and a reporting period. Capacity and project labels cannot supply those results.',
    questions:'Only published questions tied to the selected projects appear here. A project question makes no finding about its developer.'
  };
+ function followup(p,printing=false){
+   const update=data.followups?.providers[p.id];
+   if(!update)return '';
+   const isCounty=p.id==='ORG-AZ-PIMA';
+   const casitas=p.id==='ORG-AZ-HABITAT-TUC'?data.followups.casitas:null;
+   const target=url=>printing?new URL(url,'https://housingaccountabilityproject.org/').href:url;
+   const links=items=>items.map(([label,url])=>'<a href="'+esc(target(url))+'">'+esc(label)+'</a>').join(' · ');
+   const countyLinks=[['Read Q-040','questions-records.html#q-040'],['Request status','questions-records.html#record-request'],
+      ['Earlier USDA grants, FY2014–23','december-evidence.html#TUC-P26-PIMA-HPG-10433-FY14-23']];
+   return '<section class="org-followup"><h2>January 1, 2027 follow-up</h2><h3>'+esc(update.title)+'</h3>'+
+     update.paragraphs.map(s=>'<p>'+esc(s)+'</p>').join('')+'<p>'+links(isCounty?countyLinks:update.links)+'</p>'+
+     (casitas?'<h3>'+esc(casitas.title)+'</h3><p>'+esc(casitas.profile)+'</p><p>'+links(casitas.links)+'</p>':'')+
+     (casitas&&mountainView?mountainView.innerHTML:'')+'</section>';
+ }
  function questionPanel(items,printing=false){
    return questionKeys(items).map(key=>{
      const q=byKey.get(key),ref=questionIndex[key];
      const titles=items.filter(i=>questionsFor(i).includes(key)).map(project);
      return '<article class="org-inquiry"><strong>'+esc(ref.id)+' · '+esc(ref.status)+'</strong>'+
-       '<h3>'+esc(q.title)+'</h3><p>'+esc(titles.join(' / '))+'</p><p>'+esc(q.stage)+'</p>'+
+       '<h3>'+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p><p>'+esc(q.stage)+'</p>'+
+       (q.readerId==='Q-040'?'<p>The historical grant series below covers different fiscal years.</p>':'<p>'+esc(titles.join(' / '))+'</p>')+
        '<p>'+esc(ref.needed)+'</p><p><a href="'+esc(printing?q.live:link(key))+'">'+(printing?'Published question':'Open question record')+'</a> · '+
-       '<a href="'+esc(ref.tracker)+'">Question tracker</a></p></article>';
+       '<a href="'+esc(printing?ref.tracker:new URL(ref.tracker).pathname+new URL(ref.tracker).hash)+'">Question tracker</a></p></article>';
    }).join('');
  }
  function contextNote(i){
@@ -377,9 +394,9 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
      (p.items[0]?.view?'<p class="org-roles">'+esc(p.roles.join(' · '))+'</p>':'')+
      '<div class="org-status">'+status(p)+
      '<p>Missing evidence does not mean zero.</p></div></section>'+
-     publicOverview(p)+
+     followup(p)+publicOverview(p)+
      '<div class="org-quick" role="group" aria-label="Filter by evidence category">'+buttons+'</div>'+
-     '<p class="org-asof">Coverage through '+esc(cutoff)+'</p>'+
+     '<p class="org-asof">Original coverage through '+esc(cutoff)+'</p>'+
      '<section class="org-funding" id="org-results-panel" aria-labelledby="org-funding">'+
      '<h2 tabindex="-1" id="org-funding"></h2><p class="org-caution" id="org-note"></p>'+
      '<details id="org-filter-panel"><summary>Filter records<span id="org-applied"></span></summary><div class="org-filters">'+
@@ -410,7 +427,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
      el('org-note').textContent=guide(p,mode);
      let message=visible.length?'Showing '+info:'No matching records in this selection.';
      if(cost)message=visible.length?visible.length+' related spending record'+(visible.length===1?'':'s')+' · context only':'No payment record linked to this selection.';
-     if(asking)message=n?n+' shared project question'+(n===1?'':'s'):'No published question linked to this selection.';
+     if(asking)message=n?n+' related question'+(n===1?'':'s'):'No published question linked to this selection.';
      if(mode==='outcomes'&&!visible.length)message='Outcome evidence still needed.';
      if(mapped(p)&&cost&&visible.length)message='Showing '+info+' · see each spending measure';
      el('org-showing').textContent=message;
@@ -513,7 +530,7 @@ window.HAPProviderDirectory = function({rows,escape:esc,link,openPrint,presentat
        '<br><a href="'+esc(r.live)+'">'+esc(r.id)+'</a> · '+compactSources(i)+(supplemental(i).length?' · '+supportLinks(i):'')+roleNote(i)+'</article>';
    }).join('');
    return '<div class="org-print"><h2>'+esc(p.name)+' · '+(full?'Full evidence':'Compact')+'</h2><p>'+esc(p.id+(p.aliases.length?' · '+p.aliases.join(' / '):'')+' · Showing '+visible.length+' of '+count(p.items.length)+' · '+cutoff)+'</p><p>'+esc(categories[mode]+' · '+selection)+'</p><p>'+esc(guide(p,mode))+'</p>'+
-     publicOverview(p,true)+
+     followup(p,true)+publicOverview(p,true)+
      (visible.some(isPSH)?'<p>'+pshNote+'</p>':'')+(full&&!(p.items.length===1&&p.items[0].view)?'<p>'+esc(overview({...p,items:visible,roles:unique(visible.flatMap(i=>i.roles))}))+'</p>':'')+records+
      (['all','questions','projects','payments'].includes(mode)?questionPanel(visible,true):'')+
      '<p>No combined total. '+(mapped(p)?'Cash receipt and housing retention remain unverified unless established for the same activity and period.':'Provider payment and outcomes remain unverified.')+' Missing evidence does not mean zero.</p></div>';

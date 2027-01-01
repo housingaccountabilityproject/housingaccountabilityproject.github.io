@@ -66,6 +66,10 @@ const specs=[
  ['questions-records.html','[data-catalog-entry]','catalog',0],['funding-explorer.html','[data-catalog-entry]','catalog',0],['housing-projects.html','[data-catalog-entry]','catalog',0],
  ['phoenix/records.html','.record-card','records',0],['phoenix/questions.html','[data-connection-entry]','connections',0],['phoenix/projects.html','[data-connection-entry]','connections',0],['phoenix/comparisons.html','[data-connection-entry]','connections',0]
 ];
+const oldQuestions=fixture.registers['questions-records.html'][0].map(r=>r.id);
+assert.deepEqual(oldQuestions,Array.from({length:20},(_,i)=>'q-'+String(i+1).padStart(3,'0')));
+const tucsonQuestions=[...oldQuestions,'q-021','q-022','q-023','q-035','q-038','q-039','q-040'];
+assert.equal(new Set(tucsonQuestions).size,27);
 const saved=[];let browser;
 async function scopeHeaderVisible(page,selector){const box=await page.locator(selector).boundingBox();assert(box&&box.y>=0&&box.y+box.height<=900,'The selected report scope header is visible on opening');}
 function pdfCheck(path,ids,leads=[]){
@@ -92,7 +96,7 @@ try{
  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  for(const [path,selector,prefix,index] of specs){
   const explorer=path==='funding-explorer.html';
-  await page.goto(base+'/'+path);const expected=explorer?fundingOrder:path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id).concat(path==='evidence.html' && index===0 ? ['src-126','src-127'] : [])),seen=[];
+  await page.goto(base+'/'+path);const expected=path==='questions-records.html'?tucsonQuestions:explorer?fundingOrder:path==='phoenix/records.html'?expectedPhoenixRecordIds:(projectCatalogs[path]?.order ?? fixture.registers[path][index].map(r=>r.id).concat(path==='evidence.html' && index===0 ? ['src-126','src-127'] : [])),seen=[];
   do{
    const ids=await page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>n.id));assert(ids.length<=6);seen.push(...ids);
    if(await page.locator('#'+prefix+'-next').isDisabled())break;

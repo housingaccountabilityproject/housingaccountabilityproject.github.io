@@ -3533,79 +3533,156 @@
     },
     {
       "id": "question-overview-01",
-      "aliases": [],
+      "aliases": [
+        "Q-024",
+        "PHX-Q-GEN-01"
+      ],
       "topic": "projects",
       "kind": "question",
-      "title": "Which assisted apartments overlap?",
+      "title": "Which La Victoria Commons apartments are counted by more than one funder?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-024 · PHX-Q-GEN-01 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "Unit-level schedules are needed before combining designations from different funders at the same property."
+        "Tempe reports 104 rentals. Two financing portions of 52 each describe that rental project, not another 104 apartments. The 19 homes planned for sale are separate."
       ],
-      "context": [],
+      "context": [
+        "Project designations · overlap unresolved",
+        "Tempe agenda and opening account. HAP’s dated summary retains the City’s 104 and 109 references. Both City pages denied direct recheck."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "The housing plan’s 109 figure and the tax-credit schedules still need a common unit list. Don’t sum overlapping designations."
       ],
       "source_ids": [],
-      "page_url": "index.html#questions"
+      "page_url": "index.html#questions",
+      "access_links": [
+        {
+          "title": "Tempe agenda",
+          "url": "https://tempe.granicus.com/GeneratedAgendaViewer.php?clip_id=3788&view_id=2"
+        },
+        {
+          "title": "Opening report",
+          "url": "https://molinacares.com/la-victoria-commons-opens-with-on-site-integrated-health-services/"
+        },
+        {
+          "title": "HAP · Tempe",
+          "url": "../phoenix/records.html#PHX-WEB-029"
+        }
+      ]
     },
     {
       "id": "question-overview-02",
-      "aliases": [],
+      "aliases": [
+        "Q-025",
+        "PHX-Q-GEN-02"
+      ],
       "topic": "projects",
       "kind": "question",
-      "title": "When do affordability restrictions end?",
+      "title": "When does affordability protection end at Phoenix Manor?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-025 · PHX-Q-GEN-02 · Still open · January 1, 2027"
       ],
       "summary": [
-        "Use executed restriction agreements, amendments and their start dates. Leave unverified end dates blank."
+        "The investor describes 450 existing apartments renovated for affordable senior housing. That is preservation, not 450 new homes.",
+        "HUD lists 2024 as the year placed in service. That date alone does not establish when protection ends."
       ],
-      "context": [],
+      "context": [
+        "Affordability period unverified",
+        "R4 Capital property profile and reopening statement. HAP register: HUD LIHTC AZA20240026, row 2468. Verify the recorded term before assigning an expiry."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "An opening date isn’t the start of a restriction. Verify the recorded agreement, start date and amendments before assigning an end date."
       ],
       "source_ids": [],
-      "page_url": "index.html#questions"
+      "page_url": "index.html#questions",
+      "access_links": [
+        {
+          "title": "Investor",
+          "url": "https://r4cap.com/featured-properties/phoenix-manor/"
+        },
+        {
+          "title": "Reopening",
+          "url": "https://www.linkedin.com/posts/r4-capital-llc_r4-capital-recently-celebrated-the-grand-activity-7309942844494917633-PNhR"
+        }
+      ]
     },
     {
       "id": "question-overview-03",
-      "aliases": [],
+      "aliases": [
+        "Q-026",
+        "PHX-Q-GEN-03"
+      ],
       "topic": "funding",
       "kind": "question",
-      "title": "What was actually paid?",
+      "title": "Which housing expenses did Phoenix and Maricopa County report?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-026 · PHX-Q-GEN-03 · Updated evidence · January 1, 2027"
       ],
       "summary": [
-        "Match project-specific disbursement records to the funder, phase and period before calculating spending per apartment."
+        "Through March 31, 2026, Maricopa County reported $1.6 million in cumulative spending for Pueblo Apartments, now Ascent on Broadway. For the same period, Phoenix reported $3,188,970.57 for Moreland I."
       ],
-      "context": [],
+      "context": [
+        "Through March 31, 2026",
+        "Treasury Projects (Q1 2026), rows 11590 and 2392, identifiers TPN-125959 and TPN-250644, columns L–M. Opening the source downloads a workbook. These figures were reported previously."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "The reports do not verify individual contractor payments. Which invoices and payments match each project and period? The two projects do not resolve the ten other projects linked to this question."
       ],
       "source_ids": [],
-      "page_url": "index.html#questions"
+      "page_url": "index.html#questions",
+      "access_links": [
+        {
+          "title": "Treasury workbook",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx"
+        }
+      ]
     },
     {
       "id": "question-overview-04",
-      "aliases": [],
+      "aliases": [
+        "Q-027",
+        "PHX-Q-GEN-04"
+      ],
       "topic": "funding",
       "kind": "question",
-      "title": "How do conflicting records get resolved?",
+      "title": "Which Moreland figures cover one phase and which cover both?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-027 · PHX-Q-GEN-04 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "Keep both dated sources visible until a correction, executed agreement or closeout record explains the difference."
+        "Arizona lists 132 apartments in Moreland I, including 131 tax-credit units, and 105 apartments in Moreland II, including 78 tax-credit units. That makes 237 planned apartments across both phases. The $50 million limit and $43.1 million closing for Phase I are not separate awards."
       ],
-      "context": [],
+      "context": [
+        "December 2025 schedule and FY2026 records",
+        "Phoenix IDA closed-bond schedule, December 2025. Phase counts from HAP’s project record. Council report links denied direct access. State FY2026 LIHTC pp. 3–4; Treasury row 2392, K; Arizona audit 26-118 pp. 87, 101."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "Which apartments does the final schedule cover? Treasury describes 131 affordable apartments and one manager unit in Phase I. Check that distinction against the state audit’s 132-unit tax-credit entry."
       ],
       "source_ids": [],
-      "page_url": "index.html#questions"
+      "page_url": "index.html#questions",
+      "access_links": [
+        {
+          "title": "Council agenda",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/cityclerksite/city-council-meeting-files/2023/2-15-23%20formal%20agenda%20-%20final.pdf"
+        },
+        {
+          "title": "Bond closings",
+          "url": "https://phoenixida.com/wp-content/uploads/2026/09/Closed-Bond-Transactions-Spreadsheet_Revised_Updated-9.24.2026.pdf#page=1"
+        },
+        {
+          "title": "HAP · Moreland",
+          "url": "../phoenix/projects.html#project-moreland"
+        },
+        {
+          "title": "Arizona housing schedule",
+          "url": "https://housing.az.gov/sites/default/files/2026-11/FY2026%20LIHTC%20Report.pdf#page=3"
+        },
+        {
+          "title": "Treasury workbook",
+          "url": "https://home.treasury.gov/system/files/136/April-2026-Reporting-Data-through-March-31-2026.xlsx"
+        }
+      ]
     },
     {
       "id": "PHX-CFP-WEB-001",
@@ -3909,66 +3986,111 @@
     },
     {
       "id": "capital-evidence-needed-01",
-      "aliases": [],
+      "aliases": [
+        "Q-028",
+        "PHX-Q-CFP-01"
+      ],
       "topic": "capital",
       "kind": "needed",
-      "title": "HUD-approved grant Annual Statements/Budgets and approved five-year plan",
+      "title": "Which Capital Fund projects did HUD approve?",
       "labels": [
-        "Evidence still needed · no submitted-request status asserted"
+        "Q-028 · PHX-Q-CFP-01 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "Which uses and budget line items were approved for each grant?"
+        "Phoenix’s proposed 2026 Capital Fund budget totals $2,713,865. HUD’s updated grant schedule lists $2,842,753. The proposal is not an approved spending breakdown.",
+        "The federal commitment is $128,888 above the proposal. The difference does not show unspent cash."
       ],
-      "context": [],
+      "context": [
+        "2026 plan and grant",
+        "Phoenix proposed 2026–30 plan p. 1; HUD Grants row 218."
+      ],
       "limitations": [
-        "The reviewed evidence does not provide a complete award-to-project spending reconciliation. Unknown draws and project expenditure remain unverified, not zero."
+        "Match the signed annual statement, budget, plan year and amendments to the grant. Do not infer a balance from these totals."
       ],
       "source_ids": [
         "PHX-CFP-009"
       ],
-      "page_url": "capital-fund.html#records-needed"
+      "page_url": "capital-fund.html#records-needed",
+      "access_links": [
+        {
+          "title": "Capital plan",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/housingsite/documents/reports/2026-2030_Capital_Fund_Program_Annual_and_Five-Year_Plan_Draft.pdf"
+        },
+        {
+          "title": "HUD grant list",
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FormulaBumpUpACC-LOCKED.xlsx"
+        }
+      ]
     },
     {
       "id": "capital-evidence-needed-02",
-      "aliases": [],
+      "aliases": [
+        "Q-029",
+        "PHX-Q-CFP-02"
+      ],
       "topic": "capital",
       "kind": "needed",
-      "title": "Grant-level Performance and Evaluation or LOCCS reports",
+      "title": "What did Phoenix commit, draw and pay under each grant?",
       "labels": [
-        "Evidence still needed · no submitted-request status asserted"
+        "Q-029 · PHX-Q-CFP-02 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "What were Phoenix’s PHA obligations, draws and expenditures by grant and activity?"
+        "HUD’s commitment for AZ20P00150126 rose from $2,813,904 by $28,849 to $2,842,753. That resolves the two federal amounts, not Phoenix’s spending."
       ],
-      "context": [],
+      "context": [
+        "2026 grant and September schedule",
+        "USAspending award summary and HUD September grant schedule. Adjustment is already in the total."
+      ],
       "limitations": [
-        "The reviewed evidence does not provide a complete award-to-project spending reconciliation. Unknown draws and project expenditure remain unverified, not zero."
+        "Verify local contracts, draw records and vendor payments separately. The federal summary outlay field is blank, not proof of zero payments."
       ],
       "source_ids": [
         "PHX-CFP-014"
       ],
-      "page_url": "capital-fund.html#records-needed"
+      "page_url": "capital-fund.html#records-needed",
+      "access_links": [
+        {
+          "title": "Federal award",
+          "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_AZ20P00150126_086/"
+        },
+        {
+          "title": "HUD grant list",
+          "url": "https://www.hud.gov/sites/default/files/PIH/documents/FY26-FormulaBumpUpACC-LOCKED.xlsx"
+        }
+      ]
     },
     {
       "id": "capital-evidence-needed-03",
-      "aliases": [],
+      "aliases": [
+        "Q-030",
+        "PHX-Q-CFP-03"
+      ],
       "topic": "capital",
       "kind": "needed",
-      "title": "A grant-to-project and City-year reconciliation",
+      "title": "Which grant years make up Phoenix’s $7,218,862 in Capital Fund expenditures?",
       "labels": [
-        "Evidence still needed · no submitted-request status asserted"
+        "Q-030 · PHX-Q-CFP-03 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "Which grant years and activities support the annual SEFA expenditure row?"
+        "Phoenix’s FY2025 Single Audit reports $7,218,862 in Capital Fund expenditures. The annual row does not identify which grant years paid for which work."
       ],
-      "context": [],
+      "context": [
+        "FY2025 Single Audit",
+        "FY2025 Single Audit, PDF pp. 3 and 9, ALN 14.872."
+      ],
       "limitations": [
-        "The reviewed evidence does not provide a complete award-to-project spending reconciliation. Unknown draws and project expenditure remain unverified, not zero."
+        "Tie each expenditure to a grant and activity. Don’t subtract one federal award from the annual accounting total."
       ],
       "source_ids": [
         "PHX-CITY-027"
       ],
-      "page_url": "capital-fund.html#records-needed"
+      "page_url": "capital-fund.html#records-needed",
+      "access_links": [
+        {
+          "title": "Single Audit",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/financesite/documents/single-audit-report/City-of-Phoenix%2CArizona%20-6-30-25-SA-Report-FINAL.pdf"
+        }
+      ]
     },
     {
       "id": "BELL-01",
@@ -4429,117 +4551,243 @@
     },
     {
       "id": "question-bell-01",
-      "aliases": [],
+      "aliases": [
+        "Q-031",
+        "PHX-Q-BELL-01"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "Which designated units overlap?",
+      "title": "Do City and State HOME funds cover the same apartments at 25th @ Bell?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-031 · PHX-Q-BELL-01 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "City and State HOME schedules have not been matched unit by unit. HOME and ARPA set-asides are also not established as separate apartments."
+        "Phoenix reports six HOME apartments and Arizona reports five at the same 53-unit development. The City’s draft performance report lists 11 HOME apartments."
       ],
-      "context": [],
+      "context": [
+        "HOME designations · matched schedule needed",
+        "BELL-03 and BELL-04 · HUD activities 4938 and 7160. BELL-05 · Draft City performance report, p. 49. Compare unit schedules with resident names removed."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "Which apartments appear on both schedules? Which also have ARPA designations? Six plus five does not establish 11 distinct apartments."
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "HUD activities",
+          "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+        },
+        {
+          "title": "Phoenix draft",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     },
     {
       "id": "question-bell-02",
-      "aliases": [],
+      "aliases": [
+        "Q-032",
+        "PHX-Q-BELL-02"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "When do the restrictions end?",
+      "title": "When do affordability restrictions at 25th @ Bell expire?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-032 · PHX-Q-BELL-02 · Still open · January 1, 2027"
       ],
       "summary": [
-        "Executed affordability start dates, terms and expiry remain unknown. A dated authorization is not a verified end date."
+        "The City’s 2023 ARPA authorization describes a term of at least 20 years. The authorization alone cannot establish when a signed restriction starts or expires."
       ],
-      "context": [],
+      "context": [
+        "Affordability restrictions · expiration unverified",
+        "BELL-07 · June 14, 2023 Council minutes, item 82, pp. 90–92. The terms appear on p. 91. The administrative dates in HUD’s HOME records do not establish the start of a contract term."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "Which signed restrictions and amendments apply to each funding source? What starts each term, and did any later agreement extend or end it?"
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "Council packet",
+          "url": "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+        },
+        {
+          "title": "HUD activities",
+          "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     },
     {
       "id": "question-bell-03",
-      "aliases": [],
+      "aliases": [
+        "Q-033",
+        "PHX-Q-BELL-03"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "Who currently owns the property?",
+      "title": "What records would verify current ownership at 25th @ Bell?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-033 · PHX-Q-BELL-03 · Still open · January 1, 2027"
       ],
       "summary": [
-        "Current deed ownership and the parcel/legal description have not been verified."
+        "The City’s November 2021 dedication records identify file FN 210078. A City file number alone cannot identify the current owner."
       ],
-      "context": [],
+      "context": [
+        "2021 City file · current title unverified",
+        "BELL-11 · November 17, 2021 City staff report, easement (a). Match the legal description to the recorded deed and any later transfers."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "Which parcel and legal description match the development, and who holds the latest recorded deed?"
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "November 17, 2021 City staff report",
+          "url": "https://phoenix.legistar.com/ViewReport.ashx?GID=485&GUID=LATEST&ID=21002&M=R&N=TextL5"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     },
     {
       "id": "question-bell-04",
-      "aliases": [],
+      "aliases": [
+        "Q-034",
+        "PHX-Q-BELL-04"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "What explains the changed ARPA terms?",
+      "title": "Why do the City’s reports give different affordability terms for 25th @ Bell?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-034 · PHX-Q-BELL-04 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "The 2023 authorization and 2025 report give different unit and income statements. An executed amendment has not been verified."
+        "The 2023 Council record described 11 ARPA units at or below 65% of area median income. The City’s 2025 recovery report describes 16 units at or below 40% for the same allocation."
       ],
-      "context": [],
+      "context": [
+        "2023 and 2025 records",
+        "BELL-07 · June 14, 2023 Council minutes, item 82, p. 91. BELL-08 · 2025 recovery report, p. 19. A signed amendment remains unverified."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "What explains the difference? Which signed terms apply? The change in the reported count does not show that the developer built more apartments."
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "Council packet",
+          "url": "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+        },
+        {
+          "title": "Recovery plan",
+          "url": "https://home.treasury.gov/system/files/136/City-of-Phoenix-Arizona-2025-Recovery-Plan-SLT-0576.pdf"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     },
     {
       "id": "question-bell-05",
-      "aliases": [],
+      "aliases": [
+        "Q-036",
+        "PHX-Q-BELL-05"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "What was actually paid?",
+      "title": "How much was actually paid for 25th @ Bell?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-036 · PHX-Q-BELL-05 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "City cash disbursements, loan balances, total development cost and a complete financing stack are not established."
+        "HUD lists $1,000,000 in City HOME funding and $1,082,181.40 in State HOME funding. The City separately authorized up to $896,564 in ARPA assistance. These figures do not establish cash payments."
       ],
-      "context": [],
+      "context": [
+        "2020 HOME authorization and later funding records",
+        "BELL-03 and BELL-04 · HUD activities 4938 and 7160. BELL-06 · 2020 HOME authorization, S-46492. BELL-07 · 2023 ARPA authorization, S-49892. Keep authorizations separate from payments."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "What did each funder pay, and what loan balance remains? Match dated payments to the final financing schedule and loan records."
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "HUD activities",
+          "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+        },
+        {
+          "title": "Council packet",
+          "url": "https://www.phoenix.gov/cityclerksite/City%20Council%20Meeting%20Files/6-14-23%20Formal%20Minutes.pdf"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     },
     {
       "id": "question-bell-06",
-      "aliases": [],
+      "aliases": [
+        "Q-037",
+        "PHX-Q-BELL-06"
+      ],
       "topic": "bell",
       "kind": "question",
-      "title": "What is the current occupancy status?",
+      "title": "How many apartments at 25th @ Bell are occupied now?",
       "labels": [
-        "Open question · not a finding of misuse"
+        "Q-037 · PHX-Q-BELL-06 · Narrower question · January 1, 2027"
       ],
       "summary": [
-        "The City draft CAPER is not a verified current occupancy record or an inspected certificate of occupancy."
+        "Phoenix issued two occupancy certificates on December 9, 2025: 29 apartments in Building 1 and 24 in Building 2. Together they cover all 53 apartments. The certificates do not show how many households moved in.",
+        "What the certificates cover",
+        "The certificates match the two buildings by street address, permit and work description. A separate project label on both forms remains unexplained. A dated occupancy report would show how many apartments had residents."
       ],
-      "context": [],
+      "context": [
+        "December 9, 2025 occupancy certificates",
+        "Phoenix · December 9, 2025. Building 1, COFO-2501197, permit 21011127. Building 2, COFO-2501198, permit 21011128. Neither form establishes a contract milestone or a move-in date."
+      ],
       "limitations": [
-        "The answer is not established by the repository’s reviewed records."
+        "How many apartments in each building were occupied as of a specified date? Neither a vacancy nor a waitlist opening is established."
       ],
       "source_ids": [],
-      "page_url": "projects/25th-at-bell.html#unknowns"
+      "page_url": "projects/25th-at-bell.html#unknowns",
+      "access_links": [
+        {
+          "title": "Building 1 · 29 units",
+          "url": "https://pddonline.phoenix.gov/Search/Reports/PDDReport?PID=2898963&ReportType=COFO"
+        },
+        {
+          "title": "Building 2 · 24 units",
+          "url": "https://pddonline.phoenix.gov/Search/Reports/PDDReport?PID=2898964&ReportType=COFO"
+        },
+        {
+          "title": "Phoenix draft",
+          "url": "https://www.phoenix.gov/content/dam/phoenix/nsdsite/documents/Admin%20Division%20Related/2025-2026%20Consolidated%20Annual%20Performance%20and%20Evaluation%20Report%20-%20Draft.pdf"
+        },
+        {
+          "title": "HUD activities",
+          "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/HOME_Program_Activity/FeatureServer/0/query?where=STATE%3D%27AZ%27+AND+%28UPPER%28NAME%29+LIKE+%27%25PUEBLO%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FALCON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25GARFIELD%25%27+OR+UPPER%28NAME%29+LIKE+%27%2525TH%25%27+OR+UPPER%28NAME%29+LIKE+%27%25HARMONY%25%27+OR+UPPER%28NAME%29+LIKE+%27%25EDISON%25%27+OR+UPPER%28NAME%29+LIKE+%27%25FRANK+LUKE%25%27+OR+UPPER%28ADDRESS%29+LIKE+%27316+W+BROADWAY%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271220+N+34TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271510+E+PORTLAND%25%27+OR+UPPER%28ADDRESS%29+LIKE+%2716801+N+25TH%25%27+OR+UPPER%28ADDRESS%29+LIKE+%271919+E+VILLA%25%27%29&outFields=%2A&returnGeometry=false&f=pjson&resultRecordCount=1000&orderByFields=GRANTEE_ID%2CIDIS_ACTV_ID"
+        },
+        {
+          "title": "Phoenix records search",
+          "url": "https://publicrecordssearch.phoenix.gov/"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the actual additions, source bindings, historical inverse and rejection paths."""
 import json
+from _january_transition import verify_search, verify_registry, verify_archive, check_questions, read
 import subprocess
 from lxml import html
 import post215_evidence as evidence
@@ -19,7 +20,8 @@ def records(text):
     return js(text, 'HAP_UNIFIED_RECORDS') + js(text, 'HAP_PUBLIC_PASSAGES')['cards']
 
 data = 'assets/unified-search-data.js'
-current = (root / data).read_text()
+january = (root / data).read_bytes()
+current = verify_search(january).decode()
 old = baseline(data).decode()
 rows = records(current)
 assert len(rows) == 2648 and len(js(current, 'HAP_UNIFIED_RECORDS')) == 2520
@@ -29,7 +31,7 @@ assert js(current, 'HAP_PUBLIC_PASSAGES') == js(old, 'HAP_PUBLIC_PASSAGES')
 assert js(current, 'HAP_UNIFIED_META') == js(old, 'HAP_UNIFIED_META')
 assert js(current, 'HAP_EVIDENCE_CITATIONS') == t['supplemental']
 assert evidence.predecessor_archive() == baseline('december-evidence.html')
-doc = html.fromstring((root / 'december-evidence.html').read_text())
+doc = html.fromstring(verify_archive((root / 'december-evidence.html').read_bytes()).decode())
 ids = doc.xpath('//*[@id]/@id')
 assert len(ids) == len(set(ids))
 index = {r['key']: r for r in rows}
@@ -63,7 +65,7 @@ for c in t['changes']:
     assert all(note in article.text_content() for note in c['methods'])
 assert replaced == {'tucson:tucson:evidence.html#src-096', 'phoenix:PHX-AM-MESA-OTS-2025'}
 reg = json.loads((root / '_data/providers.json').read_bytes())
-pub = js((root / 'assets/provider-registry.js').read_text(), 'HAP_PROVIDER_REGISTRY')
+pub = js(verify_registry((root / 'assets/provider-registry.js').read_bytes()).decode(), 'HAP_PROVIDER_REGISTRY')
 assert restore_registry(reg) == json.loads(baseline('_data/providers.json'))
 assert restore_projection(pub) == js(baseline('assets/provider-registry.js').decode(), 'HAP_PROVIDER_REGISTRY')
 
@@ -74,6 +76,21 @@ def reject(check, value):
         return
     raise AssertionError('Unreviewed change accepted')
 
+# Challenge both the serialized guard and the independent meaning checks.
+january_rows = read(january, 'UNIFIED_RECORDS')
+questions = json.loads((root / '_data/january-questions.json').read_bytes())
+for key, field in [('Q-038', 'title'), ('Q-039', 'limit'), ('Q-040', 'desc'),
+                   ('Q-037', 'recordAliases'), ('Q-028', 'url'), ('Q-021', 'evidenceNotes')]:
+    altered = deepcopy([r for r in january_rows if r['type'] == 'Questions'])
+    row, = [r for r in altered if r['readerId'] == key]
+    row[field] = [] if isinstance(row[field], list) else 'changed'
+    reject(lambda value: check_questions(value, questions), altered)
+for value in (january + b' ', january.replace(b'Q-040', b'Q-041'), january.replace(b'Q-038', b'Q-039')):
+    assert january != value
+    reject(verify_search, value)
+for verify, path in [(verify_registry,'assets/provider-registry.js'), (verify_archive,'december-evidence.html')]:
+    reject(verify, (root / path).read_bytes() + b' ')
+print('PASS January inverse, six semantic mutations and five asset mutations rejected')
 for field in ('desc', 'limit', 'key', 'id', 'title', 'url', 'locator', 'stage', 'period', 'program'):
     altered = dict(rows[2470])
     altered[field] += ' $1'
