@@ -72,6 +72,7 @@ body.previewing-search-results #search-print-output a[href]::after { content: ' 
  #search-print-output .record-reading{padding-top:6pt!important}
  #search-print-output .record-connections{margin-top:8pt;padding-top:8pt}
  #search-print-output .print-record-lead{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+ #search-print-output .print-record-tail{break-inside:avoid;page-break-inside:avoid}
  #search-print-output>article>p:first-child{break-after:avoid;page-break-after:avoid}
  #search-print-output>article>p:last-child{break-before:avoid;page-break-before:avoid}
 }
