@@ -1,0 +1,65 @@
+/* Regional stories and dated issue links. */
+.city-site .city-home-hero .hap-dec31{grid-column:1/-1;order:3;width:min(92%,1150px);text-align:left;align-self:center}
+
+.hap-dec31{margin:1.65rem auto 2rem;max-width:100%;color:#143a40}
+.hap-dec31 .hap-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.hap-dec31 .hap-pick{min-width:0;padding:clamp(1rem,2.5vw,1.65rem);background:#f1f7f3;border:1px solid #b6d1c7;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start}
+.hap-dec31 .hap-pick:first-child{background:#e8f3ee}
+.hap-dec31 .hap-pick.hap-wide{grid-column:1/-1}
+.hap-dec31 .hap-pick h3{font:700 clamp(1.28rem,2.2vw,1.68rem)/1.18 Georgia,serif;color:#143a40;margin:.6rem 0 0;letter-spacing:-.018em;overflow-wrap:anywhere;text-wrap:balance}
+.hap-dec31 .hap-wide h3{font-size:clamp(1.52rem,3.2vw,2.18rem)}
+.hap-dec31 .hap-pick a{color:#0a514e;text-underline-offset:.2em;font-weight:bold}
+.hap-dec31 .hap-pick h3 a{color:inherit;text-decoration:none}
+.hap-dec31 .hap-pick a:hover{text-decoration:underline}
+.hap-dec31 a:focus-visible{outline:3px solid #954822;outline-offset:4px}
+.hap-dec31 .hap-pick p{margin:.75rem 0 1.1rem;line-height:1.55;font-size:1rem;max-width:70ch;color:#1e3838}
+.hap-dec31 .hap-pick small{font:700 .77rem/1.45 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#175951}
+.hap-dec31 .hap-pick>a{margin-top:auto}
+.hap-dec31 h2{font:700 1.5rem/1.25 Georgia,serif;color:#143a40;margin:0 0 1rem}
+@media(max-width:680px){.hap-dec31 .hap-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.hap-dec31 .hap-pick{break-inside:avoid}}
+
+.region-landing .regional-report{--ink:#143a40;--sea:#105e5b;--wash:#e6f1ec;--line:#c7d9d2;--rust:#914223;max-width:740px;margin:3rem auto;color:#1e353a;font:18px/1.62 Arial,sans-serif;overflow-wrap:anywhere}
+.regional-report .story,.regional-report .clippings{scroll-margin-top:6rem}
+.regional-report .story h2{font:700 clamp(28px,4vw,48px)/1.16 Georgia,serif;letter-spacing:-.025em;margin:16px 0 18px;color:#143a40;text-wrap:balance}
+.regional-report .story h3,.regional-report .clippings h3{font:700 1.35em/1.18 Georgia,serif;margin:1.3em 0 .5em}
+.regional-report p{margin:.85em 0}
+.regional-report a{color:#105e5b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.regional-report .back,.regional-report .barline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.regional-report figure img{height:auto}
+.regional-report .label, .regional-report .cap{font:700 .74em/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.regional-report .sectionname b{display:inline-block;margin-right:6px;background:var(--ink);color:white;padding:5px 8px}
+.regional-report .dek{font:400 1.23em/1.48 Lora,Georgia,serif;color:var(--sea);border-bottom:1px solid var(--line);margin:.6em 0 1.1em;padding-bottom:1em}
+.regional-report .graphic, .regional-report aside{background:var(--wash);padding:1.1em 1.3em;margin:1.6em 0}
+.regional-report .graphic{border-top:3px solid var(--sea)}.regional-report .tiles{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.regional-report .tiles, .regional-report .barline{margin-top:.72em;font-size:.93em;line-height:1.35}
+.regional-report .tiles b{display:block;font:700 2.15em/1.25 Lora,Georgia,serif;color:var(--ink);letter-spacing:-.04em}.regional-report .graphic small{display:block;font-size:.84em;line-height:1.44;margin-top:1em;color:#354f50}
+.regional-report .barline strong{font:700 1em Arial,sans-serif;letter-spacing:0}.regional-report .track{background:#cdded7;height:.65em;margin:.35em 0}
+.regional-report .track div{height:100%;background:#15615c}.regional-report .track:nth-of-type(3) div{background:#9e4f28}
+.regional-report table{width:100%;border-collapse:collapse;line-height:1.45;font-size:.92em;text-align:left;font-variant-numeric:tabular-nums}
+.regional-report caption{text-align:left;font:700 1.34em/1.18 Lora,Georgia,serif;color:var(--ink);margin:1.2em 0 .7em}
+.regional-report th, .regional-report td{padding:.7em .8em;vertical-align:top;border-bottom:1px solid var(--line)}.regional-report thead{background:var(--ink);color:white}
+.regional-report tbody tr:nth-child(even){background:#edf4f1}.regional-report .cols2 th:first-child{width:29%}.regional-report #P1-figures th:first-child{width:73%}
+.regional-report .cols4 th:not(:first-child), .regional-report .cols4 td:not(:first-child), .regional-report #P1-figures td{text-align:right}.regional-report .cols3 td:first-of-type{font-weight:bold;color:var(--sea)}
+.regional-report aside{border-left:4px solid var(--sea)}.regional-report aside b{display:block;margin:0 0 .5em}
+.regional-report .source h3{font-size:1.15em}.regional-report .source ol{font-size:.88em;line-height:1.45;padding-left:1.35em}.regional-report .source li{padding:.35em 0}
+.regional-report .back{border-block:1px solid var(--line);padding:14px 0;font-size:.88em;flex-wrap:wrap}
+.regional-report .next{margin:1.6em 0 3em;padding:1.2em;background:#f6eee3}
+.regional-report .next a{display:block;font-size:1.16em;margin-top:.45em}
+.regional-report .story+.story{border-top:3px solid var(--ink);padding-top:2.5em}
+.regional-report .layout ul{font-size:.9em;padding-left:1.3em}.regional-report figure{margin:1.55em 0}.regional-report figure img{display:block;border:1px solid var(--line);width:100%}.regional-report figcaption, .regional-report .clippings>a{font-size:.87em;line-height:1.45;margin-top:.45em}.regional-report .clippings{border-top:1px solid var(--line);margin-top:1.55em}
+@media(max-width:690px){
+.regional-report .tiles{grid-template-columns:minmax(0,1fr)}
+.regional-report .tiles b{font-size:1.6em}
+.region-landing .regional-report{font-size:16px}
+.regional-report .graphic,.regional-report aside{padding:.8em}
+.regional-report .story table{font-size:clamp(12px,3.6vw,16px)}
+.regional-report .story td,.regional-report .story th{padding:.6em .2em}
+.regional-report .cols3 tr,.regional-report .cols3 td,.regional-report .cols3 th,.regional-report .cols3 tbody{display:block}
+.regional-report .cols3 tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+.regional-report .cols3 thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.regional-report #P3-figures td:last-child:before{content:"Escrow paid: "}
+.regional-report #T3-figures td:first-of-type{white-space:nowrap}
+.regional-report .cols4 td:not(:first-child){white-space:nowrap}
+}
+@media print{.regional-report .story{break-before:page}.regional-report .back,.regional-report .next{display:none}.regional-report figure,.regional-report aside,.regional-report table{break-inside:avoid}}

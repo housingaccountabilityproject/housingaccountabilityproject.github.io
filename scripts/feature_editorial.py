@@ -118,6 +118,38 @@ def homepage():
     source = source[:end] + card('pima-portfolio','featured-pima-portfolio','Tucson & Pima County') + source[end:]
     path.write_text(source)
 
+    regional_issue()
+
+
+def regional_issue():
+    """Place dated features inside the existing editorial pages without duplicate Search records."""
+    issue = json.loads((ROOT / '_data/regional-stories-dec31.json').read_text())
+    stylesheet = '<link rel="stylesheet" href="assets/regional-stories-dec31.css">'
+    for region in ('index', 'tucson', 'phoenix'):
+        page = ROOT / (region + '.html')
+        text = page.read_text()
+        if stylesheet not in text:
+            text = text.replace('</head>', stylesheet + '</head>', 1)
+        cards = issue['cards'][region]
+        if region == 'index':
+            # This issue is the second row of the statewide introduction.
+            anchor = '<section class="wrap home-coc-feature home-local-feature" id="featured-pima-safr"'
+            boundary = '</section>' + anchor
+            if cards not in text:
+                assert text.count(boundary) == 1
+                text = text.replace(boundary, cards + boundary)
+        else:
+            anchor = '<section aria-labelledby="latest">'
+            assert text.count(anchor) == 1 and text.count('</main>') == 1
+            if cards not in text:
+                text = text.replace(anchor, cards + anchor)
+            text = text.replace('<span id="latest">Lead Story</span>', '<span id="latest">Earlier reporting</span>')
+            report = issue['reports'][region]
+            if report not in text:
+                text = text.replace('</main>', report + '</main>')
+        assert text.count('id="stories-20261231"') == 1
+        page.write_text(text)
+
 
 def sitemap():
     path = ROOT / 'sitemap.xml'
