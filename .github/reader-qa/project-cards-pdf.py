@@ -7,9 +7,10 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urljoin
 import pymupdf
+from january_project_cards import specs
 
 surface, title, filename = sys.argv[1:]
-fixture = json.loads(Path(__file__).with_name('project-cards-r5.json').read_text())[surface]
+fixture = specs()[surface]
 origin = 'https://housingaccountabilityproject.org/' + surface
 def compact(text):
     text = unicodedata.normalize('NFKC', text).replace('\u00ad', '').replace('\u200b', '')

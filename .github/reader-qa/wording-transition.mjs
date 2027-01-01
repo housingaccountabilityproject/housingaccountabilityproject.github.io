@@ -1,5 +1,6 @@
 // Test-only reconstruction of immutable #215 and #214 under the approved evidence and wording stages.
 import assert from 'node:assert/strict';
+import {beforeJanuary,verifyJanuarySearch} from './january-transition.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -83,6 +84,7 @@ function predecessorBeforeEvidence(rows) {
 }
 
 export function verifyEvidenceSearch(raw) {
+  raw=verifyJanuarySearch(raw);
   assert.equal(sha(raw),candidateSHA,'exact Search asset with the three corrected HUD plans');
   const text=raw.toString();
   const read=name=>JSON.parse(text.split('window.'+name+'=')[1].split(';\n')[0]);
@@ -102,6 +104,7 @@ export function verifyEvidenceSearch(raw) {
 }
 
 export function predecessorBeforeWording(rows) {
+  if(rows.length===2523||rows.length===2651)rows=beforeJanuary(rows);
   if(rows.length===2520||rows.length===2648)rows=predecessorBeforeEvidence(rows);
   const scope={2470:'core',128:'cards',2598:'rows'}[rows.length];
   assert(scope,'unexpected wording record set');
@@ -161,12 +164,15 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const raw=readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url));
   const original=verifyWordingSearch(raw);
   const read=b=>JSON.parse(b.toString().split('window.HAP_UNIFIED_RECORDS=')[1].split(';\n')[0]);
-  const rows=read(raw), wording=read(verifyEvidenceSearch(raw)), prior=read(original);
+  const current=read(raw), december=verifyJanuarySearch(raw);
+  const rows=read(december), wording=read(verifyEvidenceSearch(raw)), prior=read(original);
   assert.deepEqual(predecessorBeforeEvidence(rows),wording);
   assert.deepEqual(predecessorBeforeWording(wording),prior);
   assert.deepEqual(predecessorBeforeWording(rows),prior);
   assert.deepEqual(predecessorBeforeWording(prior),prior);
-  assert.equal(sha(raw),candidateSHA,'candidate bytes never modified');
+  assert.deepEqual(beforeJanuary(current),rows);
+  assert.equal(sha(december),candidateSHA,'exact #219 bytes');
+  assert.deepEqual(raw,readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url)));
   const changes=[
     ['approved prose altered',r=>{r.find(x=>x.key===transition.recordFields[0].key)[transition.recordFields[0].field]+=' altered';}],
     ['unapproved wording',r=>{r[0].desc+=' unapproved';}],
@@ -182,7 +188,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     ['missing record',r=>r.pop()],
     ['extra field',r=>{r[0].unapproved=true;}],
   ];
-  for(const stage of [wording,rows])for(const [name,mutate]of changes){
+  for(const stage of [wording,rows,current])for(const [name,mutate]of changes){
     const copy=structuredClone(stage);mutate(copy);assert.notDeepEqual(copy,stage,name);
     assert.throws(()=>predecessorBeforeWording(copy),assert.AssertionError,name);
   }
@@ -201,5 +207,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   for(const suffix of [' ','\n/* unapproved */'])assert.throws(()=>verifyWordingSearch(Buffer.concat([raw,Buffer.from(suffix)])),assert.AssertionError);
   const altered=structuredClone(prior);altered[0].title+=' altered';
   assert.throws(()=>predecessorBeforeWording(altered),assert.AssertionError,'altered historical baseline');
-  console.log(JSON.stringify({status:'PASS',candidateSHA,restoredBaselineSHA:sha(original),exactResearchProposals:2346,restoredWordingSHA:wordingSHA,positiveStages:4,evidenceControls:controls.map(([name])=>name),negativeControls:changes.map(([name])=>name).concat(['asset whitespace','asset injected content','baseline mutation'])}));
+  console.log(JSON.stringify({status:'PASS',candidateSHA:sha(raw),decemberSHA:candidateSHA,restoredBaselineSHA:sha(original),exactResearchProposals:2346,restoredWordingSHA:wordingSHA,positiveStages:4,evidenceControls:controls.map(([name])=>name),negativeControls:changes.map(([name])=>name).concat(['asset whitespace','asset injected content','baseline mutation'])}));
 }

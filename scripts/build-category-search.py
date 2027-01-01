@@ -88,6 +88,9 @@ for row in data['records']:
     if row.get('yearSourceCheck'):
         row['yearSourceCheck'] = row['yearSourceCheck'].replace('(UTC)', '(recorded date; exact check instant was not retained)')
     row['metadata'] = [[('Recorded retrieval date' if key == 'Recorded review' else key), value] for key, value in row['metadata']]
+from january_search import category
+category(data['records'])
+for row in data['records']:
     row['searchText'] = ' '.join(strings({key: value for key, value in row.items() if key not in {'raw', 'searchText'}}))
 data['researchSnapshots'] = {'phoenix': phoenix['research_snapshot'], 'tucson': read('data/city-reader-guide.json')['cities']['tucson']['date']}
 data['annualReportCoverage'] = read('data/funding-period-coverage.json')

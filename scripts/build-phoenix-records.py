@@ -160,6 +160,8 @@ def build():
    source_ids = [sid for sid, source in sources.items() if urldefrag(source['url'])[0] in [urldefrag(h)[0] for h in hrefs]]
    records.append({'id': f'capital-evidence-needed-{i:02}', 'aliases': [], 'topic': 'capital', 'kind': 'needed', 'title': text(need.xpath('.//h3')[0]), 'labels': ['Evidence still needed · no submitted-request status asserted'], 'summary': [text(p) for p in need.xpath('.//p')], 'context': [], 'limitations': ['The reviewed evidence does not provide a complete award-to-project spending reconciliation. Unknown draws and project expenditure remain unverified, not zero.'], 'source_ids': source_ids, 'page_url': 'capital-fund.html#records-needed'})
  assert set(META) == {r['id'] for r in records if r['kind'] not in ['question', 'needed']}
+ from january_questions import phoenix_records, load
+ phoenix_records(records, load(ROOT))
  data = {'schema_version': '1.1.0', 'source_filters': {key: metadata[key] for key in ['agencies', 'programs', 'document_types', 'year_policy', 'program_policy']}, 'scope': 'Phoenix and separately labeled Maricopa County navigation extract of published repository HTML; not a ledger or an external source recheck.', 'research_snapshot': metadata['research_snapshot'], 'input_pages': PAGES, 'topics': TOPICS, 'kinds': KINDS, 'sources': list(sources.values()), 'records': records}
  (ROOT / 'data/phoenix-records.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
  render(data)

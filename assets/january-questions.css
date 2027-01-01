@@ -1,0 +1,59 @@
+.january-register .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+.january-register .january-question,.january-followup,.question-sources,.question-history,.question-links{min-width:0;max-width:100%;overflow-wrap:anywhere;scroll-margin-top:6rem}
+.january-register .january-question{display:block;background:#fffefa;border:1px solid #c6d8d2;border-radius:10px;padding:clamp(1rem,2vw,1.65rem);color:#163934}
+.january-register .january-question[hidden],.january-followup[hidden]{display:none}
+.january-question .meta{font-size:.82rem;line-height:1.5;color:#2e564e}
+.january-question .meta strong{color:#173c36;font-size:1rem}
+.january-register h3,.january-followup h4{font:700 clamp(1.25rem,2vw,1.6rem)/1.25 Georgia,serif;margin:.6rem 0 1rem}
+.january-question p,.january-followup p{line-height:1.54;margin:.5rem 0 .8rem}
+.january-question :is(summary,a),.question-sources :is(summary,a),.january-followup :is(summary,a){color:#105953;text-underline-offset:.16em;font-weight:650}
+.january-question summary,.question-sources summary,.january-followup summary{padding:.7rem 0;cursor:pointer}
+.january-question:target,.january-question:has(:target){border-color:#a04f2b;box-shadow:inset 0 4px #a04f2b}
+.question-gap,.january-followup{background:#edf5ee;padding:.8rem 1rem;border-left:3px solid #397160;margin:1em 0;color:#173a35;text-align:left;font:1rem/1.52 system-ui,sans-serif}
+.question-gap p:last-child{margin-bottom:0}
+.question-sources,.question-history{border-top:1px solid #c8d6cc;font-size:.94rem}
+.question-index{display:inline-block;margin:.45rem 0 1rem}
+.january-question table{box-sizing:border-box;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(.76rem,2vw,.92rem);font-variant-numeric:tabular-nums}
+.january-question :is(td,th){padding:.4rem .2rem;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.january-question :is(td,th):first-child{text-align:left}
+.january-question tbody tr:nth-child(-n+2) td{background:#ffebc4;color:#432c19}
+.updates-content > :is(:target,:has(:target)) + .january-followup{display:block!important}
+@media(max-width:810px){.january-register .grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+.january-register .grid{display:block}
+.january-register .january-question,.january-followup,.question-sources,.question-history{break-inside:auto!important;box-shadow:none}
+.january-question h3,.january-followup h4,summary{break-after:avoid}
+.january-question table{break-inside:avoid}
+}
+
+/* Legacy page headers force links onto one line. Let mobile dropdown labels wrap. */
+@media(max-width:1060px){
+  body .hap-menu-head .hap-dropdown>div a{white-space:normal}
+}
+
+#searcharea #questions{margin-bottom:.3rem}
+#searcharea .question-providers{margin-bottom:1rem;font-size:.94rem}
+@media print{
+  #print-sheet .print-record[data-question]{break-inside:avoid;border:0;border-top:1pt solid #73938c;border-radius:0;padding:10pt 0;color:#172e2a}
+  #print-sheet .print-record[data-question] :is(p,li,a){font-size:10pt;line-height:1.35}
+  #print-sheet .print-record[data-question] :is(p,ul){margin:4pt 0}
+  #print-sheet .print-record[data-question] h2{font-size:13pt;line-height:1.18;margin:0 0 7pt}
+  #print-sheet .print-record[data-question] h3{font-size:10pt;margin:8pt 0 3pt}
+}
+@media print{
+  /* The complete index fits five columns. Keep updates in the same print type as each row. */
+  .printing-complete-index td .january-followup{background:none;border:0;padding:0;margin:.5em 0 0;font:inherit}
+  .printing-complete-index td .january-followup :is(p,details,summary){margin:0;padding:0;border:0;font:inherit}
+  .printing-complete-index td .january-followup summary{font-weight:700;margin:.5em 0 .2em}
+}
+@media print {
+  /* Keep Tucson project bibliographies readable and their context links with the final citation. */
+  #print-sheet .print-record > ul:has(+ p:last-child > a[href*="/housing-projects.html#"]:only-child){
+    line-height:1.45;
+  }
+  #print-sheet .print-record > ul:has(+ p:last-child > a[href*="/housing-projects.html#"]:only-child) > li:last-child{
+    break-inside:avoid;
+    padding-bottom:3em;
+    margin-bottom:-3em;
+  }
+}

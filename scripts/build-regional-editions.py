@@ -536,6 +536,12 @@ def build(stories):
     # Preserve the same reviewed ADOH placements for CLI and direct build() calls.
     from adoh_q1 import render_pages as render_adoh_q1
     render_adoh_q1(ROOT)
+    from january_regions import apply as render_january
+    render_january(ROOT)
+    from january_placements import render
+    from january_questions import load as load_questions, style
+    archive_path = ROOT / 'archive-tucson.html'
+    archive_path.write_text(style(render(archive_path.name, archive_path.read_text(), load_questions())))
 
 
 if __name__ == '__main__':

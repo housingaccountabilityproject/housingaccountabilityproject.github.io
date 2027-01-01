@@ -18,13 +18,24 @@ elements['search-category'].value='all';
 const document={querySelector:()=>new Element(),getElementById:id=>elements[id],createElement:tag=>new Element(tag)};
 const history={state:null,replaceState(s){this.state=s;},pushState(s){this.state=s;}};
 const context={history,location:{href:'https://housingaccountabilityproject.github.io/search-all.html'},performance:{getEntriesByType:()=>[{type:'navigate'}]},window:{addEventListener(){},HAPSearchOptions:{register:()=>({clearLink(){},reset(){},includeTerms:()=>false}),incoming:()=>null}},document};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/search-index.js'),'utf8'),context);vm.runInNewContext(fs.readFileSync(path.join(root,'assets/list-browser.js'),'utf8'),context);vm.runInNewContext(fs.readFileSync(path.join(root,'assets/site-search.js'),'utf8'),context);
+// The compatibility index is still needed for old quotations and bookmarks.
+const oldBytes=require('node:child_process').execFileSync('python3',[path.join(root,'scripts/_january_legacy.py')],
+ {input:fs.readFileSync(path.join(root,'assets/search-index.js')),maxBuffer:4*1024*1024});
+const oldReader={window:{}};
+vm.runInNewContext(oldBytes.toString(),oldReader);
+const oldSections=oldReader.window.HAP_SEARCH_INDEX.records;
+assert.equal(oldSections.length,649);
+const oldCoC=oldSections.filter(r=>r.url==='questions-records.html#q-020');
+assert.equal(oldCoC.length,1);
+assert.equal(oldCoC[0].title,'Which Projects Do the CoC Funding Decisions Concern?');
 const data=context.window.HAP_SEARCH_INDEX.records;const query=(q,category='all')=>{elements['site-query'].value=q;elements['search-category'].value=category;let prevented=false;elements['site-search-form'].events.submit({preventDefault(){prevented=true;}});assert(prevented);return elements['search-results'].children.filter(x=>!x.hidden);};
 assert.match(elements['search-status'].textContent,/14 published Tucson and Pima County pages/);
 for(const r of data){assert(!['catalog-empty','catalog-count','empty','count'].includes(r.url.split('#')[1]),r.url);assert(!r.text.includes('No matching records'),r.url);}
 for(const [term,url,title] of [
  ['"Tucson House Renovation"','housing-projects.html#project-pub-005','Tucson House Renovation'],
  ['"Housing Choice Vouchers"','funding-explorer.html#fund-pub-007','Housing Choice Vouchers — Reported Funding Comparisons'],
- ['"Which Projects Do the CoC Funding Decisions Concern"','questions-records.html#q-020','Which Projects Do the CoC Funding Decisions Concern?']
+ ['"Which Projects Do the CoC Funding Decisions Concern"','questions-records.html#q-020','Which project kept its funding?'],
+ ['"Which project kept its funding"','questions-records.html#q-020','Which project kept its funding?']
 ]){const matches=query(term);assert(matches.some(x=>x.querySelector('a').href===url&&x.querySelector('a').textContent===title),term);}
 
 for(const [term,anchor] of [['"Source References and Research Status Corrected"','audit-corrections-2026-11-06'],['"Housing Funding and Project Questions"','housing-questions-2026-11-06']]){
@@ -77,7 +88,12 @@ const ruralUpdateURL = 'research-updates.html#pima-rural-csbg-faq-2026-12-02';
 const ruralUpdates = data.filter(row => row.url === ruralUpdateURL);
 const casitas = data.filter(row => row.url === "housing-help.html#casitas-on-park-homeownership");
 assert.equal(casitas.length, 1);
-assert.match(casitas[0].text, /first 10 homes/);
+const oldCasitas=oldSections.filter(r=>r.url===casitas[0].url);
+assert.equal(oldCasitas.length,1);
+assert.match(oldCasitas[0].text,/first 10 homes/);
+assert.match(casitas[0].text,/March 31, 2027, for the first 10 of 21 planned homes/);
+assert.match(casitas[0].text,/within 30 days of receiving it/);
+assert(!casitas[0].text.includes('December 31, 2026'));
 const fundingAdditions=data.filter(r=>/^funding-explorer\.html#(?:ffy\d{4}-|cfp-az)/.test(r.url));
 assert.equal(fundingAdditions.length,64);
 assert.equal(require('node:crypto').createHash('sha256').update(fundingAdditions.map(r=>r.url.split('#')[1]).sort().join('\n')).digest('hex'),
@@ -93,7 +109,13 @@ const decemberURLs=[
   "funding-explorer.html#tuc-d16-cdbg19-city",
   "questions-records.html#FQ-035"
 ];
-assert.deepEqual(Array.from(data.filter(row=>decemberURLs.includes(row.url)),row=>row.url),decemberURLs);
+assert.deepEqual(Array.from(oldSections.filter(row=>decemberURLs.includes(row.url)),row=>row.url),decemberURLs);
+const currentDecemberURLs=[...decemberURLs.slice(0,-1),'questions-records.html#q-035'];
+assert.deepEqual(Array.from(data.filter(row=>currentDecemberURLs.includes(row.url)),row=>row.url),currentDecemberURLs);
+for(const alias of ['FQ-035','Q-035']){
+ const hits=query(alias).map(x=>x.querySelector('a').href);
+ assert.equal(hits.filter(url=>url===currentDecemberURLs.at(-1)).length,1,alias);
+}
 const adohURLs = [
   'funding-explorer.html#adoh-q1-title-tucson',
   'funding-explorer.html#adoh-q1-2027-tucson',
@@ -103,7 +125,10 @@ const adohURLs = [
   'funding-explorer.html#SRC-D23-HTFQ1'
 ];
 assert.deepEqual(Array.from(data.filter(row => adohURLs.includes(row.url)), row => row.url), adohURLs, 'exact six generated ADOH legacy sections');
-assert.equal(data.length - ruralUpdates.length - casitas.length - fundingAdditions.length - decemberURLs.length - adohURLs.length, 569);
+// Eight current register routes replace five sections. All five earlier
+// bookmarks and their enclosing articles are asserted in _january_legacy.py.
+assert.equal(data.length,oldSections.length + 8 - 5);
+assert.equal(data.length - (8 - 5) - ruralUpdates.length - casitas.length - fundingAdditions.length - decemberURLs.length - adohURLs.length, 569);
 assert(!data.some(row=>row.url.startsWith('research-center.html')), 'Retired page is absent from search');
 assert.equal(ruralUpdates.length, 1);
 assert.equal(ruralUpdates[0].category, 'Updates');

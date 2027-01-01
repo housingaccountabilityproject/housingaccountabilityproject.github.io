@@ -37,10 +37,38 @@ check(require('node:crypto').createHash('sha256').update(awards.map(r=>r.id.toLo
 const dec16Ids=new Set(["TUC-D16-SHTF-26-PRIM", "TUC-D16-SHTF-26-SISTER", "TUC-D16-SHTF-27-TUCSON", "TUC-D16-SHTF-27-MAGNOTTO", "TUC-D16-HTF-568-24", "TUC-D16-HTF-503-26", "TUC-D16-CDBG19-CITY"]);
 const dec16Rows=records.filter(r=>dec16Ids.has(r.id));
 check(dec16Rows.length===7,'Seven reviewed Dec16 canonical Tucson funding additions');
-check(records.length-ruralUpdateRows.length-vouchers.length-newEntries.length-awards.length-dec16Rows.length===432,'Existing records plus the shared Arizona update');
+const before=JSON.parse(require('node:child_process').execFileSync('git',
+ ['show','b0971b92af96830dba3160354674e3f6f48ef363:data/category-search.json'],{maxBuffer:16*1024*1024})).records;
+const addedKeys=['FQ-035',...['038','039','040'].map(n=>'tucson:questions-records.html#q-'+n)];
+const expectedKeys=before.map(r=>r.key);
+assert.equal(expectedKeys[255],'phoenix:PHX-WEB-051');
+assert.equal(expectedKeys[256],'tucson:funding-explorer.html#fund-pub-028');
+expectedKeys.splice(256,0,...addedKeys);
+assert.deepEqual(records.map(r=>r.key),expectedKeys);
+const previous=records.filter(r=>!addedKeys.includes(r.key));
+const untouched=r=>r.category!=='questions'&&r.id!=='casitas-on-park-homeownership';
+assert.deepEqual(records.filter(untouched),before.filter(untouched));
+const qSource=require('../_data/january-questions.json');
+const qRows=records.filter(r=>r.category==='questions');
+assert.equal(qRows.length,40);
+assert.equal(qRows.filter(r=>r.scope==='tucson').length,27);
+assert.equal(qRows.filter(r=>r.scope==='phoenix').length,13);
+assert.equal(new Set(qRows.map(r=>r.aliases[0])).size,40);
+for(let n=1;n<=40;n++){
+ const id='Q-'+String(n).padStart(3,'0'), source=qSource[id];
+ const row=qRows.find(r=>r.aliases[0]===id);
+ assert.equal(row.id,source.legacy);
+ assert.equal(row.title,source.title);
+ assert.deepEqual(row.summary,source.paragraphs);
+ assert.deepEqual(row.caveats,[source.gap]);
+ assert.deepEqual(row.years,source.years.map(String));
+ assert.equal(row.scope,n>=24&&n<=37&&n!==35?'phoenix':'tucson');
+}
+check(previous.length-ruralUpdateRows.length-vouchers.length-newEntries.length-awards.length-dec16Rows.length===432,'Existing records plus the shared Arizona update');
 check(ruralUpdateRows.length===1,'One reviewed rural grant addition');
-check(new Set(records.filter(r=>!dec16Ids.has(r.id)).map(r=>r.key)).size===501,'All prior stable keys retained');
-check(new Set(records.map(r=>r.key)).size===508,'Unique stable keys including seven reviewed Dec16 additions');
+check(new Set(previous.filter(r=>!dec16Ids.has(r.id)).map(r=>r.key)).size===501,'All prior stable keys retained');
+assert.equal(new Set(records.map(r=>r.key)).size,512);
+check(new Set(previous.map(r=>r.key)).size===508,'Unique stable keys including seven reviewed Dec16 additions');
 check(!records.some(r=>r.id==='source-excerpts'),'The Tucson evidence guide is outside the record count');
 for(let n=39;n<=51;n++){const id='PHX-WEB-'+String(n).padStart(3,'0');check(records.some(r=>r.scope==='phoenix'&&r.id===id&&r.originals?.length&&r.caveats?.length),'Sourced, qualified Phoenix row '+id)}
 for (const scope of ['tucson','phoenix']) {
@@ -59,7 +87,7 @@ check(['PHX-WEB-039','PHX-WEB-043','PHX-WEB-049'].every(id=>core.search(records,
 const source=records.find(r=>r.id==='SRC-100');check(source.correctedSourceUrl.includes('/erlink?f=ERR_900000010528814_'),'Correct SRC-100');check(source.linkWarnings.some(w=>w.url.includes('/8818?')&&w.text.includes('Renton')),'Old mismatch retained visibly');
 const context={window:{}};vm.runInNewContext(fs.readFileSync('assets/category-search-data.js','utf8'),context);check(JSON.stringify(context.window.HAP_CATEGORY_SEARCH_DATA)===JSON.stringify(dataset),'Committed browser bundle matches public snapshot');
 check(!JSON.stringify(dataset).includes('/workspace/'),'No local paths');
-console.log(`PASS: ${assertions} category-search assertions; 508 records, 287 funding entries, 273 supported period references, 13 unknown periods and one not-applicable guidance record.`);
+console.log(`PASS: ${assertions} category-search assertions; 512 records, 287 funding entries, 273 supported period references, 13 unknown periods and one not-applicable guidance record.`);
 
 vm.runInNewContext(fs.readFileSync('assets/category-search-coverage.js','utf8'),context);
 const periods=require('../data/funding-periods.json');check(periods.records.length===34,'34 sanitized public period records');check(!('evidenceReports' in periods)&&!('preparedFor' in periods),'No internal report wrapper');check(context.window.HAP_FULL_SEARCH_COVERAGE.records===require('../data/search-coverage.json').reduce((n,p)=>n+p.records,0),'Current generated full-page count');
@@ -102,7 +130,12 @@ for(const scope of ['tucson','phoenix']){
 }
 check(dataset.annualReportCoverage.regions.phoenix.reporting_periods[0].status.includes('unchecked'),'Broken 2019–20 locator is not treated as currently verified');
 
-check(standard.summary(indexed.get('Q-020')).includes('fully reallocates')&&standard.summary(indexed.get('Q-020')).includes('initial $792,695 partial'),'Short SAAF summary preserves the submitted full reallocation after the partial step');
+const oldSaaf=standard.summary(before.find(r=>r.id==='Q-020'));
+const saaf=standard.summary(indexed.get('Q-020'));
+for(const fact of ['payment-system lockout','SAAF’s reallocation was a separate decision','AZ0268D9T012501',
+ 'reallocated $792,695 for underspending','voluntarily reallocate the remaining $792,694',
+ '$1,585,389','does not establish a direct transfer or final award'])check(saaf.includes(fact),fact);
+check(oldSaaf.includes('fully reallocates')&&oldSaaf.includes('initial $792,695 partial'),'Short SAAF summary preserves the submitted full reallocation after the partial step');
 
 const pchipKey='tucson:research-updates.html#pchip-qa-2026-11-24';
 check(JSON.stringify(core.search(records,{...base,category:'updates',query:'PCHIP'}).map(r=>r.key))===JSON.stringify([pchipKey]),'One Tucson P-CHIP applicant-guidance update');

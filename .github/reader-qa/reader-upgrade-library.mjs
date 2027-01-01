@@ -67,6 +67,7 @@ try {
     ['Maricopa County Assessor','https://mcassessor.maricopa.gov/'],
     ['Maricopa County Recorder','https://recorder.maricopa.gov/recorder/'],
     ['602-262-6811','tel:+16022626811'],
+    ['602-506-3406','tel:+16025063406'],
     ['City records directory','#city-records-directory'],
   ];
   for (const [region, edition, first, browse, funding] of [
@@ -102,6 +103,7 @@ try {
         assert(await guide.isVisible());
         assert.deepEqual(await guide.locator('a').evaluateAll(nodes=>nodes.map(a=>[a.textContent,a.getAttribute('href')])),officialRecords);
         assert.equal(await guide.locator('iframe').count(),0,'External database stays outside HAP');
+        assert.match(await guide.innerText(),/access challenge. Parcel search remains unverified. For parcel search help, call the Maricopa County Assessor at 602-506-3406/);
         assert.match(await guide.innerText(),/RES22411 becomes 22411/);
         assert.match(await guide.innerText(),/does not establish a closing or payment/);
         await page.locator('details:has(> #official-tucson-records) > summary').press('Enter');
@@ -246,7 +248,16 @@ try {
     await page.waitForSelector('[data-collection="december"]');
     assert.equal(parseInt(await page.innerText('#count')),362);
     await page.locator('[data-collection]').press('Enter');
-    assert.equal(parseInt(await page.innerText('#count')),2648);
+    const counts=await page.evaluate(()=>{
+      const core=window.HAP_UNIFIED_RECORDS;
+      const ids=core.filter(r=>r.type==='Questions');
+      return [core.length,window.HAP_PUBLIC_PASSAGES.cards.length,ids.length,
+        ids.filter(r=>r.region==='Tucson & Pima County').length,
+        ids.filter(r=>r.region==='Phoenix & Maricopa County').length,
+        ids.filter(r=>/^Q-0(38|39|40)$/.test(r.id)).map(r=>r.id).sort()];
+    });
+    assert.deepEqual(counts,[2523,128,40,27,13,['Q-038','Q-039','Q-040']]);
+    assert.equal(parseInt(await page.innerText('#count')),2648+3);
   });
   await run('javascript-disabled', async () => {
     const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});

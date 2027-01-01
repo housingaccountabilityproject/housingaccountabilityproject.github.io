@@ -1,0 +1,58 @@
+{
+  "tucson": {
+    "questions": {
+      "tucson-final-report": "Q-005",
+      "tucson-cdbg-reconciliation": "Q-007",
+      "tucson-coc-implementation": "Q-020"
+    },
+    "notes": [
+      "<div class=\"edition-note\" id=\"followups\"><h3>Two questions to follow separately</h3><a href=\"questions-records.html#q-038\">Q-038 →</a> Tucson House move-ins · <a href=\"questions-records.html#q-039\">Q-039 →</a> How the 2027 count works.<br><a href=\"questions-records.html#q-008\">Q-008 →</a> Construction totals · <a href=\"questions-records.html#q-022\">Q-022 →</a> PRICE outlays · <a href=\"questions-records.html#record-request\">Provider and request updates →</a></div>",
+      "<div class=\"edition-note\" id=\"pima-hpg\"> <h3>Q-040 · Pima County’s USDA repair grant</h3><p><strong>Partially answered · December 31, 2026</strong></p><p>Both second-quarter reports describe four projects starting in June, not four completed repairs. The earlier copy and the financial report support June 30. The later copy says March 30, before the quarter began. Through September 30, 2026, the County reported $0 in cash receipts and $28,957 as the federal share of unliquidated obligations. These are commitments the County had yet to pay. They do not establish a USDA reimbursement. HAP’s notes refer separately to a December 4 repair list. A repair list is not a payment record, and September’s $0 is not a December balance. The records reviewed don’t establish how much USDA advanced or reimbursed, or when the County received it.</p><a href=\"questions-records.html#q-040\">Read Q-040 →</a> · <a href=\"questions-records.html#record-request\">Request status →</a></div>",
+      "<div class=\"edition-note\" id=\"pima-averages\"><h3>County averages</h3><p>Pima County’s revised July–September 2026 report counts 98 rapid-rehousing households: 33 new and 65 carried over. The reported $348,785 divided by 98 gives $3,559.03, not the printed $3,290.42. For CDBG-funded home repair and weatherization, $207,436 divided by 91 gives $2,279.52, not $2,280.52.</p><a href=\"questions-records.html#q-021\">Q-021 →</a> Compare the six calculations.</div>"
+    ],
+    "followups": {
+      "research-updates.html#county-housing-funding-2026-11-08": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The City’s September cumulative outlay remained $78,172.27. It does not confirm County reimbursement.</p><a href=\"questions-records.html#q-022\">Q-022 →</a></div>",
+      "research-updates.html#craycroft-council-vote-2026-11-09": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The December 18 voucher conversion does not establish bond proceeds.</p><a href=\"questions-records.html#q-013\">Q-013 →</a> <a href=\"questions-records.html#q-015\">Q-015 →</a></div>",
+      "research-updates.html#craycroft-towers-board-action-2026-11-18": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> HUD lists the voucher conversion as closed December 18. That is not a construction completion.</p><a href=\"questions-records.html#q-015\">Q-015 →</a></div>"
+    }
+  },
+  "phoenix": {
+    "questions": {
+      "phoenix-project-payments": "Q-026",
+      "phoenix-conflicting-records": "Q-027",
+      "phoenix-current-occupancy": "Q-037"
+    },
+    "notes": [],
+    "followups": {
+      "phoenix/projects/moreland.html": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> Moreland I and II together account for 237 planned apartments.</p><a href=\"phoenix/questions.html#need-question-overview-03\">Q-026 →</a> <a href=\"phoenix/questions.html#need-question-overview-04\">Q-027 →</a></div>",
+      "phoenix/projects/25th-at-bell.html": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> Two certificates cover all 53 apartments. A dated occupied-unit count remains open.</p><a href=\"phoenix/questions.html#need-question-bell-06\">Q-037 →</a></div>"
+    }
+  },
+  "preservation": "<aside id=\"preservation-bond-costs\" aria-labelledby=\"preservation-cost-heading\"><p class=\"edition\">Tucson · Reading the proposal</p><h3 id=\"preservation-cost-heading\">Tucson proposes $15 million for housing preservation in 2027</h3><p>Tucson originally requested <strong>$20 million</strong> toward four projects estimated to cost <strong>$95 million</strong>. On December 10, 2026, the City reduced its proposed 2027 bond request to <strong>$15 million</strong>. It moved $5 million for Lander Gardens to a possible 2032 bond because the work would take about 66 months, longer than the five-year window. These are requests, not funding awards.</p><details><summary>See the four estimates and the revised request</summary><p>The December 10 letter describes a five-year funding window from FY2028–29 through FY2032–33. The original summary calls $20 million the total project cost. Its table shows $5 million in requested bond funding per project, but the four cost estimates add up to $95 million:</p><ul><li>Fry Apartments: $16 million</li><li>South Park and Silverbell Homes: $15 million</li><li>El Portal scattered sites: $24 million</li><li>Lander Gardens: $40 million</li></ul><p>The $95 million is HAP’s sum of the original estimates, not an official correction or a funding gap. The original $3 million for planning and design plus $17 million for construction matches the initial $20 million request.</p><p><a href=\"https://content.civicplus.com/api/assets/az-pimacounty/6e7d5064-873f-434c-9cdb-d48ba35dd70e?cache=1800#page=1\">December 10 letter, p. 1: why the request changed</a> · <a href=\"https://content.civicplus.com/api/assets/az-pimacounty/6e7d5064-873f-434c-9cdb-d48ba35dd70e?cache=1800#page=3\">Page 3: proposed 2027 and 2032 amounts</a> · <a href=\"https://content.civicplus.com/api/assets/az-pimacounty/ed5e71f2-fcc4-4e42-b290-bd018b339af4#page=1\">Bond summary, pp. 1–2</a> · <a href=\"https://content.civicplus.com/api/assets/az-pimacounty/90d15cba-207b-477c-9d7f-5da5fb4792cd#page=6\">Presentation, slide 8</a></p></details></aside>",
+  "mesa": "<p>Automated access to the slide deck was restricted. <a href=\"#P1-docs\">View the saved Mesa excerpts →</a></p>",
+  "mesaSlides": "<a href=\"https://mesa.legistar.com/View.ashx?M=F&amp;ID=15291602&amp;GUID=324F8132-41AE-41CA-B39D-A89D93269442#page=14\">Mesa presentation, slides 14–15</a> · <a href=\"https://apps.mesaaz.gov/meetingarchive/ArchiveDocuments/ClerkDetailedMinutes/March%205,%202026%20STY.pdf#page=46\">City Clerk’s copy, attachment 3, PDF pp. 46–47</a>",
+  "december": {
+    "County FY27 Q1 memo": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The household count now agrees at 98. The averages remain open.</p><a href=\"questions-records.html#q-021\">Q-021 →</a></div>",
+    "SRC-023": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The corrected federal spending total remains different from the narrative. Do not attribute separate program outcomes to this spending record.</p><a href=\"questions-records.html#q-007\">Q-007 →</a> <a href=\"questions-records.html#q-017\">Q-017 →</a></div>",
+    "project-pub-001": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The December 31 partial passes at Amazon Flats do not establish occupancy.</p><a href=\"questions-records.html#q-009\">Q-009 →</a></div>",
+    "TUC-P26-PIMA-HPG-10433-FY14-23": "<div class=\"edition-note\"><p>Later grant, separate from these historical expenditures: <a href=\"questions-records.html#q-040\">Q-040 · Pima County’s USDA repair grant →</a></p></div>",
+    "update-project-pub-005": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The temporary certificate is not a household count.</p><a href=\"questions-records.html#q-038\">Q-038 →</a></div>",
+    "update-SRC-081": "<div class=\"edition-note\"><p><strong>January 1 follow-up.</strong> The exit and return measures follow different groups.</p><a href=\"questions-records.html#q-017\">Q-017 →</a> <a href=\"questions-records.html#q-023\">Q-023 →</a></div>"
+  },
+  "elstone": {
+    "original": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Request-for-Release-of-FundsFinding-of-No-Significant-Impact",
+    "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-16-elstone-ii-fonsi-rrof-pdf.pdf#page=1"
+  },
+  "milagro": {
+    "original": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Receives-State-Award-for-Adaptive-Reuse-of-Old-Motel-for-Affordable-Housing",
+    "url": "https://web.archive.org/web/20250823181846/https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/City-of-Tucson-Receives-State-Award-for-Adaptive-Reuse-of-Old-Motel-for-Affordable-Housing"
+  },
+  "hudNotice": {
+    "original": "https://www.hud.gov/sites/default/files/CPD/documents/CoC/CoC-FY26-2600-DC-0025-Modified-NOFO.pdf",
+    "url": "https://web.archive.org/web/20260804152120id_/https://www.hud.gov/sites/default/files/CPD/documents/CoC/CoC-FY26-2600-DC-0025-Modified-NOFO.pdf#page=91"
+  },
+  "amazonFlats": {
+    "original": "https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers",
+    "url": "https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-22-amazon-flats-fonsi-rrof-002.pdf#page=1"
+  }
+}

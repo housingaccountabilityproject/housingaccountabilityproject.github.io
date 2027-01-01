@@ -69,7 +69,16 @@
           if(href.startsWith('#') && link.textContent.trim()==='Direct link')link.remove();
           else link.href=new URL(href,referenceURL).href;
         });
-        if(entry.id && record){const p=make('p'),link=make('a','Full record in context');link.href=new URL('#'+entry.id,referenceURL).href;p.append(link);copy.append(p);}
+        if(entry.id && record){
+          const p=make('p'),link=make('a','Full record in context');
+          link.href=new URL('#'+entry.id,referenceURL).href;p.append(link);
+          // Keep only the last Phoenix question source with its context link.
+          const source=copy.querySelector(':scope.tracker-card > .tracker-sources:last-child > p:last-child');
+          if(source){
+            const tail=make('div');tail.className='print-record-tail';
+            source.replaceWith(tail);tail.append(source,p);
+          }else copy.append(p);
+        }
         return copy;
       }
       function choose(selectedScope=scope.value,selectedDetail=detail.value){

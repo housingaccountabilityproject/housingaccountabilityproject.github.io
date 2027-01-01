@@ -10,6 +10,8 @@ import { verifyPhoenixFundingScopeInCi } from './phoenix-funding-scope.mjs';
 import { decemberAdditions, decemberCoreCount as preDec29CoreCount, verifyDecemberInventory } from './dec22-approved-inventory.mjs';
 import { verifyPITPrintGraphics } from './pit-print-graphics.mjs';
 import { verifyWordingSearch } from './wording-transition.mjs';
+import { verifyJanuarySearch } from './january-transition.mjs';
+import { verifyLegacySearch } from './january-legacy.mjs';
 
 
 const dec29Bytes=readFileSync(new URL('./dec29-search-fixture.json',import.meta.url));
@@ -23,6 +25,7 @@ assert.equal(dec29.core+38,post212.core);
 assert.equal(post212.core+27,2470);
 const decemberCoreCount=post212.core+27+50;
 assert.equal(decemberCoreCount,2520);
+const januaryCoreCount=decemberCoreCount+3;
 assert.deepEqual(post212.tucsonHouseIds.filter(id=>dec29.tucsonHouseIds.includes(id)),dec29.tucsonHouseIds,
   'retained December 29 Tucson House matches in reviewed order');
 // Exact ranked additions from the reviewed card fields, before inserting passage F-012.
@@ -209,9 +212,9 @@ function priorInventory(all,aliases) {
 // Keep the approved 749ab1e rankings with the reviewed December matches inserted.
 // Do not call the matcher under test to calculate its own expected results.
 const regions = [
-  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:698+29, dated:583+29,
+  {scope:'tucson', path:'/search.html', region:'Tucson & Pima County', total:698+29+3, dated:583+29+3,
    term:'Tucson House', ids:tucsonHouseIds},
-  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1735+17, dated:1509+17,
+  {scope:'phoenix', path:'/phoenix/search.html', region:'Phoenix & Maricopa County', total:1735+17, dated:1509+17+7,
    term:'Moreland', ids:[
     'PHX-WEB-007','PHX-EXT-PROJECT-005','PHX-EXT-PROJECT-002','PHX-EXT-PROJECT-004','PHX-WEB-009',
     'PHX-WEB-010','PHX-EXT-PROJECT-003','project-moreland','PHX-WEB-042','PHX-EXT-PROJECT-001','PHX-EXT-PROJECT-114',
@@ -309,6 +312,15 @@ const searchAsset=readFileSync(join(built,'assets/unified-search-data.js'));
 const byKey=raw=>new Map(JSON.parse(raw.toString().split('window.HAP_UNIFIED_RECORDS=')[1]
   .split(';\n')[0]).map(r=>[r.key,r]));
 const prior=byKey(verifyWordingSearch(searchAsset)), approved=byKey(searchAsset);
+const december=byKey(verifyJanuarySearch(searchAsset));
+assert.equal(december.size,decemberCoreCount);
+assert.equal(approved.size,januaryCoreCount);
+assert.deepEqual([...approved.values()].slice(decemberCoreCount).map(r=>r.id),['Q-038','Q-039','Q-040']);
+// All ten newly dated placements are questions. The three Tucson entries are new.
+const newlyDated=[...approved.values()].filter(r=>r.years.length&&!december.get(r.key)?.years.length);
+assert.deepEqual(newlyDated.map(r=>r.readerId).sort(),[
+  'Q-026','Q-027','Q-028','Q-029','Q-033','Q-036','Q-037','Q-038','Q-039','Q-040']);
+assert([...december.values()].every(r=>!r.years.length||approved.get(r.key).years.length));
 const emery=approved.get('tucson:emery-park-place'), oldEmery=prior.get(emery.key);
 assert.deepEqual({...emery,desc:oldEmery.desc},oldEmery,'only the Emery Park description changes');
 assert.deepEqual(oldEmery.desc.match(/\bhouse\w*/gi),['households']);
@@ -452,7 +464,47 @@ try {
       assert.equal(rows.length,124);
       assert.equal(new Set(rows.map(r=>r.key)).size,124);
       assert.deepEqual(rows.map(r=>r.id).filter(id=>priorIds.includes(id)),priorIds);
+      // The original Q-012 match was the word "household" in the old question.
+      // Keep its identity, and check every old position before moving the six
+      // retitled matches and adding the five new text matches.
+      const q12key=byId.get('Q-012').key;
+      assert.match(december.get(q12key).terms,/aggregate household counts/);
+      assert.doesNotMatch(approved.get(q12key).terms,/\bhouse/i);
+      for(const [position,id] of [
+        [122,'Q-003'],[121,'county-questions-fy27-q1'],[120,'Q-004'],
+        [119,'additional-record-questions-2026'],[118,'Q-016'],
+        [45,'county-price-records-2026'],[30,'Q-012']
+      ])assert.equal(rows.splice(position,1)[0].id,id);
+      assert.equal(rows.length,117);
+      for(const [position,id] of [
+        [6,'Q-004'],[7,'Q-038'],[8,'Q-003'],[14,'Q-016'],[15,'additional-record-questions-2026'],
+        [16,'county-price-records-2026'],[34,'Q-005'],[61,'county-questions-fy27-q1'],
+        [62,'Q-008'],[125,'county-funding-fy27-q1'],[126,'Q-018']
+      ]) {
+        assert.equal(byId.get(id)?.type,id==='county-funding-fy27-q1'?'Funding':'Questions');
+        rows.splice(position,0,byId.get(id));
+      }
+      assert.equal(rows.length,128);
+    } else if(term==='Moreland'){
+      assert.equal(scope,'phoenix');
+      assert.deepEqual(ids,phoenix.ids);
+      assert.equal(rows.length,13);
+      // Q-026 compares Phoenix and County reported expenses, including Pueblo.
+      for(const [position,id] of [[9,'question-overview-04'],[12,'project-pueblo'],[15,'question-overview-03']]){
+        assert.match(approved.get(byId.get(id).key).desc,/Moreland/);
+        rows.splice(position,0,byId.get(id));
+      }
+      assert.equal(rows.length,16);
+      assert.deepEqual(rows.filter(r=>ids.includes(r.id)).map(r=>r.id),ids);
+    } else {
+      // The year-only report has no query term or text-ranking adjustments.
+      assert.equal(term,undefined);
+      assert.equal(scope,'phoenix');
+      assert.deepEqual(ids,expectedFunding('2022'));
+      assert.deepEqual(rows.map(row=>row.id),ids);
+      assert(rows.every(row=>row.type==='Funding' && row.years.includes(2022)));
     }
+    assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
     return rows;
   }
   // Ranking determines page boundaries. The screen then groups that page by
@@ -492,17 +544,17 @@ try {
       assert.equal(await count(page),total+shared.length+regional.length);
       await page.locator('#region').selectOption('');
       assert.equal(publicRows.length,128);
-      const combined=decemberCoreCount+publicRows.length;
+      const combined=januaryCoreCount+publicRows.length;
       assert.equal(await page.locator('#count').innerText(),combined+' of '+combined+' indexed records · All regions');
       assert(await page.getByText(/PDF text is not indexed/).isVisible());
       const all=await page.evaluate(()=>window.HAP_UNIFIED_RECORDS.map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]));
       const legacy=verifyDecemberInventory(await page.evaluate(()=>window.HAP_UNIFIED_RECORDS))
         .map(r=>[r.key,r.id,r.scope,r.type,r.live,r.url,r.years.join(',')]);
-      assert.equal(all.length,decemberCoreCount,'all approved core records');
+      assert.equal(all.length,januaryCoreCount,'all January candidate records');
       assert(!all.some(([,id,scope])=>scope==='phoenix'&&['PHX-WEB-026','PHX-CITY-007'].includes(id)),
         'exact two Census references are Library-only');
       assert.equal(new Set([...all.map(([key])=>key),...publicRows.map(r=>r.key)]).size,combined,'distinct core and passage keys');
-      assert.equal(new Set(all.map(([key])=>key)).size,decemberCoreCount,'unique placement keys');
+      assert.equal(new Set(all.map(([key])=>key)).size,januaryCoreCount,'unique placement keys');
       const additions=all.filter(([,id,scope])=>scope==='phoenix'&&cleanupPhoenixIds.includes(id));
       assert.deepEqual(additions.map(([,id])=>id).sort(),[...cleanupPhoenixIds].sort(),'exact nine reviewed Phoenix additions, each indexed once');
       const aliases=await page.evaluate(id=>window.HAP_UNIFIED_RECORDS.filter(r=>r.id===id)
@@ -535,7 +587,7 @@ try {
       }
       assert(await page.locator('#search').isVisible());
       // Read the original inventory as a QA fixture, never as a second reader index.
-      const raw=readFileSync(join(built,'assets/search-index.js'),'utf8');
+      const raw=verifyLegacySearch(readFileSync(join(built,'assets/search-index.js'))).toString();
       const currentLegacy=JSON.parse(raw.split('window.HAP_SEARCH_INDEX=')[1].trim().replace(/;$/,''));
       const legacy=verifyQ1LegacySections(currentLegacy);
       assert.equal(legacy.records.length,643);
@@ -565,7 +617,7 @@ try {
             .flatMap(r=>(r.sections||[]).map(s=>s.url))],
         };
       });
-      assert.equal(core.length,decemberCoreCount);
+      assert.equal(core.length,januaryCoreCount);
       assert.equal(sections.length,225);
       assert.deepEqual(sections.sort(),[...original].filter(url=>!core.includes(url)).sort(),
         'all additional published destinations, including historical context');

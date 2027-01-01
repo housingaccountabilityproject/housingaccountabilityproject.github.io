@@ -6,7 +6,12 @@ import dec29_evidence as d
 import provider_registry as p
 ROOT=Path(__file__).resolve().parents[1]
 def load(f):return json.loads((ROOT/f).read_bytes())
-def js(name,var):return json.JSONDecoder().raw_decode((ROOT/'assets'/name).read_text().split('window.'+var+'=')[1])[0]
+from _january_transition import verify_search, verify_registry
+december_assets = {
+ 'unified-search-data.js': verify_search((ROOT/'assets/unified-search-data.js').read_bytes()),
+ 'provider-registry.js': verify_registry((ROOT/'assets/provider-registry.js').read_bytes()),
+}
+def js(name,var):return json.JSONDecoder().raw_decode(december_assets[name].decode().split('window.'+var+'=')[1])[0]
 t=d.approved();reg=load('_data/providers.json');rows=js('unified-search-data.js','HAP_UNIFIED_RECORDS')+js('unified-search-data.js','HAP_PUBLIC_PASSAGES')['cards'];rejected=[]
 def rejects(name,call):
  try:call()

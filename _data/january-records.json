@@ -1,0 +1,64 @@
+{
+  "providers": {
+    "ORG-AZ-HABITAT-TUC": {
+      "title": "Angels Crossing · 12 families moved in",
+      "paragraphs": [
+        "Habitat Tucson reports 12 families moved into their new homes and 18 additional units were in progress. The 12 move-ins strengthen the earlier key-handover record. They do not add another 12 homes or establish occupancy of all 30.",
+        "Separate project from Casitas on Park Avenue and County repair contracts."
+      ],
+      "links": [
+        [
+          "Habitat FY2025–26 report, PDF p. 16",
+          "https://habitattucson.org/wp-content/uploads/2026/12/2026-Annual-Report-4.pdf#page=16"
+        ]
+      ]
+    },
+    "ORG-AZ-SISTER-JOSE": {
+      "title": "Sister José · What assistance was reported?",
+      "paragraphs": [
+        "Sister José Women’s Center reported $186,742 in cash grants to individuals for the year ended June 2026, compared with $103,808 the prior year. Program labels changed. The figures do not establish how many people left shelter for permanent housing.",
+        "Core $119,780 plus Overnight $66,962 agrees with Part IX, line 2. Schedule I reports 746 and 127 recipients, not necessarily distinct. The earlier category was Moving Forward. Do not add the separate move-in and eviction-prevention examples to the total or assign it all to a public grant.",
+        "EIN 46-1290517 · 990 Schedule I, Part III · FY26 object 202643189349303859, FY25 object 202641359349300124."
+      ],
+      "links": [
+        [
+          "IRS filing archive",
+          "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
+        ]
+      ]
+    },
+    "ORG-AZ-PIMA": {
+      "title": "Q-040 · Pima County’s USDA repair grant",
+      "paragraphs": [
+        "Partially answered · December 31, 2026",
+        "Both second-quarter reports describe four projects starting in June, not four completed repairs. The earlier copy and the financial report support June 30. The later copy says March 30, before the quarter began. Through September 30, 2026, the County reported $0 in cash receipts and $28,957 as the federal share of unliquidated obligations. These are commitments the County had yet to pay. They do not establish a USDA reimbursement. HAP’s notes refer separately to a December 4 repair list. A repair list is not a payment record, and September’s $0 is not a December balance. The records reviewed don’t establish how much USDA advanced or reimbursed, or when the County received it.",
+        "The County issued partial responses on December 8 and 31. Which report controls remains unconfirmed."
+      ],
+      "links": []
+    }
+  },
+  "casitas": {
+    "title": "Casitas on Park Avenue homeownership applications",
+    "answer": "Habitat Tucson is accepting applications through March 31, 2027, for the first 10 of 21 planned homes. Eligible veterans and adults 55+ must complete a free information session in English or Spanish. Both forms say to return the application within 30 days of receiving it. Confirm timing: 520-326-1217.",
+    "limit": "Mortgage purchase only. No rental or guaranteed placement.",
+    "profile": "Habitat Tucson handles applications for the first 10 of 21 planned homes through March 31, 2027. Both forms say to return the application within 30 days of receiving it. Confirm timing: 520-326-1217. Applications do not establish eligibility, completion, occupancy or placement.",
+    "links": [
+      [
+        "View on Housing Help",
+        "/housing-help.html#casitas-on-park-homeownership"
+      ],
+      [
+        "Habitat Tucson: applications and information sessions",
+        "https://habitattucson.org/casitas-on-park-avenue/"
+      ],
+      [
+        "English form, p. 3",
+        "https://habitattucson.org/wp-content/uploads/2026/12/English-Fillable-2027-Application-Casitas-on-Park.pdf#page=3"
+      ],
+      [
+        "Spanish form, p. 3",
+        "https://habitattucson.org/wp-content/uploads/2026/12/Spanish-Fillable-2027-Application-Casitas-on-Park.pdf#page=3"
+      ]
+    ]
+  }
+}

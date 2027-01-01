@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
-import {existsSync,mkdirSync,readFileSync,realpathSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdirSync,realpathSync,writeFileSync} from 'node:fs';
 import {join,resolve,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
@@ -37,7 +37,7 @@ if(process.argv[2]==='--assertion-self-test'){
 const built=realpathSync(process.argv[2]), output=resolve(process.argv[3]);
 assert(built!==root && relative(root,built).startsWith('..'), 'Serve the audited output outside the checkout');
 mkdirSync(output,{recursive:true});
-const specs=JSON.parse(readFileSync(join(here,'project-cards-r5.json')));
+const specs=JSON.parse(execFileSync('python3',[join(here,'january_project_cards.py')],{encoding:'utf8'}));
 const server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',built],{stdio:['ignore','pipe','ignore']});
 const port=await new Promise((ok,fail)=>{
   server.once('error',fail);
@@ -54,7 +54,9 @@ async function readCard(article,canonical){
       return parts.join(' ').replace(/\s+/g,' ').trim();
     };
     const values=q=>[...el.querySelectorAll(q)].map(text);
-    return {title:text(el.querySelector(':scope>h2,:scope>h3')),group:el.dataset.group,stages:el.dataset.projectStages,
+    // #219 has no stage attribute on the Salvation Army shelter card. Match
+    // the JSON null for absence while still rejecting an empty or added stage.
+    return {title:text(el.querySelector(':scope>h2,:scope>h3')),group:el.dataset.group,stages:el.getAttribute('data-project-stages'),
       fields:values('.city-project-facts>div>*'),paragraphs:values('p:not(.search-why)'),summaries:values('summary'),
       links:[...el.querySelectorAll('a')].map(a=>[text(a),new URL(a.getAttribute('href'),base).href]),
       other:values('details h3,details strong,details span')};

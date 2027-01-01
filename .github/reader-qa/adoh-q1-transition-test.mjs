@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {beforeJanuary,verifyJanuarySearch} from './january-transition.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {verifyDecemberInventory} from './dec22-approved-inventory.mjs';
 import {verifyEvidenceSearch,verifyWordingSearch} from './wording-transition.mjs';
@@ -6,7 +7,16 @@ import {predecessorBeforeADOH} from './adoh-q1-transition.mjs';
 const parse=t=>JSON.parse(t.slice(t.indexOf('=')+1).split(';\n',1)[0]);
 const raw=readFileSync(new URL('../../assets/unified-search-data.js',import.meta.url));
 const wording=parse(verifyEvidenceSearch(raw).toString());
-const rows=parse(raw.toString()), historical=parse(verifyWordingSearch(raw).toString());
+const current=parse(raw.toString());
+const rows=parse(verifyJanuarySearch(raw).toString());
+assert.deepEqual(beforeJanuary(current),rows);
+assert.equal(current.length+128,2651);
+assert.equal(verifyDecemberInventory(current).length,2177);
+const januaryPIT=current.filter(r=>r.pitReport);
+assert.deepEqual(januaryPIT.map(r=>r.id),['TUC-PIT-REPORT','PHX-PIT-REPORT']);
+assert(januaryPIT[0].desc.includes('2,130 in 2026') && januaryPIT[0].related.includes('Q-039'));
+assert(januaryPIT[1].desc.includes('9,726 in 2026'));
+const historical=parse(verifyWordingSearch(raw).toString());
 assert.equal(verifyDecemberInventory(rows).length,2177);
 const before=predecessorBeforeADOH(rows);
 assert.equal(before.length,2257);
@@ -63,11 +73,11 @@ const mutations=[
  ['P7 expense changed',r=>{r.find(x=>x.id==='TUC-PROP-EMERGE-PIMA-FY26-EXPENSES').desc+=' Cleared payment verified.';}],
  ['P7 citation changed',r=>{r.find(x=>x.id==='TUC-PROP-EL-CAMINO-PO2500034691').citations[0].url='https://example.invalid/';}],
 ];
-for(const stage of [historical,wording,rows])for(const [label,mutate] of mutations){
+for(const stage of [historical,wording,rows,current])for(const [label,mutate] of mutations){
  const copy=structuredClone(stage);mutate(copy);
  assert.notDeepEqual(copy,stage,label+' must change its input');
  assert.throws(()=>verifyDecemberInventory(copy),assert.AssertionError,label+' must fail');
 }
-const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,restored_PIT_cards:2,verified_current_PIT_cards:2,mutation_stages:['#214','#215','current'],total_entries:2648,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
+const result={status:'PASS',intended_candidate:'PASS',preserved_predecessor_core:before.length,restored_PIT_cards:2,verified_current_PIT_cards:2,mutation_stages:['#214','#215','#219','January candidate'],total_entries:2651,negative_controls:mutations.map(([test])=>({test,status:'REJECTED AS REQUIRED'}))};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2));
 console.log(JSON.stringify(result));

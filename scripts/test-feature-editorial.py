@@ -68,9 +68,15 @@ index=(ROOT/'assets/unified-search-data.js').read_text()
 rows=json.JSONDecoder().raw_decode(index.split('window.HAP_UNIFIED_RECORDS=',1)[1])[0]
 passages=json.JSONDecoder().raw_decode(index.split('window.HAP_PUBLIC_PASSAGES=',1)[1])[0]['cards']
 reg=json.JSONDecoder().raw_decode((ROOT/'assets/provider-registry.js').read_text().split('window.HAP_PROVIDER_REGISTRY=',1)[1])[0]
-assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2520,128,62,447,333)
+from _january_transition import verify_search, verify_registry
+before=verify_search(index.encode()).decode()
+prior=json.JSONDecoder().raw_decode(before.split('window.HAP_UNIFIED_RECORDS=',1)[1])[0]
+assert len(prior)==2520 and [r['key'] for r in rows[:2520]]==[r['key'] for r in prior]
+assert [(r['id'],r['scope'],r['type']) for r in rows[2520:]]==[(f'Q-0{n}','tucson','Questions') for n in (38,39,40)]
+verify_registry((ROOT/'assets/provider-registry.js').read_bytes())
+assert (len(rows),len(passages),len(reg['providers']),len(reg['links']),len({x['record'] for x in reg['links']}))==(2523,128,62,447,333)
 assert not any(any(item['path'] in x.get('url','') for item in FEATURES.values()) for x in rows)
 assert (ROOT/'feed.xml').read_bytes()==subprocess.check_output(['git','show','HEAD:feed.xml'],cwd=ROOT)
 sitemap=(ROOT/'sitemap.xml').read_text()
 assert all(sitemap.count('https://housingaccountabilityproject.org/'+item['path'])==1 for item in FEATURES.values())
-print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,710 identity/447-link union; historic Atom unchanged.')
+print('PASS 4 exact feature source pins, dates and source distinctions; homepage and regional order; old archive text/anchors and help; 2,713 identities, 447 links; historic Atom unchanged.')
