@@ -21,7 +21,9 @@ for f in files:
  rel=f.relative_to(root).as_posix();doc=html.parse(str(f))
  for e in doc.xpath('//script[@data-goatcounter]|//script[@src="assets/legacy-home-bridge.js"]'):e.getparent().remove(e)
  for e in doc.xpath('//link[@rel="stylesheet"]'):
-  p=(f.parent/urlsplit(e.get('href')).path).resolve();style=html.Element('style')
+  href=urlsplit(e.get('href')).path
+  p=(root/href.lstrip('/') if href.startswith('/') else f.parent/href).resolve();style=html.Element('style')
+  if 'media' in e.attrib:style.set('media',e.get('media'))
   def inline_css_asset(match):
    value=match.group(1).strip('"\' ')
    if urlsplit(value).scheme or value.startswith('#'):return match.group(0)
