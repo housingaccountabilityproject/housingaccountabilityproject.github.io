@@ -331,6 +331,7 @@ try {
         ['Tucson & Pima County','/tucson.html'],
         ['Phoenix & Maricopa County','/phoenix.html'],
         ['Research Library','/library.html'],
+        ['HAP 2026 Year-End Report','/reports/2026-year-end.html'],
         ['Point-in-Time homelessness reports','/point-in-time.html'],
         ['Tucson Housing Funding and Outcomes','/reports/tucson-housing-funding-outcomes-2026.html'],
         ['Phoenix Housing Funding and Outcomes','/phoenix/inaugural-report.html'],

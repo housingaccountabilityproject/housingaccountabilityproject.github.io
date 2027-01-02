@@ -480,13 +480,9 @@ def homepage():
     if 'href="library.html"' not in content:
         content = content.replace('<summary>Learn &amp; resources</summary><div>', '<summary>Learn &amp; resources</summary><div><a href="library.html">Research Library</a>', 1)
         content = content.replace('<nav class="reader-tools" aria-label="Reader tools">', '<nav class="reader-tools" aria-label="Reader tools"><a href="library.html">Research Library</a>', 1)
-    if 'href="/search.html"' not in content:
-        hero = '<p class="hero-intro">'
-        assert content.count(hero) == 1
-        end = content.index('</p>', content.index(hero)) + len('</p>')
-        search = ('<p><a class="city-primary-link" href="/search.html">Search records</a></p>'
-                  '<p>Projects, funding, questions, sources and updates from both regions.</p>')
-        content = content[:end] + search + content[end:]
+    # The shared menu owns Search. Keep the approved regional actions and report link.
+    assert 'href="search.html">Search Records</a>' in content
+    assert 'href="reports/2026-year-end.html">HAP 2026 Year-End Report</a>' in content
     path.write_text(content)
 
 
