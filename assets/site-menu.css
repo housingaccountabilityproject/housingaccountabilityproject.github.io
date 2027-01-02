@@ -24,3 +24,21 @@
 .hap-menu-head .hap-primary div a:hover{background:#edf1e8}
 @media(max-width:1060px){.hap-menu-head .hap-primary .report-nav>div{width:auto;max-height:none;overflow:visible}.hap-menu-head .hap-primary>details>div{padding:.1rem 0 .6rem .7rem}.hap-menu-head .hap-primary{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:730px){.hap-brand span{overflow-wrap:anywhere}.hap-menu-head .hap-brand{font-size:15px;gap:.45rem}.hap-menu-head .hap-menu-shell{column-gap:8px}}
+
+@media screen {
+  .hap-motto-viewport{scroll-padding-bottom:calc(var(--motto-h,54px) + 14px)}
+  .hap-motto-room{padding-bottom:var(--motto-h,54px)}
+  .hap-motto-original{display:none!important}
+  .hap-menu-head .hap-primary{scroll-padding-bottom:var(--motto-h,54px)}
+}
+@media screen and (min-width:1061px) {
+  .hap-menu-head .hap-primary .report-nav>div{max-height:calc(100dvh - 92px - var(--motto-h,54px))}
+}
+.hap-motto-bar{position:fixed;z-index:50;inset:auto 0 0;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:18px;padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px));margin:0;border-top:2px solid #c2693e;background:#103e43;color:#fffaf0;text-align:center;font:italic 19px/1.3 Georgia,"Times New Roman",serif;text-wrap:balance}
+.hap-motto-bar em{font:inherit;color:inherit;letter-spacing:.01em}
+.hap-motto-bar:before,.hap-motto-bar:after{content:"";height:1px;width:50px;background:#cdad77}
+@media(max-width:650px){.hap-motto-bar{font-size:clamp(14px,4vw,17px);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}.hap-motto-bar:before,.hap-motto-bar:after{display:none}}
+@media print {
+  .hap-motto-bar{position:static;color:#103e43;background:white;border-top:1px solid #103e43;break-inside:avoid;font-size:12pt}
+  .hap-motto-bar.hap-motto-screen{display:none}
+}

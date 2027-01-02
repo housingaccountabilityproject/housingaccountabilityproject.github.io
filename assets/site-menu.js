@@ -13,3 +13,30 @@
   nav.addEventListener('focusin',e=>{dropdowns.forEach(d=>{if(!d.contains(e.target))d.open=false})});
   mobile.addEventListener('change',close);
 })();
+
+// Keep the original printed motto in articles and reports that already contain it.
+(() => {
+  if (document.getElementById('hap-motto')) return;
+  const words = 'Public Funding Deserves Public Understanding';
+  const bar = document.createElement('div');
+  bar.id = 'hap-motto';
+  bar.className = 'hap-motto-bar';
+  document.body.classList.add('hap-motto-room');
+  document.documentElement.classList.add('hap-motto-viewport');
+  const motto = document.createElement('em');
+  motto.textContent = '“' + words + '”';
+  bar.append(motto);
+  for (const el of document.querySelectorAll('main em, main strong, h3, .hero-slogan')) {
+    if (el.textContent.trim().replace(/^[“]|[.”]$/g, '').toLowerCase() === words.toLowerCase()) {
+      el.classList.add('hap-motto-original');
+      bar.classList.add('hap-motto-screen');
+    }
+  }
+  document.body.append(bar);
+  const fit = () => {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--motto-h', bar.offsetHeight + 'px');
+  };
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(bar);
+  else window.addEventListener('resize', fit);
+})();

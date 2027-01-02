@@ -204,7 +204,8 @@ def verify_archive(raw):
     anchor = b'<span>Across both regions</span>'
     with_year = anchor + b'<a href="reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
     assert raw.count(with_year) == 1, 'Expected one year-end link at the top of Reports'
-    old = older('december-evidence.html', raw.replace(with_year, anchor), m)
+    from site_menu import motto_versions
+    old = older('december-evidence.html', motto_versions(raw.replace(with_year, anchor), historical=True), m)
     from lxml import html
     after, before = [html.fromstring(asset.decode()) for asset in (raw, old)]
     assert after.xpath('//article/@id') == before.xpath('//article/@id')

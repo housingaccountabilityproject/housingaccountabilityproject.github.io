@@ -75,6 +75,10 @@ try{
    assert.equal(new URL(page.url()).pathname,'/library.html');
    assert.equal(new URL(page.url()).hash,'#'+scope);
    await page.goBack();
+   const earlier = page.locator('#latest');
+   assert(await page.locator('#front').isVisible());
+   assert.equal(await page.locator('#stories-20261231 .newsgrid a').count(),3);
+   if(!await earlier.evaluate(node=>node.open))await earlier.locator(':scope > summary').press('Enter');
    for(const id of ['keep-reading','latest']){
     await page.locator('#'+id).scrollIntoViewIfNeeded();
     assert(await page.locator('#'+id).isVisible());
@@ -103,9 +107,16 @@ try{
    const questions=page.locator('.landing-watch article');
    assert.equal(await questions.count(),3);
    assert.equal(await questions.locator('details.story-sources').count(),3);
+   for(const question of await questions.all()){
+    const row = question.locator('details.story-sources');
+    assert(!await row.evaluate(node=>node.open));
+    await row.locator(':scope > summary').press('Enter');
+    assert(await question.locator('h3 a').isVisible());
+   }
    assert.deepEqual(await questions.locator('h3 a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),scope==='tucson'
     ? ['questions-records.html#q-005','questions-records.html#q-007','questions-records.html#q-020']
     : ['phoenix/questions.html#need-question-overview-03','phoenix/questions.html#need-question-overview-04','phoenix/questions.html#need-question-bell-06']);
+   for(const question of await questions.all())await question.locator('details.story-sources > summary').press('Enter');
    if(scope==='phoenix'){
     const previous=['phoenix/records.html#question-overview-03','phoenix/records.html#question-overview-04','phoenix/records.html#question-bell-06'];
     for(const [i,href] of previous.entries()){
