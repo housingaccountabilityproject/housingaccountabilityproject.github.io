@@ -93,7 +93,9 @@ def january_inventory(root, output, rows, historical_config):
     marker = f'  <url>\n    <loc>{ORIGIN}/tucson.html</loc>\n  </url>\n'.encode()
     assert original_map.count(marker) == 1
     addition = b''.join(f'  <url>\n    <loc>{ORIGIN}/{name}</loc>\n  </url>\n'.encode() for name in JANUARY_ROUTES)
-    expected_map = original_map.replace(marker, addition + marker)
+    january_map = original_map.replace(marker, addition + marker)
+    expected_map = january_map.replace(marker, marker.replace(b'/tucson.html', b'/reports/2026-year-end.html') + marker)
+    assert len(locs(expected_map)) == len(locs(january_map)) + 1
     for tree in (root, output):
         assert (tree / 'sitemap.xml').read_bytes() == expected_map, 'Unexpected January sitemap delta'
     additions = []
@@ -209,6 +211,12 @@ def main():
         assert canonical((output / name).read_bytes()) == expected_url, ('Feature output canonical', name)
         rows.append({'file': name, 'canonical': expected_url})
     rows.extend(january_inventory(ROOT, output, rows, original('_config.yml')))
+    report = 'reports/2026-year-end.html'
+    report_url = ORIGIN + '/' + report
+    assert canonical((ROOT / report).read_bytes()) == report_url
+    for name in (report, 'reports/2026-year-end.pdf', 'assets/home-year-end.css'):
+        assert (ROOT / name).read_bytes() == (output / name).read_bytes(), ('Report output differs', name)
+    rows.append({'file': report, 'canonical': report_url})
     canonical_urls = {r['canonical'] for r in rows}
     # Only the Phoenix compatibility entry shares another page's canonical.
     assert len(canonical_urls) == len(rows) - 1 == len(new_urls)

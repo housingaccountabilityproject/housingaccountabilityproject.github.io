@@ -15,7 +15,7 @@ def page(title,body):
  library=lh.parse(str(R/'library.html'))
  path='point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html'
  menu_css_version=hashlib.sha256((R/'assets/site-menu.css').read_bytes()).hexdigest()[:12]
- header=site_menu.header(path)
+ header=site_menu.header(path, historical=(path=='december-evidence.html'))
  analytics=lh.tostring(library.xpath('//script[@data-goatcounter]')[0],encoding='unicode')
  utility=lh.tostring(library.xpath('//footer//div[@class="hap-utility"]')[0],encoding='unicode')
  output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Housing Accountability Project</title><link rel="canonical" href="https://housingaccountabilityproject.org/'+('point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html')+'"><link rel="alternate" type="application/atom+xml" href="feed.xml" title="HAP research updates"><link rel="stylesheet" href="assets/site-menu.css"><script src="assets/site-menu.js" defer></script><link rel="stylesheet" href="assets/december-reports.css"></head><body class="arizona" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main" tabindex="-1">'+body+'</main><footer><p>Housing Accountability Project · Public research with original sources and stated limits.</p><a href="library.html">Research Library</a>'+utility+'</footer>'+analytics+'</body></html>\n'
@@ -93,7 +93,11 @@ from post215_evidence import render_archive as render_housing
 from december_guide import present
 from january_questions import archive_notes
 archive=present(render_housing(render_dec30(render_archive(render_prior(library_guide.december(page('Funding decisions and service reports',body)))))))
-(R/'december-evidence.html').write_text(archive_notes(R, january_regions.december(archive, R)))
+# Historical evidence builds are byte-pinned. Add the new menu link only after them.
+archive = archive_notes(R, january_regions.december(archive, R))
+marker='<span>Across both regions</span>'
+assert archive.count(marker)==1
+(R/'december-evidence.html').write_text(archive.replace(marker, marker+site_menu.year_end_link('december-evidence.html')))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'

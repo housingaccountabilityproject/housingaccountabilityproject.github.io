@@ -203,7 +203,14 @@ def question_labels(passages, rows):
 def verify_page(path):
     pins = json.loads((ROOT/'_data/january-page-pins.json').read_text())
     from hashlib import sha256
-    assert sha256((ROOT/path).read_bytes()).hexdigest()==pins[path], 'January page changed: '+path
+    data = (ROOT/path).read_bytes()
+    if path in {'questions-records.html','phoenix/records.html','phoenix/questions.html'}:
+        prefix = '../' if path.startswith('phoenix/') else ''
+        marker = b'<span>Across both regions</span>'
+        revised = marker + f'<a href="{prefix}reports/2026-year-end.html">HAP 2026 Year-End Report</a>'.encode()
+        assert data.count(revised) == 1, ('Missing or duplicated 2026 report entry', path)
+        data = data.replace(revised, marker)
+    assert sha256(data).hexdigest()==pins[path], 'January page changed: '+path
 
 
 def notice_links(items, keys, *, before=False):

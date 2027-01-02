@@ -55,7 +55,7 @@ index=json.loads(idx)
 editorial={p for p,d in pages.items() if d.xpath('//body[@data-editorial-navigation="true"]')}
 update_archives={p for p in pages if re.fullmatch(r'research-updates-archive(?:-(?:[2-9]|[1-9][0-9]+))?\.html',p)}
 feature_articles = {item['path'] for item in json.loads((ROOT/'data/feature-articles.json').read_text())['features'].values()}
-assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html','point-in-time.html','december-evidence.html'} | update_archives | feature_articles
+assert editorial == {'tucson.html','phoenix.html','archive-tucson.html','archive-phoenix.html','library.html','hud-coc-funding-court-tracker.html','point-in-time.html','december-evidence.html','reports/2026-year-end.html'} | update_archives | feature_articles
 # The cross-regional court tracker has its own publication and is not a
 # Tucson-only search record. Its live links still receive the same checks.
 assert 'search-all.html' not in pages, 'Retired Classic Search route restored'

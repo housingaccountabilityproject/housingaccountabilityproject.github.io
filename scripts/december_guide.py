@@ -171,5 +171,9 @@ def predecessor(page):
     source = subprocess.check_output(['git', 'show', BASE + ':december-evidence.html'], cwd=ROOT).decode()
     from january_questions import archive_notes
     from january_regions import december
-    assert archive_notes(ROOT, december(present(source),ROOT)) == page, 'Unexpected evidence, presentation, citation or anchor change'
+    expected = archive_notes(ROOT, december(present(source),ROOT))
+    marker = '<span>Across both regions</span>'
+    assert expected.count(marker) == 1
+    addition = '<a href="reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
+    assert expected.replace(marker, marker + addition) == page, 'Unexpected evidence, presentation, citation or anchor change'
     return source

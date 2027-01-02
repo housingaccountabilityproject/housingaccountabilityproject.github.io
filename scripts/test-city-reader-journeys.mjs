@@ -56,11 +56,11 @@ try {
       assert.equal(await page.locator('.hap-menu-head').count(),1,path);
       const footer=page.locator('footer');
       assert.equal(await footer.count(),1,path);
-      assert.deepEqual(await footer.locator('.hap-utility a').allTextContents(),['About','Contact','Privacy','Updates feed']);
+      assert.deepEqual(await footer.locator('.hap-utility a').allTextContents(),path==='index.html'?['About','How we check claims','Contact HAP','Privacy','Updates feed']:['About','Contact','Privacy','Updates feed']);
       assert.equal(await footer.getByRole('link',{name:'About',exact:true}).evaluate(link=>link.pathname),'/about.html');
       await openNavigation(page);
       assert.deepEqual(await page.locator('.hap-primary > *').evaluateAll(nodes=>nodes.map(n=>n.tagName==='DETAILS'?n.querySelector('summary').textContent:n.textContent)),['Regions','Research Library','Research Reports','Search Records','Housing Help']);
-      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['Point-in-Time homelessness reports','Tucson Housing Funding and Outcomes','Phoenix Housing Funding and Outcomes','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','December funding and service reports','Federal homelessness funding court tracker','How we evaluate evidence']);
+      assert.deepEqual(await page.locator('.hap-primary > details').nth(1).locator('a').allTextContents(),['HAP 2026 Year-End Report','Point-in-Time homelessness reports','Tucson Housing Funding and Outcomes','Phoenix Housing Funding and Outcomes','Research Updates','Arizona Housing Research Snapshot (Nov. 14, 2026)','December funding and service reports','Federal homelessness funding court tracker','How we evaluate evidence']);
       assert.deepEqual(await page.locator('.hap-primary > a').evaluateAll(nodes=>nodes.map(a=>a.pathname)),['/library.html','/search.html']);
       const reports=page.locator('.hap-primary > details').nth(1);
       await reports.locator(':scope > summary').click();
@@ -238,7 +238,10 @@ try {
   assert(await plain.locator('.hap-menu-toggle').isHidden());
   assert.equal(await plain.locator('.city-menu-close').count(),0,'the shared menu needs no drawer close control');
   assert(await plain.getByRole('navigation',{name:'Main menu',exact:true}).isVisible());
-  await plain.locator('.city-home-hero').getByRole('link',{name:'About the project and founder',exact:true}).click();
+  assert.equal(await plain.locator('.city-home-hero .help-quick-entry, .city-home-hero .help-task-jumps, .city-home-hero a[href*="about.html"], .city-home-hero a[href*="search.html"]').count(),0);
+  assert.equal(await plain.locator('.year-open a').getAttribute('href'),'reports/2026-year-end.html');
+  assert.equal(await plain.locator('#hap-motto em').textContent(),'“Public Funding Deserves Public Understanding”');
+  await plain.locator('footer').getByRole('link',{name:'About',exact:true}).click();
   assert.equal(new URL(plain.url()).pathname,'/about.html');
   assert(await plain.locator('main h1').isVisible(),'About opens without JavaScript');
   await plain.goto(base+'/phoenix/index.html');

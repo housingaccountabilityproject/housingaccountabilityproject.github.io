@@ -25,7 +25,11 @@ def dropdown(page, label, choices):
         link(page, name, target) for name, target in choices) + '</div></details>'
 
 
-def header(page):
+def year_end_link(page):
+    return link(page,'HAP 2026 Year-End Report','reports/2026-year-end.html')
+
+
+def header(page, *, historical=False):
     regions = dropdown(page, 'Regions', [('Tucson & Pima County','tucson.html'),('Phoenix & Maricopa County','phoenix.html')])
     help_menu = dropdown(page, 'Housing Help', [('Tucson & Pima County housing help','housing-help.html'),('Phoenix & Maricopa County housing help','phoenix/housing-help.html')])
     library = 'library.html#' + page.split('.')[0] if page in {'tucson.html','phoenix.html'} else 'library.html'
@@ -33,6 +37,7 @@ def header(page):
         link(page, 'Research Library', library) +
         '<details class="hap-dropdown report-nav"><summary>Research Reports</summary><div>'
         '<span>Across both regions</span>' +
+        ('' if historical else year_end_link(page)) +
         link(page, 'Point-in-Time homelessness reports', 'point-in-time.html') +
         '<span>Regional reports</span>' +
         link(page, 'Tucson Housing Funding and Outcomes', 'reports/tucson-housing-funding-outcomes-2026.html') +
@@ -54,6 +59,9 @@ def header(page):
 def footer(page, editorial=False):
     utility = '<div class="hap-utility">' + ' '.join(link(page,name,target) for name,target in
         [('About','about.html'),('Contact','contact.html'),('Privacy','privacy.html'),('Updates feed','feed.xml')]) + '</div>'
+    if page == 'index.html':
+        utility = utility.replace(link(page, 'Contact', 'contact.html'),
+            link(page, 'How we check claims', 'research.html#standards') + ' ' + link(page, 'Contact HAP', 'contact.html'))
     note = '<p>Independent public research. Read each finding with its date and source.</p>'
     if editorial:
         return ('<footer class="footer wrap">' + utility + note +

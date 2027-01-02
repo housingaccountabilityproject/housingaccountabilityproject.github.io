@@ -720,9 +720,12 @@ print(f'PASS older regional preservation: {len(protected)} original file pins an
 after = html.parse(str(ROOT / 'index.html'))
 assert baseline['homepage']['h1'] == after.xpath('//h1//text()')
 assert baseline['homepage']['landscape'] == after.xpath('//div[@class="city-landscape"]//img/@src')
-assert after.xpath('//div[@class="home-actions"]/a[last()]/@href') == ['about.html']
+assert after.xpath('//footer//a[.="About"]/@href') == ['about.html']
+assert after.xpath('//div[@class="home-actions"]/following-sibling::p[1]/a/@href') == ['reports/2026-year-end.html']
+assert after.xpath('//div[@class="home-actions"]/a/@href') == ['tucson.html','phoenix.html']
 assert after.xpath('//div[@class="home-actions"]/a[position()<3]/@href') == ['tucson.html', 'phoenix.html']
-assert baseline['homepage']['actions'] == after.xpath('//div[@class="home-actions"]/a//text()')
+assert baseline['homepage']['actions'][-1] == 'About the project and founder'
+assert baseline['homepage']['actions'][:-1] == after.xpath('//div[@class="home-actions"]/a//text()')
 
 # One parse per immutable input during this inventory pass. Preserve duplicate
 # detection as well as the separate generated-fragment checks.
@@ -778,12 +781,16 @@ for route in baseline['routes']:
             assert provenance[0] not in doc.xpath('//a/@href'), ('Obsolete URL is still actionable', path)
             expected_citations -= obsolete
         if path == 'updates/2026-11-14-arizona-housing-research.html':
-            # This single href is the complete change to the dated snapshot since #219.
+            # The corrected citation and one shared report link are the only changes since #219.
             snapshot = subprocess.check_output(['git', 'show', 'b0971b92af96830dba3160354674e3f6f48ef363:' + path], cwd=ROOT)
             old_notice = 'https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers'
             city_pdf = 'https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-22-amazon-flats-fonsi-rrof-002.pdf#page=1'
             assert snapshot.count(old_notice.encode()) == 1 and old_notice in expected_citations
-            assert (ROOT / path).read_bytes() == snapshot.replace(old_notice.encode(), city_pdf.encode())
+            marker = b'<span>Across both regions</span>'
+            assert snapshot.count(marker) == 1
+            year_link = b'<a href="../reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
+            expected_snapshot = snapshot.replace(old_notice.encode(), city_pdf.encode()).replace(marker, marker + year_link)
+            assert (ROOT / path).read_bytes() == expected_snapshot
             assert doc.xpath('//a[@href=$url]/text()', url=city_pdf) == ['Voucher notice']
             assert old_notice not in doc.xpath('//a/@href')
             expected_citations.remove(old_notice)

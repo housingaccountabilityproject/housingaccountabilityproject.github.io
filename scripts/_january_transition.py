@@ -200,7 +200,11 @@ def verify_registry(raw):
 
 def verify_archive(raw):
     m = manifest()
-    old = older('december-evidence.html', raw, m)
+    # Invert exactly one approved menu insertion before checking the pinned January bytes.
+    anchor = b'<span>Across both regions</span>'
+    with_year = anchor + b'<a href="reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
+    assert raw.count(with_year) == 1, 'Expected one year-end link at the top of Reports'
+    old = older('december-evidence.html', raw.replace(with_year, anchor), m)
     from lxml import html
     after, before = [html.fromstring(asset.decode()) for asset in (raw, old)]
     assert after.xpath('//article/@id') == before.xpath('//article/@id')
