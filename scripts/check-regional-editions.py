@@ -781,7 +781,7 @@ for route in baseline['routes']:
             assert provenance[0] not in doc.xpath('//a/@href'), ('Obsolete URL is still actionable', path)
             expected_citations -= obsolete
         if path == 'updates/2026-11-14-arizona-housing-research.html':
-            # The corrected citation and one shared report link are the only changes since #219.
+            # The corrected citation, one shared report link and menu cache tokens are the only changes since #219.
             snapshot = subprocess.check_output(['git', 'show', 'b0971b92af96830dba3160354674e3f6f48ef363:' + path], cwd=ROOT)
             old_notice = 'https://www.tucsonaz.gov/Departments/Housing-and-Community-Development/HCD-News/Intent-to-Request-Release-of-Funds-for-Project-Based-Vouchers'
             city_pdf = 'https://www.tucsonaz.gov/files/sharedassets/public/v/1/hcd/documents/reports/other/2025-12-22-amazon-flats-fonsi-rrof-002.pdf#page=1'
@@ -790,7 +790,8 @@ for route in baseline['routes']:
             assert snapshot.count(marker) == 1
             year_link = b'<a href="../reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
             expected_snapshot = snapshot.replace(old_notice.encode(), city_pdf.encode()).replace(marker, marker + year_link)
-            assert (ROOT / path).read_bytes() == expected_snapshot
+            from site_menu import motto_versions
+            assert (ROOT / path).read_bytes() == motto_versions(expected_snapshot)
             assert doc.xpath('//a[@href=$url]/text()', url=city_pdf) == ['Voucher notice']
             assert old_notice not in doc.xpath('//a/@href')
             expected_citations.remove(old_notice)

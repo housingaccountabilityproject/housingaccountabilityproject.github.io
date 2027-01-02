@@ -134,3 +134,16 @@ if __name__ == '__main__':
         new = apply(original, p.relative_to(ROOT).as_posix())
         if original != new:
             p.write_text(new)
+
+
+def motto_versions(data, *, historical=False):
+    """Replay only the two cache tokens across the pinned pre-motto pages."""
+    for ext, old in [('css', 'cd6e6e02b4eb'), ('js', '5c8d2937a718')]:
+        path = 'assets/site-menu.' + ext
+        current = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+        before, after = ((path + '?v=' + v + '"').encode() for v in (old, current))
+        if historical:
+            before, after = after, before
+        assert data.count(before) == 1 and after not in data, ('Unexpected shared asset reference', path)
+        data = data.replace(before, after)
+    return data

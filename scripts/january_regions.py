@@ -187,6 +187,10 @@ def _edition(page, region, data, issue, questions):
     if region == 'tucson':
         output = output.replace('class="wrap region-landing"', 'class="wrap region-landing tucson-edition"')
     output = _style(_style(output, 'edition-notes'), 'january-regions')
+    # Keep the complete original edition when scripting or the compact stylesheet is unavailable.
+    target = '<script defer src="assets/reader-targets.js"></script>'
+    _position(output, target)
+    output = output.replace(target, '<link rel="stylesheet" href="assets/regional-clean.css" media="not all"><script defer src="assets/regional-clean.js"></script>' + target)
     for ident in ['stories-20261231', 'full-edition', 'regional-records', 'open-questions', 'latest', 'keep-reading']:
         _position(output, f' id="{ident}"')
     return output

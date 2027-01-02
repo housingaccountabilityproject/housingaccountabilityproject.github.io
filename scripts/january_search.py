@@ -209,7 +209,8 @@ def verify_page(path):
         marker = b'<span>Across both regions</span>'
         revised = marker + f'<a href="{prefix}reports/2026-year-end.html">HAP 2026 Year-End Report</a>'.encode()
         assert data.count(revised) == 1, ('Missing or duplicated 2026 report entry', path)
-        data = data.replace(revised, marker)
+        from site_menu import motto_versions
+        data = motto_versions(data.replace(revised, marker), historical=True)
     assert sha256(data).hexdigest()==pins[path], 'January page changed: '+path
 
 

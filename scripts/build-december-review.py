@@ -20,7 +20,8 @@ def page(title,body):
  utility=lh.tostring(library.xpath('//footer//div[@class="hap-utility"]')[0],encoding='unicode')
  output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Housing Accountability Project</title><link rel="canonical" href="https://housingaccountabilityproject.org/'+('point-in-time.html' if title=='Point-in-Time homelessness counts' else 'december-evidence.html')+'"><link rel="alternate" type="application/atom+xml" href="feed.xml" title="HAP research updates"><link rel="stylesheet" href="assets/site-menu.css"><script src="assets/site-menu.js" defer></script><link rel="stylesheet" href="assets/december-reports.css"></head><body class="arizona" data-editorial-navigation="true"><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main" tabindex="-1">'+body+'</main><footer><p>Housing Accountability Project · Public research with original sources and stated limits.</p><a href="library.html">Research Library</a>'+utility+'</footer>'+analytics+'</body></html>\n'
  output=output.replace('src="assets/site-menu.js"','src="'+library_guide.asset('assets/site-menu.js')+'"',1)
- return output.replace('href="assets/site-menu.css"', 'href="assets/site-menu.css?v='+menu_css_version+'"', 1)
+ output = output.replace('href="assets/site-menu.css"', 'href="assets/site-menu.css?v='+menu_css_version+'"', 1)
+ return site_menu.motto_versions(output.encode(), historical=True).decode() if path == 'december-evidence.html' else output
 (R/'assets/december-reports.css').write_text(css+'\n')
 pit=load('data/point-in-time-counts.json');body='<div class="intro"><p class="meta">Research Library / Homelessness outcomes</p><h1>Point-in-Time homelessness counts</h1><p>Historical one-night counts, original source reports and documented counting methods for both regions.</p><nav class="jumps" aria-label="Report sections"><a href="#tucson-pima">Tucson &amp; Pima</a><a href="#phoenix-maricopa">Phoenix &amp; Maricopa</a><a href="#methods">Methods and limits</a></nav><p class="meta">Historical sources checked '+esc(pit['observedAtTucson'])+'. 2025–26 comparison and 2027 plans checked '+esc(pit['comparisonChecked'])+'.</p><button class="print-control" type="button" onclick="window.print()">Print / Save full report PDF</button></div>'
 for region in pit['regions']:
@@ -97,7 +98,8 @@ archive=present(render_housing(render_dec30(render_archive(render_prior(library_
 archive = archive_notes(R, january_regions.december(archive, R))
 marker='<span>Across both regions</span>'
 assert archive.count(marker)==1
-(R/'december-evidence.html').write_text(archive.replace(marker, marker+site_menu.year_end_link('december-evidence.html')))
+archive = archive.replace(marker, marker+site_menu.year_end_link('december-evidence.html'))
+(R/'december-evidence.html').write_bytes(site_menu.motto_versions(archive.encode()))
 # Append distinct links; do not rewrite existing articles or source anchors.
 for name,anchor in [('library.html',''),('tucson.html','#tucson-pima'),('phoenix.html','#phoenix-maricopa')]:
  p=R/name;s=p.read_text();start='<!-- DEC22 REPORTS START -->';end='<!-- DEC22 REPORTS END -->'

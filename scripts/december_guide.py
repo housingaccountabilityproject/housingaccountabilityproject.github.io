@@ -175,5 +175,6 @@ def predecessor(page):
     marker = '<span>Across both regions</span>'
     assert expected.count(marker) == 1
     addition = '<a href="reports/2026-year-end.html">HAP 2026 Year-End Report</a>'
-    assert expected.replace(marker, marker + addition) == page, 'Unexpected evidence, presentation, citation or anchor change'
+    from site_menu import motto_versions
+    assert motto_versions(expected.replace(marker, marker + addition).encode()) == page.encode(), 'Unexpected evidence, presentation, citation or anchor change'
     return source
